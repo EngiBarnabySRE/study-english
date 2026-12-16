@@ -8,6 +8,8 @@
 !service/
 !service/*.py
 !service/topics.json
+!service/phrases.json
+!service/grammar.json
 !src/
 !src/*.ts*
 !src/*.css

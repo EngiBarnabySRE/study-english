@@ -3,7 +3,7 @@ WORKDIR /client
 COPY package*.json ./
 RUN npm ci --no-fund --no-audit
 COPY tsconfig.json vite.config.ts index.html ./
-COPY service/topics.json ./service/topics.json
+COPY service/topics.json service/phrases.json ./service/
 COPY src ./src
 RUN npm run build
 

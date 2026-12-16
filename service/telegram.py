@@ -20,10 +20,13 @@ from aiogram.types import (
 from .cards import Conflict, StorageFull
 from .chat import Pairing, click, render
 from .introduction import DECK, METHOD, WELCOME
+from .grammar import StalePractice
+from .grammar_chat import practice_screen
 
 log = logging.getLogger(__name__)
 
-SECTIONS = {"situations": "Ситуации", "topics": "Темы", "mine": "Мои наборы"}
+SECTIONS = {"situations": "Ситуации", "topics": "Темы", "levels": "Уровни", "goals": "Цели",
+            "phrases": "Разговорные фразы", "phrasal": "Фразовые глаголы", "mine": "Мои наборы"}
 PAGE_SIZE = 7
 
 
@@ -37,7 +40,8 @@ def set_button(state, text, action):
 def choice(state):
     text = ("Что будем учить?\n\n"
             "Вся колода — слова на разные темы.\n"
-            "Набор — только слова по одной теме или ситуации.\n\n"
+            "Набор — новые слова из выбранного набора.\n"
+            "В обоих случаях повторяем все знакомые слова по расписанию.\n\n"
             "Изменить выбор можно через /sets. Прогресс сохранится.")
     if not state["needs_choice"]:
         active = "Вся колода" if state["active"] == "all" else state["deck"]
@@ -66,8 +70,9 @@ def set_list(state, groups, section=None, page=0):
     pages = (len(items) + PAGE_SIZE - 1) // PAGE_SIZE
     rows = []
     if len(available) > 1:
-        rows.append([set_button(state, ("✓ " if key == section else "") + SECTIONS[key],
-                                f"@{key}:0") for key in available])
+        for i in range(0, len(available), 2):
+            rows.append([set_button(state, ("✓ " if key == section else "") + SECTIONS[key],
+                                    f"@{key}:0") for key in available[i:i+2]])
     for item in items[page * PAGE_SIZE:(page + 1) * PAGE_SIZE]:
         mark = "✓ " if not state["needs_choice"] and item["key"] == state["active"] else ""
         rows.append([set_button(state, f"{mark}{item['name']} · {item['count']}", item["key"])])
@@ -77,7 +82,9 @@ def set_list(state, groups, section=None, page=0):
                      if 0 <= target < pages])
     rows.append([set_button(state, "К выбору режима", "?")])
     title = SECTIONS[section] + (f" · {page+1} из {pages}" if pages > 1 else "")
-    return {"text": title + "\nВыбери набор, чтобы начать. Рядом указано количество карточек.",
+    if section == "levels":
+        title += "\nУровни примерные. Это подборки для практики, а не полный словарь уровня."
+    return {"text": title + "\nНовые слова пойдут из набора, повторения — из всей колоды.",
             "reply_markup": InlineKeyboardMarkup(inline_keyboard=rows)}
 
 
@@ -123,6 +130,7 @@ async def serve_bot(cfg, store, *, local_username=None, pairing=None, ready=None
         *kb.inline_keyboard,
         [InlineKeyboardButton(text="Как повторять", callback_data="about:method"),
          InlineKeyboardButton(text="О колоде", callback_data="about:deck")],
+        [InlineKeyboardButton(text="Грамматика в контексте", callback_data="g:level:A1")],
     ]) if kb else None
     if local_username:
         pairing = Pairing(db)
@@ -148,6 +156,31 @@ async def serve_bot(cfg, store, *, local_username=None, pairing=None, ready=None
         await query.answer()
         await query.message.answer(METHOD if query.data == "about:method" else DECK,
                                    parse_mode="HTML", reply_markup=kb)
+
+    @dp.callback_query(F.data.startswith("g:"))
+    async def on_grammar(query):
+        uid = query.from_user.id
+        if (not allowed(uid) or not query.message or query.message.chat.type != "private"
+                or query.message.chat.id != uid):
+            await query.answer("Нет доступа.")
+            return
+        try:
+            update = await practice_screen(store, uid, query.data)
+        except (StalePractice, ValueError, StorageFull):
+            await query.answer("Открой тему заново через /grammar.")
+            return
+        await query.answer()
+        # Keep the welcome message and its mini-app button available.
+        if query.message.reply_markup and any(
+            btn.web_app for row in query.message.reply_markup.inline_keyboard for btn in row
+        ):
+            await query.message.answer(**update)
+            return
+        try:
+            await query.message.edit_text(**update)
+        except TelegramBadRequest as error:
+            if "message is not modified" not in str(error):
+                await query.message.answer("Открой тему заново через /grammar.")
 
     @dp.callback_query(F.data.startswith("v:") | F.data.startswith("s:"))
     async def on_card(query):
@@ -237,7 +270,9 @@ async def serve_bot(cfg, store, *, local_username=None, pairing=None, ready=None
                                  "/study — заниматься в чате\n/feedback — написать автору",
                                  parse_mode="HTML", reply_markup=welcome_kb)
             return
-        if cmd in ("/study", "/sets") or (not link and cmd == "/start"):
+        if cmd == "/grammar":
+            await message.answer(**await practice_screen(store, uid))
+        elif cmd in ("/study", "/sets") or (not link and cmd == "/start"):
             if cmd == "/start":
                 await message.answer("Репетитор · Английский\n\nВспомни значение слова в предложении. "
                                      "Затем открой ответ и оцени себя. Команды — /help.")
@@ -277,6 +312,7 @@ async def serve_bot(cfg, store, *, local_username=None, pairing=None, ready=None
             await message.answer(
                 "Репетитор · Английский\n\nОткрой карточку и вспомни значение выделенного слова.\n\n"
                 "/study — заниматься в чате\n/sets — выбрать набор или всю колоду\n"
+                "/grammar — грамматика в контексте\n"
                 "/stats — прогресс\n/limit 5 — число новых карточек в день\n"
                 "/remind 09:30 — ежедневное напоминание по времени сервера\n"
                 "/silent — отключить\n/export — скачать свою колоду с историей\n/id — твой ID"
@@ -329,6 +365,7 @@ async def serve_bot(cfg, store, *, local_username=None, pairing=None, ready=None
                 BotCommand(command=cmd, description=title) for cmd, title in (
                     ("start", "Открыть карточки"), ("about", "Как устроены занятия"),
                     ("study", "Заниматься в чате"), ("sets", "Выбрать набор или всю колоду"),
+                    ("grammar", "Грамматика в контексте"),
                     ("stats", "Моя статистика"), ("feedback", "Написать автору"),
                     ("export", "Скачать свою колоду"), ("help", "Все команды")
                 )

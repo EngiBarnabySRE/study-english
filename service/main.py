@@ -21,6 +21,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from .cards import Conflict, StorageFull, Vocabulary
+from .grammar import StalePractice
 from .feedback import Feedback, TooSoon
 from .invites import Invitations
 from .telegram import serve_bot
@@ -165,6 +166,13 @@ class Add(Version):
     answer: str = Field(min_length=1, max_length=2000)
 
 
+class Practice(BaseModel):
+    action: Literal["start", "answer", "next"]
+    key: str = Field(min_length=1, max_length=48)
+    token: str = Field(default="", max_length=16)
+    picked: int | None = Field(default=None, strict=True, ge=0, le=2)
+
+
 class SetEdit(Version):
     action: Literal["create", "rename", "membership", "delete", "study"]
     key: str = Field(default="all", max_length=32)
@@ -243,10 +251,12 @@ def create(settings=None):
             return await app.state.profiles.call(uid, name, *args)
         except Conflict:
             raise HTTPException(409, "Карточка уже изменилась. Открой текущую.") from None
+        except StalePractice:
+            raise HTTPException(409, "Задание уже изменилось. Открой тему заново.") from None
         except StorageFull:
             raise HTTPException(503, "Сейчас не удалось создать профиль. Попробуй чуть позже.") from None
         except ValueError as err:
-            if name in ("add", "browse", "edit_set", "detail"):
+            if name in ("add", "browse", "edit_set", "detail", "grammar"):
                 raise HTTPException(422, str(err)) from None
             raise
 
@@ -260,6 +270,14 @@ def create(settings=None):
     @app.get("/api/vocabulary")
     async def review(uid: int = Depends(user)):
         return await change(uid, "view")
+
+    @app.get("/api/grammar")
+    async def lessons(uid: int = Depends(user)):
+        return await change(uid, "grammar")
+
+    @app.post("/api/grammar")
+    async def practice(body: Practice, uid: int = Depends(user)):
+        return await change(uid, "grammar", body.action, body.key, body.token, body.picked)
 
     @app.get("/api/library")
     async def library(key: str = Query("all", max_length=32), q: str = Query("", max_length=100),

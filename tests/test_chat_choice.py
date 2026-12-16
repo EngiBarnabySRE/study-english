@@ -9,7 +9,7 @@ from aiogram.types import CallbackQuery, Chat, Message, Update, User
 
 from service.cards import Conflict
 from service.library import CATALOG
-from service.main import Settings
+from service.main import Settings, Profiles
 from service.telegram import choose_set, serve_bot, set_list
 
 
@@ -126,6 +126,24 @@ class ChatChoiceTest(unittest.IsolatedAsyncioTestCase):
         self.assertIn("Вся колода", self.buttons(empty["reply_markup"]))
         with self.assertRaises(Conflict):
             await choose_set(self.store, 7, "s:" + self.state["version"] + ":@topics:99")
+
+    async def test_grammar_dispatch(self):
+        async def scenario(send):
+            menu = await send("/grammar")
+            self.assertIn("Грамматика", menu.text)
+            button = menu.reply_markup.inline_keyboard[1][0].callback_data
+            self.assertIn("Нет доступа", (await send(button, chat=8)).text)
+            lesson = await send(button)
+            practice = await send(self.buttons(lesson.reply_markup)["К практике"])
+            option = practice.reply_markup.inline_keyboard[0][0].callback_data
+            self.assertIn("Дальше", self.buttons((await send(option)).reply_markup))
+            self.assertIn("/grammar", (await send(option)).text)
+        with tempfile.TemporaryDirectory() as root:
+            self.store = Profiles(Settings(Path(root), "", "", frozenset(), demo=True))
+            try:
+                await self.simulate(scenario)
+            finally:
+                await self.store.close()
 
     def test_real_catalog_callback_sizes(self):
         groups = [dict(item, count=1, mine=False) for item in CATALOG["topics"]]

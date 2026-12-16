@@ -1,6 +1,7 @@
 .library-bar{display:flex;align-items:center;gap:10px;margin:-9px 0 15px}
 .library-bar button,.secondary{color:var(--accent);background:var(--paper);box-shadow:var(--lift);font-size:15px;min-height:46px;flex:1}
-.library-bar button+button{flex:1.18}
+.library-bar button{flex-direction:column;gap:3px;font-size:14px;min-height:59px;padding:6px 2px;line-height:1.25}
+.library-bar button:last-child{flex:1.22}
 .tag{color:var(--accent);width:44px;height:44px;flex:none}
 .deck .tag{margin:-7px -9px -6px 0}
 .deck svg{flex-shrink:0}
@@ -33,8 +34,12 @@
 .lib-heading .link{font-size:15px}
 .empty-mine{margin:0 2px 8px;text-wrap:pretty}
 .picker>p{margin:2px 2px 16px;text-wrap:pretty}
-.categories{display:flex;background:var(--rule);padding:4px;border-radius:17px;margin:18px 0 14px}
-.categories button{flex:1;font-size:15px;color:var(--muted);gap:8px}
+.ready-title{margin:22px 0 4px}
+.categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:var(--rule);padding:4px;gap:2px;border-radius:17px;margin:14px 0}
+.categories button{justify-content:space-between;text-align:left;font-size:14px;color:var(--muted);gap:4px;line-height:1.16;padding:5px 10px}
+.categories button:nth-last-child(-n+2){font-size:13px}
+.library .category-note{margin:0 2px 15px;text-wrap:pretty}
+@media(min-width:540px){.categories{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .categories button[aria-pressed=true]{background:var(--paper);color:var(--accent);box-shadow:var(--lift)}
 .categories span{font-size:13px;font-weight:500}
 .group-rows+.topic-grid{margin-top:14px}

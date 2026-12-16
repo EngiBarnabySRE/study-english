@@ -5,6 +5,7 @@ import { ArrowLeft, BookOpen, ChartNoAxesColumn, Check, ChevronDown, ChevronsUp,
 import './style.css'
 import { Bookmark, ChevronRight, LibraryBig, PanelsTopLeft, Search } from 'lucide-react'
 import { cardCount, Drawing, Library } from './Library'
+import { Grammar } from './Grammar'
 
 type Telegram = {
   initData: string
@@ -27,10 +28,10 @@ export type Snapshot = {
   total: number
   seen: number
   week: {date: string, reviews: number}[]
-  card: {id:number,icon?:string,mine?:string[],front: string, back: string, intervals: string[]} | null
+  card: {id:number,review:boolean,dialog:boolean,icon?:string,mine?:string[],front: string, back: string, intervals: string[]} | null
   undo: boolean
 }
-type Panel = 'cards' | 'stats' | 'settings' | 'add' | 'feedback' | 'library' | 'choice' | 'pick'
+type Panel = 'cards' | 'stats' | 'settings' | 'add' | 'feedback' | 'library' | 'choice' | 'pick' | 'grammar'
 const names = ['Снова', 'Трудно', 'Хорошо', 'Легко']
 const titles = { cards:'Репетитор', stats:'Статистика', settings:'Настройки', add:'Новая карточка', feedback:'Написать автору',library:'Наборы и поиск',choice:'Репетитор',pick:'Выбери набор' }
 const interval = (raw:string) => raw.replace(/[\u2066-\u2069]/g,'').replace(/(mo|[smhdy])$/, key =>
@@ -132,6 +133,7 @@ function App(){
   const choosing = panel==='choice' || (reviewing && state?.needs_choice)
   const studyAll = () => req('/library',{action:'study',key:'all'})
   const back = () => open(panel==='pick' && !state?.needs_choice ? 'choice' : 'cards')
+  if(panel==='grammar')return <main><Grammar initData={tg?.initData||''} close={()=>open('cards')}/></main>
   return <main>
     <header>
       {reviewing ? <div className="logo"><Layers size={24} /></div> :
@@ -163,7 +165,7 @@ function App(){
     {!state && !error && !outside && <p className="empty" role="status">Открываем колоду…</p>}
     {state && choosing && <section className="choice" aria-labelledby="start-title">
       <h2 id="start-title">С чего начнём?</h2>
-      <p>Выбери, какие слова учить. По твоим ответам подберём время для повторения.</p>
+      <p>Выбери, откуда брать новые слова. Знакомые слова из всей колоды будем повторять по расписанию.</p>
       <button className="surface option" disabled={busy} onClick={studyAll}>
         <span className="option-art"><Layers size={28}/></span>
         <span>Вся колода<small>Учи слова из разных тем. В колоде {cardCount(state.total)}.</small></span>
@@ -171,30 +173,36 @@ function App(){
       </button>
       <button className="surface option" disabled={busy} onClick={()=>open('pick')}>
         <span className="option-art"><PanelsTopLeft size={27}/></span>
-        <span>Выбрать набор<small>Учи слова для одной ситуации или темы. Например, для заказа в кафе.</small></span>
+        <span>Выбрать набор<small>Подбери слова по уровню, теме или цели. Например, для собеседования.</small></span>
         <ChevronRight size={20}/>
       </button>
-      <p className="choice-note">Выбор можно изменить в разделе «Наборы». История повторений сохранится.</p>
+      <button className="surface option" disabled={busy} onClick={()=>open('grammar')}>
+        <span className="option-art"><BookOpen size={27}/></span>
+        <span>Грамматика<small>Разбери правило на примере и попробуй применить его в жизни.</small></span>
+        <ChevronRight size={20}/>
+      </button>
+      <p className="choice-note">Источник новых слов можно сменить в «Наборах». Прогресс сохранится.</p>
     </section>}
     {state && reviewing && !choosing && <>
       <div className="library-bar">
         <button onClick={()=>library('browse')} disabled={busy}><LibraryBig size={18}/>Наборы</button>
-        <button onClick={()=>library('find')} disabled={busy}><Search size={17}/>Найти слово</button>
+        <button onClick={()=>library('find')} disabled={busy}><Search size={17}/>Поиск</button>
+        <button onClick={()=>open('grammar')} disabled={busy}><BookOpen size={18}/>Грамматика</button>
       </div>
       {state.active!=='all' && <div className="scope">
-        <span>Сейчас учишь только этот набор</span>
+        <span>{card?.review?'Новые из набора «'+state.deck+'»':'Повторения из всей колоды'}</span>
         <button disabled={busy} onClick={studyAll}>Вся колода <ChevronRight size={15}/></button>
       </div>}
       <div className="counts">{['Новые','В работе','Повторить'].map((label,i)=>
         <span key={label}><i/>{label} <b>{state.counts[i]}</b></span>)}</div>
       {card ? <>
         <section className={'surface review '+(show?'revealed':'')} key={state.version}>
-          <div className="line deck"><span><BookOpen size={16}/>{state.deck}</span>
+          <div className="line deck"><span><BookOpen size={16}/>{card.review?'Повторение · вся колода':state.deck}</span>
             <button className="tag" aria-label="Сохранить в набор" disabled={busy} onClick={()=>library('save')}>
               <Bookmark size={19} fill={card.mine?.length?'currentColor':'none'}/></button>
           </div>
           <div className="question" lang="en" dangerouslySetInnerHTML={{__html:card.front}}/>
-          {!show && <div className="hint">Вспомни значение выделенного слова</div>}
+          {!show && <div className="hint">{card.dialog?'Вспомни смысл выделенной реплики':'Вспомни значение выделенного слова'}</div>}
           {show && <div className="answer">
             <Drawing id={card.icon} size={84}/>
             <div className="short" aria-live="polite" dangerouslySetInnerHTML={{__html:answer}}/>
@@ -213,7 +221,7 @@ function App(){
         </div>
       </> : <div className="surface empty">
         <CircleCheck size={42}/><h2>{state.active!=='all'?state.deck:'Сейчас всё повторено'}</h2>
-        {state.active!=='all'&&<p>В этом наборе пока нет карточек к повторению. Дневной лимит новых слов общий для всей колоды.</p>}
+        {state.active!=='all'&&<p>Сейчас нет повторений. В наборе закончились новые слова или достигнут общий лимит на сегодня.</p>}
         <p>Ответов сегодня — {state.week[6].reviews}</p>
         <button className="link" disabled={busy} onClick={()=>req()}>Проверить очередь</button>
         {state.active!=='all'&&<button className="link" disabled={busy} onClick={()=>library('browse')}>Сменить набор</button>}
@@ -248,6 +256,7 @@ function App(){
     }}>
       <label>Новых карточек в день<input name="number" type="number" inputMode="numeric" defaultValue={state.daily} min="0" max="100" required/></label>
       <p>Поставь 0, чтобы только повторять знакомые слова.</p>
+      <p>Набор определяет, откуда брать новые слова. Все начатые карточки возвращаются в свой срок, даже если сменить набор.</p>
       <button className="link" type="button" disabled={busy} onClick={()=>open('choice')}><Layers size={18}/>Что учить</button>
       <div className="rule"/><div className="line"><b>Алгоритм</b><span>FSRS · 90%</span></div>
       <p>Оценивай значение слова в самой фразе. Если ответ не вспомнился, нажми «Снова». Верный ответ с трудом — «Трудно». Уверенный ответ — «Хорошо». Сразу и без усилий — «Легко».</p>

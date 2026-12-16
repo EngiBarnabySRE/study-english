@@ -3,7 +3,8 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 
 const catalog = JSON.parse(readFileSync('service/topics.json', 'utf8'))
-const drawings = [...catalog.topics.map((s:{icon:string})=>s.icon), ...Object.values(catalog.icons)]
+const phrases = JSON.parse(readFileSync('service/phrases.json', 'utf8'))
+const drawings = [...catalog.topics.concat(phrases).map((s:{icon:string})=>s.icon), ...Object.values(catalog.icons)]
 const filenames = new Set<string>(drawings.map((s:string)=>
   [...s].map(ch=>ch.codePointAt(0)!.toString(16)).join('-')+'.svg'
 ))

@@ -52,7 +52,8 @@ def render(state, face="front"):
     new, learning, review = state["counts"]
     message = f"Новые  {new}   ·   В работе  {learning}   ·   Повторить  {review}\n\n"
     if state.get("active","all") != "all":
-        message = "<b>"+html.escape(state["deck"])+"</b>\n"+message
+        kind = "Повторение · вся колода" if card and card.get("review") else "Новые · " + html.escape(state["deck"])
+        message = "<b>"+kind+"</b>\n"+message
     if card:
         message += display(card["front"])
         if face == "front":
@@ -71,8 +72,8 @@ def render(state, face="front"):
             keys.extend([ratings[:2], ratings[2:]])
     else:
         if state.get("active", "all") != "all":
-            message += ("В этом наборе сейчас нет карточек к повторению. "
-                        "Через /sets можно вернуться ко всей колоде.\n")
+            message += ("Сейчас повторений нет. В этом наборе нет доступных новых слов или исчерпан дневной лимит. "
+                        "Выбрать другой набор можно через /sets.\n")
         else:
             message += "Сейчас всё повторено. "
         message += "Ответов сегодня — " + str(state["week"][-1]["reviews"])

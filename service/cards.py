@@ -14,6 +14,7 @@ from anki.collection import (
 )
 from anki.decks import DeckId
 from .library import Library, ALL
+from .grammar import Grammar
 
 STARTER = [
     ("The bread is still <b>warm</b>.", "warm", "wɔːrm", "прил. тёплый", "warm milk", "тёплое молоко"),
@@ -74,7 +75,7 @@ def configure(col, new_limit):
     col.set_config("fsrs", True)
     for config in col.decks.all_config():
         config["new"]["perDay"] = new_limit
-        config["rev"]["perDay"] = 500
+        config["rev"]["perDay"] = 9999
         config["desiredRetention"] = 0.9
         col.decks.update_config(config)
 
@@ -130,6 +131,11 @@ class Vocabulary:
         self.col = Collection(str(file))
         try:
             self.library = Library(folder, self.col)
+            self.grammar = Grammar(self.library.db)
+            for config in self.col.decks.all_config():
+                if config["rev"]["perDay"] == 500:
+                    config["rev"]["perDay"] = 9999
+                    self.col.decks.update_config(config)
         except Exception:
             self.col.close()
             raise
@@ -192,6 +198,8 @@ class Vocabulary:
             note = self.current.note()
             current = {
                 "id": self.current.id,
+                "review": bool(self.current.type or self.current.reps),
+                "dialog": self.current.id in self.library.dialogs.values(),
                 "icon": self.library.entries[self.current.id].icon,
                 "mine": sorted(self.library.mine.get(self.current.id, set())),
                 "front": safe_text(note["Front"]),

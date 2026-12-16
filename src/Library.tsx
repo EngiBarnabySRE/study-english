@@ -3,7 +3,12 @@ import {ArrowLeft, Bookmark, Check, ChevronRight, Layers, Pencil, Plus, Search, 
 import type {Snapshot} from './main'
 import './library.css'
 
-type SetInfo = {key:string, name:string, count:number, mine:boolean, icon:string|null, seen:number, section:'all'|'situations'|'topics'|'mine'}
+const sections = [
+  ['levels','Уровни'], ['goals','Цели'], ['situations','Ситуации'],
+  ['topics','Темы'], ['phrases','Разговорные фразы'], ['phrasal','Фразовые глаголы']
+] as const
+type Category = typeof sections[number][0]
+type SetInfo = {key:string, name:string, count:number, mine:boolean, icon:string|null, seen:number, section:'all'|'mine'|Category}
 type Result = {id:number, word:string, front:string, meaning:string, icon:string|null, mine:string[]}
 type Page = {active:string, groups:SetInfo[], total:number, results:Result[]}
 type Info = {id:number, front:string, back:string, icon:string|null}
@@ -51,16 +56,17 @@ export function Library({state, initData, focus, quick, current, close, update}:
   const [editor,edit]=useState<'create'|'rename'|'delete'|'save'|null>(current?'save':null)
   const [name,rename]=useState('')
   const [message,notify]=useState('')
-  const [category,setCategory]=useState<'situations'|'topics'>('situations')
+  const [category,setCategory]=useState<Category>()
   const searchRef=useRef<HTMLInputElement>(null)
   const generation=useRef(0)
   const lock=useRef(false)
   const group = page?.groups.find(g=>g.key===key)
   const mine=page?.groups.filter(g=>g.mine)??[]
-  const situations=page?.groups.filter(g=>g.section==='situations')??[]
-  const topics=page?.groups.filter(g=>!g.mine&&g.key!=='all'&&g.section!=='situations')??[]
-  const showSituations=category==='situations' ? situations.length>0 : !topics.length
-  const ready=showSituations?situations:topics
+  const available=sections.map(([id,label])=>({id,label,items:page?.groups.filter(g=>g.section===id)??[]}))
+    .filter(section=>section.items.length)
+  const activeSection=page?.groups.find(g=>g.key===state.active)?.section
+  const selectedCategory=available.find(s=>s.id===(category??activeSection))??available[0]
+  const ready=selectedCategory?.items??[]
   const overview=key==='all'&&!all&&!search
   const selected=page?.results.find(c=>c.id===chosen)
   const headers={'X-Telegram-Init-Data':initData,'Content-Type':'application/json'}
@@ -150,10 +156,13 @@ export function Library({state, initData, focus, quick, current, close, update}:
     else navigate(g.key,true)
   }
   const catalog = ready.length>0 && <>
-    {situations.length>0 && topics.length>0 && <div className="categories" role="group" aria-label="Готовые наборы">
-      <button aria-pressed={category==='situations'} onClick={()=>setCategory('situations')}>Ситуации <span>{situations.length}</span></button>
-      <button aria-pressed={category==='topics'} onClick={()=>setCategory('topics')}>Темы <span>{topics.length}</span></button>
+    {available.length>1 && <div className="categories" role="group" aria-label="Готовые наборы">
+      {available.map(s=><button key={s.id} aria-pressed={selectedCategory===s} onClick={()=>setCategory(s.id)}>
+        {s.label} <span>{s.items.length}</span>
+      </button>)}
     </div>}
+    {selectedCategory?.id==='levels'&&<p className="category-note">Уровень показывает примерную сложность выбранных слов. В примере могут встретиться слова посложнее.</p>}
+    {selectedCategory?.id==='phrases'&&<p className="category-note">Прочитай диалог и вспомни смысл выделенной реплики. На обороте есть перевод и подсказка, когда так говорят.</p>}
     <div className="topic-grid">{ready.map(g=><button key={g.key} className="topic" disabled={busy} onClick={()=>openGroup(g)}>
         <span className="tile-art"><Drawing id={g.icon} size={46}/>{state.active===g.key&&<Check size={20}/>}</span>
         <span>{g.name}</span>
@@ -168,7 +177,7 @@ export function Library({state, initData, focus, quick, current, close, update}:
       {fail}
       {loading&&<p role="status">Загружаем наборы…</p>}
       {page && <>
-        {ready.length||personal.length?<p>Нажми на набор, чтобы начать. Пока он выбран, ты будешь повторять только его слова.</p>:
+        {ready.length||personal.length?<p>Нажми на набор, чтобы начать. Новые слова пойдут из него, а повторения — из всей колоды.</p>:
           <p>В этой колоде пока нет готовых наборов. Вернись назад и начни со всей колоды.</p>}
         {personal.length>0&&<><h2 className="lib-heading">Мои наборы</h2>
           <div className="surface group-rows">{personal.map(groupRow)}</div></>}
@@ -207,6 +216,8 @@ export function Library({state, initData, focus, quick, current, close, update}:
         <button className="link" onClick={()=>{choose(undefined);edit('create')}}><Plus size={18}/>Создать</button></div>
       {mine.length?<div className="surface group-rows">{mine.map(groupRow)}</div>:
         <p className="empty-mine">Собери свой набор из найденных слов или сохрани карточку во время занятия.</p>}
+      <h2 className="ready-title">Готовые наборы</h2>
+      <p>Выбирай новые слова из набора. Повторения останутся общими.</p>
       {catalog}
     </>}
     {!overview&&!loading&&page&&<>

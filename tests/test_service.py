@@ -19,8 +19,11 @@ from service.cards import Conflict
 from service.chat import Pairing, click, render
 from service.invites import Invitations
 from service.feedback import Feedback, TooSoon
-from service.library import CATALOG
+from service.library import CATALOG, PHRASES
 from service.telegram import choose_set, deliver_next, serve_bot
+
+
+DIALOG_COUNT = sum(len(g["items"]) for g in PHRASES)
 
 
 class DeckTest(unittest.TestCase):
@@ -158,11 +161,11 @@ class DeckTest(unittest.TestCase):
                 "version":limited["version"],"word":"read",
                 "sentence":"I read every day.", "answer":"читать"
             }).json()
-            self.assertEqual(added["total"], 6)
+            self.assertEqual(added["total"], 6 + DIALOG_COUNT)
         with TestClient(create(self.cfg)) as client:
             state = client.get(url).json()
             self.assertEqual(state["daily"], 0)
-            self.assertEqual(state["total"], 6)
+            self.assertEqual(state["total"], 6 + DIALOG_COUNT)
 
     def test_fsrs_and_import(self):
         s = Vocabulary(self.root / "first")
@@ -178,7 +181,7 @@ class DeckTest(unittest.TestCase):
         other = Vocabulary(self.root / "second", path)
         try:
             self.assertEqual(other.view()["seen"], 0)
-            self.assertEqual(other.view()["total"], 5)
+            self.assertEqual(other.view()["total"], 5 + DIALOG_COUNT)
             self.assertFalse(other.col.db.scalar("select count(*) from revlog"))
         finally:
             other.close()
@@ -296,7 +299,7 @@ class DeckTest(unittest.TestCase):
             self.assertEqual(reopened.browse(key)["total"],2)
             reopened.edit_set(reopened.view()["version"],"delete",key)
             self.assertEqual(reopened.view()["active"],"all")
-            self.assertEqual(reopened.view()["total"],6)
+            self.assertEqual(reopened.view()["total"],6+DIALOG_COUNT)
             self.assertEqual(reopened.view()["seen"],1)
             self.assertEqual(reopened.browse(other)["total"],1)
             self.assertEqual(reopened.col.db.scalar("select count(distinct did) from cards"),1)
@@ -310,20 +313,30 @@ class DeckTest(unittest.TestCase):
         for topic in groups:
             self.assertEqual(len(topic["words"]),len(set(topic["words"])))
             self.assertTrue(topic["words"])
-            self.assertIn(topic.get("section", "topics"), {"topics", "situations"})
+            self.assertIn(topic.get("section", "topics"), {"topics", "situations", "levels", "goals", "phrasal"})
         terms = {word for topic in groups for word in topic["words"]}
-        self.assertGreaterEqual(len(terms), 500)
+        self.assertGreaterEqual(len(terms), 674)
+        self.assertEqual(len({g["key"] for g in groups+PHRASES}), len(groups)+len(PHRASES))
+        levels = [g for g in groups if g.get("section") == "levels"]
+        self.assertEqual({g["key"] for g in levels}, {"level_a1", "level_a2", "level_b1", "level_b2"})
+        self.assertEqual(len({word for g in levels for word in g["words"]}),160)
+        self.assertEqual(sum(g.get("section") == "goals" for g in groups), 4)
+        self.assertEqual(sum(g.get("section") == "phrasal" for g in groups), 2)
         self.assertTrue(set(CATALOG["icons"]) <= terms)
         sample = Path(os.getenv("TEST_SEED", ""))
         if sample.is_file():
             v = Vocabulary(self.root/"all-terms",sample)
             try:
-                self.assertEqual(v.view()["total"],5542)
-                self.assertEqual(len(v.browse()["groups"]),1+len(groups))
+                self.assertEqual(v.view()["total"],5542+DIALOG_COUNT)
+                self.assertEqual(len(v.browse()["groups"]),1+len(groups)+len(PHRASES))
                 self.assertEqual(v.browse("food","пицца")["results"][0]["word"],"pizza")
                 sections = {g["key"]:g["section"] for g in v.browse()["groups"]}
                 self.assertEqual(sections["cafe"], "situations")
                 self.assertEqual(sections["food"], "topics")
+                self.assertEqual(sections["agree"], "phrases")
+                self.assertEqual(sections["goal_interview"], "goals")
+                self.assertEqual(sections["level_b2"], "levels")
+                self.assertEqual(sections["phrasal_work"], "phrasal")
                 self.assertEqual(sections["all"], "all")
                 self.assertEqual(sum(1 for e in v.library.entries.values() if e.icon), len(CATALOG["icons"]))
                 for topic in groups:

@@ -8,12 +8,14 @@ import re
 import sqlite3
 
 CATALOG = json.loads(Path(__file__).with_name("topics.json").read_text("utf8"))
+PHRASES = json.loads(Path(__file__).with_name("phrases.json").read_text("utf8"))
 ALL = "all"
-SECTIONS = {ALL: "all", **{t["key"]: t.get("section", "topics") for t in CATALOG["topics"]}}
+SECTIONS = {ALL: "all", **{t["key"]: t.get("section", "topics") for t in CATALOG["topics"]},
+            **{g["key"]: "phrases" for g in PHRASES}}
 
 
 def plain(text):
-    return " ".join(html.unescape(re.sub("<[^>]*>", "", text)).split())
+    return " ".join(html.unescape(re.sub("<[^>]*>", "", re.sub(r"<br\s*/?>", " ", text, flags=re.I))).split())
 
 
 def normal(s):
@@ -62,8 +64,34 @@ class Library:
         col.set_config("applyAllParentLimits", True)
         self.entries = {}
         self.first = {}
+        self._install_phrases()
         self.refresh()
         self._select(self.active)
+
+    def _install_phrases(self):
+        # Stable note tags survive an export, a partial upgrade or a restored set database.
+        prefix = "engitutor::dialog::"
+        self.dialogs = {}
+        for cid, tags in self.col.db.all(
+            "select c.id,n.tags from cards c join notes n on n.id=c.nid where n.tags like ?",
+            f"%{prefix}%"
+        ):
+            for tag in tags.split():
+                if tag.startswith(prefix):
+                    self.dialogs[tag[len(prefix):]] = cid
+        model = self.col.models.get(self.col.db.scalar("select mid from notes limit 1"))
+        for group in PHRASES:
+            for item in group["items"]:
+                ident = item["id"]
+                if ident in self.dialogs:
+                    continue
+                note = self.col.new_note(model)
+                note.tags = [prefix + ident]
+                note["Front"] = item["front"]
+                note["Back"] = (f'<b>{html.escape(item["phrase"])}</b> /{html.escape(item["ipa"])}/'
+                                f' — {html.escape(item["translation"])}<br><br>{html.escape(item["note"])}')
+                self.col.add_note(note, self.home)
+                self.dialogs[ident] = self.col.db.scalar("select id from cards where nid=?", note.id)
 
     def close(self):
         self.db.close()
@@ -97,6 +125,9 @@ class Library:
             cards = {self.first[t] for t in topic["words"] if t in self.first}
             if cards:
                 self.groups[topic["key"]] = (topic["name"], picture(topic["icon"]), cards)
+        for group in PHRASES:
+            cards = {self.dialogs[item["id"]] for item in group["items"]}
+            self.groups[group["key"]] = (group["name"], picture(group["icon"]), cards)
         self.mine = defaultdict(set)
         for sid, name in self.db.execute("select id,name from sets order by id"):
             self.groups[f"p{sid}"] = (name, None, set())
@@ -109,7 +140,12 @@ class Library:
         if key not in self.groups:
             raise ValueError("Набор не найден.")
         col = self.col
-        selected = self.groups[key][2] if key != ALL else set()
+        # Filter only unintroduced cards. Keep all learning, review and relearning cards
+        # in scope across changes, leaving due dates, suspended cards and order to Anki.
+        selected = set()
+        if key != ALL:
+            selected.update(self.groups[key][2])
+            selected.update(col.db.list("select id from cards where type<>0 or reps>0"))
         name = self.deck_name + "::Подборка"
         focus = col.decks.id(name, create=key != ALL)
         in_focus = set(col.db.list("select id from cards where did=?", focus)) if focus else set()
