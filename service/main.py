@@ -174,7 +174,9 @@ class Add(Version):
 
 
 class Practice(BaseModel):
-    action: Literal["start", "answer", "next", "write", "review", "retry", "reveal", "rate"]
+    action: Literal["start", "answer", "next", "write", "review", "retry", "reveal", "rate",
+                    "lesson", "lesson_answer", "lesson_next", "lesson_restart", "lesson_review",
+                    "course_index", "course_guide"]
     key: str = Field(min_length=1, max_length=48)
     token: str = Field(default="", max_length=16)
     picked: int | None = Field(default=None, strict=True, ge=0, le=2)

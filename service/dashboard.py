@@ -58,6 +58,7 @@ def dashboard(profile, goal=None):
     state = profile.view()
     stats = history(col, db, day)
     grammar = profile.grammar.daily(day)
+    course = profile.grammar.deep.catalog(day)
     drills = profile.drills.daily(day)
     round_done = db.execute("select 1 from preferences where key='drills_finished' and value=?",
                             (int(day.replace("-", "")),)).fetchone()
@@ -76,7 +77,7 @@ def dashboard(profile, goal=None):
              for ago in reversed(range(7))]
     badges = [
         ["Первый ответ", seen > 0], ["Три дня подряд", stats["threeDays"]],
-        ["50 карточек", seen >= 50], ["Первая тема", grammar["solved"] > 0],
+        ["50 карточек", seen >= 50], ["Первая тема", grammar["solved"] > 0 or course["solved"] > 0],
         ["Читатель", bool(db.execute("select 1 from activity where area='reading' limit 1").fetchone())],
         ["Собеседник", bool(db.execute("select 1 from activity where area='dialogues' limit 1").fetchone())],
     ]
@@ -88,9 +89,9 @@ def dashboard(profile, goal=None):
                 badges[i][1] = bool(db.execute("select 1 from preferences where key=?", (f"badge_{i}",)).fetchone())
     return {"state": state, "day": day, "goal": row[0] if row else 3, **stats,
             "forecast": [due.get(tomorrow+i,0) for i in range(7)], "gained": gained,
-            "trend": trend, "badges": badges, "grammar": grammar, "drills": drills,
+            "trend": trend, "badges": badges, "grammar": grammar, "course": course, "drills": drills,
             "dialogues": dialogues, "reading": reading,
-            "drillCompleted": bool(round_done), "writingCompleted": bool(written)}
+            "drillCompleted": bool(round_done), "writingCompleted": bool(written) or profile.grammar.deep.practiced(day)}
 
 
 def report(profile):

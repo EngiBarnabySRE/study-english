@@ -5,12 +5,13 @@ from pathlib import Path
 import secrets
 
 from .activity import record, today
+from . import coursebook
+from .grammar_lesson import ACTIONS, INTERVALS, KEY as DEEP_KEY, DetailedLesson, StalePractice
 
 LESSONS = json.loads(Path(__file__).with_suffix(".json").read_text("utf8"))
 BY_KEY = {lesson["key"]: lesson for lesson in LESSONS}
 TASKS = {task["id"]: task for lesson in LESSONS for task in lesson["tasks"]}
 REVIEW = json.loads(Path(__file__).with_name("grammar_review.json").read_text("utf8"))
-INTERVALS = (1, 3, 7, 14, 30)
 MODES = ("choice", "write", "review", "retry")
 
 
@@ -26,13 +27,11 @@ def material(key, task):
     return REVIEW[key][int(task.split(":")[1])]
 
 
-class StalePractice(Exception):
-    pass
-
-
 class Grammar:
     def __init__(self, db):
         self.db = db
+        DetailedLesson.install(db)
+        self.deep = DetailedLesson(db)
         db.executescript("""
             create table if not exists grammar_answers(
                 task text primary key, attempts integer not null, correct integer not null);
@@ -67,7 +66,8 @@ class Grammar:
                         (key, task, mode, day, answer, int(correct), gap))
         record(self.db, "grammar", key, bool(correct))
 
-    def _progress(self, day):
+    def _progress(self, day, deep=None):
+        deep = deep or self.deep.summary(day)
         solved = {r[0] for r in self.db.execute("select task from grammar_answers where correct=1")}
         active = {r[0] for r in self.db.execute("select lesson from grammar_sessions")}
         started = {r[0] for r in self.db.execute("select lesson from grammar_recall where mode='write'")}
@@ -79,28 +79,36 @@ class Grammar:
             key, tasks = lesson["key"], lesson["tasks"]
             step, due = schedule.get(key, (None, None))
             count = sum(t["id"] in solved for t in tasks)
+            complete = (count == len(tasks) and key in recall) or (key == DEEP_KEY and deep["passed"])
             lessons.append(dict(key=key, total=len(tasks), solved=count, active=key in active,
-                                written=key in recall, writing=key in started, complete=count == len(tasks) and key in recall,
+                                written=key in recall, writing=key in started, complete=complete,
                                 step=step, due=due, ready=bool(due and due <= day)))
         return lessons
 
-    def daily(self, day):
-        lessons = self._progress(day)
-        due = [l for l in lessons if l["ready"]]
-        current = [l for l in lessons if l["writing"] or l["active"]]
-        remaining = [l for l in lessons if not l["complete"]]
-        upcoming = [l for l in lessons if l["due"]]
-        pick = min(due, key=lambda l: l["due"]) if due else (
-            (current or remaining or sorted(upcoming, key=lambda l: l["due"]) or lessons)[0])
+    def daily(self, day, deep=None):
+        deep = deep or self.deep.summary(day)
+        lessons = self._progress(day, deep)
+        # Count topics once, keeping the original mode's ready flag and dates
+        # separate so Telegram can still open the short lesson on its own.
+        due = {l["key"]: l["due"] for l in lessons if l["ready"]}
+        if deep["ready"]:
+            due[DEEP_KEY] = min(deep["due"], due.get(DEEP_KEY, deep["due"]))
+        current = [l["key"] for l in lessons if l["writing"] or l["active"]]
+        if deep["started"] and not deep["done"]:
+            current.insert(0, DEEP_KEY)
+        remaining = [l["key"] for l in lessons if not l["complete"]]
+        upcoming = [l["key"] for l in sorted(lessons, key=lambda l: l["due"] or "") if l["due"]]
+        pick = min(due, key=due.get) if due else (current or remaining or upcoming or [lessons[0]["key"]])[0]
         errors = self.db.execute("""select count(*) from grammar_log where correct=0 and id in
             (select max(id) from grammar_log group by task)""").fetchone()[0]
-        return dict(due=len(due), next=pick["key"], title=BY_KEY[pick["key"]]["title"],
+        return dict(due=len(due), next=pick, title=BY_KEY[pick]["title"],
                     solved=len(lessons)-len(remaining), total=len(lessons), errors=errors)
 
     def summary(self):
         day = today()
+        deep = self.deep.summary(day)
         lessons = [{**{k: v for k, v in BY_KEY[p["key"]].items() if k != "tasks"}, **p}
-                   for p in self._progress(day)]
+                   for p in self._progress(day, deep)]
         stats = {m: dict(attempts=0, correct=0) for m in MODES}
         for mode, count, right in self.db.execute("select mode,count(*),sum(correct) from grammar_log group by mode"):
             stats[mode] = dict(attempts=count, correct=right)
@@ -124,7 +132,7 @@ class Grammar:
                                   fixed=bool(fixed), **material(key, task)))
         recent = [dict(day=d, key=k, gap=g, correct=bool(c)) for d,k,g,c in self.db.execute(
             "select day,lesson,gap,correct from grammar_log where mode='review' order by id desc limit 10")]
-        return dict(lessons=lessons, daily=self.daily(day), stats=stats, diary=diary, trends=trends,
+        return dict(lessons=lessons, deep=deep, daily=self.daily(day, deep), stats=stats, diary=diary, trends=trends,
                     recent=recent, intervals=INTERVALS, day=day)
 
     def _recall(self, action, key, token, picked, text):
@@ -196,8 +204,17 @@ class Grammar:
     def __call__(self, action="list", key="", token="", picked=None, text=""):
         if action == "list":
             return self.summary()
+        if action == "course_index":
+            return self.deep.catalog(today(), True)
+        if key in coursebook.PLAN and (action in ACTIONS or action == "course_guide"):
+            lesson = DetailedLesson(self.db,key)
+            if action == "course_guide":
+                return dict(guide=lesson.book.guide,progress=lesson.summary(today()))
+            return lesson.run(action,key,token,text,today())
         if key not in BY_KEY:
             raise ValueError("Такой темы нет.")
+        if action in ACTIONS or action == "course_guide":
+            raise ValueError("Подробный урок для этой темы недоступен.")
         if action in ("write", "review", "retry", "reveal", "rate"):
             with self.db:
                 return self._recall(action, key, token, picked, text)

@@ -1,0 +1,559 @@
+@A101|Встреча в языковом клубе|Ты пришёл в клуб вместе с другом. Представься и скажи, кто из вас уже на месте.
+Кто здесь?|По-русски можно сказать «Я здесь». По-английски между I и here нужен глагол am.|У глагола be в настоящем времени три формы. С I ставь am, с he, she, it ставь is, с you, we, they ставь are. Даже если ты обращаешься к одному человеку, говори You are here.
+Я|I [am] at the club.|Я в клубе.|I называет говорящего, а am связывает его с местом.
+Мы|We [are] at the club.|Мы в клубе.|Теперь ты говоришь за двоих. Вместе с I меняется и глагол.
+Кто он и как он себя чувствует?|После be можно назвать профессию или описать состояние. Перед названием профессии в единственном числе обычно нужно a или an.|Сравни He is a cook и He is tired. В первом случае ты называешь одного из поваров, во втором описываешь, как он себя чувствует. В разговоре I am часто звучит как I'm, he is как he's, they are как they're. Смысл сохраняется.
+Профессия|He's [a driver].|Он водитель.|Driver называет профессию. He's здесь значит he is.
+Состояние|He's [tired].|Он устал.|Tired описывает состояние. Перед этим словом артикль не нужен.
+Она дома.|She [is] at home.|are|am|Одна женщина обозначена словом she. С ним используй is.
+Ты готов.|You [are] ready.|am|is|Для одного собеседника тоже нужна пара you are.
+Я учитель.|I am [a teacher].|teacher|a teachers|Ты называешь профессию одного человека. Подойдёт a teacher.
+Они в клубе.|They / are / at the club.
+Я готов.|I [am] ready.|После I нужна форма am. В разговоре можно сказать I'm ready.
+Она врач.|She [is a doctor].|Для she выбери is, перед профессией поставь a.
+Мы дома.|We [are] at home.~We are home.|Сначала назови людей через we, затем добавь are и место.
+Он здесь.|He [is] here.|Когда говоришь об одном мужчине, подойдёт he is или he's.
+Я новенький.|I [am] new.~I am new here.|Опиши себя словом new. Как и перед tired, артикль здесь не нужен.|Hi! Are you new here?
+Мы друзья.|We [are] friends.|Вас двое. Выбери we are и назови обоих словом friends.|And you and Ben? Are you brothers?
+Я дома.|I [am] at home.~I am home.
+Они дома.|They [are] at home.~They are home.
+Он повар.|He [is a cook].~He is a chef.
+Он занят.|He [is] busy.
+Она готова.|She [is] ready.
+Вы устали.|You [are] tired.
+Я в парке.|I [am] in the park.~I am at the park.
+Мы в парке.|We [are] in the park.~We are at the park.
+Это мой кот.|It [is] my cat.~This is my cat.
+Они студенты.|They [are] students.
+
+@A102|В поисках своей группы|Ты зашёл в соседний класс. Узнай, кто перед тобой и где твой преподаватель.
+Как задать вопрос с be?|В утверждении сначала называешь человека, затем ставишь am, is или are. В вопросе на «да» или «нет» перенеси эту форму в начало.|Начни с You are ready и поменяй местами два первых слова. Получится Are you ready? В коротком ответе говори о себе, поэтому на Are you ready? отвечай Yes, I am. В конце такого утвердительного ответа am не сокращают.
+Сообщение|Tom [is] here.|Том здесь.|Ты сообщаешь факт, поэтому после имени идёт is.
+Проверка|[Is] Tom here?|Том здесь?|Теперь ты уточняешь, так ли это. Слово is оказалось перед именем.
+Как возразить и уточнить?|Чтобы отрицать, добавь not после am, is или are. Если нужен конкретный ответ, начни вопрос с who, what или where.|Who is she? спрашивает, кто она. What is this? помогает узнать, что это за вещь. Where is she? уточняет место. В ответе на вопрос о месте можно сразу исправить догадку собеседника, например She isn't here.
+Отрицание|They [aren't] in class.|Они не на занятии.|Aren't означает are not. Форма are по-прежнему относится к they.
+Место|[Where are] they?|Где они?|Ты хочешь узнать место, поэтому начни с where и поставь are перед they.
+Ты хочешь узнать, кто эта девушка.|[Who] is she?|Where|When|Who просит назвать человека. Where спрашивает о месте.
+Они готовы?|[Are] they ready?|Is|Am|Переставь are в начало, сохраняя пару they are.
+Друга спрашивают о вас обоих. Вы не студенты. Ответь за двоих.|No, we [aren't].|isn't|am not|За двоих отвечай через we. Отрицательная форма we are not сокращается до we aren’t.
+Где твой учитель?|Where / is / your teacher?
+Он не дома.|He [is not] at home.~He is not home.|Отрицание not поставь после is. Можно сократить до isn't.
+Что это?|[What is] this?~What is that?~What is it?|Здесь нужно узнать, что за вещь перед тобой. Начни с what.
+Мы опоздали? Спроси, поздно ли мы пришли.|[Are we] late?|Late описывает наше состояние. Для вопроса вынеси are перед we.
+Она не врач.|She [is not] a doctor.|После she оставь is. Отрицание не убирает a перед профессией.
+Нет, это не так. Ответь кратко за себя.|No, [I am not].|В ответе меняешь you на I. Короткая форма No, I'm not тоже подойдёт.|Are you our new teacher?
+Да, она здесь.|Yes, she [is] here.|Говоришь о преподавательнице, поэтому после she нужно is.|Is our teacher here?
+Вы дома?|[Are you] at home?~Are you home?
+Нет, мы не дома.|No, we [are not] at home.~No, we are not home.
+Он твой друг?|[Is he] your friend?
+Да, он мой друг.|Yes, he [is] my friend.
+Где они?|[Where are] they?
+Они не здесь.|They [are not] here.
+Кто он?|[Who is] he?
+Он не студент.|He [is not] a student.
+Я прав?|[Am I] right?~Am I correct?
+Ты не прав.|You [are not] right.~You are wrong.
+
+@A103|На полке в магазине|Ты выбираешь чашки и сумки. Покажи продавцу, какая вещь тебе нужна и сколько их.
+Почему a и an звучат по-разному?|Когда впервые называешь один предмет, который можно посчитать, часто нужно a или an. Выбирай по первому звуку следующего слова.|Скажи a bag. Теперь добавь old, и получится an old bag. Перед гласным звуком легче произнести an. Первая буква может обмануть, поэтому перед словом university со звуком «й» говорят a university.
+Одна сумка|It's [a bag].|Это сумка.|Bag начинается с согласного звука. Ты называешь один предмет.
+Какая сумка|It's [an old bag].|Это старая сумка.|Теперь сразу после артикля слышен гласный звук в old.
+Как указать на несколько вещей?|Рядом с тобой один предмет можно показать словом this, несколько словом these. Для вещей подальше используй that и those.|Сравни this cup и these cups. В обычном случае добавь к существительному -s, а после звуков вроде s или sh часто нужно -es, как в boxes и dishes. Есть и особые формы, например one child, two children. Проверь заодно глагол, this is меняется на these are.
+Рядом|[This is] a cup.|Это чашка.|Ты показываешь одну чашку рядом с собой.
+Вдалеке|[Those are] cups.|Вон те предметы — чашки.|Чашек несколько, так что a исчезает, а после those ставь are.
+Ты называешь одно яблоко.|It's [an] apple.|a|two|Первый звук в apple гласный. Перед одним яблоком здесь нужно an.
+Ты показываешь на две коробки у себя в руках.|[These] are boxes.|This|That|Для нескольких предметов рядом нужно these. У box во множественном числе появляется -es.
+Вон та сумка красная.|[That] bag is red.|Those|These|Слово bag в единственном числе, сумка вдалеке. Подходит that.
+Эти чашки синие.|These / cups / are / blue.
+Это яйцо.|This is [an egg].~It is an egg.~That is an egg.|Слышишь гласный звук в начале egg? Выбери an.
+Эти стулья новые.|[These chairs] are new.|Для нескольких стульев нужны these и форма chairs.
+Вон те окна не открыты.|[Those windows] are not open.~Those windows are closed.~Those windows are shut.|Those указывает на окна вдалеке. Для отрицания оставь are перед not.
+Эта коробка пуста?|Is [this box] empty?|Коробка одна. Начни вопрос с is и сохрани this перед box.
+Это зонт.|It's [an umbrella].~This is an umbrella.~That is an umbrella.|Umbrella начинается с гласного звука. Называешь одну вещь, поэтому подойдёт an.|What's this in the bag?
+Нет, это две шляпы.|No, [these are] two hats.~No, they are two hats.~No, those are two hats.|Две шляпы требуют множественного числа. После these используй are.|And are these two umbrellas too?
+Это апельсин.|This is [an orange].~It is an orange.~That is an orange.
+Это банан.|This is [a banana].~It is a banana.~That is a banana.
+Эта книга старая.|[This book] is old.
+Эти книги старые.|[These books] are old.
+Вон тот автобус пуст.|[That bus] is empty.
+Вон те автобусы пусты.|[Those buses] are empty.
+Это новый телефон.|It is [a new phone].~This is a new phone.~That is a new phone.
+Это старый телефон.|It is [an old phone].~This is an old phone.~That is an old phone.
+Этот ребёнок здесь?|Is [this child] here?
+Эти дети здесь?|Are [these children] here?
+
+@A104|Что лежит в рюкзаках|Вы собираетесь в поход. Скажи, кому принадлежит рюкзак и у кого есть карта.
+Как назвать владельца?|Поставь перед вещью слово, которое отвечает на вопрос «чей?». Для I это my, для you это your, для he и she нужны his и her.|Выбирай по владельцу. Если сумка принадлежит брату, скажи his bag, хотя «сумка» в русском женского рода. Для вещи или животного можно взять its, например its color. Наш и их будут our и their.
+Его вещь|This is [his] bag.|Это его сумка.|Владелец — он. Вместо he перед предметом ставь his.
+Её вещь|This is [her] bag.|Это её сумка.|Теперь сумка принадлежит ей. Меняется только слово перед bag.
+Чем отличается «чей» от «у кого есть»?|Чтобы назвать владельца по имени, добавь к имени 's. Чтобы сообщить, что у кого-то есть вещь, выбери have или has.|В Sam's map имя уточняет, чья карта. В Sam has a map мы сообщаем о наличии карты. С he, she, it и именем одного человека нужно has. С I, you, we, they используй have, например We have a map.
+Владелец|This is [Sam's] map.|Это карта Сэма.|Имя перед существительным получает 's. Второй артикль перед map здесь не нужен.
+Что у него|Sam [has] a map.|У Сэма есть карта.|Sam можно заменить на he. Выбирай has, даже если вещей несколько.
+У них есть палатка.|They [have] a tent.|has|are|О том, что есть у нескольких людей, скажи they have.
+Это наш рюкзак.|This is [our] backpack.|we|they|Перед названием вещи нужна форма «наш». We пригодится, когда говоришь, кто действует.
+У моей сестры есть фонарик.|My sister [has] a flashlight.|have|is|My sister — один человек. Подставь she и выбери has.
+Это куртка Лизы.|This / is / Lisa's / jacket.
+У меня есть велосипед.|I [have] a bike.~I have a bicycle.~I have got a bike.~I have got a bicycle.|Начни с того, у кого есть вещь. После I выбери have.
+У него есть два брата.|He [has] two brothers.~He has got two brothers.|Учитывай число владельцев. Братьев двое, а рассказываешь об одном человеке.
+Это твои ключи?|Are these [your] keys?~Are those your keys?~Are they your keys?|Для вопроса про несколько ключей начни с are. Перед keys подойдёт your.
+Где её телефон?|Where is [her] phone?|Телефон один, поэтому нужен is. Его владелица обозначена словом her.
+У нас есть карта.|We [have] a map.~We have got a map.|Ты говоришь за группу. С we подходит have.|What do we have for the hike?
+Нет, это карта Тома.|No, it's [Tom's] map.~No, this is Tom's map.~No, that is Tom's map.|Владелец известен по имени. Поставь 's после Tom.|Is it your map?
+Это его билет.|This is [his] ticket.~It is his ticket.~That is his ticket.
+Это её билет.|This is [her] ticket.~It is her ticket.~That is her ticket.
+У них есть собака.|They [have] a dog.~They have got a dog.
+У неё есть собака.|She [has] a dog.~She has got a dog.
+Это их дом.|This is [their] house.~It is their house.~That is their house.~This is their home.~It is their home.
+Наш дом большой.|[Our] house is big.~Our house is large.~Our home is big.~Our home is large.
+Где велосипед Сэма?|Where is [Sam's] bike?~Where is Sam's bicycle?
+Велосипед Сэма новый.|[Sam's] bike is new.~Sam's bicycle is new.
+У кота длинный хвост.|The cat [has] a long tail.~The cat has got a long tail.
+Его хвост белый. Речь о животном.|[Its] tail is white.~His tail is white.
+
+@A105|Новая квартира|Друг впервые пришёл к тебе. Расскажи, что есть в комнате, а потом помоги ему найти нужную вещь.
+Что есть в комнате?|Когда впервые сообщаешь о наличии одного предмета, начни с There is. Для нескольких предметов начни с There are.|В русском можно начать со слов «в углу». В английском попробуй сначала назвать то, что там есть, например There is a lamp in the corner. Здесь there помогает начать фразу, а место обозначают последние слова. В разговоре There is часто сокращают до There's.
+Один предмет|[There is] a chair by the window.|У окна стоит стул.|Ты впервые упоминаешь один стул. Поэтому после is нужно a chair.
+Несколько|[There are] two chairs by the window.|У окна стоят два стула.|Теперь стульев два. После are поставь two chairs без a.
+Как продолжить описание?|Если собеседник уже понимает, о какой вещи речь, перед ней часто ставят the. Для её положения выбери in, on или under.|In указывает на положение внутри, on подойдёт для предмета на поверхности, under значит «под». Скажи There is a cup on the desk, а затем The cup is empty. Во второй фразе речь о той же чашке.
+Впервые|There is [a box] on the bed.|На кровати стоит коробка.|Ты вводишь в рассказ новую вещь. On показывает, что кровать служит опорой.
+Уже знакома|The keys are in [the box].|Ключи в коробке.|Теперь вы оба знаете, какая это коробка. In подсказывает, что ключи внутри.
+В кухне три окна.|There [are] three windows in the kitchen.|is|am|Посчитай окна. Three windows требует are.
+На полу лежит одна сумка. Ты впервые упоминаешь её.|There is [a] bag on the floor.|an|two|Одна сумка, и bag начинается с согласного звука. Поставь a.
+Кот прячется под столом.|The cat is [under] the table.|in|on|Стол находится над котом. Это положение передаёт under.
+В комнате есть диван.|There / is / a sofa / in the room.
+На столе лежит книга.|[There is a book] on the table.~There is a book on the desk.~A book is on the table.~A book is on the desk.|Если книгу упоминаешь впервые, начни с There is a book. Для поверхности нужен on.
+В сумке два яблока.|[There are] two apples in the bag.~Two apples are in the bag.|Два яблока требуют are. Содержимое сумки описывает in.
+Где мои ключи?|[Where are] my keys?|Чтобы узнать место, поставь where перед are. Вопрос о нескольких ключах.
+Они в твоей коробке.|They are [in your box].|Вместо the владелец уже назван словом your. Перед ним нужен предлог in.
+У окна есть стол.|[There is] a desk by the window.~There is a table by the window.~There is a desk near the window.~There is a table near the window.~There is a table next to the window.~There is a desk next to the window.|Собеседник впервые слышит о столе. Начни с There is и выбери a desk или a table.|Where can I work?
+Да, под столом есть розетка.|Yes, there is an outlet [under the desk].~Yes, there is a socket under the desk.~Yes, there is an outlet under the table.~Yes, there is a socket under the table.|Вы уже говорили про стол. Перед desk теперь уместно the.|Is there an outlet near it?
+В саду есть дерево.|[There is] a tree in the garden.
+В саду есть три дерева.|[There are] three trees in the garden.
+На диване есть подушка.|There is [a pillow] on the sofa.~There is a cushion on the sofa.~There is a pillow on the couch.~There is a cushion on the couch.
+Подушка на полу.|[The pillow] is on the floor.~The cushion is on the floor.
+На полке две чашки.|[There are] two cups on the shelf.
+В чашке ложка.|[There is] a spoon in the cup.
+Моя обувь под кроватью.|My shoes are [under the bed].
+Её шляпа на кровати.|Her hat is [on the bed].
+В этой комнате есть телевизор.|There is a TV [in this room].~There is a television in this room.
+Эти стулья на кухне.|These chairs are [in the kitchen].
+
+@A106|Утро в пекарне|Вы с подругой работаете в одной пекарне. Расскажи, кто что делает каждое утро.
+Как описать привычку?|Для обычных дел подойдёт Present Simple. Сначала назови того, кто действует, затем действие и то, на что оно направлено.|Начни с I make bread. Если хлеб печёте вы вдвоём, получится We make bread. С I, you, we и they глагол остаётся в начальной форме. После he, she, it или имени одного человека в таком утверждении появляется окончание -s.
+Моя работа|I [open] the shop.|Я открываю магазин.|Ты рассказываешь о своей обычной задаче. После I подойдёт open.
+Её работа|She [opens] the shop.|Она открывает магазин.|Работа та же, но теперь речь о ней. Добавь -s к open.
+Как написать окончание?|После шипящих и свистящих звуков часто пишут -es. Если глагол заканчивается на согласную и y, замени y на -ies.|Сравни wash и washes, carry и carries. После гласной y сохраняется, поэтому play превращается в plays. Если действий два, проверь каждое, например He cooks and washes the dishes.
+Согласная и y|Ben [tries] new recipes.|Бен пробует новые рецепты.|Перед y стоит согласная r. Замени y на i и добавь -es.
+Гласная и y|Ben [buys] fresh fruit.|Бен покупает свежие фрукты.|Перед y стоит гласная u, поэтому к buy нужно добавить только -s.
+Моя сестра работает здесь.|My sister [works] here.|work|is work|Вместо my sister можно сказать she. В утверждении выбери works.
+Мы моем чашки каждый день.|We [wash] the cups every day.|washes|are wash|С we глагол остаётся в начальной форме. Он сам называет действие.
+Он учится дома.|He [studies] at home.|studys|study|В конце study перед y стоит согласная d. С he получится studies.
+Они продают хлеб по утрам.|They / sell / bread / in the morning.
+Я работаю дома.|I [work] at home.~I work from home.|Здесь есть глагол действия work. Для привычки с I достаточно этой формы.
+Она работает дома.|She [works] at home.~She works from home.|Поменялся исполнитель. С she к work добавь -s.
+Мой брат моет машины.|My brother [washes] cars.|Брат один, а машин несколько. Окончание глагола выбирай по брату.
+Его друзья играют в теннис.|His friends [play] tennis.|His указывает на владельца, а действуют друзья. Можно заменить их на they.
+Я делаю кофе.|I [make] coffee.~I prepare coffee.|Ты называешь свою обязанность. Начни с I и добавь действие make.|What do you do each morning?
+Она открывает пекарню.|She [opens] the bakery.|В вопросе речь о напарнице. Замени её на she и добавь -s к open.|And what does your partner do?
+Мы читаем книги.|We [read] books.
+Он читает книги.|He [reads] books.
+Я смотрю телевизор.|I [watch] TV.~I watch television.
+Мой папа смотрит телевизор.|My dad [watches] TV.~My father watches TV.~My dad watches television.~My father watches television.
+Она носит эту сумку каждый день.|She [carries] this bag every day.~Every day she carries this bag.
+Они носят эти сумки каждый день.|They [carry] these bags every day.~Every day they carry these bags.
+Этот автобус останавливается здесь.|This bus [stops] here.
+Эти автобусы останавливаются здесь.|These buses [stop] here.
+Она готовит и убирает.|She [cooks and cleans].~She cooks and tidies up.
+Мы готовим и убираем.|We [cook and clean].~We cook and tidy up.
+
+@A107|Первый день в команде|Хочешь узнать, где работают коллеги и кто из них приезжает по пятницам. Выбери начало вопроса.
+Как спросить о привычке?|Для вопроса с обычным глаголом в Present Simple поставь do или does перед человеком. После него оставь глагол действия в начальной форме.|В He lives here окончание показывает, что речь о нём. В вопросе эту работу берёт на себя does, поэтому получится Does he live here? Для I, you, we и they возьми do. Если нужно место, добавь where в начало.
+О вас|[Do] you work here?|Ты здесь работаешь?|С you вопрос начинается с do. Work остаётся без окончания.
+О ней|[Does] she work here?|Она здесь работает?|С she нужно does. У work второй раз отмечать лицо уже не нужно.
+Когда обойтись без do?|В отрицании с глаголом действия поставь do not или does not перед начальной формой. Если уже есть am, is или are, добавь not прямо к этой форме.|We don't work today значит «Сегодня мы не работаем». В We aren't busy действие не названо, слово busy описывает состояние. Вопрос о нём тоже строится через be, например Are you busy?
+Действие|He [doesn't work] on Fridays.|По пятницам он не работает.|Doesn't — сокращение от does not. После него оставь work.
+Место|He [isn't] at work.|Его нет на работе.|Здесь work стоит после at и называет место. В предложении нужен is с отрицанием.
+Твой друг играет в шахматы?|[Does] your friend play chess?|Do|Is|Your friend — один человек. С глаголом play начинай вопрос с does.
+Они не живут здесь.|They don't [live] here.|lives|living|После don't ставь начальную форму live, даже если дальше есть другие слова.
+Твоя сестра дома?|[Is] your sister at home?|Do|Does|Ты уточняешь место. В утверждении было бы Your sister is at home, поэтому вынеси is вперёд.
+Где работает твой брат?|Where / does / your brother / work?
+Ты любишь музыку?|[Do you like] music?|Вопрос о том, что тебе нравится. Перед you поставь do.
+Она не любит кофе.|She [does not like] coffee.~She does not love coffee.|Отрицание с she требует doesn't. После него выбери like.
+Они заняты?|[Are they] busy?|Busy описывает состояние. Вынеси are перед they.
+Мой отец не смотрит телевизор.|My father [does not watch] TV.~My dad does not watch TV.~My father does not watch television.~My dad does not watch television.|После doesn't у watch исчезает окончание -es, которое было бы в утверждении.
+Нет, я здесь не работаю.|No, I [do not work] here.|Собеседник использует you, а в ответе о себе говоришь I don't.|Do you work here?
+Она работает в банке.|She [works] at a bank.~She works in a bank.~She works at the bank.~She works in the bank.|В вопросе есть does, а в утвердительном ответе окончание возвращается к works.|Where does your sister work?
+Он здесь живёт?|[Does he live] here?
+Он не живёт здесь.|He [does not live] here.
+Ты студент?|[Are you] a student?
+Ты учишься здесь?|[Do you study] here?
+Где они обедают?|Where [do they have] lunch?~Where do they eat lunch?
+Они не обедают дома.|They [do not have] lunch at home.~They do not eat lunch at home.
+Она играет на пианино?|[Does she play] the piano?~Does she play piano?
+Она не играет в футбол.|She [does not play] football.~She does not play soccer.
+Этот поезд здесь останавливается?|[Does this train stop] here?
+Этот поезд не останавливается здесь.|This train [does not stop] here.
+
+@A108|Расписание тренировок|Сверь с другом, как часто вы тренируетесь, в какие дни и в котором часу.
+Куда поставить «обычно»?|Слова always, usually, often и never показывают, как часто что-то происходит. В нейтральной фразе ставь их перед действием, а с am, is и are обычно после этих форм.|Сравни I often swim и I am often tired. В первом примере есть действие swim, во втором tired описывает состояние. Never уже означает «никогда не», поэтому в He never runs не нужно дополнительное don't или doesn't. Чтобы спросить о частоте, начни с How often, например How often do you swim?
+Действие|She [usually walks] here.|Она обычно приходит сюда пешком.|Usually стоит перед walks. Окончание -s остаётся у глагола.
+Состояние|She [is usually] here.|Она обычно здесь.|Теперь глагол is, и для нейтрального порядка поставь usually после него.
+Как уточнить время?|Для точного часа обычно бери at, для дня недели on, для месяца in. Выбирай по тому, насколько точно названо время.|Скажи in June, on Monday или at six. Если важны и день, и час, совмести их, например on Monday at six. Перед every в выражении every Monday отдельный предлог не ставь.
+По дням|We swim [on Saturdays].|Мы плаваем по субботам.|Saturdays во множественном числе показывает повторение по субботам.
+По часам|We swim [at seven].|Мы плаваем в семь.|Ты называешь час. В этом случае выбери at.
+Я тренируюсь в мае.|I train [in] May.|at|on|Указан только месяц. Для него подходит in.
+Она никогда не опаздывает.|She [is never] late.|doesn't never|never does|Late описывает состояние. После is достаточно отрицательного слова never.
+Тренировка начинается в восемь.|Practice starts [at] eight.|in|on|Восемь обозначает час начала. Перед ним поставь at.
+Мы часто играем по пятницам.|We / often / play / on Fridays.
+Я всегда завтракаю.|I [always have] breakfast.~I always eat breakfast.|Слово always обычно ставь перед глаголом have или eat.
+Он часто занят.|He [is often] busy.|Здесь нужен is. Обычное место often в этой фразе сразу после него.
+Она никогда не пьёт чай.|She [never drinks] tea.|Never уже передаёт отрицание. С she оставь окончание в drinks.
+Ты работаешь по субботам?|Do you work [on Saturdays]?~Do you work Saturdays?~Do you work every Saturday?|Сначала собери вопрос с do, затем добавь день. On Saturdays значит «по субботам».
+Мы обычно играем по средам.|We [usually play] on Wednesdays.~We usually play every Wednesday.~We usually play Wednesdays.|Укажи частоту перед play, а дни недели поставь в конце.|When do you play tennis?
+Мы начинаем в шесть.|We start [at six].~We begin at six.~We start at six o'clock.~We start at 6.~We begin at 6.|Ответ про час начала. Поставь at перед числом.|What time do you start?
+Он всегда готов.|He [is always] ready.
+Он всегда помогает.|He [always helps].
+Я часто читаю вечером.|I [often read] in the evening.~I often read in the evenings.~I often read at night.
+Мы часто встречаемся по воскресеньям.|We often meet [on Sundays].~We often meet Sundays.
+Они приезжают в июле.|They arrive [in July].~They come in July.
+Они приезжают в понедельник.|They arrive [on Monday].~They come on Monday.
+Я никогда не бегаю.|I [never run].
+Она никогда не бывает дома по пятницам.|She [is never] at home on Fridays.~She is never home on Fridays.
+Урок начинается в девять.|The lesson starts [at nine].~The class starts at nine.~The lesson starts at 9.~The class starts at 9.
+Как часто ты готовишь?|[How often] do you cook?
+
+@A109|Музыка после работы|Расскажи другу, что тебе нравится делать вечером и с кем ты проводишь время.
+Как сказать «мне» и «ему»?|Сначала реши, кто действует и на кого направлено действие. В I know him первое слово означает «я», последнее — «его».|Когда действие направлено на человека, замени I на me, he на him, she на her, we на us, they на them. You и it сохраняют форму. После предлога тоже скажи with him или for us. Проверь на русском, кто кому помогает в She helps me.
+Я помогаю|I help [her].|Я помогаю ей.|После help укажи получателя помощи. Для неё нужна форма her.
+Мне помогают|She helps [me].|Она помогает мне.|Теперь действует она. Слово me показывает, кто получает помощь.
+Как назвать любимое занятие?|После like, love или hate можно назвать занятие формой на -ing. В русском «мне нравится», а по-английски начинаешь с I like.|В I like dancing слово dancing называет само занятие. Для него одного не требуется am. В таких фразах возможен и вариант с to, например I like to dance. Сейчас потренируй форму на -ing, чтобы назвать любимое или нелюбимое дело.
+Нравится|I [like singing].|Мне нравится петь.|Like передаёт обычную симпатию к занятию.
+Не выношу|I [hate singing].|Я ненавижу петь.|Меняется отношение, а форма singing остаётся той же.
+Он знает нас.|He knows [us].|we|our|Тот, кто знает, уже назван словом he. Для «нас» выбери us.
+Ей нравится читать.|She likes [reading].|read|reads|Если называешь занятие одним словом после likes, нужна форма reading.
+Я играю с ними.|I play with [them].|they|their|После with бери форму them. Their пригодится перед названием их вещи.
+Мы часто видим его.|We / often / see / him.
+Ты меня знаешь?|Do you know [me]?|Ты обращаешься к собеседнику через you. В конце вопроса «меня» передай через me.
+Они помогают ей.|They help [her].|После help сразу поставь her. В английском здесь не нужен to.
+Он любит готовить.|He [loves cooking].~He loves to cook.~He likes cooking.~He likes to cook.|В loves отметь третье лицо. Само занятие можно назвать формой cooking.
+Мне не нравится ждать.|I [do not like waiting].~I do not like to wait.~I dislike waiting.|Для отрицания с I возьми don't и like. Waiting называет то, что не нравится.
+Я обожаю танцевать.|I [love dancing].~I love to dance.~I adore dancing.|Здесь love передаёт сильную симпатию к занятию.|What do you love doing after work?
+Да, я танцую с ним.|Yes, I dance [with him].|После with замени he на him.|Do you dance with your brother?
+Мы их знаем.|We know [them].
+Они нас знают.|They know [us].
+Она часто звонит мне.|She often calls [me].~She often phones me.
+Я часто звоню ей.|I often call [her].~I often phone her.
+Я ненавижу убирать.|I [hate cleaning].~I hate to clean.~I hate cleaning up.~I hate tidying up.
+Ему нравится плавать.|He [likes swimming].~He likes to swim.~He enjoys swimming.
+Ты видишь его?|Do you see [him]?~Can you see him?
+Он тебя видит?|Does he see [you]?~Can he see you?
+Они не любят бегать.|They [do not like running].~They do not like to run.~They dislike running.
+Она любит играть с нами.|She loves [playing with us].~She loves to play with us.~She likes playing with us.~She likes to play with us.
+
+@A110|Звонок во время обеда|Друг звонит в середине дня. Расскажи, чем вы заняты прямо сейчас и как обычно проходит обед.
+Что видно прямо сейчас?|Если описываешь действие в процессе, выбери Present Continuous. Укажи, кто действует, поставь am, is или are и добавь глагол с -ing.|Проверь, можешь ли ты представить сцену в эту минуту. В I am cooking слово am связывает действие с настоящим и с I. С he получилось бы He is cooking. Для вопроса вынеси is вперёд, а для отрицания поставь после него not.
+Обычно|We [eat] at home.|Мы едим дома.|Ты сообщаешь о привычке. С we подойдёт eat.
+В этот момент|We [are eating] at home.|Мы сейчас едим дома.|В момент звонка обед уже идёт. Для we нужны are и eating.
+Как добавить -ing?|Обычно достаточно прибавить -ing, как в read и reading. В make перед окончанием уходит немая e, а у короткого run удваивается n.|Сравни make и making, run и running. В односложных глаголах с кратким гласным и одной согласной на конце она часто удваивается, как в sit и sitting. В play и playing буква y сохраняется. В выборе времени думай о смысле, например I need help now описывает потребность.
+Убираем e|He is [writing] a message.|Он сейчас пишет сообщение.|В конце write буква e не произносится. Перед -ing её убираем.
+Удваиваем t|He is [sitting] by the door.|Он сейчас сидит у двери.|В sit краткий гласный и одна t на конце. В sitting будет две t.
+Я прямо сейчас делаю чай.|I [am making] tea right now.|am make|making|Нужна пара am и making. В make убери e.
+Они сейчас бегут к автобусу.|They are [running] to the bus.|runing|run|В run перед -ing удваивается последняя n.
+Она обычно обедает дома.|She usually [has] lunch at home.|have|having|Здесь речь об обычном распорядке. С she выбери has.
+Ты сейчас читаешь?|Are / you / reading / now?
+Я сейчас работаю.|I [am working] now.~I am working right now.~I am working at the moment.~I am working.|В ответе о текущем занятии поставь am перед working.
+Они сейчас не спят.|They [are not sleeping] now.~They are not sleeping.~They are not sleeping right now.~They are awake now.|Для отрицания добавь not к are. Sleeping остаётся на месте.
+Он обычно ходит пешком.|He [usually walks].~He usually goes on foot.|Речь о привычке. В утверждении с he добавь к walk окончание -s.
+Она сейчас разговаривает с ним?|[Is she talking] to him now?~Is she talking to him?~Is she speaking to him now?~Is she talking with him now?|Начни с is. После to или with нужен him.
+Мы сейчас обедаем.|We [are having lunch].~We are eating lunch.~We are having lunch now.~We are eating lunch now.|Вас несколько, и обед уже начался. Подойдёт are having lunch.|What are you doing?
+Нет, мы обычно едим дома.|No, we [usually eat] at home.|Теперь вопрос об обычном месте обеда. С we возьми eat.|Do you always eat at this cafe?
+Он сейчас играет.|He [is playing] now.~He is playing.~He is playing right now.
+Он играет каждый день.|He [plays] every day.
+Она сейчас танцует.|She [is dancing] now.~She is dancing.~She is dancing right now.
+Она танцует по пятницам.|She [dances] on Fridays.~She dances every Friday.
+Я сейчас сижу в машине.|I [am sitting] in the car.~I am sitting in the car now.
+Мы сейчас ждём её.|We [are waiting] for her.~We are waiting for her now.
+Что ты сейчас делаешь?|What [are you doing] now?~What are you doing?~What are you doing right now?
+Что ты обычно делаешь вечером?|What [do you usually do] in the evening?~What do you usually do in the evenings?
+Они сейчас не работают.|They [are not working] now.~They are not working.~They are not working right now.
+Они не работают по воскресеньям.|They [do not work] on Sundays.~They do not work Sundays.
+
+@A111|Список покупок|Ты заглядываешь в холодильник перед походом в магазин. Узнай, сколько осталось продуктов и что нужно докупить.
+Можно ли назвать число сразу?|Если считаешь отдельные предметы, в вопросе используй how many и множественное число. Для общего количества продукта подойдёт how much.|Можно сказать two eggs, но количество молока обычно выражают через меру, например two liters of milk. Тогда считай литры, а не само молоко. Сравни How much milk? и How many liters? Мера меняет и вопрос, и форму существительного.
+Предметы|[How many apples] do we need?|Сколько яблок нам нужно?|Яблоки считаются по одному. После how many выбери apples.
+Количество|[How much rice] do we need?|Сколько риса нам нужно?|Ты спрашиваешь о количестве риса. У rice здесь нет окончания множественного числа.
+Как спросить, осталось ли хоть немного?|Чтобы сообщить о наличии, часто берут some. В нейтральном вопросе и отрицании обычно употребляют any.|Скажи We have some bread, если хлеб есть. Спроси Do we have any bread?, если пока не знаешь. В просьбе или предложении угощения часто звучит some, например Would you like some bread?
+Что есть|There is [some cheese] in the fridge.|В холодильнике есть сыр.|Количество не уточняется. С cheese здесь нужен is.
+Чего нет|There isn't [any cheese] in the fridge.|В холодильнике нет сыра.|Отрицание уже есть в isn't. Any показывает, что сыра совсем не осталось.
+Сколько воды у нас есть?|How [much] water do we have?|many|a lot|Ты спрашиваешь об общем количестве воды. Для water подойдёт much.
+Сколько бутылок воды нам нужно?|How [many] bottles of water do we need?|much|any|Считаются бутылки. Слово bottles стоит во множественном числе.
+У нас нет яиц.|We don't have [any] eggs.|a|an|Eggs во множественном числе. В отрицании возьми any.
+У нас есть немного хлеба.|We / have / some / bread.
+Сколько бананов тебе нужно?|[How many] bananas do you need?|Bananas можно посчитать. После how many используй вопрос с do.
+Сколько сахара тебе нужно?|[How much] sugar do you need?|Вопрос об общем количестве сахара. Здесь подойдёт how much.
+В сумке есть яблоки?|Are there [any apples] in the bag?~Are there apples in the bag?|Для нескольких яблок выбери are. В нейтральном вопросе уместно any.
+Мне нужны две бутылки воды.|I need [two bottles of water].~I need 2 bottles of water.|Число относится к bottles, а после of идёт название напитка.
+Нет, у нас нет молока.|No, we [do not have any milk].~No, we have no milk.~No, we are out of milk.~No, we have not got any milk.|В сочетании don't have any отрицание уже выражено через don't.|Do we have any milk?
+Нам нужен литр молока.|We need [a liter of milk].~We need one liter of milk.~We need a litre of milk.~We need one litre of milk.|Можно посчитать литры. Перед одним литром подойдёт a или one.|How much should I buy?
+Сколько у нас чашек?|[How many cups] do we have?~How many cups have we got?
+Сколько у нас чая?|[How much tea] do we have?~How much tea have we got?
+Мне нужен кусок хлеба.|I need [a piece of bread].~I need a slice of bread.
+Мне нужны два куска хлеба.|I need [two pieces of bread].~I need two slices of bread.
+На столе есть немного риса.|There is [some rice] on the table.~There is a little rice on the table.
+На столе нет риса.|There is not [any rice] on the table.~There is no rice on the table.
+У тебя есть масло? Спроси про сливочное.|Do you have [any butter]?~Do you have butter?~Have you got any butter?
+У тебя есть помидоры?|Do you have [any tomatoes]?~Have you got any tomatoes?~Do you have tomatoes?
+Нам нужен стакан воды.|We need [a glass of water].
+Нам нужны три стакана воды.|We need [three glasses of water].~We need 3 glasses of water.
+
+@A112|Заказ в маленьком кафе|Выбери напиток, попроси меню и предложи другу что-нибудь поесть.
+Как вежливо попросить?|I want прямо называет желание, а I would like звучит мягче. В кафе обычно удобно начать с короткой формы I'd like.|В ответ на вопрос о желании можно сказать I want tea. При заказе у стойки та же мысль прозвучит вежливее как I'd like some tea, please. Слово please тоже помогает оформить просьбу. В I'd like сокращается would.
+О желании|I [want] a sandwich.|Я хочу сэндвич.|Ты говоришь другу, чего тебе хочется. Здесь достаточно want.
+У стойки|I [would like] a sandwich, please.|Мне, пожалуйста, сэндвич.|Ты обращаешься к сотруднику кафе. Можно произнести I'd like.
+Предмет или действие?|Перед названием того, что хочешь, достаточно would like или want. Если хочешь что-то сделать, добавь to перед глаголом.|Сравни I want a seat и I want to sit down. Чтобы предложить угощение, поставь would перед you. В вопросе Would you like some tea? ты предлагаешь чай собеседнику, поэтому естественно сказать some.
+Предмет|Would you like [some coffee]?|Хочешь кофе?|Ты предлагаешь напиток. Перед some coffee ничего добавлять не нужно.
+Действие|Would you like [to sit] outside?|Хочешь сесть на улице?|Sit называет действие. Перед ним после like поставь to.
+Я хотел бы заплатить.|I'd like [to pay].|pay|to paying|В этом заказе после I'd like нужно действие. Возьми to и начальную форму pay.
+Она хочет салат.|She [wants] a salad.|want|wants to|В обычном утверждении с she поставь wants. Дальше сразу назови блюдо.
+Ты предлагаешь другу хлеб.|Would you like [some] bread?|an|many|Ты предлагаешь немного хлеба. Здесь подойдёт some.
+Я хотел бы увидеть меню.|I / would like / to see / the menu.
+Я хочу пить воду.|I want [to drink] water.~I want to drink some water.|Слово drink обозначает действие, поставь to перед ним.
+Я хотел бы чашку чая.|I [would like] a cup of tea.|После вежливого начала идёт предмет. Перед a cup не нужно to.
+Он хочет заказать суп.|He [wants to order] soup.~He wants to order some soup.~He wants to order the soup.|В форме wants уже есть окончание для he. После to оставь order.
+Хочешь немного сока?|[Would you like] some juice?~Do you want some juice?|Для вежливого предложения начни с Would you like. С другом подойдёт и Do you want.
+Мне, пожалуйста, стакан воды.|[I'd like] a glass of water, please.~A glass of water, please.~Can I have a glass of water, please?~Could I have a glass of water, please?|Можешь дать полный ответ с I'd like или просто назвать напиток и добавить please.|What would you like to drink?
+Да, я хотел бы заказать сейчас.|Yes, I'd like [to order] now.~Yes, I would like to order now.~Yes, I want to order now.|Теперь после like назови действие. Перед order нужен to.|Would you like to order now?
+Я хочу яблоко.|I [want an apple].
+Я хочу купить яблоко.|I want [to buy] an apple.
+Мне бы немного кофе.|I [would like] some coffee.~I would like a little coffee.~I would like coffee.
+Мне бы кофе с молоком.|I would like [coffee with milk].~I would like some coffee with milk.~I would like a coffee with milk.
+Хочешь немного сыра?|[Would you like] some cheese?~Do you want some cheese?
+Хочешь попробовать сыр?|Would you like [to try] the cheese?~Would you like to try some cheese?~Do you want to try the cheese?~Do you want to try some cheese?
+Она хочет кофе.|She [wants] coffee.~She wants some coffee.~She wants a coffee.
+Она хочет уйти.|She [wants to leave].~She wants to go.
+Мы хотели бы два билета.|We [would like] two tickets.~We would like 2 tickets.
+Мы хотели бы сесть здесь.|We would like [to sit] here.
+
+@A113|Помощь в городе|Ты ищешь остановку и хочешь попросить прохожего о помощи. По дороге вы замечаете закрытый проход.
+Что ты умеешь или можешь?|Поставь can перед действием, если говоришь об умении или возможности. После can возьми начальную форму глагола.|Сравни She speaks English и She can speak English. С can не добавляй к speak ни -s, ни to. Для отрицания используй cannot или can't. Чтобы задать вопрос, поставь can перед человеком.
+Возможность|We [can cross] here.|Мы можем перейти дорогу здесь.|Can перед cross показывает, что здесь можно перейти.
+Запрет|We [can't cross] here.|Мы не можем перейти дорогу здесь.|Сейчас переход закрыт. Отрицание относится к can, а cross сохраняет форму.
+Как попросить и как предупредить?|Для просьбы можно начать с Can you или более вежливого Could you. В прямом указании начни сразу с действия, а запрет начни с Don't.|Could you help me? — просьба о помощи сейчас. В этом вопросе could смягчает тон. В Take this bus сразу сказано, что делать. Для запрета добавь don't перед той же формой, например Don't take this bus.
+Просьба|[Could you wait] here, please?|Не мог бы ты подождать здесь, пожалуйста?|Ты просишь человека подождать. После you оставь wait.
+Предупреждение|[Don't wait] here.|Не жди здесь.|Предупреждаешь собеседника напрямую. Слово you можно опустить.
+Она умеет водить машину.|She can [drive].|drives|to drive|После can достаточно drive. У этого глагола окончание не меняется.
+Ты можешь мне помочь?|[Can] you help me?|Are|Does|Вопрос о возможности начинается с can. Форма help остаётся начальной.
+Не открывай эту дверь.|[Don't open] this door.|Not open|Don't to open|Прямой запрет начинается с don't. Затем сразу назови действие.
+Не мог бы ты показать мне дорогу?|Could / you / show me / the way?
+Я умею плавать.|I [can swim].|Соедини can и swim без to.
+Он не умеет готовить.|He [cannot cook].~He can not cook.~He does not know how to cook.|У can есть собственное отрицание can't. У cook здесь нет -s.
+Можешь позвонить ей?|[Can you call] her?~Could you call her?~Can you phone her?~Could you phone her?|Начни просьбу с can или could, после call сразу добавь her.
+Не трогай мои вещи.|[Don't touch] my things.~Do not touch my stuff.~Do not touch my belongings.|Скажи, чего делать не нужно, через don't и touch. Перед things оставь my.
+Да, я могу помочь.|Yes, I [can help].~Yes, I can help you.|В ответе can остаётся перед действием. Можно добавить you, чтобы назвать адресата.|Excuse me, can you help me?
+Поверни налево здесь.|[Turn left] here.~Turn here to the left.~Take a left here.|Для короткого указания направления начни с turn. Собеседник поймёт, что обращаются к нему.|Where do I turn?
+Она умеет танцевать.|She [can dance].
+Она не умеет петь.|She [cannot sing].~She can not sing.~She does not know how to sing.
+Ты умеешь читать по-французски?|[Can you read] French?~Can you read in French?
+Он умеет играть в шахматы?|[Can he play] chess?
+Подожди меня.|[Wait] for me.
+Не жди меня.|[Don't wait] for me.
+Открой окно, пожалуйста.|[Open] the window, please.~Please open the window.
+Не закрывай окно.|[Don't close] the window.~Do not shut the window.
+Не могли бы вы сесть сюда?|[Could you sit] here?~Could you sit here, please?~Would you sit here?~Can you sit here?
+Не могли бы вы помочь нам?|[Could you help] us?~Could you help us, please?~Can you help us?~Would you help us?
+
+@A114|Какой рюкзак выбрать|В магазине два рюкзака. Опиши размер, цвет и цену, а затем сравни их.
+Где поставить признак?|Перед существительным признак ставь сразу перед названием предмета. Если вся фраза сообщает, какой предмет, поставь признак после be.|В a red bag слово red уточняет, о какой сумке говоришь. В The bag is red ты сообщаешь её цвет. Во множественном числе признак не меняется, например two red bags. Перед признаком могут стоять very или разговорное really для усиления.
+Перед вещью|It's a [very small] bag.|Это очень маленькая сумка.|Сначала поставь a, затем very и small, а в конце назови вещь.
+После be|The bag is [really small].|Сумка действительно маленькая.|Сумка уже известна. Теперь ты подчёркиваешь её размер.
+Как сравнить два варианта?|С коротким прилагательным часто используй окончание -er. С длинным обычно ставь more перед словом, а второй вариант вводи через than.|Cheap превращается в cheaper, а expensive в more expensive. В big удвой g, получится bigger. В easy замени y на i и добавь -er. Выбери один способ сравнения, например cheaper без дополнительного more.
+Размер|The blue bag is [bigger than] the red one.|Синяя сумка больше красной.|У big появилась вторая g. Чтобы снова не говорить bag, здесь стоит one.
+Цена|The blue bag is [more expensive than] the red one.|Синяя сумка дороже красной.|Перед длинным expensive ставь more. После than назови второй вариант.
+Это красная машина.|It's [a red car].|a car red|red a car|В описании одного автомобиля сначала идёт a, затем цвет и название предмета.
+Эти туфли очень дорогие.|These shoes are [very expensive].|expensive very|very expensives|Название обуви стоит во множественном числе. Сам признак expensive остаётся прежним.
+Моя комната меньше твоей.|My room is [smaller] than yours.|more smaller|smallest|Комнаты две. К small добавь -er один раз.
+Этот стол длиннее того.|This table / is / longer / than / that one.
+Это очень старая книга.|It's [a very old book].~This is a very old book.~That is a very old book.~It's a really old book.~This is a really old book.|Артикль подбирай по ближайшему звуку. Перед very нужен a, хотя old начинается с гласного.
+Этот билет дешевле.|This ticket is [cheaper].~This ticket costs less.|Второй билет уже понятен из ситуации. После cheaper можно закончить фразу.
+Твой телефон новее моего.|Your phone is [newer than] mine.~Your phone is newer than my phone.|Сравни два телефона через newer than. Mine заменяет my phone.
+Эта сумка не тяжелее той.|This bag is [not heavier than] that one.~This bag is not heavier than that bag.~This bag is no heavier than that one.|Отрицание поставь после is. У heavy перед -er меняется y.
+Он очень лёгкий.|It is [very light].~It is really light.|Речь о рюкзаке, поэтому начни с it. Слово very усиливает light.|What do you think of this backpack?
+Нет, он дороже.|No, it is [more expensive].~No, it costs more.|Вы уже знаете, какие два рюкзака сравниваете. Можно опустить вторую часть с than.|Is it cheaper than the black one?
+Это зелёная дверь.|It's [a green door].~This is a green door.~That is a green door.
+Эти двери зелёные.|These doors [are green].
+Мой велосипед быстрее.|My bike is [faster].~My bicycle is faster.
+Твой велосипед медленнее.|Your bike is [slower].~Your bicycle is slower.
+Эта коробка больше той.|This box is [bigger than] that one.~This box is larger than that one.~This box is bigger than that box.
+Эта коробка легче той.|This box is [lighter than] that one.~This box is lighter than that box.
+Этот урок проще.|This lesson is [easier].~This lesson is simpler.
+Эта игра интереснее.|This game is [more interesting].
+Он выше меня.|He is [taller than] me.~He is taller than I am.
+Она младше меня.|She is [younger than] me.~She is younger than I am.
+
+@A115|Три места для обеда|Ты нашёл несколько кафе. Помоги друзьям решить, где дешевле всего и где подают лучший суп.
+С кем сравниваешь?|Когда сравниваешь один вариант с другим, удобно сказать cheaper than. Когда выбираешь самый дешёвый из всей группы, обычно скажи the cheapest.|У коротких прилагательных часто появляется -est, например small становится the smallest. С длинным expensive поставь the most expensive. Группа может быть понятна из разговора. Если хочешь назвать её, скажи the cheapest of the three или the cheapest in town.
+Два места|This cafe is [cheaper than] that one.|Это кафе дешевле того.|Мы сравнили одну пару. О третьем кафе пока ничего не сказано.
+Вся группа|This cafe is [the cheapest] of the three.|Это кафе самое дешёвое из трёх.|Ты выделил одно кафе среди всех трёх. Перед cheapest поставь the.
+Как сравнить хорошее и плохое?|У good и bad собственные формы сравнения. Для пары используй better и worse, для выбора из группы — best и worst.|Начни с good soup. Если суп лучше другого, скажи better soup. Если он лучший во всём городе, скажи the best soup in town. Вместо the может стоять притяжательное слово, например my best friend.
+Лучше|The soup here is [better].|Суп здесь лучше.|Сравниваешь с супом в другом месте. Форма better уже передаёт сравнение.
+Хуже всего|This is [the worst] soup on the menu.|Это худший суп в меню.|Из всех супов этот нравится меньше всего. Нужна особая форма worst.
+Это самая маленькая пицца из трёх.|This is [the smallest] pizza of the three.|smaller than|the most small|Ты выбираешь одну пиццу из всех трёх. У small появляется -est.
+Это самый дорогой отель в городе.|This is [the most expensive] hotel in town.|the expensiveest|more expensive than|Перед длинным словом expensive поставь the most.
+Этот чай хуже того.|This tea is [worse] than that one.|worst|the worst|Ты сравниваешь два напитка через than. Для bad выбери worse.
+Это лучший столик в кафе.|This / is / the best / table / in the cafe.
+Это самый дешёвый билет.|This is [the cheapest] ticket.~It is the cheapest ticket.~That is the cheapest ticket.|После cheap ставь -est, а перед ним the. Получится the cheapest ticket.
+Это мой лучший друг.|This is [my best friend].~He is my best friend.~That is my best friend.|Вместо the перед best уже стоит my. Называешь друга, поэтому добавь friend.
+Сколько стоит самый большой торт?|How much is [the biggest cake]?~How much does the biggest cake cost?~How much is the largest cake?~How much does the largest cake cost?|В вопросе о цене уместно How much. В biggest пишутся две g.
+Я хотел бы самый маленький стакан.|I'd like [the smallest glass].~I would like the smallest glass.|После I'd like назови выбранный предмет. В группе стаканов ты выделяешь один.
+Здесь лучшая пицца в городе.|They have [the best pizza] in town.~They serve the best pizza in town.~This place has the best pizza in town.~The best pizza in town is here.|Ты сравниваешь пиццу со всеми вариантами в городе. Для good здесь нужно best.|Why do you like this place?
+Да, но суп дешевле.|Yes, but the soup is [cheaper].~Yes, but soup is cheaper.~Yes, but the soup costs less.|Теперь сравниваешь только суп и пиццу. Для этой пары выбери cheaper.|Is the pizza expensive?
+Этот стул удобнее.|This chair is [more comfortable].
+Это самый удобный стул.|This is [the most comfortable] chair.~It is the most comfortable chair.~That is the most comfortable chair.
+Мой кофе лучше.|My coffee is [better].
+Это лучший кофе в городе.|This is [the best coffee] in town.~It is the best coffee in town.~This is the best coffee in the city.
+Этот вариант хуже.|This option is [worse].~This one is worse.
+Это худший вариант.|This is [the worst] option.~It's the worst option.~That's the worst option.
+Кто самый высокий в классе?|Who is [the tallest] in the class?~Who is the tallest in class?
+Какая сумка самая тяжёлая?|Which bag is [the heaviest]?~What bag is the heaviest?
+Где ближайший банк?|Where is [the nearest bank]?~Where is the closest bank?
+Можно мне самый маленький кусок?|Can I have [the smallest piece]?~Could I have the smallest piece?~Can I have the smallest slice?~Could I have the smallest slice?
+
+@A116|Вчера у моря|Расскажи, где вы были вчера, какая стояла погода и почему друзья вас не нашли.
+Как перенести be в прошлое?|Когда говоришь о месте или состоянии в прошлом, вместо am и is обычно будет was. Вместо are возьми were.|Сравни I am at home и I was at home. У you форма were нужна и для одного собеседника. Чтобы задать вопрос, поставь was или were перед человеком. Для отрицания добавь not, например We weren't at home.
+Один человек|I [was] on the beach.|Я был на пляже.|Для I в прошлом здесь нужен was. Время поездки вы уже обсудили.
+Несколько|We [were] on the beach.|Мы были на пляже.|Говоришь о нескольких людях, поэтому у be появилась форма were.
+Кто действует во фразе «было холодно»?|У погоды и времени в русском часто нет подлежащего. В английской фразе его место занимает it.|Если хочешь сказать «Было восемь», начни с It was. О погоде можно сказать It was sunny. Проверь, не назвал ли ты предмет сам, например The water was cold. В последнем примере место подлежащего уже занято.
+Погода|[It was] cold.|Было холодно.|Говоришь о погоде в целом, поэтому начинаешь с it.
+Вода|[The water was] cold.|Вода была холодной.|Ты назвал то, что было холодным. Дополнительное it не нужно.
+Ты был дома вчера?|[Were] you at home yesterday?|Was|Are|Вчера уже прошло. Для вопроса с you выбери were.
+Моя сестра была на работе.|My sister [was] at work.|were|am|Одну сестру можно заменить на she. В прошедшем времени подойдёт was.
+Было десять часов.|[It was] ten o'clock.|It were|They was|Для времени возьми it. Число десять не меняет форму was.
+Где вы были вчера?|Where / were / you / yesterday?
+Я вчера был занят.|I [was] busy yesterday.~Yesterday I was busy.|У I в прошлом здесь форма was. Busy остаётся без изменений.
+Они не были дома.|They [were not] at home.~They were not home.|К were добавь not. В разговоре можно сказать weren't.
+Было жарко?|[Was it] hot?|Спроси о погоде. Сначала поставь was, затем it.
+Эти комнаты были дешевле.|These rooms [were] cheaper.~These rooms were less expensive.|Слово rooms во множественном числе, поэтому выбери were. Сравнение передаёт cheaper.
+Мы были в парке.|We [were] in the park.~We were at the park.|Друг спросил о вашей группе. В ответе начни с we were.|Where were you and Mia yesterday?
+Нет, было солнечно.|No, [it was] sunny.|Для описания погоды начни с it was и добавь признак sunny.|Was it cloudy there?
+Она была здесь.|She [was] here.
+Они были здесь.|They [were] here.
+Ты был в школе?|[Were you] at school?~Were you in school?
+Он был в школе?|[Was he] at school?~Was he in school?
+Мне не было холодно.|I [was not] cold.
+На улице не было холодно.|[It was not] cold outside.
+Было семь часов.|[It was] seven o'clock.~It was seven.~It was 7.
+Было поздно.|[It was] late.
+Где был твой брат?|Where [was] your brother?
+Где были твои друзья?|Where [were] your friends?
+
+@A117|Вчерашняя прогулка|Расскажи о завершённой прогулке. Что вы делали вчера и сколько времени прошло с поездки?
+Как рассказать о событии?|Для завершённого события в прошлом часто нужен Past Simple. В утверждении правильный глагол обычно получает -ed.|В I walk home ты говоришь о привычке. Скажи I walked home yesterday, чтобы рассказать об одной вчерашней прогулке. Если в конце уже есть e, добавь только d, например live становится lived. Форма одинакова для I и she.
+Обычно|She [plays] tennis on Sundays.|Она играет в теннис по воскресеньям.|В обычном расписании с she стоит plays.
+Вчера|She [played] tennis yesterday.|Вчера она играла в теннис.|Ты сообщаешь о прошедшем событии. У played нет дополнительного -s.
+Что делать, если -ed не подходит?|У частых глаголов бывают особые формы прошлого, например go становится went, а buy становится bought. Их удобно учить в коротких фразах.|Запомни go home и went home вместе. Чтобы сказать, сколько времени прошло, назови отрезок и добавь ago, например two days ago. Для «вчера» достаточно yesterday без ago. В одном рассказе могут встретиться и went, и walked.
+Куда пошли|We [went] to the market.|Мы пошли на рынок.|У go в прошлом совсем другая форма. Для we она такая же, как для I.
+Что купили|We [bought] bread an hour ago.|Мы купили хлеб час назад.|У buy форма bought. Слова an hour ago показывают, сколько времени прошло.
+Мы вчера работали.|We [worked] yesterday.|works|working|Ты сообщаешь о завершившемся рабочем дне. У work добавь -ed.
+Они ушли домой два часа назад.|They [went] home two hours ago.|goed|goes|Для прошлого возьми went. После него слово home обходится без to.
+Она вчера купила билет.|She [bought] a ticket yesterday.|buyed|buys|У buy особая форма bought. Она подходит и для she.
+Я звонил тебе час назад.|I / called / you / an hour / ago.
+Я гулял вчера.|I [walked] yesterday.~I went for a walk yesterday.~I took a walk yesterday.~Yesterday I went for a walk.|Для walk подходит -ed. Выражение go for a walk в прошлом начинается с went.
+Мы купили два билета.|We [bought] two tickets.~We bought 2 tickets.|Выбери bought и не забудь окончание множественного числа в tickets.
+Она позвонила мне вчера.|She [called] me yesterday.~She phoned me yesterday.~Yesterday she called me.~Yesterday she phoned me.|В форме called уже выражено прошлое. После глагола нужен объект me.
+Мы были дома два дня назад.|We [were] at home two days ago.~We were home two days ago.~Two days ago we were at home.|Для места в прошлом с we выбери were. Поставь ago после количества дней.
+Я пошёл в магазин.|I [went] to the store.~I went to the shop.|Вопрос про вчерашний день. Для go выбери went и добавь место после to.|Where did you go yesterday?
+Я купил немного фруктов.|I [bought] some fruit.~I bought some fruits.~I bought a little fruit.|Покупка произошла в том же рассказе. Возьми bought и обозначь количество через some.|What did you buy there?
+Он работал вчера.|He [worked] yesterday.~Yesterday he worked.
+Они работали вчера.|They [worked] yesterday.~Yesterday they worked.
+Я открыл окно.|I [opened] the window.
+Она закрыла дверь.|She [closed] the door.~She shut the door.
+Они пошли в парк.|They [went] to the park.
+Мы купили молоко.|We [bought] milk.~We bought some milk.
+Он приехал час назад.|He [arrived] an hour ago.~He came an hour ago.~An hour ago he arrived.
+Я звонил ей неделю назад.|I [called] her a week ago.~I phoned her a week ago.~A week ago I called her.
+Она играла с нами вчера.|She [played] with us yesterday.~Yesterday she played with us.
+Мы посмотрели фильм вчера.|We [watched] a movie yesterday.~We watched a film yesterday.~Yesterday we watched a movie.~Yesterday we watched a film.
+
+@A118|После концерта|Узнай, где друзья купили билеты, и объясни, почему ты не пошёл с ними.
+Куда уходит прошедшее время в вопросе?|Если в утверждении было действие вроде bought, для вопроса поставь did перед человеком. Само действие верни в начальную форму buy.|Из You bought tickets получается Did you buy tickets? Для вопроса о месте добавь where перед did, а для вопроса о времени возьми when. Та же замена нужна в отрицании, например I didn't buy tickets. В сочетании didn't bought прошедшее было бы отмечено дважды.
+Место|[Where did] you buy the tickets?|Где ты купил билеты?|О месте покупки спрашивает where. За прошлое отвечает did.
+Время|[When did] you buy the tickets?|Когда ты купил билеты?|Слово when меняет вопрос. Порядок did, you, buy сохраняется.
+А если в ответе was или were?|Вспомни, как звучал бы ответ. Если в нём уже есть was или were, эта форма сама встаёт перед человеком в вопросе.|Сравни I was there и I went there. О месте пребывания спроси Where were you? О поездке спроси Where did you go? В отрицании тоже есть две модели, например I wasn't there и I didn't go there.
+Был там|[Were you] at the concert?|Ты был на концерте?|В ответе могло бы прозвучать I was there. В вопросе к собеседнику нужна форма were.
+Ходил туда|[Did you go] to the concert?|Ты ходил на концерт?|Здесь спрашиваешь о действии go. Для прошедшего добавь did перед you.
+Когда она приехала?|When did she [arrive]?|arrived|arrives|После did нужна начальная форма arrive. Окончание прошедшего здесь лишнее.
+Мы не пошли домой.|We didn't [go] home.|went|going|Для отрицания в прошлом достаточно didn't и начальной формы go.
+Где вы были вечером?|Where [were] you in the evening?|did|was|В ответе о месте нужен be. С you в прошлом это were.
+Что он купил вчера?|What / did / he / buy / yesterday?
+Она тебе звонила?|[Did she call] you?~Did she phone you?|Для прошедшего вынеси did в начало. После she оставь call.
+Они не купили билеты.|They [did not buy] the tickets.~They did not buy tickets.~They did not buy any tickets.|Bought подходит для утверждения. С didn't верни buy.
+Где ты был вчера утром?|Where [were you] yesterday morning?|Здесь спрашивают о месте пребывания. После where сразу поставь were.
+Когда вы пошли домой?|When [did you go] home?|В вопросе о действии после when нужен did. Перед home не ставь to.
+Нет, я не ходил.|No, I [did not go].~No, I did not.|Можно повторить действие go или дать короткий ответ с didn't.|Did you go to the concert?
+Я был на работе.|I [was at work].|Ты объясняешь, где был. Для I в прошлом выбери was.|Where were you?
+Ты работал вчера?|[Did you work] yesterday?
+Ты был вчера на работе?|[Were you] at work yesterday?
+Он мне не звонил.|He [did not call] me.~He did not phone me.
+Он не был дома.|He [was not] at home.~He was not home.
+Где они играли?|Where [did they play]?
+Где они были вчера вечером?|Where [were they] yesterday evening?~Where were they last night?
+Когда она открыла магазин?|When [did she open] the shop?~When did she open the store?
+Она не открыла магазин.|She [did not open] the shop.~She did not open the store.
+Что вы ели?|What [did you eat]?~What did you have?
+Вы ели дома?|[Did you eat] at home?
+
+@A119|Планы на субботу|Ты хочешь рассказать о своём плане, спросить о планах друга и предложить общее дело.
+Как сказать «я собираюсь»?|Если решение уже есть, можно сказать be going to и назвать действие. Вместо be поставь am, is или are по тому, кто строит план.|В I am going to cook слово going не означает, что ты куда-то идёшь. После to стоит действие cook, которое ты собираешься выполнить. Сравни I am going to the kitchen, где после to указано место назначения.
+Куда иду|I [am going to the park].|Я иду в парк.|После to стоит название места. Ты отвечаешь на вопрос «куда?».
+Что планирую|I [am going to run].|Я собираюсь побегать.|Дальше стоит глагол run. Ты рассказываешь о решении, которое уже принял.
+Как спросить о планах и предложить идею?|В вопросе перенеси am, is или are перед человеком. Когда хочешь предложить совместное действие, начни с Let's и сразу добавь глагол.|Из You are going to cook получается Are you going to cook? Для отрицания оставь not после be, например I'm not going to cook. Если вместо этого хочешь позвать друга в кафе, скажи Let's eat out. В Let's уже есть смысл «давай вместе».
+Вопрос о плане|[Are you going to] walk?|Ты собираешься пойти пешком?|Ты хочешь узнать, что собеседник уже решил.
+Предложение|[Let's walk].|Давай пойдём пешком.|Ты предлагаешь решить вместе. После Let's не нужно to.
+Мы собираемся купить билеты.|We [are] going to buy tickets.|is|am|С we нужна форма are. Затем добавь going to и действие.
+Он собирается готовить?|[Is] he going to cook?|Does|Are|В утверждении было бы He is going to cook. Перенеси is вперёд.
+Давай позвоним ей.|Let's [call] her.|to call|calling|После Let's поставь начальную форму call.
+Что ты собираешься делать завтра?|What / are you / going to / do / tomorrow?
+Я собираюсь плавать.|I [am going to swim].~I am going to go swimming.|Не пропусти am. После going to назови действие в начальной форме.
+Она не собирается работать.|She [is not going to] work.|С she нужен is, а для отрицания добавь not перед going.
+Вы собираетесь купить эту машину?|[Are you going to buy] this car?|Подними are в начало вопроса. Перед car оставь this.
+Давай встретимся в семь.|[Let's meet] at seven.~Let us meet at seven.~Let's meet at 7.~Let's meet at seven o'clock.|В предложении встретиться поставь meet после Let's. Для точного часа нужен at.
+Я собираюсь испечь торт.|I [am going to bake] a cake.~I am going to make a cake.|Короткое I'm раскрывается как I am. После going to нужен bake или make.|What are you going to do on Saturday?
+Давай испечём его вместе.|[Let's bake] it together.~Let's make it together.~Let us bake it together.~Let us make it together.|Теперь ты предлагаешь общее дело. Слово it отсылает к уже названному торту.|Can I help you?
+Мы собираемся готовить.|We [are going to cook].
+Они не собираются готовить.|They [are not going to cook].
+Когда ты собираешься уехать?|When [are you going to leave]?~When are you going to go away?
+Ты собираешься позвонить ему?|[Are you going to call] him?~Are you going to phone him?
+Давай подождём.|[Let's wait].~Let us wait.
+Давай пойдём домой.|[Let's go] home.~Let us go home.
+Она собирается работать завтра.|She [is going to work] tomorrow.~Tomorrow she is going to work.
+Он собирается учиться дома.|He [is going to study] at home.
+Где мы собираемся обедать?|Where [are we going to have] lunch?~Where are we going to eat lunch?
+Давай пообедаем здесь.|[Let's have] lunch here.~Let's eat lunch here.~Let us have lunch here.
+
+@A120|Как прошли выходные|Расскажи, почему изменились ваши планы, что случилось потом и чем закончился день.
+Как связать два события?|And добавляет ещё одно действие, but показывает контраст, а or предлагает выбор. Слово then помогает показать, что было потом.|Если действовал один человек, его можно назвать один раз, например We sat down and ate. Когда во второй части появляется другой человек, назови его, например I sat down and Ben left. В вопросе Tea or coffee? слово or оставляет выбор собеседнику.
+Один человек|I came home [and called] Tom.|Я пришёл домой и позвонил Тому.|Оба действия выполнил я. После and можно сразу поставить глагол.
+Другой человек|I came home, [but Tom left].|Я пришёл домой, но Том ушёл.|Появился новый участник. После but мы назвали его и его действие.
+Где причина, а где результат?|После because ты объясняешь причину. После so ты называешь следствие.|Проверь связь вопросом «почему?». В I stayed home because it was cold ответ на этот вопрос идёт после because. Если начать с погоды, получится It was cold, so I stayed home. Чтобы просто продолжить рассказ без указания причины, подойдёт Then we had dinner.
+Сначала итог|We took a taxi [because] it was late.|Мы взяли такси, потому что было поздно.|Сначала ты рассказываешь о решении. После because объясняешь его.
+Сначала причина|It was late, [so] we took a taxi.|Было поздно, поэтому мы взяли такси.|Теперь о позднем времени уже сказано. После so добавь, что вы сделали.
+Ты предлагаешь выбор. Чай или кофе?|Tea [or] coffee?|because|so|Нужно выбрать один из двух напитков. Слово or соединяет варианты.
+Мы ушли, потому что было шумно.|We left [because] it was noisy.|so|or|Шум объясняет, почему вы ушли. Поставь because перед причиной.
+Я устал, поэтому лёг спать.|I was tired, [so] I went to bed.|because|or|Усталость уже названа. После so передай результат, что ты сделал.
+Мы позавтракали, а потом пошли в парк.|We / had breakfast / and then / went / to the park.
+Я остался дома, потому что был болен.|I stayed at home [because I was] sick.~I stayed home because I was sick.~I stayed at home because I was ill.~I stayed home because I was ill.|После because назови человека снова. К состоянию в прошлом добавь was.
+Было холодно, поэтому мы ушли.|It was cold, [so we left].~It was cold so we went away.|У погоды подлежащее it. У действия во второй части свой исполнитель we.
+Я позвонил ей, но она не ответила.|I called her, [but she didn't answer].~I phoned her but she did not answer.~I called her but she did not pick up.|Сначала ей звонят, поэтому her. Во второй части уже она действует, поэтому she. После didn't оставь answer.
+Ты собираешься готовить или заказывать еду?|Are you going to [cook or order] food?~Are you going to cook or order in?~Are you going to cook or order takeout?|У обоих вариантов один общий план. После going to объедини начальные формы cook и order через or.
+Мы пошли в парк, но пошёл дождь.|We went to the park, [but it started to rain].~We went to the park but it started raining.~We went to the park but it began to rain.~We went to the park but it began raining.|Действие меняется на описание погоды. После but у дождя появляется своё подлежащее it.|How was your walk yesterday?
+Потом мы пошли домой и приготовили ужин.|[Then] we went home and cooked dinner.~Then we went home and made dinner.~After that we went home and made dinner.~After that we went home and cooked dinner.|Then продолжает рассказ. Оба действия относятся к we, поэтому одного подлежащего достаточно.|What did you do then?
+Он улыбнулся и открыл дверь.|He smiled [and opened] the door.
+Он улыбнулся, но я ушёл.|He smiled, [but I left].
+Мы опоздали, потому что автобус опоздал.|We were late [because the bus was late].
+Автобус опоздал, поэтому мы пошли пешком.|The bus was late, [so we walked].~The bus was late so we went on foot.
+Ты хочешь чай или кофе?|Do you want [tea or coffee]?~Would you like tea or coffee?
+Давай купим хлеб и молоко.|Let's buy [bread and milk].~Let us buy bread and milk.
+Я хотел позвонить, но забыл.|I wanted to call [but forgot].~I wanted to call but I forgot.
+Я открыл окно, а потом сел.|I opened the window [and then sat down].~I opened the window and then I sat down.
+Она была занята, поэтому я не звонил.|She was busy, [so I didn't call].~She was busy so I did not phone.
+Мы остались в кафе, потому что было тепло.|We stayed in the cafe [because it was warm].~We stayed at the cafe because it was warm.

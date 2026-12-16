@@ -6,6 +6,7 @@ import './style.css'
 import { Bookmark, ChevronRight, LibraryBig, PanelsTopLeft, Search } from 'lucide-react'
 import { cardCount, Drawing, Library } from './Library'
 import { Grammar } from './Grammar'
+import {GrammarCourse} from './GrammarCourse'
 import { Drills } from './Drills'
 import { Dialogues } from './Dialogues'
 import { Reading } from './Reading'
@@ -160,8 +161,10 @@ function App(){
     <Today d={overview} screen={panel} go={go} all={studyAll} busy={busy} feedback={!!tg?.initData}
       setGoal={goal=>void req('/today',{goal},'home')}/>
   </main>
-  if(panel==='grammar')return <main>{alert}<Grammar {...child}
-    initial={intent==='review'||intent==='errors'||intent==='next'?intent:'roadmap'}/></main>
+  if(panel==='course')return <main>{alert}<GrammarCourse {...child} quick={intent==='next'}
+    short={()=>{mode('menu');open('grammar')}}/></main>
+  if(panel==='grammar')return <main>{alert}<Grammar {...child} course={()=>{mode('menu');open('course')}}
+    initial={intent==='review'||intent==='errors'||intent==='next'||intent==='remember'?intent:'roadmap'}/></main>
   if(panel==='drills')return <main>{alert}<Drills {...child}
     initial={intent==='quick'||intent==='errors'?intent:'menu'}/></main>
   if(panel==='dialogues')return <main>{alert}<Dialogues {...child} initial={intent==='next'?'next':'menu'}/></main>

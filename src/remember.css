@@ -1,0 +1,92 @@
+.rl h3,.rl-history h3{font-size:18px;letter-spacing:-.32px;line-height:1.35;margin:0}
+.rl .title small{font-size:13px}
+.rl .gr-tabs{grid-template-columns:1fr 1fr 1.13fr;margin-bottom:14px}
+.rl .surface+.surface,.rl-scene+.surface,.rl-history{margin-top:14px}
+.rl-scene{display:grid;grid-template-columns:1fr 27%;gap:4px;padding:18px;align-items:center}
+.rl-scene span{color:#d3ecff;font-size:13px;font-weight:550}
+.rl .rl-scene h2{font-size:clamp(20px,5.5vw,25px);margin:5px 0 6px}
+.rl-scene p{color:#f6fbff;font-size:14px;line-height:1.38}
+.rl-model,.rl-forms{padding-bottom:8px}
+.rl-kicker,.rl-problem .line b{font-size:14px;font-weight:600;color:var(--accent)}
+.rl .rl-model h2{margin:8px 0 10px}
+.rl .rl-model .rl-copy,.rl-check h3{color:var(--text);margin-top:10px}
+.rl-switch{display:grid;grid-template-columns:1fr 1fr;border-radius:14px;background:var(--bg);padding:4px;margin:12px 0 16px;gap:2px}
+.rl-switch button{font-weight:600;font-size:15px;color:var(--muted);padding:0 3px;border-radius:11px;min-height:42px;line-height:1.22}
+.rl-switch button[aria-pressed=true]{background:var(--paper);color:var(--accent);box-shadow:0 2px 6px #09284020,0 0 0 1px var(--rule)}
+.rl-english{font-size:clamp(20px,5.7vw,24px);line-height:1.38;letter-spacing:-.42px;font-weight:590;margin-bottom:6px}
+.rl em{font-style:normal;color:var(--accent);background:var(--tint);border-radius:6px;padding:0 .14em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.rl-flow{display:grid;grid-template-columns:1fr 22px 1fr;gap:6px;place-items:center;text-align:center;color:var(--accent);background:var(--tint);border-radius:16px;margin:15px 0;padding:13px 5px}
+.rl-flow span{font-size:14px;font-weight:600;display:grid;justify-items:center;align-self:start;gap:6px;line-height:1.2}
+.rl-flow i{display:grid;place-items:center;color:var(--paper);background:var(--accent);border-radius:50%;font:inherit;height:23px;width:23px}
+.rl-flow svg{align-self:start;margin-top:3px}
+.rl details{margin-top:14px}
+.rl details summary{gap:7px;justify-content:flex-start;line-height:1.24}
+.rl details summary svg:last-child{margin-left:auto;flex-shrink:0}
+.rl details[open] summary svg:first-child:not(:last-child){transform:none}
+.rl details p{margin:3px 0 12px}
+.rl details b,.rl details i{color:var(--text)}
+.rl-forms [lang=en]{font-size:17px;font-weight:560;margin-top:14px}
+.rl-forms p,.rl-check p{margin-top:4px}
+.rl-forms table{width:100%;text-align:left;table-layout:fixed;border-collapse:collapse;font-size:14px}
+.rl-forms th,.rl-forms td{vertical-align:top;padding:10px 6px;color:var(--muted);line-height:1.35;border-bottom:1px solid var(--rule)}
+.rl-forms th{background:var(--tint);color:var(--accent)}
+.rl-forms td b{display:block;margin-bottom:5px}
+.rl-forms table+p{margin-top:12px}
+.rl-check .options,.rl-problem .options{margin-top:14px}
+.rl-check .options button,.rl-problem .options button{font-size:16px;font-weight:500;gap:3px}
+.rl-check .options button[aria-pressed=true]{opacity:1}
+.rl-check-note{font-size:15px;margin-top:14px}
+.rl-check-note strong{display:block;margin-bottom:4px}
+.rl .rl-actions .link{margin-top:4px}
+.rl .rl-actions{position:static}
+.rl .rl-forms .rl-copy{margin:15px 0 10px;color:var(--text)}
+.rl-forms td+td,.rl-forms th+th{border-left:1px solid var(--rule)}
+.rl-problem .line small{font-size:14px;flex-shrink:0}
+.rl-problem progress{display:block;height:6px;margin:11px 0 18px}
+.rl .rl-problem h2{font-size:clamp(18px,5.1vw,22px);letter-spacing:-.34px;margin:6px 0 18px;line-height:1.34}
+.rl .rl-instruction{font-size:14px}
+.rl-problem .rl-english{font-size:20px}
+.rl-problem form{display:grid;gap:12px}
+.rl-problem form small,.rl .rl-save{font-size:13px;text-align:center;text-wrap:pretty}
+.rl .rl-save{margin:12px auto;max-width:320px}
+.rl .rl-read{margin:8px auto}
+.rl-pieces{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.rl-pieces button{padding:5px 11px;font-weight:550;color:var(--accent);background:var(--tint);border-radius:11px}
+.rl-pieces button:disabled{cursor:default;opacity:.4}
+.rl-sentence{padding:9px;align-items:center;min-height:72px;border-radius:14px;border:1.5px dashed var(--rule)}
+.rl-sentence button{background:var(--bg);color:var(--text)}
+.rl-sentence p{margin:auto}
+.rl-feedback{margin-top:14px;border-radius:16px;background:var(--bg);padding:14px;line-height:1.4}
+.rl-feedback strong{display:flex;align-items:center;gap:6px;color:var(--accent)}
+.rl-feedback.good{background:var(--okbg)}
+.rl-feedback.good strong{color:var(--ok)}
+.rl-feedback div{font-size:17px;font-weight:550}
+.rl-feedback small{font-size:13px;margin:12px 0 2px}
+.rl-feedback p{color:var(--text);margin-top:9px}
+.rl-feedback .rl-tip{display:flex;gap:7px;line-height:1.4;font-size:14px;color:var(--muted)}
+.rl-feedback svg{flex-shrink:0;margin-top:1px}
+.rl-dialogue{display:grid;gap:7px;justify-items:start;margin-bottom:16px}
+.rl-dialogue small{margin-bottom:4px;font-size:14px}
+.rl-dialogue div{font-size:16px;padding:10px 13px;background:var(--bg);border-radius:14px 14px 14px 3px;max-width:92%;line-height:1.32}
+.rl-dialogue .mine{justify-self:end;color:var(--accent);background:var(--tint);border-radius:14px 14px 3px 14px;min-width:68px;text-align:center}
+.rl-results>svg{color:var(--ok);margin-bottom:8px}
+.rl-results .line,.rl-history .line{padding:11px 0;font-size:15px;border-top:1px solid var(--rule)}
+.rl-results .line b,.rl-history .line b{flex-shrink:0;font-variant-numeric:tabular-nums}
+.rl-results>p,.rl-history>p{margin:5px 0 13px}
+.rl-results details p{margin-bottom:7px}
+.rl-results details .line{margin:0;padding:0 0 8px;border:0}
+.rl-results details .line b{font-variant-numeric:tabular-nums}
+.rl-review-item{padding-block:12px;border-top:1px solid var(--rule);line-height:1.4}
+.rl-review-item [lang=en]{display:block;font-size:16px;margin-block:3px 10px}
+.rl-review-item small{font-size:13px}
+.rl-date{display:flex;align-items:flex-start;gap:10px;padding:14px;margin-top:12px;background:var(--tint);color:var(--accent);border-radius:16px}
+.rl-date svg{flex-shrink:0;margin-top:2px}
+.rl-date p{font-size:14px;line-height:1.38;color:var(--text);margin-top:4px}
+.rl-history{padding-bottom:9px}
+@media(max-width:359px){
+  .rl-scene{grid-template-columns:1fr 24%;padding:14px}
+  .rl .title small{font-size:11px}
+  .rl-switch button,.rl-flow span{font-size:13px}
+  .rl .rl-model h2{font-size:20px}
+  .rl-forms td,.rl-forms th{padding:8px 4px;font-size:13px}
+}

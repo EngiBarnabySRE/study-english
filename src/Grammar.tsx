@@ -1,6 +1,8 @@
 import {useEffect,useRef,useState} from 'react'
 import {ArrowLeft,ArrowRight,Check,ChevronRight,CircleCheck,RotateCcw,Lightbulb,BookOpen,PenLine} from 'lucide-react'
 import './grammar.css'
+import {RememberLesson, History, deepKey, lessonAction, type LessonProgress} from './RememberLesson'
+import {LessonBanner} from './LessonBanner'
 
 type Tab='roadmap'|'review'|'errors'
 type Kind='write'|'review'|'retry'
@@ -15,6 +17,7 @@ type Task={done:boolean, key:string, token:string, context:string, prompt:string
 type Recall={mode:Kind, token:string, context:string, prompt?:string, done:boolean, revealed:boolean,
   answer?:string,example?:string,why?:string,success?:boolean,due?:string,gap?:number}
 type Plan={
+  deep:LessonProgress,
   trends:{key:string,mode:Mode,previous:number,oldOk:number,current:number,nowOk:number}[]
   lessons:Lesson[], daily:{next:string,due:number,solved:number,total:number,errors:number},
   stats:Record<Mode,{attempts:number,correct:number}>, intervals:number[],
@@ -40,11 +43,17 @@ function Theory({lesson:l}:{lesson:Lesson}){
 }
 
 
-export function Grammar({initData,close,initial='roadmap'}:{
-  initData:string,close:()=>void,initial?:Tab|'next'
+export function Grammar({initData,close,course,initial='roadmap'}:{
+  initData:string,close:()=>void,course:()=>void,initial?:Tab|'next'|'remember'
 }){
   const [plan,load]=useState<Plan>()
-  const [tab,setTab]=useState<Tab>(initial==='next'?'roadmap':initial)
+  const [tab,setTab]=useState<Tab>(initial==='next'||initial==='remember'?'roadmap':initial)
+  const [detailed,showDetailed]=useState<'auto'|'guide'|null>(initial==='remember'?'auto':null)
+  const deep=plan?.deep
+  function openDetailed(guide=false){
+    showDetailed(guide?'guide':'auto')
+    window.scrollTo(0,0)
+  }
   const [level,selectLevel]=useState('')
   const [lesson,select]=useState<Lesson>()
   const [task,setTask]=useState<Task>()
@@ -67,6 +76,7 @@ export function Grammar({initData,close,initial='roadmap'}:{
     scheduled.find(l=>l.level===level&&l.ready)??visible.find(l=>l.writing||l.active)??
     visible.find(l=>!l.complete)??scheduled.find(l=>l.level===level)??visible[0]
   const afterPractice=tab==='roadmap'&&completed<visible.length?next:daily
+  const deepNext=next?.key===deepKey&&deep&&(deep.ready||(!next.ready&&deep.started&&!deep.done))
   const wrong=plan?.diary.filter(d=>!d.fixed)||[]
   const fixed=plan?.diary.filter(d=>d.fixed)||[]
 
@@ -102,7 +112,11 @@ export function Grammar({initData,close,initial='roadmap'}:{
       drafts.current.delete(data.token)
     }
   }
-  function recommend(l:Lesson){
+  async function recommend(l:Lesson,progress=deep){
+    if(l.key===deepKey&&progress&&(progress.ready||(!l.ready&&progress.started&&!progress.done))){
+      openDetailed()
+      return
+    }
     return begin(l,l.ready?'review':l.active?'start':l.writing||l.solved===l.total&&!l.written?'write':'info')
   }
   function reload(target:Tab=tab,go=false){
@@ -110,7 +124,7 @@ export function Grammar({initData,close,initial='roadmap'}:{
       const data:Plan=await api();load(data);setTab(target);open()
       const l=data.lessons.find(item=>item.key===data.daily.next)!
       if(!level)selectLevel(l.level)
-      if(go)await recommend(l)
+      if(go)await recommend(l,data.deep)
     })
   }
   function request(action:'answer'|'next'|'reveal'|'rate',value?:number){
@@ -124,10 +138,15 @@ export function Grammar({initData,close,initial='roadmap'}:{
   useEffect(()=>{void reload(tab,initial==='next')},[])
   const launch=(l:Lesson,mode:Kind|'start',id?:string)=>run(()=>begin(l,mode,id))
   const back=()=>lesson?reload():close()
+  if(detailed&&deep)return <RememberLesson initial={deep} api={api} guide={detailed==='guide'} close={()=>{
+    if(initial==='remember'){close();return}
+    showDetailed(null);void reload()
+  }}/>
   function lessonRow(l:Lesson,review=false){
     return <button key={l.key} disabled={busy} onClick={()=>review&&l.ready?launch(l,'review'):open(l)}>
       <span className={'lesson-number '+(l.complete?'complete':'')}>{l.complete?<Check size={21}/>:lessons.indexOf(l)+1}</span>
       <span>{l.title}<small>{review?nextDate(l)+' · '+(l.step||0)+' из '+plan!.intervals.length:
+        l.key===deepKey&&deep?.passed?'Подробный урок пройден':
         (l.active||l.writing?'Продолжить · ':'')+l.solved+'/'+l.total+' с выбором · '+(l.written?'Самостоятельно ✓':'Без подсказки '+(l.writing?'…':'0/1'))}</small></span>
       <ChevronRight size={18}/>
     </button>
@@ -147,8 +166,9 @@ export function Grammar({initData,close,initial='roadmap'}:{
   return <div className="grammar">
     <header>
       <button className="icon" aria-label="Назад" onClick={back} disabled={busy}><ArrowLeft/></button>
-      <div className="title"><h1>Грамматика</h1>
+      <div className="title"><h1>Короткие уроки</h1>
         <small>{lesson?lesson.level+' · '+lesson.title:plan?'Пройдено тем · '+plan.daily.solved+' из '+plan.daily.total:'В контексте'}</small></div>
+      {!lesson&&<button className="link" onClick={course}>Весь курс<ChevronRight size={16}/></button>}
     </header>
     {lesson&&<button className="gr-level-switch" disabled={busy} onClick={()=>reload('roadmap')}>
       Сменить уровень <span aria-hidden="true">{levels[0]}–{levels[levels.length-1]}<ChevronRight size={18}/></span>
@@ -169,22 +189,36 @@ export function Grammar({initData,close,initial='roadmap'}:{
           {levels.map(l=><button key={l} disabled={busy} aria-pressed={l===level} onClick={()=>selectLevel(l)}>{l}</button>)}
         </div>
         <section className="surface gr-next">
-          <small>{next.ready?'Пора повторить':completed===visible.length?'Уровень пройден':'Следующий шаг'} · {next.level}</small>
+          <small>{deepNext&&deep.ready||next.ready?'Пора повторить':completed===visible.length?'Уровень пройден':'Следующий шаг'} · {next.level}</small>
           <h2>{next.title}</h2>
           <progress max={visible.length} value={completed} aria-label={'Пройденные темы '+level}/>
-          <p>{next.ready?'Переведи новую фразу без подсказок.':next.writing||next.solved===next.total&&!next.written?
+          <p>{deepNext?(deep.ready?'Две новые фразы без подсказок.':'Продолжи подробный урок с последнего задания.'):next.ready?'Переведи новую фразу без подсказок.':next.writing||next.solved===next.total&&!next.written?
             'Остался самостоятельный перевод.':'Сравни два примера, выбери формы и переведи новую фразу самостоятельно.'}</p>
           <button className="primary" disabled={busy} onClick={()=>run(()=>recommend(next))}>
-            {next.ready?'Повторить':next.active||next.writing?'Продолжить':'Открыть тему'}<ArrowRight size={18}/></button>
+            {deepNext?lessonAction(deep):next.ready?'Повторить':next.active||next.writing?'Продолжить':'Открыть тему'}<ArrowRight size={18}/></button>
         </section>
+        {level==='B2'&&deep&&!deepNext&&<LessonBanner disabled={busy} onClick={()=>openDetailed()}
+          label={deep.started&&!deep.done||deep.ready?lessonAction(deep):'Открыть урок'}/>}
         <div className="surface lesson-list">{visible.map(l=>lessonRow(l))}</div>
-        <p className="grammar-note">Можно начать с любого уровня. Тема засчитана после заданий с выбором и удачного самостоятельного перевода.</p>
+        <p className="grammar-note">Можно начать с любого уровня. В коротком уроке тема засчитывается после теста и успешного перевода, в подробном — после всей практики. Повторения учитываются отдельно.</p>
       </>}
       {tab==='review'&&<>
         <h2>{plan.daily.due?'К повторению сегодня · '+plan.daily.due:'На сегодня повторений нет'}</h2>
         <p>После занятия переведи новую фразу через {plan.intervals.join(', ')} дней. Интервал считаем от последнего повторения. После ошибки вернём тему завтра.</p>
+        {deep?.passed&&<>
+          <div className="surface lesson-list gr-schedule">
+            <button disabled={busy} onClick={()=>openDetailed()}>
+              <span className="lesson-number"><BookOpen size={20}/></span>
+              <span>Подробный урок · Remember
+                <small>{deep.ready?lessonAction(deep):deep.due?'Повторение '+day(deep.due):'Повторения пройдены'} · {deep.step} из {plan.intervals.length}</small>
+              </span>
+              <ChevronRight size={18}/>
+            </button>
+          </div>
+          <History progress={deep}/>
+        </>}
         {scheduled.length>0?<div className="surface lesson-list gr-schedule">{scheduled.map(l=>lessonRow(l,true))}</div>:
-          <button className="link" onClick={()=>setTab('roadmap')}>К маршруту <ArrowRight size={17}/></button>}
+          !deep?.passed&&<button className="link" onClick={()=>setTab('roadmap')}>К маршруту <ArrowRight size={17}/></button>}
         {!!plan.recent.length&&<section className="surface gr-stats"><b>Последние повторения</b>
           {plan.recent.map((r,i)=><div key={i} className="line"><span>{byKey(r.key)?.title}
             <small>{day(r.day)} · перерыв {r.gap} дн.</small></span><b>{r.correct?'Верно':'Повторить'}</b></div>)}
@@ -203,12 +237,14 @@ export function Grammar({initData,close,initial='roadmap'}:{
           </div>)}
         </details>}
       </>}
-      <section className="surface gr-stats"><b>Верно из всех попыток</b>
+      <section className="surface gr-stats"><b>Короткие уроки · верно из всех попыток</b>
         {(Object.keys(labels) as Mode[]).map(m=><div className="line" key={m}><span>{labels[m]}</span>
           <b>{plan.stats[m].correct} / {plan.stats[m].attempts}</b></div>)}
       </section>
     </>}
     {lesson&&!task&&!recall&&<>
+      {lesson.key===deepKey&&deep&&<LessonBanner disabled={busy} onClick={()=>openDetailed()}
+        label={deep.ready||deep.started&&!deep.done?lessonAction(deep):'Открыть урок'}/>}
       <section className="surface lesson"><h2>{lesson.title}</h2><Theory lesson={lesson}/></section>
       <div className="actions"><button disabled={busy} className="primary" onClick={()=>launch(lesson,'start')}>
         {lesson.active?'Продолжить':lesson.solved===lesson.total?'Пройти ещё раз':'К практике'}<ArrowRight size={19}/>

@@ -1,0 +1,10 @@
+.lesson-banner,.rl-scene {
+  color:#fff;background:radial-gradient(ellipse at 110% 120%,#46afd7,transparent 66%),linear-gradient(118deg,#094590,#155db8);
+  box-shadow:0 6px 15px #204c8f19;border-radius:22px;
+}
+.lesson-banner{display:grid;width:100%;grid-template-columns:1fr 29%;text-align:left;padding:18px;margin-bottom:16px;gap:1px}
+.lesson-banner .passport,.rl-scene .passport{display:block;width:100%;max-width:142px;justify-self:end}
+.lesson-banner small,.lesson-banner span span{display:flex;align-items:center;gap:7px;font-size:13px;color:#def4ff}
+.lesson-banner b{display:block;font-size:clamp(17px,5.15vw,23px);line-height:1.22;letter-spacing:-.45px;margin:10px 0 14px}
+.lesson-banner span span{font-size:15px;color:white}
+@media(max-width:359px){.lesson-banner{padding:14px;grid-template-columns:1fr 26%}}

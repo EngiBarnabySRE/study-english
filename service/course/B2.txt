@@ -1,0 +1,513 @@
+@B201|Очередь за билетами|К открытию кассы ты уже час стоял на холоде. Как объяснить, почему у тебя дрожали руки?
+Что происходило к тому моменту?|Начни с момента в прошлом. Если важно, как долго до него шёл процесс, используй had been и глагол с -ing.|В примере «I had been running, so I was out of breath» ты объясняешь одышку недавней пробежкой. Можно уже остановиться или всё ещё бежать. Если хочешь сказать лишь, чем занимался в тот момент, скажи «I was running».
+В тот момент|I [was waiting] when the doors opened.|Когда двери открылись, я ждал.|Видно, чем ты был занят при открытии. Сколько ты уже прождал, неизвестно.
+К тому моменту|I [had been waiting] for an hour when the doors opened.|Когда двери открылись, я ждал уже час.|От открытия ты отсчитываешь час назад и показываешь весь период ожидания.
+Важен процесс или итог?|Для итога к прошлому моменту возьми had и третью форму глагола. Для занятий до этого момента подойдёт had been doing.|Спроси себя, можно ли указать, сколько вещей было готово. В примере «I had packed two boxes» есть точный результат. Состояние тоже бывает долгим, но со значением «знать» говори had known, даже если указан срок.
+Занятие|By noon I [had been packing] for hours.|К полудню я уже несколько часов упаковывал вещи.|Из фразы нельзя заключить, что все вещи были упакованы.
+Результат|By noon I [had packed] all six boxes.|К полудню я упаковал все шесть коробок.|Шесть коробок были готовы. Важно, чего ты достиг к полудню.
+Когда подошёл автобус, мы ждали уже сорок минут.|We [had been waiting] for forty minutes when the bus arrived.|have been waiting|had been wait|Конец отсчёта в прошлом. После had been для процесса нужна форма waiting.
+К тому моменту я написал все три письма.|By then I [had written] all three letters.|had been writing|had wrote|Все три письма готовы. Процесс сам по себе этого не сообщает, а третья форма write даёт written.
+К свадьбе мы знали друг друга уже пять лет.|We [had known] each other for five years when we got married.|had been knowing|have known|Знакомство здесь состояние. Пять лет отсчитываем до свадьбы в прошлом.
+К тому времени она работала уже десять часов.|By then / she / had been working / for ten hours.
+Он устал, потому что всё утро плавал.|He was tired because he [had been swimming] all morning.|Плавание объясняет усталость, которую ты заметил позже.
+Как долго ты ждал до моего прихода?|How long [had you been waiting] before I arrived?~How long had you been waiting before I got there?|В вопросе had идёт перед you, а been остаётся после него.
+Когда я позвонил, она готовила ужин.|She [was cooking] dinner when I called.~When I called, she was cooking dinner.~She was making dinner when I called.|Звонок пришёлся на середину процесса.
+До переезда мы уже продали машину.|We [had already sold] the car before we moved.~Before we moved, we had already sold the car.~We had already sold our car before we moved.|Продажа завершилась до переезда. Already стоит между had и sold.
+Я всю ночь чинил сервер.|I [had been fixing] the server all night.~I had been working on the server all night.|Тебя спрашивают о причине усталости утром. Покажи, сколько длилась работа.|Why were you so tired yesterday morning?
+Да, к семи я его починил.|Yes, I [had fixed] it by seven.~Yes, by seven I had fixed it.|Теперь речь о результате к семи. It заменяет the server.|Was it working by breakfast?
+К тому времени дождь шёл уже два дня.|By then it [had been raining] for two days.~It had been raining for two days by then.
+Когда мы вышли, шёл дождь.|It [was raining] when we went outside.~When we went out, it was raining.~It was raining when we went out.
+К обеду я прочёл три главы.|By lunchtime I [had read] three chapters.~I had read three chapters by lunchtime.~By lunch I had read three chapters.
+К обеду я читал уже три часа.|By lunchtime I [had been reading] for three hours.~By lunch I had been reading for three hours.
+До переезда они снимали эту квартиру уже год.|They [had been renting] this apartment for a year before they moved.~They had been renting this flat for a year before they moved.
+Когда мы встретились, я уже знал её брата.|I [already knew] her brother when we met.~When we met, I already knew her brother.
+К тому моменту они бежали уже час.|They [had been running] for an hour by then.~By then they had been running for an hour.
+К тому моменту они пробежали десять километров.|By then they [had run] ten kilometers.~They had run ten kilometres by then.~By then they had run ten kilometres.
+Он запыхался, потому что танцевал.|He was out of breath because he [had been dancing].
+Сколько времени ты был за рулём до первой остановки?|How long [had you been driving] before your first stop?~How long had you been driving before you first stopped?
+@B202|Письмо с причала|Ты вспоминаешь летнюю работу на причале. Как передать обычный распорядок, внезапное событие и его предысторию?
+Как вести рассказ по времени?|События по порядку передавай через Past Simple. Для действия в разгаре возьми Past Continuous.|В примере «I was unloading the van when a box fell» разгрузка уже шла, когда упала коробка. Если от падения смотришь назад, покажи готовый результат через had done или длительный процесс через had been doing. Возвращаясь к основной линии, снова используй Past Simple.
+Что случилось|I [opened] the gate and a dog ran in.|Я открыл ворота, и внутрь забежала собака.|Рассказ движется вперёд. Сначала открылись ворота, затем появилась собака.
+Шаг назад|A dog ran in. Someone [had opened] the gate.|Внутрь забежала собака. Кто-то открыл ворота.|Сначала мы узнаём о собаке. Открытие ворот объясняет, как она попала внутрь.
+Как передать привычку в прошлом?|Задай прошлый период и используй would с начальной формой для того, что повторялось. Для давнего состояния обычно подойдут used to или Past Simple.|Фраза «Back then we would eat outside» описывает привычку есть на улице. Без указания на прошлое «We would eat outside» может прозвучать как часть условной фразы. Постоянное владение лодкой вырази через We used to own a boat.
+Каждый день|That summer, Dad [would check] the ropes every morning.|Тем летом папа каждое утро проверял верёвки.|Проверку можно повторять каждое утро. Лето задаёт рамки воспоминания.
+Один раз|One morning, Dad [found] a letter under a rope.|Однажды утром папа нашёл под верёвкой письмо.|Находка случилась один раз и двигает историю вперёд.
+Каждое лето дед брал нас на рыбалку. Выбери форму после would.|Every summer Grandpa would [take] us fishing.|took|to take|После would нужна начальная форма. Повторяемость понятна из every summer.
+Когда погас свет, я был в процессе разгрузки.|I [was unloading] the van when the lights went out.|have unloaded|had finished unloading|Ты ещё разгружал фургон. Вариант с finished означал бы, что работа уже завершилась.
+К приезду гостей я уже приготовил суп.|By the time the guests arrived, I [had already made] the soup.|have already made|was still making|К приезду суп был готов. Still making оставляет его на плите в процессе приготовления.
+Каждую пятницу мы играли в карты после ужина.|Every Friday / we would play / cards / after dinner.
+В детстве мы часто навещали тётю.|As children, we [would often visit] our aunt.~When we were kids, we often visited our aunt.~As children, we often visited our aunt.~When we were children, we would often visit our aunt.|Речь о повторявшихся визитах. Past Simple здесь тоже возможен.
+Раньше у нас был маленький сад.|We [used to have] a small garden.~We used to have a little garden.|Have обозначает владение. Used to показывает, что теперь всё иначе.
+Я мыл посуду, когда зазвонил телефон.|I [was doing] the dishes when the phone rang.~I was washing the dishes when the phone rang.|Разовый звонок прервал фоновое занятие.
+К тому времени мама уже два часа готовила.|By then Mom [had been cooking] for two hours.~Mum had been cooking for two hours by then.~By then Mum had been cooking for two hours.|Теперь отсчитываешь от того момента назад, показывая длительность.
+Я ждал последнюю электричку.|I [was waiting] for the last train.|Ты называешь занятие в момент звонка, поэтому was waiting.|What were you doing at the station when I called?
+Нет, она уже уехала на поезде пораньше.|No, she [had already taken] an earlier train.~No, she had already caught an earlier train.|Её отъезд предшествовал твоей посадке. Местоимение she обозначает Мию.|Did Mia get on the last train with you?
+По вечерам мы обычно сидели на крыльце.|In the evenings we [would sit] on the porch.~We used to sit on the porch in the evenings.~We usually sat on the porch in the evenings.
+Однажды вечером мы услышали крик.|One evening we [heard] a scream.~One evening we heard a shout.
+Я искал ключи, когда вернулся Том.|I [was looking] for my keys when Tom got back.~I was looking for my keys when Tom returned.
+Я оставил их в офисе накануне.|I [had left] them at the office the day before.~I had left them in the office the day before.
+В то лето мы каждый день купались.|That summer we [would swim] every day.~We swam every day that summer.~That summer we swam every day.
+Раньше я боялся воды.|I [used to be] afraid of water.~I used to be scared of water.
+К рассвету ветер уже стих.|By dawn the wind [had already died down].~The wind had already died down by dawn.
+На рассвете мы вышли из дома.|At dawn we [left] the house.~We left home at dawn.~We left the house at dawn.
+Перед гонкой она тренировалась уже полгода.|She [had been training] for six months before the race.~Before the race she had been training for six months.
+Она выиграла гонку и позвонила отцу.|She [won] the race and called her father.~She won the race and phoned her dad.~She won the race and called her dad.
+@B203|К утреннему рейсу|Вы едете в аэропорт разными маршрутами. Как сказать, кто будет в пути, кто уже доедет и сколько времени займёт дорога?
+Что ты увидишь в будущий момент?|Для процесса в этот момент используй will be doing. Для результата к этому моменту возьми will have и третью форму.|Представь себя завтра в семь. Если ты ещё в пути, скажи I will be driving. Если к семи уже финишируешь, скажи I will have arrived. В придаточном времени после by the time для будущего обычно нужен Present Simple.
+Ещё в пути|At seven, we [will be crossing] the bridge.|В семь мы будем переезжать мост.|В семь вы окажетесь где-то на мосту.
+Уже за мостом|By seven, we [will have crossed] the bridge.|К семи мы уже переедем мост.|В семь переправа останется позади. Возможно, вы пересечёте мост раньше.
+Откуда и докуда считать?|By задаёт крайнюю точку, within ограничивает доступный промежуток. Для длительности процесса до будущей точки используй will have been doing.|We will call within an hour даёт нам максимум час с оговорённого момента. В примере «By six I will have been working for ten hours» десять часов показывают длительность работы к шести. Если описываешь, как долго знаешь человека, подойдёт «I will have known her for ten years».
+Сколько ехать|We will arrive [within two hours].|Мы приедем в течение двух часов.|Два часа здесь предел ожидания. Можем приехать раньше.
+Сколько в пути|By noon we [will have been driving] for two hours.|К полудню мы будем за рулём уже два часа.|Мысленно перенесись в полдень и посчитай время за рулём до этого момента.
+К пятнице они уже подпишут договор.|By Friday they [will have signed] the contract.|will have sign|will be signing|Подпись к пятнице уже будет стоять. Signing показывает сам процесс.
+Завтра в это время показ ещё будет идти.|This time tomorrow we [will still be showing] the film.|will have finished showing|will still showing|Сеанс будет в разгаре. Между will и showing нужно be.
+Мы ответим в течение трёх дней с сегодняшнего дня.|We will reply [within] three days of today.|by|until|Указан промежуток от сегодняшнего дня. После by здесь понадобилась бы конечная дата.
+К маю я буду работать здесь уже два года.|By May / I will have been / working here / for two years.
+К шести я уже закончу отчёт.|By six I [will have finished] the report.~I will have finished the report by six.|К шести отчёт готов, поэтому после have нужно finished.
+Завтра в это время я буду лететь в Рим.|This time tomorrow I [will be flying] to Rome.~I will be flying to Rome this time tomorrow.|Речь о середине полёта, а не о прибытии.
+К твоему приходу я уже уйду.|I [will have left] by the time you arrive.~By the time you get here, I will have left.~By the time you arrive, I will have left.|После by the time хватит arrive. Будущее выражено в главной части.
+В июне будет десять лет, как мы знакомы.|In June we [will have known] each other for ten years.~We will have known each other for ten years in June.|Know описывает состояние, поэтому нет been knowing.
+В девять я ещё буду ехать на работу.|At nine I [will still be driving] to work.~I will still be on my way to work at nine.~At nine I will still be on my way to work.|Покажи положение дел в девять. Still подчёркивает, что поездка продолжится.|Can I call you at nine?
+Да, к тому времени я уже припаркуюсь.|Yes, I [will have parked] by then.~Yes, by then I will have parked.|By then отсылает к предложенному времени. Парковка уже завершится.|Would half past nine be better?
+К утру снег растает.|By morning the snow [will have melted].~The snow will have melted by morning.
+Утром снег ещё будет таять.|The snow [will still be melting] in the morning.~In the morning the snow will still be melting.
+Мы перезвоним в течение часа.|We will call you back [within an hour].~We will call back within an hour.
+Мы перезвоним не позднее пяти.|We will call you back [by five].~We will call back by five.
+К субботе я уже прочитаю книгу.|By Saturday I [will have read] the book.~I will have read the book by Saturday.
+К полуночи я буду читать уже четыре часа.|By midnight I [will have been reading] for four hours.~At midnight I will have been reading for four hours.
+Когда ты проснёшься, мы уже приземлимся.|We [will have landed] by the time you wake up.~By the time you wake up, we will have landed.
+Когда ты проснёшься, мы ещё будем лететь.|We [will still be flying] when you wake up.~When you wake up, we will still be flying.
+К зиме они построят оба дома.|By winter they [will have built] both houses.~They will have built both houses by winter.
+К июлю она будет преподавать уже год.|By July she [will have been teaching] for a year.~She will have been teaching for a year by July.
+@B204|Кто забрал посылку|Курьер оставил фото у двери, а коробки уже нет. Какие выводы можно сделать и что пока лишь версия?
+Насколько ты уверен?|Если улики почти не оставляют сомнений, скажи must have и третью форму. Чтобы исключить событие, используй can't have или couldn't have с третьей формой.|I saw Kim leave передаёт наблюдение. Kim must have left передаёт уверенный вывод по косвенным признакам. Для невозможности в прошлом подойдёт can't have left, а запрет в настоящем обычно выражают через mustn't.
+Уверен|Max [must have taken] the parcel. It's on his desk.|Макс, должно быть, забрал посылку. Она у него на столе.|У тебя веское основание, хотя сам момент ты не видел.
+Исключаю|Max [can't have taken] the parcel. He's still abroad.|Не может быть, чтобы Макс забрал посылку. Он всё ещё за границей.|Макс не мог забрать коробку лично. Отрицание исключает версию.
+А если есть несколько объяснений?|Для возможного события в прошлом подходят may have и might have с третьей формой. Вариант may not have оставляет открытой возможность, что событие не произошло.|Нет надёжной шкалы процентов для may и might. Сравни She might not have heard с She can't have heard. В первом случае ты допускаешь, что она не услышала, во втором исключаешь, что она слышала.
+Так могло быть|The courier [may have called] the wrong number.|Возможно, курьер позвонил не по тому номеру.|Ты предлагаешь версию, которую нужно проверить.
+Мог не звонить|The courier [might not have called] at all.|Возможно, курьер вообще не звонил.|Не исключено отсутствие звонка. Not ставь после might и перед have.
+Я почти уверен, что она видела сообщение.|She [must have seen] the message.|can't have seen|must have saw|По смыслу это уверенный положительный вывод. После have нужна форма seen.
+Он никак не мог приехать вчера, его рейс только сегодня.|He [can't have arrived] yesterday. His flight is today.|must have arrived|can't have arrive|Первую версию исключаешь. После have поставь arrived.
+Возможно, мы пропустили поворот.|We [might have missed] the turn.|might missed|might have miss|Might не меняется по времени. Взгляд назад создают have и missed.
+Должно быть, они забыли наш адрес.|They / must have / forgotten / our address.
+Должно быть, я оставил телефон дома.|I [must have left] my phone at home.|Ты предполагаешь причину пропажи. Left здесь третья форма leave.
+Не может быть, чтобы она написала это одна.|She [can't have written] this alone.~She couldn't have written this on her own.~She can't have written this by herself.~She couldn't have written this alone.|Ты исключаешь именно самостоятельную работу. Написание обозначено written.
+Возможно, они не получили моё письмо.|They [may not have received] my email.~They might not have received my email.~They might not have received my letter.~They may not have got my email.|Неясно, дошло ли письмо. Not относится к получению.
+Наверное, ты спал, когда я звонил.|You [must have been sleeping] when I called.~You must have been asleep when I called.~You were probably asleep when I called.|Для процесса в прошлом после must have добавь been и sleeping. Asleep описывает состояние.
+Возможно, я отправил старую версию.|I [might have sent] the old version.~I may have sent the old version.|Признаёшь возможную ошибку, пока не проверив вложение.|Why are the figures different in my copy?
+Нет, я точно не мог отправить её вчера. Я был в отпуске.|No, I [can't have sent] it yesterday. I was on vacation.~No, I couldn't have sent it yesterday. I was on holiday.~No, I can't have sent it yesterday. I was on holiday.|Второй вопрос про день отправки. Эту часть версии ты исключаешь.|Did you send it yesterday?
+Должно быть, он потерял билет.|He [must have lost] his ticket.~He must have lost the ticket.
+Возможно, он потерял билет.|He [may have lost] his ticket.~He might have lost his ticket.~He might have lost the ticket.
+Не может быть, чтобы они нас слышали.|They [can't have heard] us.~They couldn't have heard us.
+Возможно, они нас не слышали.|They [might not have heard] us.~They may not have heard us.
+Должно быть, пошёл дождь.|It [must have started] raining.~It must have started to rain.
+Возможно, поезд уже ушёл.|The train [may have already left].~The train might already have left.~The train might have left already.
+Не может быть, чтобы я столько заплатил.|I [can't have paid] that much.~I couldn't have paid that much.
+Должно быть, ты тогда очень устал.|You [must have been] very tired then.~You must have been really tired at the time.~You must have been very tired at the time.~You must have been really tired then.
+Возможно, она передумала.|She [may have changed] her mind.~She might have changed her mind.
+Они наверняка видели дым.|They [must have seen] the smoke.~They must have seen smoke.
+@B205|Лишний комплект|Ты приехал на выставку со своим оборудованием. Как сказать, что его зря привезли, а что нужно было сделать по договорённости?
+Сделал ли ты лишнее?|Needn't have done означает, что ты сделал что-то без необходимости. Didn't need to do сообщает, что необходимости не было.|В примере «I didn't need to pay, so I didn't» концовка прямо говорит, что ты не заплатил. Возможен и другой исход, например «I didn't need to pay, but I did anyway». Если точно сделал и потом узнал, что зря, особенно удобно needn't have done.
+Уже сделал|I [needn't have brought] a cable. There was one here.|Я зря принёс кабель. Тут уже был один.|Ты пришёл с кабелем. Брать его было необязательно.
+Обошёлся|I [didn't need to bring] a cable, so I left mine at home.|Мне не нужно было брать кабель, поэтому я оставил свой дома.|Отсутствие необходимости выражено первой частью. Решение оставить кабель уточняет вторая.
+Лишнее, ошибка или договорённость?|Shouldn't have done передаёт оценку уже совершённого поступка как ошибки. Was supposed to do напоминает, чего ожидали по плану.|Сравни I needn't have called и I shouldn't have called. В первом случае в звонке не было нужды, во втором ты считаешь его неудачной идеей. Из фразы «I was supposed to call» без продолжения нельзя наверняка узнать, состоялся ли звонок.
+Оценка|I [shouldn't have brought] the old laptop. It kept crashing.|Зря я принёс старый ноутбук. Он постоянно зависал.|Ты оцениваешь выбор техники как ошибку, которая вам помешала.
+План|I [was supposed to bring] the new laptop, but I forgot.|По плану я должен был принести новый ноутбук, но забыл.|Первая часть описывает договорённость. Конец показывает, что ты её не выполнил.
+Ты распечатал билеты, хотя бумажные копии были не нужны.|You [needn't have printed] the tickets. Digital copies were fine.|needn't have print|didn't need printed|Билеты уже распечатаны. После needn't have используй printed.
+По договорённости мы должны были встретиться у входа.|We [were supposed to meet] at the entrance.|was supposed to meet|were supposed meeting|С we нужно were, а после supposed ставим to и начальную форму.
+Мне не нужно было платить, и я не платил.|I [didn't need to pay], so I didn't.|needn't have paid|shouldn't have paid|Конец исключает оплату. Needn't have paid сообщило бы, что деньги уже отданы.
+Ты купил ещё один билет, хотя в этом не было нужды.|You / needn't have / bought / another ticket.
+Я зря взял такси. Автобусы ещё ходили.|I [needn't have taken] a taxi. The buses were still running.~I needn't have taken a cab. Buses were still running.|Поездка состоялась, хотя был доступен автобус.
+Мне не стоило ему лгать.|I [shouldn't have lied] to him.|Ты сожалеешь о поступке. После have нужна форма lied.
+Мы должны были открыть зал в восемь, но опоздали.|We [were supposed to open] the hall at eight, but we were late.~We were meant to open the hall at eight, but we were late.|Договорённость даёт первую часть, реальный срыв плана выражен через Past Simple.
+Должно быть, она уже заказала еду.|She [must have already ordered] the food.~She must already have ordered the food.~She must have ordered the food already.|Это уверенный вывод о прошлом. Обязанность по плану здесь не обсуждается.
+Нам не пришлось ждать. Дверь уже была открыта.|We [didn't need to wait]. The door was already open.~We didn't have to wait. The door was already open.|Причина объясняет, почему ожидание оказалось ненужным.|How long did you wait outside?
+Нет, он должен был прийти в десять.|No, he [was supposed to come] at ten.~No, he was supposed to arrive at ten.~No, he was meant to come at ten.|Вопрос о запланированном времени. Отвечаешь про договорённость с организатором.|Was the organizer supposed to arrive at nine?
+Я зря приготовил ужин. Все уже поели.|I [needn't have cooked] dinner. Everyone had already eaten.~I needn't have made dinner. Everybody had already eaten.
+Нам не нужно было готовить, поэтому мы и не готовили.|We [didn't need to cook], so we didn't.~We didn't have to cook, so we didn't.
+Мне не стоило открывать это письмо.|I [shouldn't have opened] this email.~I shouldn't have opened that letter.~I shouldn't have opened this letter.
+Ты должен был позвонить мне вчера по нашей договорённости.|You [were supposed to call] me yesterday.~You were meant to call me yesterday.
+Возможно, они перепутали даты.|They [might have mixed up] the dates.~They may have mixed up the dates.
+Когда мы приехали, они ждали уже час.|They [had been waiting] for an hour when we arrived.~When we arrived, they had been waiting for an hour.
+К понедельнику мы уже закончим ремонт.|By Monday we [will have finished] the repairs.~We will have finished the repairs by Monday.
+Когда я вошёл, он проверял билеты.|He [was checking] tickets when I came in.~When I walked in, he was checking tickets.
+Тебе незачем было мыть мою чашку, но спасибо.|You [needn't have washed] my cup, but thanks.~You needn't have washed my mug, but thank you.
+Во сколько они должны были уехать по плану?|What time [were they supposed to leave]?~When were they supposed to leave?
+@B206|Выбор города|Ты отказался от работы у моря и до сих пор об этом думаешь. Как связать тот выбор с сегодняшней жизнью?
+Когда причина, а когда результат?|Выбери время для каждой части отдельно. Если меняешь прошлое решение, ставь после if форму had done, а для другого настоящего используй would и начальную форму.|Сначала попробуй назвать два факта. В примере «I turned it down, so I live here» отказ уже случился, а его последствие остаётся. Меняя оба факта мысленно, получишь If I had accepted, I would live there now.
+Итог сейчас|If I had moved, I [would live] near the sea now.|Если бы я переехал, я бы сейчас жил у моря.|Меняем давний переезд и смотрим на нынешний адрес.
+Итог тогда|If I had moved, I [would have spent] last summer by the sea.|Если бы я переехал, я бы провёл прошлое лето у моря.|Условие то же, но лето закончилось. Обе части относятся к прошлому, как в третьем типе.
+Может ли постоянное свойство объяснить прошлый выбор?|Если условие описывает устойчивое свойство, используй после if форму прошедшего времени, как во втором типе. Для воображаемого результата в прошлом добавь would have и третью форму.|В примере «If I spoke Italian, I would have applied» знание языка могло помочь уже тогда и было бы актуально сейчас. Если дело только в разовой подготовке к тому конкурсу, точнее If I had prepared. Спроси, существовало бы это свойство и сегодня.
+Выбор тогда|If I were less shy, I [would have called] her yesterday.|Если бы я был менее застенчивым, я бы позвонил ей вчера.|Застенчивость остаётся чертой характера. Вчерашний звонок уже не состоится.
+Выбор сейчас|If I were less shy, I [would call] her now.|Если бы я был менее застенчивым, я бы позвонил ей сейчас.|Теперь и черта характера, и возможность позвонить актуальны сегодня. Получился второй тип.
+Поезд уже ушёл. Если бы мы сели на него, мы были бы сейчас в Париже.|If we [had caught] that train, we would be in Paris now.|would have caught|have caught|Сесть на тот поезд можно было только раньше. В обычном нереальном условии прошлого нужен Past Perfect.
+Если бы я не забыл ключи дома, я бы сейчас не стоял здесь.|If I hadn't left my keys at home, I [wouldn't be standing] here now.|wouldn't standing|won't stand|Right now можно мысленно подставить к продолжающемуся ожиданию. Для него нужно would be standing с отрицанием.
+Ей всегда нравятся горы. Если бы она предпочитала море, вчера она бы поехала с нами.|If she preferred the sea, she [would have come] with us yesterday.|would come|would have came|Поездка вчера уже состоялась без неё. После would have нужна третья форма come.
+Если бы мы тогда согласились, мы бы сейчас работали вместе.|If we had agreed / back then, / we would be / working together / now.
+Если бы я лёг спать раньше, я бы сейчас не был таким уставшим.|If I [had gone] to bed earlier, I wouldn't be so tired now.~I wouldn't be so tired now if I had gone to bed earlier.|Время сна меняем в прошлом, самочувствие оцениваем сейчас.
+Если бы я умел водить, я бы вчера отвёз тебя домой.|If I could drive, I [would have driven] you home yesterday.~I would have driven you home yesterday if I could drive.|Could описывает способность, которой у тебя нет. Поездка относится ко вчерашнему дню.
+Если бы я знал её номер, я бы позвонил ей сейчас.|If I knew her number, I [would call] her now.~I would call her now if I knew her number.|Обе части относятся к настоящему. Здесь достаточно второго типа.
+Если бы мы вчера выехали раньше, мы бы успели на рейс.|If we had left earlier yesterday, we [would have caught] the flight.~We would have caught our flight if we had left earlier yesterday.~If we had left earlier yesterday, we would have caught our flight.|И выезд, и пропущенный рейс остались в прошлом.
+Если бы я принял то предложение, я бы сейчас жил в Берлине.|If I [had accepted] that offer, I would be living in Berlin now.~If I had taken that offer, I would live in Berlin now.~If I had accepted that offer, I would live in Berlin now.|Условие меняет прошлый ответ работодателю. Жизнь в Берлине представляешь сейчас.|Where would you be living if you had said yes?
+Если бы я говорил по-немецки, я бы согласился.|If I spoke German, I [would have said] yes.~If I spoke German, I would have accepted.~If I could speak German, I would have said yes.|Незнание языка остаётся проблемой до сих пор. Решение о работе уже принято.|Why did you turn it down? You still don't speak German, right?
+Если бы я не продал велосипед, я бы сейчас ездил на нём на работу.|If I [hadn't sold] my bike, I would ride it to work now.~If I hadn't sold my bike, I would be riding it to work now.
+Если бы я жил ближе, я бы вчера зашёл.|If I lived closer, I [would have stopped by] yesterday.~If I lived closer, I would have dropped by yesterday.
+Если бы мы не заблудились, мы бы сейчас были дома.|If we [hadn't got lost], we would be home now.~If we hadn't gotten lost, we would be home now.
+Если бы я был повыше, я бы вчера дотянулся до полки.|If I were taller, I [would have reached] the shelf yesterday.~If I was taller, I would have reached the shelf yesterday.
+Если бы я умел плавать, я бы пошёл с вами вчера.|If I could swim, I [would have gone] with you yesterday.~If I could swim, I would have come with you yesterday.
+Если бы я умел плавать, я бы пошёл с вами сейчас.|If I could swim, I [would go] with you now.~If I could swim, I would come with you now.
+Если бы ты зарядил телефон, он бы сейчас работал.|If you [had charged] your phone, it would work now.~If you had charged the phone, it would be working now.
+Если бы ты зарядил телефон, ты бы мне тогда позвонил.|If you had charged your phone, you [would have called] me then.
+Если бы она не пропустила поезд, она была бы здесь сейчас.|If she [hadn't missed] the train, she would be here now.
+Если бы я не боялся высоты, я бы вчера поднялся на башню.|If I weren't afraid of heights, I [would have climbed] the tower yesterday.~If I wasn't afraid of heights, I would have climbed the tower yesterday.
+@B207|Соседи за стеной|Музыка мешает спать, а завтра ранний подъём. Как выразить сожаление, желание перемен и просьбу?
+Хочешь другого настоящего или другого прошлого?|После wish и if only прошедшая форма может описывать желаемое настоящее. Если сожалеешь о состоявшемся поступке, отступи ещё на шаг и используй had done.|I wish I knew означает, что сейчас ответа нет. В примере «If only I had asked» сожалеешь об упущенном шансе спросить, а if only звучит эмоциональнее. Когда хочется перемены в чужом поведении, скажи I wish they would listen.
+Сейчас|I wish I [lived] on a quieter street.|Жаль, что я живу на такой шумной улице.|Lived здесь показывает разницу между реальностью и желанием. Речь о нынешнем жилье.
+Тогда|If only I [had rented] the other flat!|Если бы только я тогда снял другую квартиру!|Ты уже сделал выбор. Had rented заменяет в воображении одно прошлое решение другим.
+Кто должен поступить иначе?|Когда решаешь за себя, после would rather ставь начальную форму. Если желаемое действие выполнит другой, назови его и часто используй Past Simple.|I would rather stay означает, что остаться хочу я. I would rather you stayed относится к тебе, а I would rather you hadn't left выражает сожаление о прошлом. Во фразе «It's time we left» прошедшая форма подсказывает, что пора уходить уже сейчас.
+Я сам|I'd rather [talk] to them tomorrow.|Я бы предпочёл поговорить с ними завтра.|Предпочтение и будущий разговор относятся к одному человеку. To здесь не нужно.
+Кто-то другой|I'd rather [you talked] to them tomorrow.|Я бы предпочёл, чтобы завтра с ними поговорил ты.|Появился отдельный участник. Talked относится к завтрашнему разговору.
+Жаль, что я тогда не взял беруши.|I wish I [had packed] my earplugs.|pack|would pack|Сожалеешь о том, что не положил беруши в сумку в прошлом. Нужны had и packed.
+Я лучше подожду здесь.|I'd rather [wait] here.|to wait|waiting|Ты сам будешь ждать. После would rather сразу ставь wait.
+Нам давно пора идти домой.|It's high time we [went] home.|will go|to go|После it's high time и подлежащего we форма went побуждает идти сейчас.
+Хоть бы они выключили музыку!|I wish / they would / turn off / the music!
+Жаль, что я не умею петь.|I wish I [could sing].~If only I could sing!|Не хватает способности сейчас. После wish здесь удобно could.
+Я бы предпочёл, чтобы ты не курил здесь.|I'd rather [you didn't smoke] here.~I would prefer it if you didn't smoke here.|Предпочтение моё, но отказаться от курения прошу тебя. Отрицание относится к smoke.
+Если бы только мы не пропустили последний автобус!|If only we [hadn't missed] the last bus!~I wish we hadn't missed the last bus.|Автобус ушёл, поэтому сожаление относится к прошлому.
+Нам пора решить, где мы остановимся.|It's time [we decided] where we'll stay.~It's time we decided where to stay.~It's time for us to decide where to stay.|После it's time we ставь decided. В косвенном вопросе where we'll stay порядок прямой.
+Я бы лучше остался дома.|I'd rather [stay] home.~I'd rather stay at home.|После rather ты называешь свой выбор в ответ на приглашение.|Do you want to go out tonight?
+Да, но я бы предпочёл, чтобы ты пришёл после восьми.|Yes, but I'd rather [you came] after eight.~Yes, but I'd prefer it if you came after eight.|Теперь речь о времени чужого визита. Came указывает на желательное будущее.|Can I come over instead?
+Жаль, что у меня нет сада.|I wish I [had] a garden.~If only I had a garden!
+Жаль, что я продал дом.|I wish I [hadn't sold] the house.~I wish I hadn't sold my house.
+Если бы только я знал ответ!|If only I [knew] the answer!~I wish I knew the answer!
+Если бы только я спросил раньше!|If only I [had asked] earlier!~If only I had asked sooner!
+Я лучше не буду садиться за руль.|I'd rather [not drive].
+Я бы предпочёл, чтобы ты не садился за руль.|I'd rather [you didn't drive].
+Пора нам сделать перерыв.|It's time [we took] a break.~It's time for us to take a break.
+Хоть бы перестал идти дождь!|I wish it [would stop] raining!~If only it would stop raining!
+Лучше бы ты мне этого не говорил тогда.|I'd rather [you hadn't told] me that.~I wish you hadn't told me that.
+Жаль, что мы живём так далеко друг от друга.|I wish we [didn't live] so far apart.~I wish we lived closer together.
+@B208|Ремонт станции|На табло меняются сообщения о ремонте станции. Как различить работу в процессе, готовый результат и обязательную проверку?
+Что происходит с объектом?|Если начинаешь фразу с объекта работы, используй пассив. Для процесса сейчас это am, is или are плюс being и третья форма, для готового результата к настоящему это have или has плюс been и третья форма.|The crew is painting the walls называет исполнителя первым. В примере «The walls are being painted» речь прежде всего о стенах. Для прошлого процесса замени are на were. В примере «The walls have been painted» покраска уже завершена.
+Ещё в работе|The lift [is being repaired].|Лифт сейчас ремонтируют.|Being показывает, что ремонт идёт. Repaired здесь часть пассива.
+Уже готово|The lift [has been repaired].|Лифт уже отремонтировали.|Has been связывает завершённый ремонт с нынешним состоянием лифта.
+Кто отвечает за следующий шаг?|После модального глагола для пассива добавь be и третью форму. Если даёшь конкретному человеку инструкцию, актив часто яснее.|В примере «You must check the brakes» назван тот, кто должен действовать. В примере «The brakes must be checked» важно само требование. Для оценки пропущенной проверки в прошлом возможна форма should have been checked.
+Поручение|You [must sign] the form today.|Ты должен подписать бланк сегодня.|You обозначает ответственного за подпись.
+Требование|The form [must be signed] today.|Бланк нужно подписать сегодня.|Подписать может уполномоченный человек. Сам бланк ничего не делает.
+Мы ждём снаружи. Вход как раз красят.|The entrance [is being painted] right now.|is painting|has already been painted|Вход подвергается действию, а покраска ещё продолжается. Нужны being и painted.
+Оба окна уже заменили.|Both windows [have been replaced].|has been replaced|have replaced|Два окна требуют have. В пассиве добавь been перед replaced.
+Эту дверь не получается запереть даже изнутри.|This door [can't be locked] even from the inside.|can't locked|can't be lock|После can't нужен be, затем третья форма locked. Дверь является объектом действия.
+Когда мы приехали, мост ещё осматривали.|The bridge / was still being inspected / when / we arrived.
+Мою машину сейчас моют.|My car [is being washed] right now.~My car is being washed now.~My car is being washed.|Машина получает действие. Нужен пассив в процессе.
+Все билеты уже проданы.|All the tickets [have already been sold].~All tickets have already been sold.~All the tickets have been sold already.|С tickets используй have. Третья форма sell даёт sold.
+До нашего приезда комнату уже убрали.|The room [had already been cleaned] before we arrived.~By the time we arrived, the room had already been cleaned.|Результат появился раньше другого события в прошлом. Поэтому had been и cleaned.
+Документы следовало проверить вчера.|The documents [should have been checked] yesterday.~The papers should have been checked yesterday.|После should have поставь been, поскольку проверяют документы.
+Нет, его ещё тестируют.|No, it [is still being tested].~No, they are still testing it.|It заменяет приложение. Being указывает, что тестирование продолжается.|Is the app ready?
+Да, их уже исправили.|Yes, they [have already been fixed].~Yes, they've been fixed already.~Yes, we've already fixed them.|They заменяет ошибки. В активной версии обязательно верни исполнителя.|Have the login errors been fixed?
+Крышу сейчас меняют.|The roof [is being replaced] now.~The roof is being replaced.
+Крышу уже заменили.|The roof [has already been replaced].~The roof has been replaced already.
+Письма нужно отправить сегодня.|The letters [must be sent] today.~The emails need to be sent today.~The letters have to be sent today.
+Письма можно отправить завтра.|The letters [can be sent] tomorrow.~The emails can be sent tomorrow.
+В полдень ещё мыли полы.|The floors [were still being washed] at noon.~At noon the floors were still being cleaned.
+К полудню полы уже вымыли.|By noon the floors [had already been washed].~The floors had already been cleaned by noon.
+План пришлось изменить.|The plan [had to be changed].~We had to change the plan.
+План не следовало менять.|The plan [shouldn't have been changed].~We shouldn't have changed the plan.
+Ваш запрос сейчас рассматривают.|Your request [is being reviewed].~Your request is being considered.~Your request is under review.
+Вам уже отправили ответ?|[Have you been sent] a reply yet?~Has a reply been sent to you yet?~Have they sent you a reply yet?
+@B209|В мастерской|Ты вернулся с отремонтированным ноутбуком. Как дать понять, сделал ли ты всё сам или обратился к мастеру?
+Кто выполнил работу?|Если ты организовал услугу, поставь после have предмет, затем третью форму глагола. При самостоятельном действии назови себя и сразу само действие.|В примере «I had my screen replaced» слово had показывает прошлое, а replaced описывает, что сделали с экраном. Сравни с «I had replaced my screen». Там после had сразу идёт глагол, и ты сам заменил экран к какому-то моменту.
+Своими руками|I [replaced the battery] myself.|Я сам заменил аккумулятор.|Myself подчёркивает, что ты лично выполнил работу.
+Через мастера|I [had the battery replaced].|Мне заменили аккумулятор.|Ты организовал замену. Кто именно работал, уточнять необязательно.
+Как поменять время или тон?|Ставь в нужное время have или разговорное get. Название предмета и третья форма при этом сохраняют свои места.|Фраза «I am getting my car serviced» может означать, что мою машину уже обслуживают или что я договорился об этом на ближайшее время. В примере «She had her bag stolen» речь о неприятности, которая с ней случилась. Проверяй по смыслу, мог ли человек заказать такое действие.
+Уже сделали|We [got the lock changed] yesterday.|Вчера нам поменяли замок.|Got сообщает об организованной замене в прошлом.
+Только план|We [will get the lock changed] tomorrow.|Завтра нам поменяют замок.|Завтра изменится время самой услуги. Changed осталось третьей формой.
+Мне починили часы. Я отдал их мастеру.|I [had my watch repaired] at a local shop.|repaired my watch myself|had repaired my watch myself|В обеих версиях с myself ты сам чинишь часы. Предмет услуги ставь перед repaired.
+Завтра мне проверят зрение в оптике.|I'm getting my eyes [tested] tomorrow.|test|to test|Глаза проверяют, поэтому после my eyes поставь третью форму.
+Где тебе напечатали эти фото?|Where did you [get these photos printed]?|got these photos printed|get printed these photos|После did нужна форма get. Сначала называй фотографии, затем действие над ними.
+В пятницу меня подстригут.|I / am having / my hair / cut / on Friday.
+Вчера мне починили велосипед.|I [had my bike fixed] yesterday.~I got my bike repaired yesterday.~I had my bike repaired yesterday.~I got my bike fixed yesterday.|Вчера задаёт had или got. Fixed и repaired описывают работу мастера.
+Я сам починил велосипед.|I [fixed my bike] myself.~I repaired my bike myself.~I fixed the bike myself.|Ты прямо называешь исполнителя. Myself подчёркивает самостоятельность.
+Как часто тебе проверяют зрение?|How often do you [have your eyes tested]?~How often do you get your eyes checked?~How often do you have your eyes checked?~How often do you get your eyes tested?|Для регулярного действия построй вопрос через do you. Have здесь обычный глагол.
+Когда мы въехали, нам уже заменили окна.|By the time we moved in, we [had already had the windows replaced].~We had already had the windows replaced when we moved in.~We had already gotten the windows replaced by the time we moved in.|Первое had относится к Past Perfect, второе организует услугу. В середине остаётся предмет.
+Нет, мне его сшили на заказ.|No, I [had it made].~No, I had it custom-made.~No, I got it made for me.|It заменяет костюм. Made после предмета показывает работу портного.|Did you make that suit yourself?
+Да, мне пришлось его укоротить у портного.|Yes, I [had to have it shortened].~Yes, I had to get it shortened.|Had to выражает необходимость, а следующее have или get вводит услугу.|Was the jacket too long at first?
+Мне покрасили кухню.|I [had my kitchen painted].~I got my kitchen painted.~I had the kitchen painted.
+Я сам покрасил кухню.|I [painted the kitchen] myself.~I painted my kitchen myself.
+Завтра мне доставят диван.|I'm [having the sofa delivered] tomorrow.~I'm getting the couch delivered tomorrow.~I'll have the sofa delivered tomorrow.
+Когда тебе установили кондиционер?|When did you [have the air conditioner installed]?~When did you get the air conditioner installed?
+Мы каждый год отдаём ковры в чистку.|We [have our carpets cleaned] every year.~We get our carpets cleaned every year.
+Сейчас мне меняют шины.|I'm [having my tires changed] right now.~I'm getting my tyres changed now.~I'm having my tyres changed right now.
+У неё украли кошелёк в поезде.|She [had her wallet stolen] on the train.~Her wallet was stolen on the train.
+Она сама сшила это платье.|She [made this dress] herself.~She made the dress herself.
+Мне нужно отдать пальто в чистку.|I need to [have my coat cleaned].~I need to get my coat cleaned.
+Тебе уже сделали копии ключей?|Have you [had the keys copied] yet?~Have you had copies of the keys made yet?~Have you had the keys duplicated yet?
+@B210|Новость о переезде|В чате обсуждают переезд офиса. Как передать чужую версию, сохранив источник и время события?
+Что поставить в начало новости?|Начни с It is said that и добавь целое предложение либо вынеси его героя вперёд и продолжи через is said to. В официальной речи похожим образом работают believed и thought.|It is believed that the owner lives abroad можно передать как The owner is believed to live abroad. Во втором случае у live уже есть подлежащее the owner. Такие обороты оставляют источник неназванным. Если читателю важно, кто говорит, укажи его, например According to the owner, the shop is open.
+В центре факт|[It is said that] the company owns this building.|Говорят, что это здание принадлежит компании.|После that целое сообщение, поэтому у owns сохраняется окончание для company.
+В центре фирма|The company [is said to own] this building.|Компания, как говорят, владеет этим зданием.|Число и время теперь видны у is. После to нужна форма own.
+Когда это произошло относительно сообщения?|Если мнение относится к одновременному состоянию, подойдёт to be. Для действия раньше сообщения используй to have и третью форму.|Фраза «He is thought to have left» передаёт нынешнее мнение о прошлом отъезде. Фраза «He was thought to be ill» передаёт, что его тогда считали больным. Is или was отвечает за время оценки, а форма после to сравнивает с ним само событие.
+Сейчас|The owners [are believed to be] in Madrid.|Считается, что владельцы сейчас в Мадриде.|Речь об их нынешнем местонахождении. Версия принадлежит другим людям.
+Раньше|The owners [are believed to have left] Madrid.|Считается, что владельцы уехали из Мадрида.|Об отъезде судят сейчас. Уехали владельцы раньше, поэтому to have left.
+Считается, что директор живёт рядом.|The director is believed [to live] nearby.|to lives|that lives|Подлежащее уже есть. После is believed добавь инфинитив без окончания третьего лица.
+Говорят, что оба магазина закрылись в прошлом году.|Both stores [are said to have closed] last year.|is said to have closed|are said to close|Магазина два, а закрытие раньше нынешнего сообщения. Нужны are и to have closed.
+Говорят, это дороже.|[It is said that] this is more expensive.|It is said to|It says to|После пропуска уже есть целое предложение this is more expensive. Его вводит that.
+Считается, что она написала книгу в Париже.|She / is thought / to have written / the book / in Paris.
+Говорят, он говорит на пяти языках.|He [is said to speak] five languages.~It is said that he speaks five languages.~They say he speaks five languages.|Способность приписывают ему сейчас. После is said используй to speak.
+Считается, что им больше ста лет.|They [are believed to be] over a hundred years old.~They are thought to be more than a hundred years old.~It is believed that they are over a hundred years old.|They требует are. Возраст описывается через be.
+Считается, что поезд покинул станцию в полночь.|The train [is thought to have left] the station at midnight.~The train is believed to have left the station at midnight.~It is thought that the train left the station at midnight.|Отъезд был раньше сообщения, поэтому в конструкции с поездом в начале нужен to have left.
+В то время считалось, что он невиновен.|At the time he [was believed to be] innocent.~At the time he was thought to be innocent.~It was believed at the time that he was innocent.|Сама оценка в прошлом. Невиновность относится к тому же периоду.
+Говорят, его уже продали.|It [is said to have been sold] already.~It is said that it has already been sold.~They say it has already been sold.|Здание продали раньше, причём само оно ничего не продавало. Совмести have и пассив been sold.|What have you heard about the old cinema?
+По словам мэра, решение пока не принято.|[According to the mayor], no decision has been made yet.~According to the mayor, a decision hasn't been made yet.|В ответ на вопрос об источнике ты называешь мэра прямо. Пассив описывает статус решения.|What does the mayor say about the plan to turn it into a hotel?
+Говорят, у неё два дома.|She [is said to own] two houses.~It is said that she owns two houses.~They say she has two houses.
+Говорят, она продала оба дома.|She [is said to have sold] both houses.~It is said that she sold both houses.
+Считается, что он всё ещё в стране.|He [is believed to still be] in the country.~He is thought to still be in the country.~It is believed that he is still in the country.
+Тогда считалось, что он за границей.|He [was believed to be] abroad then.~It was thought that he was abroad at the time.
+Если бы я не переехал, я бы сейчас работал здесь.|If I [hadn't moved], I would be working here now.~If I hadn't moved, I would work here now.
+Жаль, что я тогда не остался.|I wish I [had stayed] then.~If only I had stayed!
+Сейчас здание осматривают.|The building [is being inspected].~The building is being inspected now.
+Вчера нам заменили замки.|We [had the locks changed] yesterday.~We got the locks replaced yesterday.~We had the locks replaced yesterday.
+По словам врача, она готова.|[According to the doctor], she is ready.~The doctor says she's ready.
+Считается, что они нашли пропавшую картину.|They [are thought to have found] the missing painting.~They are believed to have found the missing painting.~It is thought that they have found the missing painting.
+@B211|Друзья в поездке|Вы вернулись с фотографиями из отпуска. Как объяснить, кто кого снимал и кто ездил один?
+Куда направлено действие?|Если каждый действует на себя, выбери myself, yourself, himself, herself, itself, ourselves, yourselves или themselves по участнику. Когда действие направлено от одного к другому, используй each other.|В примере «I introduced myself» я назвал своё имя. В примере «We introduced each other» каждый представил другого человека. By myself означает «один» или «без помощи», а во фразе «I wrote it myself» последнее слово подчёркивает личное участие.
+Каждый себя|We took pictures of [ourselves].|Мы фотографировали самих себя.|Мы и фотографы, и объекты съёмки. Это могли быть селфи.
+Друг друга|We took pictures of [each other].|Мы фотографировали друг друга.|Я направил камеру на тебя, ты на меня.
+Чьё действие выражает форма с -ing?|После mind можно назвать отдельного исполнителя перед глаголом с -ing. В разговоре для него подходят me, him, her, us или them.|В вопросе «Do you mind waiting?» подождать предлагают тебе. В вопросе «Do you mind me waiting here?» ждать собираюсь я. В более формальной речи возможен и вариант my waiting. Не переноси эту модель автоматически на каждый глагол с -ing.
+Я открываю|I don't mind [opening] the window.|Я не против открыть окно.|Как правило, окно открою я, поскольку другого участника перед opening нет.
+Ты открываешь|I don't mind [you opening] the window.|Я не против, чтобы ты открыл окно.|Позиция перед opening показывает, чьё действие я готов принять.
+Она увидела в зеркале саму себя.|She saw [herself] in the mirror.|himself|each other|В зеркале та же девушка, поэтому нужна возвратная форма женского рода.
+Я позвонил ей, а она мне. Мы звонили друг другу.|We called [each other].|ourselves|myself|Звонки направлены от одного человека к другому. Ourselves вернуло бы их к нам самим.
+Ты не против, если они останутся на ночь?|Do you mind [them staying] overnight?|they staying|them to stay|Перед staying отдельный участник в объектной форме them. После mind здесь нет to.
+Я собрал этот шкаф без посторонней помощи.|I put / this wardrobe together / by myself.
+Я случайно порезался.|I accidentally [cut myself].~I cut myself by accident.|Я нанёс порез самому себе. У cut в прошлом та же форма.
+Они всегда помогают друг другу.|They always help [each other].~They always help one another.|Каждый помогает другому. One another тоже выражает взаимность.
+Ты не против, если я сяду здесь?|Do you mind [me sitting] here?~Do you mind my sitting here?~Do you mind if I sit here?~Would you mind if I sat here?|Сесть хочу я. После mind это видно по me, а в варианте с if у глагола есть подлежащее I.
+Она поехала в Италию одна в прошлом году.|She went to Italy [by herself] last year.~She went to Italy alone last year.~Last year she went to Italy on her own.|By herself здесь означает, что у неё не было попутчиков.
+Нет, я сам их сделал.|No, I [took them myself].~No, I took the photos myself.|Them относится к фотографиям, а myself подчёркивает авторство.|Did a professional take these photos?
+Нет, я не против, чтобы ты их использовал.|No, I don't mind [you using] them.~No, I don't mind your using them.~No, I don't mind if you use them.|No в ответе на mind разрешает использование. You называет того, кто хочет взять фотографии.|Would you mind me using them on our website?
+Мы сами испекли этот хлеб.|We baked this bread [ourselves].~We made this bread ourselves.
+Мы купили друг другу подарки.|We bought [each other] presents.~We bought each other gifts.
+Ты можешь сделать это сам, без помощи?|Can you do it [by yourself]?~Can you do this on your own?
+Дети сами оделись.|The children dressed [themselves].~The kids got dressed on their own.
+Она винит себя.|She blames [herself].
+Они винят друг друга.|They blame [each other].~They blame one another.
+Я не против подождать снаружи.|I don't mind [waiting] outside.
+Я не против, чтобы они подождали снаружи.|I don't mind [them waiting] outside.~I don't mind their waiting outside.~I don't mind if they wait outside.
+Он представился по-английски.|He introduced [himself] in English.
+Вы двое давно знаете друг друга?|Have you two known [each other] for a long time?~Have you two known one another for long?
+@B213|Неудачное письмо|Ты отправил резкий ответ клиенту. Как отличить сожаление о поступке от неприятной новости и объяснить, чего ты хотел?
+О чём именно ты сожалеешь?|В regret doing ты оцениваешь поступок или ситуацию, которые вызывают сожаление. В официальном regret to inform ты прямо сейчас сообщаешь неприятную новость.|I regret telling him означает, что ты уже рассказал ему и теперь жалеешь. В примере «I regret to say that we're closed» за вежливым вступлением идёт само сообщение. Эта модель характерна для say, tell, announce и inform, поэтому не подставляй туда любое будущее действие.
+Сказал раньше|I [regret telling] her the news by email.|Жалею, что сообщил ей новость по почте.|Ты оцениваешь уже выбранный способ связи.
+Сообщаю сейчас|I [regret to inform] you that the trip has been cancelled.|К сожалению, вынужден сообщить вам, что поездку отменили.|Это начало официального уведомления. Получателя ставь сразу после inform.
+Задача или последствие?|Mean to do передаёт намерение человека. Mean doing объясняет, что действие влечёт за собой.|В примере «I didn't mean to interrupt» ты отрицаешь намерение перебить собеседника. Во фразе «This means starting again» показываешь, к чему приводит ситуация. Спроси себя, можно ли заменить mean на intend или на involve.
+Намерение|I [meant to call] the client again.|Я собирался ещё раз позвонить клиенту.|Цель была у меня. Удалось ли позвонить, пока неизвестно.
+Следствие|Changing the date [means calling] the client again.|Из-за смены даты нам придётся ещё раз позвонить клиенту.|У смены даты нет намерения. Ещё один звонок необходим из-за этого решения.
+Я сожалею, что тогда уволился.|I regret [quitting] my job back then.|to quit|quit|Решение уже принято. После regret действие, о котором жалеют, выражено через -ing.
+Официально сообщаем об отказе в заявке.|We regret [to inform] you that your application was unsuccessful.|inform|to informing|Вежливая формула вводит неприятную новость, которую сейчас получит адресат.
+Я не хотел тебя обидеть.|I didn't mean [to hurt] you.|hurting|hurt|Ты говоришь об отсутствии намерения. После didn't используй mean, затем to hurt.
+Принять эту работу означает переехать в другой город.|Taking this job / means / moving / to another city.
+Жалею, что продал свою гитару.|I [regret selling] my guitar.~I regret having sold my guitar.~I wish I hadn't sold my guitar.|Продажа уже состоялась. Having sold может дополнительно подчеркнуть, что это было раньше.
+Я собирался написать тебе вчера.|I [meant to write] to you yesterday.~I meant to email you yesterday.~I meant to write you yesterday.~I was going to write to you yesterday.|Прошлое показано формой meant. После неё остаётся to write.
+Это значит, что нам придётся начинать сначала.|This [means starting] over.~It means starting again.~This means we will have to start over.~That means starting from scratch.|Ты описываешь следствие. Возможен и полный вариант с подлежащим we.
+Я помню, как отправлял письмо, и жалею, что отправил его.|I remember sending the email, and I [regret sending] it.~I remember sending the letter, and I regret sending it.~I remember sending the email and I regret it.|Remember и regret независимо относятся к одной отправке. Ты вспоминаешь её и оцениваешь.
+Нет, я собирался сохранить его как черновик.|No, I [meant to save] it as a draft.~No, I intended to save it as a draft.|Вопрос о том, чего ты хотел добиться, когда работал с письмом.|Did you mean to send that message to everyone?
+Да, и это значит, что придётся извиниться перед всей командой.|Yes, and that [means apologizing] to the whole team.~Yes, and that means apologising to the whole team.~Yes, and that means I'll have to apologize to the whole team.|Теперь речь о последствиях ошибки. После apologize адресата вводит to.|So everyone has read it?
+Я сожалею, что отказался от предложения.|I [regret turning down] the offer.~I regret rejecting the offer.
+К сожалению, мы вынуждены сообщить вам, что рейс отменён.|We [regret to inform] you that the flight has been cancelled.~We regret to inform you that the flight has been canceled.
+Я не хотел перебивать.|I didn't [mean to interrupt].~I didn't mean to interrupt you.
+Это означает потерю двух рабочих дней.|This [means losing] two working days.~That means losing two days of work.
+Она собиралась позвонить мне утром.|She [meant to call] me in the morning.~She was going to call me in the morning.
+Она жалеет, что позвонила мне так поздно.|She [regrets calling] me so late.~She regrets having called me so late.
+Ты хотел сказать это вслух?|Did you [mean to say] that out loud?~Did you mean to say it aloud?
+Работа здесь предполагает поездки за границу.|Working here [means traveling] abroad.~Working here means travelling abroad.~Working here involves travelling abroad.
+Жаль, что я не спросил её об этом.|I [regret not asking] her about it.~I wish I had asked her about it.
+К сожалению, должен сказать, что вы опоздали.|I [regret to say] that you're late.~I'm afraid you're late.
+@B214|Приглашение на ужин|Ты хочешь кого-то позвать или сам ждёшь приглашения? Выясни, кто участвует в каждом действии.
+Кто должен пригласить?|После want или expect выбери to invite, если участник сам приглашает. Если приглашают его, используй to be invited.|В примере «I want Sam to invite Leo» участник перед to сам зовёт Лео. В примере «I want Sam to be invited» действие направлено на Сэма. Мысленно отдели часть после want и спроси, кто отправляет приглашение.
+Я приглашаю|I want [to invite] the whole team.|Я хочу пригласить всю команду.|У want и invite общий исполнитель. Вставлять ещё одно I не нужно.
+Меня зовут|I want [to be invited] too.|Я тоже хочу, чтобы меня пригласили.|Инициатор приглашения не назван. После be нужна третья форма invited.
+Где поставить отрицание и когда нужно being?|Если просишь другого чего-то не делать, после обозначения человека используй not to do. После предлога without для пассива подойдёт being и третья форма.|Сравни I didn't ask him to come и I asked him not to come. Сначала ты отрицаешь саму просьбу, потом просишь воздержаться от визита. В примере «He came without being invited» форму being задаёт without, а invited показывает, что приглашение было бы адресовано ему.
+Не просил|I [didn't ask her to bring] a gift.|Я не просил её приносить подарок.|Она могла принести подарок по своей инициативе. Отрицаешь факт просьбы.
+Попросил не|I [asked her not to bring] a gift.|Я попросил её не приносить подарок.|Просьба прозвучала. Её содержание передаёт not to bring.
+Я хочу, чтобы его тоже пригласили.|I want [him to be invited] too.|he to be invited|him to invite himself|Приглашение адресовано ему. После want нужна объектная форма him, а дальше пассив.
+Она ушла незамеченной.|She left without [being noticed].|to be noticed|noticing anyone|После without нужна форма с -ing. Noticing anyone означало бы, что она сама никого не заметила.
+Я попросил их не ждать.|I [asked them not to wait].|didn't ask them to wait|asked they not to wait|Просьба состоялась. Назови адресата через them и поставь not перед to wait.
+Мы рассчитываем, что нас встретят на вокзале.|We / expect / to be met / at the station.
+Я хочу, чтобы меня услышали.|I want [to be heard].|Я хочу получить внимание слушателей. После be нужна третья форма heard.
+Я хочу, чтобы ты выслушал меня.|I want [you to listen] to me.~I want you to hear me out.|Перед to listen назови нового исполнителя. Второе to связывает listen со мной.
+Он вошёл без приглашения.|He came in without [being invited].~He walked in without being invited.~He came in uninvited.|Потенциальные хозяева приглашают его, поэтому в варианте с without используй being invited.
+Она попросила меня никому не говорить.|She [asked me not to tell] anyone.~She asked me not to tell anybody.|Местоимение me называет адресата просьбы. Not относится к tell.
+Я хочу, чтобы их предупредили заранее.|I want [them to be told] in advance.~I want them to be warned in advance.~I want them to be notified beforehand.|Гостей нужно поставить в известность. Them перед to be told обозначает получателей сообщения.|What should we do about the guests if the venue changes?
+Да, но попроси его не звонить после десяти.|Yes, but [ask him not to call] after ten.~Yes, but ask him not to phone after ten.|Уточняешь содержание просьбы к Бену, поэтому not относится к call.|Shall I ask Ben to call them?
+Я рассчитываю, что меня выберут.|I expect [to be chosen].~I expect to be selected.
+Я рассчитываю, что ты выберешь дату.|I expect [you to choose] a date.~I expect you to pick a date.
+Мы попросили её не опаздывать.|We [asked her not to be] late.
+Мы не просили её оставаться.|We [didn't ask her to stay].
+Он ответил, хотя его не спрашивали.|He answered without [being asked].~He answered even though no one had asked him.
+Он прошёл мимо, не поздоровавшись.|He walked past without [saying] hello.~He walked by without saying hello.
+Я не хочу, чтобы меня фотографировали.|I don't want [to be photographed].~I don't want anyone to take my picture.
+Я хочу, чтобы он сфотографировал нас.|I want [him to take] a picture of us.~I want him to take a photo of us.
+Попроси их не открывать окно.|Ask [them not to open] the window.
+Можно войти так, чтобы тебя не заметили?|Can you get in without [being seen]?~Can you come in without being noticed?
+@B215|Следы ночной работы|Утром ты открываешь проект и видишь изменения. Как сказать, что коллега делает сейчас и что он, похоже, уже успел сделать?
+Когда происходит действие после seem?|Время самого впечатления задаёт seem или seemed. После него to do подходит для факта или привычки, to be doing для процесса в тот момент, to have done для более раннего действия.|She seems to know the answer описывает нынешнее знание. She seemed to have found the answer означает, что впечатление сложилось в прошлом, а ответ она нашла ещё раньше. Сравнивай действие с моментом впечатления, даже если оба уже в прошлом.
+В процессе|Leo seems [to be testing] the app.|Похоже, Лео сейчас тестирует приложение.|Проверка идёт в тот момент, когда ты делаешь вывод.
+Уже закончил|Leo seems [to have tested] the app.|Похоже, Лео уже протестировал приложение.|Ты судишь сейчас о проверке, которая была раньше.
+Кто выполняет более раннее действие?|Чтобы начать фразу с уже выполненного шага, используй having и третью форму. У этого оборота и основной части обычно должен быть один исполнитель.|В примере «Having checked the logs, I called Jo» проверял и звонил я. Если действие направлено на участника, добавь been, как в Having been warned, I stayed home. После seem похожий пассив выглядит как to have been warned.
+Сам проверил|[Having checked] the report, Eva sent it to us.|Проверив отчёт, Ева отправила его нам.|У проверки и отправки один исполнитель, которого ты называешь сразу после запятой.
+Проверили его|The report seems [to have been checked].|Похоже, отчёт уже проверили.|Отчёт был объектом прошлой проверки. После to have добавь been и checked.
+Похоже, Мия сейчас разговаривает с клиентом.|Mia seems [to be talking] to a client right now.|to have finished talking|be talking|Разговор ещё идёт. После seems ставим инфинитив с to, а процесс передаёт be talking.
+Похоже, ключи уже нашли.|The keys seem [to have been found].|to have found us|to have been find|Ключи нашли раньше. Им нужен пассив, а третья форма find даёт found.
+Закончив ужин, я помыл посуду.|[Having finished] dinner, I washed the dishes.|Having been finished|Have finished|Ужин закончил я сам. Начни с having и добавь finished.
+Казалось, он уже слышал эту историю.|He seemed / to have heard / this story / before.
+Кажется, она знает дорогу.|She seems [to know] the way.~It seems that she knows the way.|Know описывает состояние в момент оценки. Здесь подходит простой инфинитив.
+Похоже, они ждут автобуса.|They seem [to be waiting] for a bus.~They seem to be waiting for the bus.~It looks like they're waiting for the bus.|Ты видишь их в процессе ожидания.
+Похоже, встречу уже отменили.|The meeting seems [to have been cancelled].~The meeting seems to have been canceled.~It seems that the meeting has already been cancelled.|Отмена произошла раньше, а встреча получила действие. Соедини have и been cancelled.
+Прочитав письмо, я решил не отвечать.|[Having read] the email, I decided not to reply.~After reading the letter, I decided not to reply.~Having read the letter, I decided not to reply.~After reading the email, I decided not to reply.|Я прочитал и я решил. Отрицание у not to reply относится только к ответу.
+Похоже, кто-то изменил пароль.|Someone seems [to have changed] the password.~It seems someone has changed the password.~It looks like someone changed the password.|Someone обозначает того, кто сделал изменение до нынешней попытки входа.|Why can't we log in?
+Да, похоже, его снова изменили.|Yes, it seems [to have been changed] again.~Yes, it looks like it's been changed again.|Теперь it обозначает пароль. В пассиве после have нужен been.|Was the password changed again?
+Казалось, она спит.|She seemed [to be sleeping].~She seemed to be asleep.
+Казалось, она уже уснула.|She seemed [to have fallen] asleep.~She seemed to have already fallen asleep.
+Похоже, он работает из дома каждый день.|He seems [to work] from home every day.
+Похоже, его уже предупредили.|He seems [to have been warned].~It seems he has already been warned.
+Получив ответ, мы забронировали билеты.|[Having received] a reply, we booked the tickets.~After getting a reply, we booked the tickets.
+Я помню, как мы помогали друг другу.|I [remember us helping] each other.~I remember how we helped each other.~I remember our helping each other.
+Не забудь выключить свет.|Remember [to turn off] the light.~Don't forget to turn the light off.~Remember to switch off the light.
+Я не хотел тебя будить.|I didn't [mean to wake] you up.~I didn't mean to wake you.
+Она попросила нас не шуметь.|She [asked us not to make] any noise.~She asked us to be quiet.
+Похоже, документы потеряли.|The documents seem [to have been lost].~It seems that the documents have been lost.
+@B216|Кого ждут в офисе|Ты пишешь команде о переезде. Как уточнить, для кого сообщение, и добавить подробность об уже известном человеке?
+Как запятые влияют на круг участников?|Если придаточное выбирает нужных людей из группы, не выделяй его запятыми. Если люди уже определены и ты добавляешь подробность, отдели её запятыми.|Убери уточнение и спроси, осталась ли та же группа. В примере «My cousins who live nearby came» приехали те из моих кузенов, кто живёт рядом. В примере «My cousins, who live nearby, came» приехали все мои кузены, и все они живут рядом. В таком пояснении не ставь that и не выбрасывай who или which.
+Только часть|The designers [who work remotely] will join us online.|Те дизайнеры, которые работают удалённо, подключатся онлайн.|Уточнение выбирает часть дизайнеров. Про остальных ничего не сказано.
+Вся группа|The designers, [who work remotely], will join us online.|Дизайнеры, а они работают удалённо, подключатся онлайн.|Группа уже определена. Удалённая работа касается всех названных дизайнеров.
+Как сделать описание короче?|В подходящем контексте активное описание можно сократить до формы с -ing, а пассивное до третьей формы. Проверь, что ты сохранил время и смысл.|People who are waiting превращается в people waiting. В обороте «files that were sent yesterday» можно оставить files sent yesterday. В обороте «the man I called» пропущено только дополнение who. Замена на the man calling сделает самого мужчину звонящим.
+Они действуют|The people [packing the boxes] are volunteers.|Люди, которые упаковывают коробки, работают волонтёрами.|Люди выполняют действие. Можно восстановить who are packing.
+Объект работы|The boxes [packed yesterday] are downstairs.|Коробки, которые упаковали вчера, внизу.|Коробки были объектом упаковки. Полная форма здесь which were packed yesterday.
+Лина, которая руководит нашей командой, сегодня в отпуске.|Lina, [who] leads our team, is on holiday today.|that|which|Имя уже определяет человека. Для дополнительной детали о человеке между запятыми нужно who.
+Сотрудники, ожидающие снаружи, могут войти.|The staff [waiting] outside can come in.|waited|are waiting|Ожидают сами сотрудники. Waiting сокращает who are waiting, а главным глаголом остаётся can come.
+Посылки, доставленные сегодня, стоят у двери.|The parcels [delivered] today are by the door.|delivering|were delivered|Посылки кто-то доставил. Полный вариант потребовал бы that were delivered.
+Ноутбук, который я заказал вчера, уже здесь.|The laptop / I ordered / yesterday / is already here.
+Люди, живущие наверху, очень тихие.|The people [living upstairs] are very quiet.~The people who live upstairs are very quiet.~The people that live upstairs are very quiet.|Выбираешь нужных соседей. Живут они сами, поэтому удобно living.
+Письма, отправленные в пятницу, ещё не дошли.|The letters [sent on Friday] haven't arrived yet.~The letters that were sent on Friday haven't arrived yet.~The emails sent on Friday haven't arrived yet.|Подлежащее letters получает действие. Sent можно развернуть в that were sent.
+Моя единственная сестра, которая живёт в Риме, приезжает завтра.|My only sister, [who lives in Rome], is coming tomorrow.~My only sister, who lives in Rome, is arriving tomorrow.|Сестра одна, адрес просто добавляет деталь. Поставь обе запятые.
+Книга, которую ты мне одолжил, оказалась полезной.|The book [you lent me] turned out to be useful.~The book that you lent me turned out to be useful.~The book you lent me was useful.|Одолжил ты, книга является дополнением. Относительное местоимение разрешено опустить.
+Те, кто сидит у окна.|The ones [sitting by the window].~The ones who are sitting by the window.~Those sitting by the window.|Ответ выбирает конкретную часть группы по тому, что люди делают.|Which guests are waiting for a taxi?
+Да, это Нина, которая организовала встречу.|Yes, that's Nina, [who organized the meeting].~Yes, that's Nina, who organised the meeting.~Yes, it's Nina, who arranged the meeting.|После имени добавь пояснение с who. Здесь имя уже определило человека.|Do you know the woman next to them?
+Автобусы, идущие в центр, останавливаются здесь.|Buses [going downtown] stop here.~Buses going to the city center stop here.~Buses that go to the city centre stop here.
+Машины, припаркованные здесь, принадлежат гостям.|The cars [parked here] belong to the guests.~The cars that are parked here belong to the guests.
+Дэн, который живёт по соседству, помог нам.|Dan, [who lives next door], helped us.
+Человек, который помог нам, живёт по соседству.|The man [who helped us] lives next door.~The person who helped us lives next door.
+Вот фото, которое я тебе показывал.|Here's the photo [I showed you].~This is the picture I showed you.
+Вот женщина, которая показала мне фото.|Here's the woman [who showed me] the photo.~This is the woman who showed me the picture.
+Пассажиры, ожидающие посадки, могут сесть.|Passengers [waiting to board] can sit down.~Passengers who are waiting to board can take a seat.
+Заказы, полученные вчера, уже отправлены.|The orders [received yesterday] have already been shipped.~Orders received yesterday have already been sent.~The orders that were received yesterday have already been shipped.
+Мой паспорт, который лежал в сумке, пропал.|My passport, [which was in my bag], is missing.~My passport, which was in my bag, has disappeared.
+Офис, в котором я работаю, закрыт.|The office [where I work] is closed.~The office I work in is closed.
+@B217|Две квартиры|Ты сравниваешь два объявления об аренде. Как говорить о цене, обеих квартирах или любой из них?
+Как найти главное существительное?|Сначала определи, о чём вся группа слов, и согласуй с этим словом глагол. Артикль выбирай по тому, сможет ли собеседник определить объект.|В примере «The cost of the repairs is high» главная величина одна, это cost. Уточнение of the repairs её описывает. Само of не требует the, например a photo of the kitchen может быть одной из многих фотографий известной кухни.
+Одна величина|[The price of both flats] is the same.|У обеих квартир одинаковая цена.|Говорим об общей для них цене. Единственное число price даёт is.
+Две величины|[The prices of the two flats] are different.|Цены двух квартир различаются.|Сравниваем две цены. Множественное число prices даёт are.
+Оба, любой или ни один?|Both объединяет двух участников, either даёт выбор из двух, neither исключает обоих. Перед them используй of, а после either и neither без of ставь существительное в единственном числе.|В примере «Both of them are free» глагол во множественном числе. Для аккуратной письменной речи выбирай Either of them is fine и Neither of them is free. В разговоре после neither of встречается и множественное согласование.
+Подходит любой|[Either flat] is fine with me.|Меня устроит любая из двух квартир.|Согласен на первый вариант и на второй, выбрать можно один.
+Ни одна|[Neither flat] is available now.|Ни одна из двух квартир сейчас не свободна.|Neither уже содержит отрицание. Вторая отрицательная форма не нужна.
+Стоимость двух билетов включает обед.|The cost of two tickets [includes] lunch.|include|are including|Главное слово cost в единственном числе. Tickets находится внутри уточнения.
+Свободны обе квартиры.|[Both flats are] available.|Both flat is|Either flats are|Нужны обе квартиры, поэтому после both ставь flats и are.
+Ни один из этих двух ключей не подходит к замку.|[Neither key fits] the lock.|Neither keys fit|Either key fits|За neither без of идёт единственное число. Either означало бы, что можно взять любой ключ.
+Окна в обеих комнатах выходят на юг.|The windows / in both rooms / face / south.
+Оба моих брата живут в Канаде.|[Both my brothers] live in Canada.~Both of my brothers live in Canada.~My brothers both live in Canada.|С my можно поставить both или both of. Подлежащее во множественном числе.
+Мне подходит любой из этих двух дней.|[Either of these days] works for me.~Either day works for me.~Either of the two days is fine with me.|Предлагают два дня, и согласие относится к каждому из них по отдельности.
+Я не знаю ни одного из них двоих.|I know [neither of them].~I don't know either of them.|После отрицательного don't используй either. С neither дополнительное отрицание не требуется.
+Список гостей, которых пригласили в пятницу, лежит на столе.|The list of guests [invited on Friday] is on the table.~The list of guests who were invited on Friday is on the table.|Список один, поэтому is. Invited on Friday относится к гостям, получившим приглашения.
+Оба варианта дешевле отеля.|[Both options are] cheaper than a hotel.~Both of them are cheaper than a hotel.~Both are cheaper than a hotel.|Подходят оба, поэтому выбирай множественное число are.|How do the two apartments compare with a hotel?
+Нет, ни в одной квартире нет балкона.|No, [neither apartment has] a balcony.~No, neither flat has a balcony.~No, neither of them has a balcony.|Отрицание относится к обеим квартирам. После neither apartment нужен has.|Does either one have a balcony?
+Оба поезда останавливаются здесь.|[Both trains] stop here.~Both of the trains stop here.
+Ни один поезд из этих двух здесь не останавливается.|[Neither train] stops here.~Neither of the two trains stops here.
+Выбери любой из них двоих.|Choose [either of them].~Pick either of them.
+Я пригласил их обоих.|I invited [both of them].~I invited them both.
+Названия этих улиц похожи.|[The names of these streets] are similar.
+Название одной из улиц изменилось.|The name of one of the streets [has changed].~The name of one of the streets changed.
+Мне нужна фотография здания.|I need [a photo of the building].~I need a picture of the building.
+Где фотография здания, которую ты сделал?|Where is [the photo of the building] you took?~Where's the picture of the building that you took?
+Обе двери заперты.|[Both doors are] locked.~Both of the doors are locked.
+Ты можешь воспользоваться любым из двух лифтов.|You can use [either lift].~You can use either elevator.~You can use either of the two elevators.
+@B218|После совещания|Тебя просят пересказать разговор. Как показать, кто настаивал, кто отрицал и кто просто давал совет?
+Какая конструкция нужна после глагола речи?|После deny действие часто выражают формой с -ing. После insist в значении «настоять на действии» добавь on и форму с -ing.|В примере «She denied seeing the email» сотрудница отрицала, что видела письмо. В примере «She insisted on seeing the email» она требовала показать ей письмо. Можно передать и целое утверждение через that, например She insisted that she was right.
+Отрицание|Ben [denied changing] the schedule.|Бен отрицал, что изменил расписание.|Бен отвергает причастность. Из его слов нельзя узнать, кто на самом деле внёс изменения.
+Требование|Ben [insisted on changing] the schedule.|Бен настаивал на изменении расписания.|Бен добивался изменения. Выполнено ли требование, нужно уточнить.
+Совет, предупреждение или факт?|После advise и warn можно назвать адресата и добавить to do или not to do. В сообщении с that выбирай время с учётом того, актуальны ли слова сейчас.|She advised me to wait передаёт совет, а She warned me not to enter указывает на риск. В примере «He said the shop was closed» ты передаёшь ситуацию на момент разговора. Если она сохраняется и это важно сейчас, допустимо He said the shop is closed.
+Рекомендация|Nina [advised us to leave] early.|Нина посоветовала нам выехать пораньше.|Us показывает, кто должен выполнить совет.
+Предостережение|Nina [warned us not to take] the coastal road.|Нина предупредила нас, чтобы мы не ехали по прибрежной дороге.|Речь об опасности. Not стоит перед to take, так как Нина предостерегла от выбора этой дороги.
+Менеджер отрицал, что получил жалобу.|The manager denied [receiving] the complaint.|to receive|receive|После denied без that для действия используй форму с -ing.
+Мы настаивали на том, чтобы заплатить за ужин.|We insisted [on paying] for dinner.|to pay|on pay|После insist здесь нужен предлог on. Глагол после него получает окончание -ing.
+Меня предупредили, чтобы я не открывал файл.|They warned [me not to open] the file.|me to not opening|I not to open|После warned нужен адресат me. Просьба избежать действия выражена через not to open.
+Врач посоветовал ей больше отдыхать.|The doctor / advised her / to get / more rest.
+Он отрицал, что разбил окно.|He [denied breaking] the window.~He denied having broken the window.~He denied that he had broken the window.|Deny принимает форму с -ing или полноценное сообщение с that.
+Она настояла на встрече с директором.|She [insisted on meeting] the director.~She insisted on seeing the director.~She insisted on a meeting with the director.|После on можно назвать действие meeting или саму встречу a meeting.
+Он посоветовал мне не подписывать договор.|He [advised me not to sign] the contract.~He advised me against signing the contract.|Отрицательный совет можно построить с not to или с against и формой signing.
+Она сказала, что уже отправила отчёт.|She said she [had already sent] the report.~She said that she had already sent the report.~She said she'd already sent the report.|Отправка предшествовала её словам. Для явной последовательности подходит Past Perfect.
+Он предупредил нас, чтобы мы не плавали здесь.|He [warned us not to swim] here.~He warned us against swimming here.|Вы всё ещё на том же пляже, поэтому here сохраняется. Адресата обозначь словом us.|What did the lifeguard say to you?
+Да, он сказал, что течение всё ещё сильное.|Yes, he said the current [is still strong].~Yes, he said that the current was still strong.~Yes, he said the current was still strong.|Is подчёркивает, что предупреждение актуально сейчас. Was тоже допустимо при обычном сдвиге после said.|Is it still dangerous?
+Она отрицала, что брала ключи.|She [denied taking] the keys.~She denied having taken the keys.
+Она настаивала на том, чтобы взять такси.|She [insisted on taking] a taxi.~She insisted on getting a taxi.
+Они посоветовали нам подождать.|They [advised us to wait].
+Они предупредили нас, чтобы мы не входили.|They [warned us not to enter].~They warned us not to go in.
+Сэм сказал, что тогда был занят.|Sam said he [was busy] at the time.~Sam said that he was busy then.
+Сэм сказал, что уже закончил.|Sam said he [had already finished].~Sam said that he had already finished.
+Она посоветовала мне не волноваться.|She [advised me not to worry].~She told me not to worry.
+Он настоял на том, чтобы нести мою сумку.|He [insisted on carrying] my bag.
+Ева отрицала, что знает этого человека.|Eva [denied knowing] the man.~Eva denied knowing this person.~Eva denied that she knew him.
+Водитель предупредил нас о льде.|The driver [warned us about] the ice.~The driver warned us of the ice.
+@B219|Выбор гостиницы|Одна гостиница немного дешевле, другая гораздо тише. Как точно передать степень различия и объяснить свой выбор?
+Можно ли усилить это качество?|Если качество удобно оценивать по степени, подходят a bit, very или extremely. Когда само слово уже передаёт крайнюю степень, часто выбирают absolutely или really.|Вместо very tired можно сказать absolutely exhausted. Слова вроде full меняют смысл в контексте. Фраза «The bus is completely full» означает, что мест совсем нет, а «The bus is almost full» оставляет шанс сесть в автобус. Выбирай сочетание целиком.
+Обычная шкала|Our room was [very small].|Наша комната была очень маленькой.|Small можно ослабить через a bit или усилить через very.
+Крайняя оценка|Our room was [absolutely tiny].|Наша комната была совсем крошечной.|Tiny уже подразумевает очень маленький размер. Absolutely подчёркивает впечатление.
+Как сравнить степень различия?|Перед сравнительной формой much и far показывают большой разрыв, slightly и a little маленький. Для изменения двух величин вместе подходит пара the more … the more.|В сочетании «much more comfortable» первое слово измеряет разницу, а more строит сравнение. Very comfortable описывает предмет сам по себе. В примере «The closer we get, the louder it gets» обе части показывают изменение, и перед каждой есть the.
+Чуть-чуть|This hotel is [slightly cheaper] than the other one.|Эта гостиница немного дешевле другой.|Разница в цене невелика. У cheaper уже есть сравнительное окончание.
+Сильно|This hotel is [far cheaper] than the other one.|Эта гостиница гораздо дешевле другой.|Поменялось только слово перед cheaper. Теперь речь о существенной экономии.
+Новый номер гораздо просторнее старого.|The new room is [much more spacious] than the old one.|very more spacious|slightly more spacious|Much усиливает разницу. Slightly, наоборот, сделало бы её небольшой.
+Вторая дорога всего немного длиннее.|The second route is only [slightly longer].|far longer|slightly more longer|Небольшой разрыв выражает slightly. У longer сравнительная форма уже есть.
+Чем дольше мы ждём, тем дороже билеты.|The longer we wait, [the more expensive] the tickets get.|more expensiver|the most expensive|Во второй части тоже нужна сравнительная форма с the. Most выбрало бы самые дорогие билеты из группы.
+Эта кровать гораздо удобнее моей.|This bed / is much / more comfortable / than mine.
+После перелёта я был совершенно измотан.|I was [absolutely exhausted] after the flight.~After the flight I was completely exhausted.~I was totally exhausted after the flight.|Exhausted уже означает крайнюю усталость. Усилитель подходит к слову целиком.
+Мой чемодан немного тяжелее твоего.|My suitcase is [slightly heavier] than yours.~My suitcase is a little heavier than yours.~My suitcase is a bit heavier than yours.|Для маленького различия подойдут slightly и a little. Yours заменяет your suitcase.
+Новый поезд ходит гораздо быстрее старого.|The new train is [much faster] than the old one.~The new train goes far faster than the old one.~The new train is far faster than the old one.|Первый поезд сравниваешь со вторым. Far или much усиливает faster.
+Чем больше я практикуюсь, тем легче становится.|[The more I practice, the easier] it gets.~The more I practise, the easier it gets.~The more I practice, the easier it becomes.|После первого the more назови действие с подлежащим I. Вторая часть показывает результат через the easier.
+Он немного дороже, но гораздо тише.|It's [slightly more expensive] but much quieter.~It's a little more expensive but far quieter.~It's a bit more expensive but much quieter.|Разрыв в цене маленький, а в уровне шума большой. Сравнительную форму подбери отдельно для каждого признака.|How does the hotel by the lake compare with this one?
+Да, чем тише номер, тем лучше я сплю.|Yes, [the quieter the room, the better] I sleep.~Yes, the quieter the room is, the better I sleep.|В первой части можно опустить is. Better описывает качество сна.|Is a quiet room worth the extra money?
+Вода очень холодная.|The water is [very cold].~The water is really cold.
+Вода просто ледяная.|The water is [absolutely freezing].~The water is freezing cold.
+Второй вариант немного дешевле.|The second option is [slightly cheaper].~The second option is a bit cheaper.
+Второй вариант намного надёжнее.|The second option is [much more reliable].~The second option is far more reliable.
+Чем раньше мы выедем, тем лучше.|[The earlier] we leave, the better.~The sooner we leave, the better.
+Чем больше ты читаешь, тем быстрее читаешь.|[The more] you read, the faster you read.
+Зал был почти пуст.|The hall was [almost empty].~The hall was nearly empty.
+Зал был совершенно пуст.|The hall was [completely empty].~The hall was absolutely empty.
+Сегодня немного теплее, чем вчера.|It's [slightly warmer] today than yesterday.~Today is a little warmer than yesterday.~It's a bit warmer today than it was yesterday.
+Это гораздо проще, чем я думал.|It's [much easier] than I thought.~This is far easier than I thought.~This is much simpler than I thought.
+@B220|Предложение для команды|Команда проверила два графика работы. Как сопоставить результаты, признать ограничение и предложить осторожный вывод?
+Сопоставляешь факты или признаёшь помеху?|Whereas сопоставляет две ситуации внутри предложения. However удобно поставить в начале нового предложения, когда второй факт ограничивает первый.|В примере «Sales rose, whereas costs fell» ты сравниваешь две тенденции. В примере «Sales rose. However, costs rose too» второй факт мешает сразу объявить успех. В нейтральном письме не соединяй два самостоятельных предложения одной запятой перед however.
+Сопоставление|Sales rose, [whereas] costs stayed the same.|Продажи выросли, в то время как расходы не изменились.|Сравниваешь продажи и расходы. У каждой части есть своё подлежащее.
+Оговорка|Sales rose. [However,] most orders came from one client.|Продажи выросли. Однако большинство заказов поступило от одного клиента.|Вторая фраза показывает, почему рост ещё не гарантирует устойчивости.
+Что причина, а что вывод?|Уступку можно выразить через in spite of и существительное или форму с -ing. Because вводит причину, so показывает следствие, а may или suggest помогают ограничить вывод.|Сравни «Because demand fell, we cut prices» и «Demand fell, so we cut prices». Порядок фактов тот же, но связка стоит при другой мысли. Если причинную связь ещё не проверили, точнее This may explain the drop. После in spite of для целого предложения нужен оборот the fact that.
+Есть помеха|[In spite of] the delay, everyone stayed.|Несмотря на задержку, все остались.|Задержка могла помешать людям остаться, но не помешала. После of стоит существительное.
+Есть причина|Everyone stayed [because] the last bus had left.|Все остались, потому что последний автобус уже ушёл.|Теперь объясняешь, почему остались. После because идёт подлежащее и сказуемое.
+Несмотря на более высокую цену, мы выбрали второй вариант.|[In spite of] the higher price, we chose the second option.|Although|Because|Дальше идёт именная группа. Для although потребовалось бы целое предложение, например the price was higher.
+Утром мы работаем дома, а вечером встречаемся в офисе.|We work from home in the morning, [whereas] we meet at the office in the evening.|despite|however|Сравниваешь два режима в одном предложении. Для however здесь нужен другой знак перед ним.
+Данных было мало, поэтому мы повторили тест.|There was little data, [so] we repeated the test.|because|in spite of|Повтор теста стал следствием нехватки данных. Because поменяло бы направление объяснения.
+Результаты обнадёживают. Однако выборка невелика.|The results / are promising. / However, / the sample / is small.
+Хотя шёл дождь, мы продолжали работать.|Although [it was raining], we kept working.~We kept working although it was raining.~Even though it was raining, we continued working.|После although назови подлежащее и действие. В этой погодной фразе нужен it.
+Несмотря на дождь, мы продолжали работать.|[In spite of the rain], we kept working.~Despite the rain, we kept working.~We kept working in spite of the rain.~We continued working despite the rain.|Теперь после связки только существительное the rain. У despite нет дополнительного of.
+Мы остались дома, потому что поезд отменили.|We stayed home [because the train had been cancelled].~We stayed at home because the train was cancelled.~We stayed home because the train was canceled.~We stayed at home because the train had been cancelled.|Причина выражена предложением с пассивом. Past Perfect помогает явно показать более раннюю отмену.
+Это может объяснить, почему продажи упали.|This [may explain] why sales fell.~That might explain why sales dropped.~This could explain why sales fell.~This may explain why sales dropped.|May оставляет место другим версиям. После why используй прямой порядок слов.
+Обе команды работали быстрее. Однако мы проверяли график всего неделю.|[Both teams] worked faster. However, we only tested the schedule for a week.~Both teams worked faster. However, we tested the schedule for only one week.|Покажи общий результат через both, а затем отдельной фразой назови ограничение теста.|Did the new schedule help either team?
+Я бы предложил повторить тест, прежде чем принимать решение.|I [would suggest repeating] the test before making a decision.~I would recommend repeating the test before we decide.~I would suggest we repeat the test before making a decision.|После suggest здесь можно поставить repeating. В варианте с we явно называешь тех, кто будет проводить тест.|What would you recommend we do next?
+Мы опоздали из-за пробок.|We were late [because of the traffic].~We were late because of traffic.
+Были пробки, поэтому мы опоздали.|There was a lot of traffic, [so] we were late.~Traffic was heavy, so we were late.
+Спрос вырос, а цены упали.|Demand rose, [whereas] prices fell.~Demand went up, while prices went down.~Demand rose, but prices fell.
+Цена низкая. Однако доставка дорогая.|The price is low. [However,] delivery is expensive.~The price is low. However, shipping is expensive.
+Люди, работающие дома, сэкономили время.|People [working from home] saved time.~People who worked from home saved time.
+Ни один из двух вариантов не подошёл.|[Neither option] worked.~Neither of the two options worked.~Neither option was suitable.
+Они посоветовали нам сравнить цены.|They [advised us to compare] prices.~They advised us to compare the prices.
+Второй план гораздо дешевле первого.|The second plan is [much cheaper] than the first.~The second plan is far cheaper than the first one.
+Несмотря на усталость, мы закончили вовремя.|[In spite of being tired], we finished on time.~Despite being tired, we finished on time.~In spite of our tiredness, we finished on time.
+Эти данные позволяют предположить, что план работает.|The data [suggests that] the plan works.~These data suggest that the plan works.~The data suggest the plan is working.~These figures suggest that the plan is working.

@@ -161,17 +161,27 @@ class Library:
         # Filter only unintroduced cards. Keep all learning, review and relearning cards
         # in scope across changes, leaving due dates, suspended cards and order to Anki.
         selected = set()
+        started = set(col.db.list("select id from cards where type<>0 or reps>0"))
         if key != ALL:
             selected.update(self.groups[key][2])
-            selected.update(col.db.list("select id from cards where type<>0 or reps>0"))
+            selected.update(started)
         name = self.deck_name + "::Подборка"
         focus = col.decks.id(name, create=key != ALL)
         in_focus = set(col.db.list("select id from cards where did=?", focus)) if focus else set()
         # Use native Anki subdeck scheduling. No copies, suspensions or direct Anki SQL writes.
-        if in_focus - selected:
-            col.set_deck(list(in_focus - selected), self.home)
-        if selected - in_focus:
-            col.set_deck(list(selected - in_focus), focus)
+        def move(ids, destination):
+            if fresh := ids - started:
+                col.set_deck(list(fresh), destination)
+            if existing := ids & started:
+                # Anki's set_deck can refit FSRS memory from the log on a deck
+                # change, even under the same preset. A topic is only a filter.
+                cards = [col.get_card(cid) for cid in existing]
+                for card in cards:
+                    card.did = destination
+                col.update_cards(cards)
+
+        move(in_focus - selected, self.home)
+        move(selected - in_focus, focus)
         target = self.home if key == ALL else focus
         if col.decks.selected() != target:
             col.decks.select(target)

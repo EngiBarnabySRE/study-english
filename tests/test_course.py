@@ -1,0 +1,106 @@
+"""Curriculum invariants and per-user roll-forward from the original pilot."""
+from contextlib import closing
+from datetime import date, timedelta
+import sqlite3
+import unittest
+from unittest.mock import patch
+
+from service import coursebook as book
+from service.grammar import Grammar, StalePractice
+from service.grammar_lesson import DetailedLesson
+from service.remember_tasks import public
+
+
+class CourseTest(unittest.TestCase):
+    def test_authored_coverage_and_keys(self):
+        self.assertEqual([x["code"] for x in book.PLAN.values()],
+                         [f'{level}{i:02d}' for level in book.LEVELS for i in range(1,21)])
+        seen=set()
+        for level in book.LEVELS:
+            groups=[v['unit'] for v in book.PLAN.values() if v['level']==level]
+            self.assertEqual([groups.count(k) for k in set(groups)], [5]*4)
+        for key in book.PLAN:
+            with self.subTest(key=key):
+                material=book.material(key)
+                if key!=book.PILOT:
+                    self.assertEqual(len(material.guide['panels']),2)
+                    for panel in material.guide['panels']:
+                        first,second=panel['examples']
+                        self.assertNotEqual(first['english'],second['english'])
+                        self.assertNotEqual(first['label'],second['label'])
+                        self.assertTrue(panel['rule'] and panel['detail'])
+                self.assertEqual([t['kind'] for t in material.tasks], ['choice']*3+['order']+['write']*6)
+                self.assertEqual([len(r) for r in material.reviews], [2]*5)
+                for t in material.tasks+sum(material.reviews,[]):
+                    self.assertNotIn(t['id'],seen)
+                    seen.add(t['id'])
+                    self.assertFalse({'answer','variants','example','why','correct'}.intersection(public(t)))
+                    self.assertTrue(t['why'])
+                    if t['kind']=='choice':
+                        self.assertEqual(t['prompt'].count('___'),1)
+                        self.assertEqual(sum(material.check(t,o)['correct'] for o in t['options']),1)
+                    for variant in t.get('variants',[t['answer']]):
+                        self.assertTrue(material.check(t,variant)['correct'],(key,t['id'],variant))
+                    if t['stage']=='story':
+                        self.assertEqual(t['scene'].count('…'),1)
+        self.assertEqual(len(seen),1600)
+
+    def test_all_lessons_through_real_queue(self):
+        with closing(sqlite3.connect(':memory:')) as db, patch('service.grammar.today') as day:
+            g=Grammar(db)
+            origin=date(2027,1,1)
+            for key in book.PLAN:
+                with self.subTest(key=key):
+                    material=book.material(key)
+                    stamp=origin
+                    day.return_value=origin.isoformat()
+                    item=g('course_guide',key)
+                    self.assertFalse(item['progress']['started'])
+                    for i,tasks in enumerate([material.tasks]+material.reviews):
+                        if i:
+                            stamp+=timedelta(days=(1,3,7,14,30)[i-1])
+                            day.return_value=stamp.isoformat()
+                        state=g('lesson_review' if i else 'lesson',key)
+                        for task in tasks:
+                            self.assertEqual(state['task']['id'],task['id'])
+                            answer=g('lesson_answer',key,state['token'],text=task['answer'])
+                            self.assertTrue(answer['result']['correct'])
+                            state=g('lesson_next',key,answer['token'])
+                        self.assertTrue(state['done'])
+                        self.assertEqual(state['step'],i)
+                    self.assertIsNone(state['due'])
+                    self.assertEqual(state['errors'],0)
+            result=g('course_index','index')
+            self.assertEqual(result['solved'],80)
+            self.assertEqual(result['due'],0)
+            self.assertEqual(db.execute('select count(*) from grammar_lesson_attempts').fetchone()[0],1600)
+
+    def test_old_pilot_other_account_and_out_of_order(self):
+        with closing(sqlite3.connect(':memory:')) as db, closing(sqlite3.connect(':memory:')) as other:
+            g,h=Grammar(db),Grammar(other)
+            pilot=g("lesson",book.PILOT)
+            self.assertEqual(g("course_index","index")['next'],book.PILOT)
+            a=g('lesson','A101')
+            b=g('lesson','B220')
+            self.assertEqual(g('lesson',book.PILOT),pilot)
+            with self.assertRaises(StalePractice):
+                g('lesson_answer','B220',a['token'],text=b['task']['options'][0])
+            with self.assertRaises(ValueError):
+                g('course_guide','A999')
+            self.assertEqual(h('course_index','index')['next'],'A101')
+            self.assertFalse(h('course_guide','B220')['progress']['started'])
+            self.assertEqual(g('lesson','A101'),a)
+            token=g('lesson_answer','B220',b['token'],text=b['task']['options'][0])['token']
+            self.assertEqual(g('course_index','index')['next'],'B220')
+            self.assertEqual(Grammar(db)('lesson','B220')['token'],token)
+            self.assertEqual(g('lesson',book.PILOT),pilot)
+
+    def test_translation_typography_and_uncertainty(self):
+        m=book.material('A101')
+        self.assertTrue(m.check(m.tasks[4],"  I’m ready! ")['correct'])
+        self.assertFalse(m.check(m.tasks[4],"I ready.")['correct'])
+        self.assertTrue(m.check(m.tasks[4],"I'm all set.")['uncertain'])
+        self.assertFalse(book.matches(book.forms("sister's"),book.forms("sisters'")))
+        self.assertFalse(book.matches(book.forms("We're"),book.forms("were")))
+        self.assertFalse(book.matches(book.forms("can't"),book.forms("can")))
+        self.assertFalse(book.matches(book.forms("I would"),book.forms("I had")))

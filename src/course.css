@@ -1,0 +1,66 @@
+.lesson-banner.gc-banner{grid-template-columns:1fr min(27%,112px);padding:18px 19px}
+.gc-banner small,.gc-banner span span{font-weight:550}
+.gc-banner b{font-size:clamp(19px,5.5vw,24px);margin-block:8px 13px}
+.gc-books{height:94px;position:relative;display:block}
+.gc-books i{position:absolute;width:59px;height:72px;left:50%;top:50%;border-radius:10px;box-shadow:0 6px 14px #00235842;display:grid;place-items:center;transform:translate(-34%,-53%) rotate(18deg);background:#86e9d0}
+.gc-books i+i{transform:translate(-51%,-53%) rotate(2deg);background:#ffc971}
+.gc-books i:last-child{transform:translate(-69%,-50%) rotate(-13deg);background:#f2f9ff;color:#135cbc}
+.gc .gr-tabs{grid-template-columns:1fr 1.35fr 1fr}
+.gc .gr-tabs button{font-size:clamp(13px,3.7vw,15px)}
+.gc .gc-plan{font-size:20px;margin:20px 3px 12px}
+.gc-search{display:flex;align-items:center;gap:10px;background:var(--paper);padding:0 12px;border-radius:15px;box-shadow:var(--lift);margin-bottom:14px;color:var(--muted)}
+.gc-search input{background:none;padding:11px 0;min-height:46px;color:var(--text)}
+.gc-search svg{flex-shrink:0}
+.gc-search button{min-width:40px;margin-right:-8px}
+.gc-search input::placeholder{color:var(--muted)}
+.gc-next{border-radius:22px;padding:18px;color:#fff;background:radial-gradient(ellipse at 110% 120%,#41a4d6,transparent 66%),linear-gradient(108deg,#094586,#145db9)}
+.gc-next small{color:#d8edff;font-size:14px;font-weight:550}
+.gc .gc-next h2{margin:7px 0;font-size:clamp(21px,5.4vw,25px)}
+.gc-next p{color:#eff7ff;font-size:14px;line-height:1.4}
+.gc-next button{margin-top:16px;min-height:46px;width:100%;background:white;color:#095bb3;gap:9px}
+.gc .gc-unit,.gc .gc-list{padding:0 15px;border-radius:19px;margin:12px 0}
+.gc-toggle,.gc-row{width:100%;text-align:left;padding:14px 0;line-height:1.32}
+.gc-toggle{display:flex;justify-content:space-between;gap:12px}
+.gc-toggle small{font-weight:550;font-size:13px;color:var(--accent);margin-bottom:4px}
+.gc-toggle b{font-size:18px;letter-spacing:-.25px}
+.gc-toggle svg,.gc-row svg{flex-shrink:0;color:var(--muted)}
+.gc-toggle[aria-expanded=true] svg{transform:rotate(180deg)}
+.gc .gc-unit p{margin:-6px 0 14px;font-size:14px}
+.gc-project{border-top:1px solid var(--rule)}
+.gc-project summary{display:flex;gap:8px;align-items:center;list-style:none;min-height:51px;font-size:15px;cursor:pointer;color:var(--accent);font-weight:600}
+.gc-project summary::-webkit-details-marker{display:none}
+.gc-project summary svg{flex-shrink:0}
+.gc-project summary svg:last-child{margin-left:auto}
+.gc-project[open]>summary svg:last-child,.gc-project details[open]>summary svg{transform:rotate(180deg)}
+.gc-project h3{font-size:17px;margin:2px 0 8px}
+.gc .gc-unit .gc-project p{margin:5px 0 12px;line-height:1.45}
+.gc .gc-unit .gc-project p[lang=en]{font-size:16px;color:var(--text);padding:12px;border-radius:14px;background:var(--tint)}
+.gc-row{display:grid;grid-template-columns:35px 1fr 17px;gap:10px;border-radius:0}
+.gc-row:not(:first-child){border-top:1px solid var(--rule)}
+.gc-row b{font-weight:600;font-size:16px}
+.gc-row small{font-size:13.5px;margin-top:5px;font-weight:400;line-height:1.35}
+.gc-row .gc-status{font-size:13px;color:var(--accent);font-weight:550}
+.gc-number{display:grid;place-items:center;align-self:start;background:var(--tint);color:var(--accent);height:35px;border-radius:12px;font-variant-numeric:tabular-nums}
+.gc-number svg{color:inherit}
+.gc-number.passed{background:var(--okbg);color:var(--ok)}
+.gc-number.due{color:light-dark(#9d4a00,#ffcca0);background:light-dark(#fff0da,#593a24)}
+.gc-short,.rl-check .cg-other{margin:6px auto 0;font-size:15px}
+.rl-scene.cg-context{display:block}
+.cg-context span{display:flex;align-items:center;gap:6px}
+.rl .cg-context h2{margin:10px 0}
+.cg-model h3+p{margin-top:8px}
+.cg-model .rl-switch button{padding:6px;min-height:44px;overflow-wrap:anywhere}
+.cg-model .paired{line-height:1.4;margin:12px 0}
+.cg-model .paired [lang=en]{font-size:17px;font-weight:550}
+.cg-model .paired em{background:var(--paper)}
+.rl .rl-check .options button{height:auto;white-space:normal}
+.rl-check .options button svg{flex-shrink:0}
+@media(max-width:359px){
+ .gc-books{transform:scale(.84)}
+ .lesson-banner.gc-banner{padding:14px}
+ .gc-banner span span{font-size:13px}
+ .gc .gc-unit,.gc .gc-list{padding:0 12px}
+ .gc-row{gap:7px;grid-template-columns:31px 1fr 15px}
+ .gc-number{height:31px}
+ .gc .gc-row small{font-size:13px}
+}

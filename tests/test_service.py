@@ -260,6 +260,28 @@ class DeckTest(unittest.TestCase):
             finally:
                 reopened.close()
 
+    def test_set_switch_preserves_imported_memory(self):
+        v = Vocabulary(self.root / "imported")
+        try:
+            state = v.view()
+            cid = state["card"]["id"]
+            v.grade(state["version"], 4)
+            card = v.col.get_card(cid)
+            # A restored memory estimate need not equal a refit of the current log.
+            card.memory_state.stability = 142.5
+            card.memory_state.difficulty = 7.2
+            v.col.update_card(card)
+            key = v.edit_set(v.view()["version"], "create", name="Выбор", cid=cid)["key"]
+            def snapshot():
+                return v.col.db.first("select type,queue,due,ivl,reps,flags,data from cards where id=?", cid)
+            before = snapshot()
+            for group in (key, "all", key):
+                v.edit_set(v.view()["version"], "study", group)
+                self.assertEqual(snapshot(), before)
+                self.assertEqual(v.col.db.scalar("select count(*) from revlog"), 1)
+        finally:
+            v.close()
+
     def test_study_shared_card(self):
         home=self.root/"home"
         v=Vocabulary(home,limit=2)
