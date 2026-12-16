@@ -15,6 +15,7 @@ from service.cards import Vocabulary, safe_text
 from service.main import create, Settings, identity, Profiles
 from service.cards import Conflict
 from service.chat import Pairing, click, render
+from service.invites import Invitations
 
 
 class DeckTest(unittest.TestCase):
@@ -36,9 +37,43 @@ class DeckTest(unittest.TestCase):
             return urlencode(values)
 
         self.assertEqual(identity(cfg, signed(11, 1)), 11)
+        invites = Invitations(self.root)
+        self.addCleanup(invites.close)
+        with self.assertRaises(HTTPException):
+            identity(cfg, signed(13, 1), invites)
+        self.assertTrue(invites.accept(13, invites.issue()[0]))
+        self.assertEqual(identity(cfg, signed(13, 1), invites), 13)
         for raw in (signed(11, 3605), signed(11, -120), signed(13, 5), signed(11, 0)+"x", ""):
             with self.assertRaises(HTTPException):
                 identity(cfg, raw)
+
+    def test_pending_server_never_allows_empty_key(self):
+        (self.root / "seed.apkg").touch()
+        cfg = Settings(self.root, "", "https://example.org", frozenset(), invitations=True)
+        with TestClient(create(cfg)) as client:
+            self.assertEqual(client.get("/api/health").json(), {"ok": True, "bot": False})
+            self.assertEqual(client.get("/api/vocabulary").status_code, 401)
+            res = client.get("/api/vocabulary", headers={"X-Telegram-Init-Data": "test"})
+            self.assertEqual(res.status_code, 503)
+            self.assertFalse((self.root / "profiles").exists())
+
+    def test_server_invitations(self):
+        first = Invitations(self.root)
+        self.addCleanup(first.close)
+        other = Invitations(self.root)
+        self.addCleanup(other.close)
+        a, b = first.issue()
+        self.assertNotIn(a, str(first.db.execute("select * from invites").fetchall()))
+        self.assertTrue(other.accept(7, a))
+        self.assertFalse(first.accept(8, a))
+        self.assertFalse(other.accept(7, b))
+        self.assertTrue(first.allowed(7))
+        c, = first.issue()
+        self.assertFalse(other.accept(8, b))
+        first.db.execute("update invites set expires=0")
+        self.assertFalse(other.accept(8, c))
+        self.assertTrue(other.accept(8, first.issue()[0]))
+        self.assertEqual(other.issue(), [])
 
     def test_review(self):
         with TestClient(create(self.cfg)) as client:

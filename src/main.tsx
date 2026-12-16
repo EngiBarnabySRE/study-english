@@ -1,3 +1,4 @@
+/// <reference types="vite/client" />
 import { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { ArrowLeft, BookOpen, ChartNoAxesColumn, Check, ChevronDown, ChevronsUp, CircleCheck, Layers, Plus, RotateCcw, Settings2, Volume2, X } from 'lucide-react'
@@ -10,6 +11,7 @@ type Telegram = {
   HapticFeedback?: { selectionChanged(): void }
 }
 const tg = (window as Window & {Telegram?: {WebApp?: Telegram}}).Telegram?.WebApp
+const botName = (import.meta.env.VITE_BOT_USERNAME ?? '').replace(/^@/, '')
 tg?.ready()
 tg?.expand()
 
@@ -54,6 +56,7 @@ function App(){
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
   const [speaking, setSpeaking] = useState(false)
+  const [outside, setOutside] = useState(false)
   const lock = useRef(false)
   const voice = useRef<SpeechSynthesisUtterance | null>(null)
   const req = async (action='', params:Record<string,unknown>={}) => {
@@ -68,6 +71,10 @@ function App(){
         signal: AbortSignal.timeout(30000)
       })
       const data = await resp.json()
+      if (resp.status === 401 && !tg?.initData && !state && /^[a-z0-9_]+bot$/i.test(botName)) {
+        setOutside(true)
+        return
+      }
       if (!resp.ok) throw new Error(typeof data.detail==='string' ? data.detail : 'Проверь заполнение полей.')
       stopVoice()
       snapshot(data)
@@ -117,7 +124,7 @@ function App(){
       {reviewing ? <div className="logo"><Layers size={24} /></div> :
         <button className="icon" aria-label="Назад" onClick={()=>open('cards')}><ArrowLeft/></button>}
       <div className="title"><h1>{titles[panel]}</h1>
-        <small>{tg?.initData?'Английский':'Локальная версия'}</small></div>
+        <small>{!tg?.initData && state?'Локальная версия':'Английский'}</small></div>
       {reviewing && state && <div className="tools">
         <button className="icon" aria-label="Добавить карточку" onClick={()=>open('add')}><Plus/></button>
         <button className="icon" aria-label="Статистика" onClick={()=>open('stats')}><ChartNoAxesColumn/></button>
@@ -127,7 +134,20 @@ function App(){
     {error && <div className="message" role="alert">{error}
       <button onClick={()=>req()} disabled={busy}>Обновить</button></div>}
     {notice && <div role="status" className="message">{notice}<button aria-label="Закрыть" onClick={()=>setNotice('')}><X size={18}/></button></div>}
-    {!state && !error && <p className="empty" role="status">Открываем колоду…</p>}
+    {outside && <>
+      <section className="surface review">
+        <div className="line deck"><span><BookOpen size={16}/>Пробная карточка</span></div>
+        <div className="question" lang="en">We just <b>caught</b> the last train.</div>
+        {show ? <div className="short" aria-live="polite"><b>catch a train</b> — успеть на поезд<br/>
+          <p>Мы едва успели на последний поезд.</p></div> :
+          <button className="link" onClick={()=>reveal(true)}>Показать ответ</button>}
+      </section>
+      <div className="entry">
+        <a className="primary" href={'https://t.me/'+botName}>Открыть в Telegram</a>
+        <p>При первом входе воспользуйся личной ссылкой-приглашением. Бот сохранит твои оценки и подберёт время повторения.</p>
+      </div>
+    </>}
+    {!state && !error && !outside && <p className="empty" role="status">Открываем колоду…</p>}
     {state && reviewing && <>
       <div className="counts">{['Новые','В работе','Повторить'].map((label,i)=>
         <span key={label}><i/>{label} <b>{state.counts[i]}</b></span>)}</div>

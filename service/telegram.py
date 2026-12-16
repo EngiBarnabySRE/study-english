@@ -20,7 +20,7 @@ from .chat import Pairing, click, render
 log = logging.getLogger(__name__)
 
 
-async def serve_bot(cfg, store, *, local_username=None):
+async def serve_bot(cfg, store, *, local_username=None, pairing=None, ready=None):
     bot = Bot(cfg.token)
     dp = Dispatcher()
     db = sqlite3.connect(cfg.root / "reminders.sqlite", isolation_level=None)
@@ -29,7 +29,8 @@ async def serve_bot(cfg, store, *, local_username=None):
     kb = InlineKeyboardMarkup(inline_keyboard=[
         [InlineKeyboardButton(text="Открыть карточки", web_app=link)]
     ]) if link else None
-    pairing = Pairing(db) if local_username else None
+    if local_username:
+        pairing = Pairing(db)
 
     def allowed(uid):
         return uid in cfg.users or bool(pairing and pairing.allowed(uid))
@@ -62,7 +63,7 @@ async def serve_bot(cfg, store, *, local_username=None):
             pairing.accept(uid, value.strip())
         if cmd == "/id" or not allowed(uid):
             if pairing and not allowed(uid):
-                await message.answer("Для первого входа открой личную ссылку с компьютера, где запущен бот.")
+                await message.answer("Для первого входа открой личную ссылку-приглашение и нажми «Запустить».")
                 return
             await message.answer(f"Твой Telegram ID — {uid}. Для доступа он должен быть в списке участников.")
             return
@@ -130,7 +131,7 @@ async def serve_bot(cfg, store, *, local_username=None):
 
     timer = None
     try:
-        if pairing:
+        if local_username:
             info = await bot.get_me()
             if (info.username or "").lower() != local_username.lower():
                 raise RuntimeError("Unexpected bot account")
@@ -145,8 +146,12 @@ async def serve_bot(cfg, store, *, local_username=None):
             else:
                 print("Оба пользователя подключены. Открой бот и отправь /study.")
         else:
+            if (await bot.get_webhook_info()).url:
+                raise RuntimeError("An existing webhook is configured")
             await bot.set_chat_menu_button(menu_button=MenuButtonWebApp(text="Репетитор", web_app=link))
         timer = asyncio.create_task(reminders())
+        if ready is not None:
+            ready.set()
         await dp.start_polling(bot, handle_signals=False, close_bot_session=False)
     finally:
         if timer:

@@ -1,0 +1,8 @@
+[Unit]
+Description=Renew the study app HTTPS certificate
+After=network-online.target nginx.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/opt/study-english/certbot/bin/certbot renew --quiet --no-random-sleep-on-renew --cert-name PUBLIC_IP --deploy-hook "/usr/sbin/nginx -t && /usr/bin/systemctl reload nginx"

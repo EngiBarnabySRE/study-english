@@ -1,4 +1,5 @@
 import asyncio
+import logging
 import os
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -16,6 +17,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from .cards import Conflict, Vocabulary
+from .invites import Invitations
 from .telegram import serve_bot
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -29,31 +31,44 @@ class Settings:
     users: frozenset[int]
     demo: bool = False
     daily: int = 5
+    invitations: bool = False
 
     @classmethod
     def load(cls):
         demo = os.environ.get("DEMO_MODE") == "1"
         token = os.environ.get("BOT_TOKEN", "").strip()
+        credentials = os.getenv("CREDENTIALS_DIRECTORY")
+        if credentials and not token:
+            token = (Path(credentials) / "bot_token").read_text().strip()
+        staging = os.getenv("WAIT_FOR_TOKEN") == "1"
+        invitations = os.getenv("PRIVATE_INVITES") == "1"
         url = os.environ.get("WEBAPP_URL", "").strip()
         users = frozenset(int(uid) for uid in os.environ.get("ALLOWED_IDS", "").split(",") if uid.strip())
         if demo and token:
             raise RuntimeError("Use a separate environment for the demo.")
-        if not demo and (not token or urlparse(url).scheme != "https" or not urlparse(url).hostname):
+        if invitations and (users or demo):
+            raise RuntimeError("Use private invitations or fixed IDs separately.")
+        if not demo and ((not token and not staging) or urlparse(url).scheme != "https" or not urlparse(url).hostname):
             raise RuntimeError("Configure BOT_TOKEN and an HTTPS WEBAPP_URL, or use DEMO_MODE=1 locally.")
         daily = int(os.getenv("DAILY_NEW", "5"))
         if not 0 <= daily <= 100:
             raise ValueError("DAILY_NEW must be between 0 and 100.")
-        return cls(Path(os.getenv("DATA_DIR", ROOT / "data")).resolve(), token, url, users, demo, daily)
+        return cls(Path(os.getenv("DATA_DIR", ROOT / "data")).resolve(), token, url, users, demo, daily, invitations)
 
 
-def identity(settings, raw: str) -> int:
+def identity(settings, raw: str, pairing=None) -> int:
+    if not settings.token:
+        raise HTTPException(503, "Бот ещё не подключён.")
     try:
         data = safe_parse_webapp_init_data(token=settings.token, init_data=raw)
         if not data.user or not -30 <= time.time() - data.auth_date.timestamp() < 3600:
             raise ValueError()
     except (ValueError, KeyError, TypeError, OverflowError, OSError):
         raise HTTPException(401, "Открой приложение заново через меню бота.") from None
-    if data.user.id not in settings.users:
+    if pairing is not None:
+        if not pairing.allowed(data.user.id):
+            raise HTTPException(403, "Сначала открой личную ссылку-приглашение в Telegram.")
+    elif data.user.id not in settings.users:
         raise HTTPException(403, "Нет доступа. Узнай свой ID через /id в боте.")
     return data.user.id
 
@@ -128,7 +143,20 @@ def create(settings=None):
         cfg.root.mkdir(parents=True, exist_ok=True)
         store = Profiles(cfg)
         app.state.profiles = store
-        task = None if cfg.demo else asyncio.create_task(serve_bot(cfg, store))
+        app.state.pairing = Invitations(cfg.root) if cfg.invitations else None
+        app.state.ready = asyncio.Event()
+
+        async def run_bot():
+            while True:
+                try:
+                    await serve_bot(cfg, store, pairing=app.state.pairing, ready=app.state.ready)
+                except Exception as exc:
+                    logging.warning("Telegram unavailable (%s), retrying", type(exc).__name__)
+                finally:
+                    app.state.ready.clear()
+                await asyncio.sleep(20)
+
+        task = asyncio.create_task(run_bot()) if cfg.token and not cfg.demo else None
         app.state.bot = task
         try:
             yield
@@ -136,6 +164,8 @@ def create(settings=None):
             if task:
                 task.cancel()
                 await asyncio.gather(task, return_exceptions=True)
+            if app.state.pairing is not None:
+                app.state.pairing.close()
             await store.close()
 
     app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
@@ -148,7 +178,7 @@ def create(settings=None):
             return 1
         if not x_telegram_init_data or len(x_telegram_init_data)>8192:
             raise HTTPException(401, "Открой приложение из Telegram.")
-        return identity(cfg, x_telegram_init_data)
+        return identity(cfg, x_telegram_init_data, request.app.state.pairing)
 
     @app.middleware("http")
     async def privacy(request, call_next):
@@ -177,9 +207,9 @@ def create(settings=None):
     @app.get("/api/health")
     async def health():
         task = app.state.bot
-        if task and task.done():
-            raise HTTPException(503, "Bot stopped")
-        return {"ok": True}
+        if task and (task.done() or not app.state.ready.is_set()):
+            raise HTTPException(503, "Telegram unavailable")
+        return {"ok": True, "bot": bool(task)}
 
     @app.get("/api/vocabulary")
     async def review(uid: int = Depends(user)):
