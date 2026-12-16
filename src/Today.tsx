@@ -111,8 +111,8 @@ export function Today({d,screen,go,setGoal,all,busy,feedback,initData}:Props){
       </section>
       {s.needs_choice&&<div className="first-words surface">
         <b>Откуда брать новые слова?</b>
-        <p>Бери слова из всей колоды или одного набора. Повторения всегда общие.</p>
-        <div><button onClick={all} disabled={busy}>Вся колода</button><button disabled={busy} onClick={()=>go('pick')}>Выбрать набор</button></div>
+        <p>В основной колоде слова из разных тем. Фразовые глаголы можно выбрать в наборах. Повторения общие.</p>
+        <div><button onClick={all} disabled={busy}>Основная колода</button><button disabled={busy} onClick={()=>go('pick')}>Выбрать набор</button></div>
       </div>}
       <div className="line day-heading"><h2>План на день</h2>
         <button onClick={()=>go('mistakes')}>Ошибки · {mistakes}<ChevronRight size={15}/></button></div>

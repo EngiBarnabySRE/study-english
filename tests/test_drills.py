@@ -134,10 +134,16 @@ class DrillTest(unittest.TestCase):
         profile = Vocabulary(self.path / "seed", seed)
         self.addCleanup(profile.close)
         drills = Drills(profile.library)
-        for group in CATALOG["topics"]:
-            if group.get("section") == "levels":
-                for cid in profile.library.groups[group["key"]][2]:
-                    self.assertIn(profile.library.entries[cid].front, TRANSLATIONS)
+        # Keep the complete original translations. New words without a prepared
+        # sentence translation use the existing free production exercise.
+        levels = [cid for group in CATALOG["topics"] if group.get("section") == "levels"
+                  for cid in profile.library.groups[group["key"]][2]]
+        translated = [cid for cid in levels if profile.library.entries[cid].front in TRANSLATIONS]
+        self.assertGreaterEqual(len(translated), 160)
+        for cid in [translated[0], next(c for c in levels if c not in translated)]:
+            question = drills._question("translate", cid, levels)
+            self.assertTrue(question["prompt"])
+            self.assertEqual(question["translation"], cid in translated)
         profile.library.edit("create", None, "Формы", profile.library.first["cook"], True)
         gap = drills({"action":"start","mode":"gap","source":"p1"})
         self.assertNotIn("cooks", json.dumps(gap))

@@ -100,6 +100,13 @@ def seed_profile(folder: Path, seed: Path | None, limit: int):
                     options=ImportAnkiPackageOptions(with_scheduling=False, with_deck_configs=False),
                 ))
                 ids = col.db.list("select distinct did from cards")
+                # An export from this app can contain the active selection too.
+                # Only fold that exact child back into its own parent on fresh import.
+                if len(ids) == 2:
+                    parent, child = sorted(ids, key=lambda did: len(col.decks.name(did)))
+                    if col.decks.name(child) == col.decks.name(parent) + "::Подборка":
+                        col.set_deck(col.db.list("select id from cards where did=?", child), parent)
+                        ids = [parent]
                 if len(ids) != 1 or col.db.scalar("select count(*) from revlog"):
                     raise ValueError("Expected a single fresh deck")
                 for mid in col.db.list("select distinct mid from notes"):
@@ -236,7 +243,8 @@ class Vocabulary:
             "version": self.version,
             "card": current,
             "undo": self.can_undo,
-            "deck": self.library.deck_name if self.library.active == ALL else self.library.groups[self.library.active][0],
+            "deck": self.library.groups[self.library.active][0],
+            "main_count": len(self.library.groups[ALL][2]),
             "active": self.library.active,
             "needs_choice": self.library.needs_choice,
             "daily": daily,

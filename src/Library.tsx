@@ -44,7 +44,8 @@ function Sheet({children,close}:{children:ReactNode,close:()=>void}){
 export function Library({state, initData, focus, quick, current, close, update}:Props){
   const [key,select] = useState('all')
   const [search,query] = useState('')
-  const [all,listAll] = useState(focus)
+  const [inMain,openMain] = useState(false)
+  const [globalList,showGlobal] = useState(focus)
   const [adding,pick] = useState(false)
   const [page,setPage] = useState<Page>()
   const [refresh,refreshPage] = useState(0)
@@ -67,7 +68,9 @@ export function Library({state, initData, focus, quick, current, close, update}:
   const activeSection=page?.groups.find(g=>g.key===state.active)?.section
   const selectedCategory=available.find(s=>s.id===(category??activeSection))??available[0]
   const ready=selectedCategory?.items??[]
-  const overview=key==='all'&&!all&&!search
+  const overview=key==='all'&&!inMain&&!globalList&&!search
+  const requestKey=adding||(key==='all'&&!inMain)?'catalog':key
+  const phrasal=page?.groups.find(g=>g.key==='phrasal_all')
   const selected=page?.results.find(c=>c.id===chosen)
   const headers={'X-Telegram-Init-Data':initData,'Content-Type':'application/json'}
 
@@ -86,7 +89,7 @@ export function Library({state, initData, focus, quick, current, close, update}:
     setLoading(true)
     const delay=window.setTimeout(async()=>{
       try{
-        const p:Page=await get('?'+new URLSearchParams({key:adding?'all':key,q:search}))
+        const p:Page=await get('?'+new URLSearchParams({key:requestKey,q:search}))
         if(serial!==generation.current)return
         setPage(p)
         report('')
@@ -94,10 +97,10 @@ export function Library({state, initData, focus, quick, current, close, update}:
       finally{if(serial===generation.current)setLoading(false)}
     },search?170:0)
     return ()=>{clearTimeout(delay);generation.current++}
-  },[search,key,refresh,adding])
+  },[search,requestKey,refresh])
   useEffect(()=>{if(focus)searchRef.current?.focus()},[])
   function navigate(to:string,showWords=false,add=false){
-    report('');notify('');query('');pick(add);select(to);listAll(showWords);show(undefined)
+    report('');notify('');query('');pick(add);select(to);openMain(to==='all'&&showWords);showGlobal(false);show(undefined)
     window.scrollTo(0,0)
   }
   async function more(){
@@ -105,7 +108,7 @@ export function Library({state, initData, focus, quick, current, close, update}:
     const serial=generation.current
     setBusy(true)
     try{
-      const next:Page=await get('?'+new URLSearchParams({key:adding?'all':key,q:search,offset:String(page.results.length)}))
+      const next:Page=await get('?'+new URLSearchParams({key:requestKey,q:search,offset:String(page.results.length)}))
       if(serial===generation.current)setPage({...next,results:[...page.results,...next.results]})
     }catch(e){report(problem(e))}
     finally{setBusy(false)}
@@ -161,7 +164,8 @@ export function Library({state, initData, focus, quick, current, close, update}:
         {s.label} <span>{s.items.length}</span>
       </button>)}
     </div>}
-    {selectedCategory?.id==='levels'&&<p className="category-note">Уровень показывает примерную сложность выбранных слов. В примере могут встретиться слова посложнее.</p>}
+    {selectedCategory?.id==='levels'&&<p className="category-note">Уровень слова примерный. Предложение может быть сложнее. Ориентир — <a href="https://github.com/openlanguageprofiles/olp-en-cefrj" target="_blank" rel="noreferrer">CEFR-J Wordlist 1.5</a> (Yukio Tono, TUFS).</p>}
+    {selectedCategory?.id==='phrasal'&&<p className="category-note">Выбери все фразовые глаголы или одну тему. В основной колоде появятся только те, которые уже пора повторить.</p>}
     {selectedCategory?.id==='phrases'&&<p className="category-note">Прочитай диалог и вспомни смысл выделенной реплики. На обороте есть перевод и подсказка, когда так говорят.</p>}
     <div className="topic-grid">{ready.map(g=><button key={g.key} className="topic" disabled={busy} onClick={()=>openGroup(g)}>
         <span className="tile-art"><Drawing id={g.icon} size={46}/>{state.active===g.key&&<Check size={20}/>}</span>
@@ -178,7 +182,7 @@ export function Library({state, initData, focus, quick, current, close, update}:
       {loading&&<p role="status">Загружаем наборы…</p>}
       {page && <>
         {ready.length||personal.length?<p>Нажми на набор, чтобы начать. Новые слова пойдут из него, а повторения — из всей колоды.</p>:
-          <p>В этой колоде пока нет готовых наборов. Вернись назад и начни со всей колоды.</p>}
+          <p>Здесь пока нет готовых наборов. Вернись назад и начни с основной колоды.</p>}
         {personal.length>0&&<><h2 className="lib-heading">Мои наборы</h2>
           <div className="surface group-rows">{personal.map(groupRow)}</div></>}
         {catalog}
@@ -192,26 +196,27 @@ export function Library({state, initData, focus, quick, current, close, update}:
         <button aria-label="Переименовать" onClick={()=>{rename(group.name);edit('rename')}}><Pencil size={18}/></button>
         <button aria-label="Удалить набор" onClick={()=>edit('delete')}><Trash2 size={18}/></button></div>}
     </div>}
-    {key!=='all'&&group&&<div className="collection-title">
+    {(key!=='all'||inMain)&&group&&<div className="collection-title">
       <Drawing id={group.icon} size={46}/>
       <div><h2>{group.name}</h2><p>{adding?'Выбирай карточки из всей колоды':'Пройдено '+group.seen+' из '+group.count}</p></div>
     </div>}
-    {group&&(!overview||search)&&(!search||key!=='all')&&<div className="study-controls">
+    {inMain&&<p className="category-note">Новые фразовые глаголы вынесены в отдельный набор. Повторения общие.</p>}
+    {group&&(inMain||key!=='all')&&<div className="study-controls">
       {!adding&&<button className="primary" disabled={busy||!group.count} onClick={()=>apply({action:'study',key})}>
-        {key==='all'?'Учить всю колоду':'Учить набор'}</button>}
+        {key==='all'?'Учить основную колоду':'Учить набор'}</button>}
       {group.mine&&<button className="secondary" disabled={busy} onClick={()=>{navigate(key,true,!adding);refreshPage(v=>v+1)}}>
         {adding?<Check size={17}/>:<Plus size={18}/>}{adding?'Готово · '+group.count:'Добавить слова'}</button>}
     </div>}
     <div className="find">
       <Search size={20}/><input type="search" ref={searchRef} maxLength={100} value={search}
-        placeholder={key==='all'||adding?'Слово, перевод или пример':'Поиск в наборе'} aria-label="Поиск карточек"
+        placeholder={requestKey==='catalog'?'Слово, перевод или пример':'Поиск в наборе'} aria-label="Поиск карточек"
         onChange={e=>{query(e.target.value);notify('')}}/>
       {search&&<button aria-label="Очистить" onClick={()=>{query('');searchRef.current?.focus()}}><X size={18}/></button>}
     </div>
     {!editor&&fail}
     {message&&<div className="message" role="status">{message}<button onClick={()=>notify('')}><X size={16}/></button></div>}
     {overview&&page&&<>
-      <div className="surface group-rows">{groupRow(page.groups[0])}</div>
+      <div className="surface group-rows">{groupRow(page.groups[0])}{phrasal&&groupRow(phrasal)}</div>
       <div className="line lib-heading"><h2>Мои наборы</h2>
         <button className="link" onClick={()=>{choose(undefined);edit('create')}}><Plus size={18}/>Создать</button></div>
       {mine.length?<div className="surface group-rows">{mine.map(groupRow)}</div>:

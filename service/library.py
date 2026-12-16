@@ -11,9 +11,47 @@ from . import frequency
 
 CATALOG = json.loads(Path(__file__).with_name("topics.json").read_text("utf8"))
 PHRASES = json.loads(Path(__file__).with_name("phrases.json").read_text("utf8"))
+LEVELS = json.loads(Path(__file__).with_name("levels.json").read_text("utf8"))
+VERB_GROUPS = json.loads(Path(__file__).with_name("phrasal.json").read_text("utf8"))
+VERBS = json.loads(Path(__file__).with_name("phrasal_cards.json").read_text("utf8"))
+VERB_TERMS = frozenset(w for group in VERB_GROUPS for w in group["words"])
+for topic in CATALOG["topics"]:
+    if topic.get("section") == "levels":
+        topic["words"] = LEVELS[topic["key"]]
+CATALOG["topics"].extend(VERB_GROUPS)
 ALL = "all"
-SECTIONS = {ALL: "all", **{t["key"]: t.get("section", "topics") for t in CATALOG["topics"]},
+PHRASAL = "phrasal_all"
+SECTIONS = {ALL: "all", PHRASAL: "phrasal", **{t["key"]: t.get("section", "topics") for t in CATALOG["topics"]},
             **{g["key"]: "phrases" for g in PHRASES}}
+
+# Some original examples teach a combination under a single-word heading.
+# Match the actual example so a learner's own use of e.g. "figure" stays in scope.
+COMPOUND_EXAMPLES = {
+    "The train has already taken off.",
+    "The deployment will roll back automatically if health checks fail.",
+    "We need to scale out horizontally by adding more nodes.",
+    "grep filters out the empty lines from the output.",
+    "He gulped down the water after the run.",
+    "She had to gulp down her coffee before the meeting.",
+    "The toaster won't work; check if it's still plugged in. (см. plug).",
+    "Remember to plug in the laptop before it dies.",
+    "We had to scale the recipe up to feed forty guests.",
+    "I tend to doze off in front of the TV.",
+    "He tried to sneak out without waking anyone.",
+    "Let me figure out what went wrong.",
+    "Don't freak out, we'll fix it.",
+    "Zip up your jacket, it's freezing outside.",
+    "Zoom in on the corner of the photo.",
+}
+
+
+def verb_notes():
+    for item in VERBS:
+        title = f'<b>{html.escape(item["phrase"])}</b> /{html.escape(item["ipa"])}/'
+        yield dict(word=item["phrase"], front=item["front"],
+                   back=(f'{title} — {html.escape(item["translation"])}<br><br>'
+                         f'{html.escape(item["example_ru"])}<br><br>{html.escape(item["note"])}'),
+                   tags=["engitutor::phrasal::" + item["id"]])
 
 
 def plain(text):
@@ -68,7 +106,6 @@ class Library:
         self.first = {}
         self._install_phrases()
         self.refresh()
-        self._select(self.active)
 
     def _install_phrases(self):
         # Stable note tags survive an export, a partial upgrade or a restored set database.
@@ -106,6 +143,8 @@ class Library:
 
     def refresh(self):
         self._index_entries()
+        if frequency.add_missing(self.col, self.home, verb_notes(), self.first, normal):
+            self._index_entries()
         # Only opening the profile and adding a note may change positions. Never
         # insert an Anki operation between an answer and the learner's undo.
         if len(self.first) >= frequency.MIN_SEED:
@@ -120,6 +159,7 @@ class Library:
                     words = {cid: normal(e.word) for cid, e in self.entries.items()}
                 frequency.order_new(self.col, decks, words, dialogs, pack["ranks"])
         self.rebuild()
+        self._select(self.active if self.active in self.groups else ALL)
 
     def _index_entries(self):
         rows = self.col.db.all("select c.id,n.flds from cards c join notes n on n.id=c.nid order by n.id")
@@ -130,15 +170,25 @@ class Library:
             match = re.search(r"<b>(.+?)</b>", back, re.I)
             term = plain(match[1]) if match else plain(front)
             key = normal(term)
-            first = self.first.setdefault(key, cid) == cid
             question = plain(front)
+            first = self.first.setdefault(key, cid) == cid
+            if not first and self.entries[self.first[key]].front in COMPOUND_EXAMPLES and question not in COMPOUND_EXAMPLES:
+                self.first[key] = cid
+                first = True
             header = plain(re.split(r"<br\s*/?>", back, maxsplit=1, flags=re.I)[0])
             meaning = header.split("—", 1)[-1].strip()
             photo = picture(CATALOG["icons"].get(key)) if first else None
             self.entries[cid] = Entry(cid, term, question, meaning, normal(header+" "+question), photo)
 
     def rebuild(self):
-        self.groups = {ALL: ("Вся колода", None, set(self.entries))}
+        # Exclude every copy from ordinary new cards, including both "roll back"
+        # examples. Keep one representative per heading in the vocabulary sets.
+        separate = {cid for cid, e in self.entries.items()
+                    if normal(e.word) in VERB_TERMS or e.front in COMPOUND_EXAMPLES}
+        self.groups = {ALL: ("Основная колода", None, set(self.entries) - separate)}
+        verbs = {self.first[w] for w in VERB_TERMS if w in self.first}
+        if verbs:
+            self.groups[PHRASAL] = ("Все фразовые глаголы", picture("📚"), verbs)
         for topic in CATALOG["topics"]:
             cards = {self.first[t] for t in topic["words"] if t in self.first}
             if cards:
@@ -160,20 +210,16 @@ class Library:
         col = self.col
         # Filter only unintroduced cards. Keep all learning, review and relearning cards
         # in scope across changes, leaving due dates, suspended cards and order to Anki.
-        selected = set()
-        started = set(col.db.list("select id from cards where type<>0 or reps>0"))
-        if key != ALL:
-            selected.update(self.groups[key][2])
-            selected.update(started)
         name = self.deck_name + "::Подборка"
-        focus = col.decks.id(name, create=False)
-        if not focus and key != ALL:
-            focus = col.decks.id(name)
-            # A topic is a filter on the home deck, including its personal preset.
-            home_config = col.decks.config_dict_for_deck_id(self.home)
-            if col.decks.config_dict_for_deck_id(focus)["id"] != home_config["id"]:
-                col.decks.set_config_id_for_deck_dict(col.decks.get(focus), home_config["id"])
-        in_focus = set(col.db.list("select id from cards where did=?", focus)) if focus else set()
+        focus = col.decks.id(name)
+        # Main and named sets share one subdeck and the learner's home preset.
+        home_config = col.decks.config_dict_for_deck_id(self.home)
+        if col.decks.config_dict_for_deck_id(focus)["id"] != home_config["id"]:
+            col.decks.set_config_id_for_deck_dict(col.decks.get(focus), home_config["id"])
+        in_focus = set(col.db.list("select id from cards where did=?", focus))
+        scope = in_focus | set(col.db.list("select id from cards where did=?", self.home))
+        started = set(col.db.list("select id from cards where type<>0 or reps>0")) & scope
+        selected = (self.groups[key][2] & scope) | started
         # Use native Anki subdeck scheduling. No copies, suspensions or direct Anki SQL writes.
         def move(ids, destination):
             if fresh := ids - started:
@@ -188,9 +234,8 @@ class Library:
 
         move(in_focus - selected, self.home)
         move(selected - in_focus, focus)
-        target = self.home if key == ALL else focus
-        if col.decks.selected() != target:
-            col.decks.select(target)
+        if col.decks.selected() != focus:
+            col.decks.select(focus)
         if key != self.active:
             with self.db:
                 self.db.execute("update selection set active=? where id=1", (key,))
@@ -204,10 +249,10 @@ class Library:
                 for key, (name, icon, ids) in self.groups.items()]
 
     def search(self, key=ALL, q="", offset=0):
-        if key not in self.groups:
+        if key != "catalog" and key not in self.groups:
             raise ValueError("Набор не найден.")
         query = normal(q)
-        ids = self.groups[key][2]
+        ids = self.entries if key == "catalog" else self.groups[key][2]
         items = [e for e in self.entries.values() if e.id in ids and query in e.index]
         if query:
             items.sort(key=lambda e: (normal(e.word)!=query, not normal(e.word).startswith(query),

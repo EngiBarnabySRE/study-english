@@ -67,6 +67,102 @@
         "translation": "Я тоже не хочу.",
         "ipa": "ˈniðɚ du aɪ",
         "note": "Так присоединяются к отрицательной реплике с don't. В neither уже есть отрицание, поэтому дальше идёт do. В разговоре с друзьями можно короче — Me neither."
+      },
+      {
+        "id": "agree_9",
+        "phrase": "Sounds good to me",
+        "front": "A: Should we meet outside the museum?<br>B: <b>Sounds good to me</b>.",
+        "translation": "Мне нравится эта идея.",
+        "ipa": "saʊndz ɡʊd tə mi",
+        "note": "Дружеский ответ на предложение. Полная форма That sounds good to me. В разговоре that часто опускают."
+      },
+      {
+        "id": "agree_10",
+        "phrase": "You're right",
+        "front": "A: I think we need a bigger table.<br>B: <b>You're right</b>. This one only seats four.",
+        "translation": "Ты прав.",
+        "ipa": "jʊr raɪt",
+        "note": "Признаёшь, что собеседник прав. В устной речи you're звучит как your, но здесь спрятан глагол are."
+      },
+      {
+        "id": "agree_11",
+        "phrase": "That makes sense",
+        "front": "A: If we leave now, we'll miss the traffic.<br>B: <b>That makes sense</b>. I'll get my coat.",
+        "translation": "Логично.",
+        "ipa": "ðæt meɪks sɛns",
+        "note": "Так отвечают, когда понятна логика решения. Если понятна только часть, можно уточнить, например The first part makes sense."
+      },
+      {
+        "id": "agree_12",
+        "phrase": "So do I",
+        "front": "A: I love walking in the rain.<br>B: <b>So do I</b>!",
+        "translation": "Я тоже!",
+        "ipa": "soʊ du aɪ",
+        "note": "После I love повторяем смысл глагола love с помощью do. В прошедшем времени ответ изменится. I loved the show. — So did I."
+      },
+      {
+        "id": "agree_13",
+        "phrase": "Me too",
+        "front": "A: I was nervous before my first interview.<br>B: <b>Me too</b>. I could hardly speak.",
+        "translation": "Я тоже.",
+        "ipa": "mi tu",
+        "note": "Короткий разговорный ответ на утвердительную реплику. Здесь он заменяет I was nervous too. С отрицанием можно ответить Me neither."
+      },
+      {
+        "id": "agree_14",
+        "phrase": "Not at all",
+        "front": "A: Would you mind if I opened the window?<br>B: <b>Not at all</b>. It's quite warm in here.",
+        "translation": "Совсем не против.",
+        "ipa": "nɑt ət ɔl",
+        "note": "Собеседник спрашивает, помешает ли тебе открытое окно. Ответ «совсем нет» в этой ситуации даёт разрешение."
+      },
+      {
+        "id": "agree_15",
+        "phrase": "It's a deal",
+        "front": "A: I'll cook if you wash the dishes.<br>B: <b>It's a deal</b>!",
+        "translation": "Договорились!",
+        "ipa": "ɪts ə dil",
+        "note": "Так принимают условия, когда каждый пообещал что-то сделать. Можно ответить ещё короче — Deal!"
+      },
+      {
+        "id": "agree_16",
+        "phrase": "Either is fine with me",
+        "front": "A: Should we have the meeting online or in person?<br>B: <b>Either is fine with me</b>.",
+        "translation": "Меня устроит любой из двух вариантов.",
+        "ipa": "ˈiðɚ ɪz faɪn wɪð mi",
+        "note": "Предлагают два варианта. Either означает «любой из двух». В этом ответе после него ставим is."
+      },
+      {
+        "id": "agree_17",
+        "phrase": "That's a great idea",
+        "front": "A: What if we give each guest a map?<br>B: <b>That's a great idea</b>! I'll print some.",
+        "translation": "Отличная идея!",
+        "ipa": "ðæts ə ɡreɪt aɪˈdiə",
+        "note": "Показываешь, что предложение тебе очень нравится. Перед great idea ставим a, потому что great начинается с согласного звука."
+      },
+      {
+        "id": "agree_18",
+        "phrase": "I felt the same way",
+        "front": "A: I thought the ending was a bit rushed.<br>B: <b>I felt the same way</b>. The last scene was so short.",
+        "translation": "У меня было такое же впечатление.",
+        "ipa": "aɪ fɛlt ðə seɪm weɪ",
+        "note": "Удобно после фильма или встречи, когда делишься впечатлением о прошлом. Для чувства, которое есть сейчас, скажи I feel the same way."
+      },
+      {
+        "id": "agree_19",
+        "phrase": "I agree about the location",
+        "front": "A: The rent is high, but the location is perfect.<br>B: <b>I agree about the location</b>. I'm still worried about the rent.",
+        "translation": "Насчёт расположения я согласен.",
+        "ipa": "aɪ əˈɡri əˈbaʊt ðə loʊˈkeɪʃən",
+        "note": "Выделяешь ту часть высказывания, с которой согласен. После about назови тему, например I agree about the price."
+      },
+      {
+        "id": "agree_20",
+        "phrase": "We're on the same page",
+        "front": "A: We've both said we need more time to test this.<br>B: <b>We're on the same page</b>, then. Let's ask for another day.",
+        "translation": "Мы одинаково это понимаем.",
+        "ipa": "wɪr ɑn ðə seɪm peɪdʒ",
+        "note": "Так подводят итог, когда у всех общее понимание ситуации. Для проверки можно спросить Are we on the same page?"
       }
     ]
   },
@@ -138,6 +234,102 @@
         "translation": "Сейчас я не могу за это взяться.",
         "ipa": "aɪ kænt teɪk ðæt ɑn raɪt naʊ",
         "note": "Прямой деловой ответ, когда не хватает времени. Take on значит «взять на себя». Местоимение ставь в середину — take it on."
+      },
+      {
+        "id": "decline_9",
+        "phrase": "I'm full, thanks",
+        "front": "A: Would you like some more soup?<br>B: <b>I'm full, thanks</b>. It was delicious.",
+        "translation": "Спасибо, я уже наелся.",
+        "ipa": "aɪm fʊl θæŋks",
+        "note": "За столом full значит «сытый». Комплимент It was delicious показывает, что еда тебе понравилась."
+      },
+      {
+        "id": "decline_10",
+        "phrase": "I already have plans",
+        "front": "A: Do you want to see a movie tonight?<br>B: <b>I already have plans</b>. Are you free tomorrow?",
+        "translation": "У меня уже есть планы.",
+        "ipa": "aɪ ɔlˈrɛdi hæv plænz",
+        "note": "Можно отказаться без подробностей. В значении «у меня другие планы» обычно используют множественное число plans."
+      },
+      {
+        "id": "decline_11",
+        "phrase": "I'm not free then",
+        "front": "A: Can we talk at four?<br>B: <b>I'm not free then</b>. Would five work?",
+        "translation": "В это время я занят.",
+        "ipa": "aɪm nɑt fri ðɛn",
+        "note": "Then отсылает к уже названному времени. Предложи другой час с помощью Would five work? — «В пять подойдёт?»"
+      },
+      {
+        "id": "decline_12",
+        "phrase": "Maybe next time",
+        "front": "A: Shall we order dessert?<br>B: <b>Maybe next time</b>. We need to catch our train.",
+        "translation": "Может, в следующий раз.",
+        "ipa": "ˈmeɪbi nɛkst taɪm",
+        "note": "Мягко отказываешься сейчас и оставляешь возможность на будущее. Maybe передаёт, что твёрдой договорённости пока нет."
+      },
+      {
+        "id": "decline_13",
+        "phrase": "Sorry, I need it myself",
+        "front": "A: Can I borrow your car this weekend?<br>B: <b>Sorry, I need it myself</b>.",
+        "translation": "Извини, она мне самому нужна.",
+        "ipa": "ˈsɑri aɪ nid ɪt maɪˈsɛlf",
+        "note": "Myself в конце подчёркивает, кому нужна машина. Слово it заменяет car, чтобы не повторять существительное."
+      },
+      {
+        "id": "decline_14",
+        "phrase": "I'm not really in the mood",
+        "front": "A: Would you like to join us for a run?<br>B: <b>I'm not really in the mood</b>. Thanks for asking, though.",
+        "translation": "У меня сейчас особого настроения нет.",
+        "ipa": "aɪm nɑt ˈrɪli ɪn ðə mud",
+        "note": "Дружеский отказ. Если хочешь назвать занятие, после in the mood for можно добавить существительное или форму на -ing, например for running."
+      },
+      {
+        "id": "decline_15",
+        "phrase": "I wish I could",
+        "front": "A: Can you stay an extra hour today?<br>B: <b>I wish I could</b>, but I have to pick up my son.",
+        "translation": "Хотел бы, но не могу.",
+        "ipa": "aɪ wɪʃ aɪ kʊd",
+        "note": "Ты хотел бы помочь, хотя сейчас это невозможно. Could здесь передаёт нереализованную возможность в настоящем."
+      },
+      {
+        "id": "decline_16",
+        "phrase": "I can't promise that",
+        "front": "A: Can you finish the report by noon?<br>B: <b>I can't promise that</b>. I can send a draft by two.",
+        "translation": "Этого обещать не могу.",
+        "ipa": "aɪ kænt ˈprɑmɪs ðæt",
+        "note": "Ты отказываешься от конкретного обещания. В следующей фразе можно назвать срок, за который ты готов отвечать."
+      },
+      {
+        "id": "decline_17",
+        "phrase": "I'd prefer to keep that private",
+        "front": "A: How much do you earn?<br>B: <b>I'd prefer to keep that private</b>.",
+        "translation": "Я бы предпочёл оставить это при себе.",
+        "ipa": "aɪd prɪˈfɝ tə kip ðæt ˈpraɪvət",
+        "note": "Вежливый способ обозначить границу. После I'd prefer ставь to и глагол, например I'd prefer to change the subject."
+      },
+      {
+        "id": "decline_18",
+        "phrase": "I'm not comfortable with that",
+        "front": "A: Can we use your photos in the ad?<br>B: <b>I'm not comfortable with that</b>.",
+        "translation": "Мне бы этого не хотелось.",
+        "ipa": "aɪm nɑt ˈkʌmfɚtəbəl wɪð ðæt",
+        "note": "Так выражают личное возражение. Если важно явно отказать в разрешении, добавь Please don't use them — «Пожалуйста, не используйте их»."
+      },
+      {
+        "id": "decline_19",
+        "phrase": "That's a little over my budget",
+        "front": "A: Shall we get the room with a sea view?<br>B: <b>That's a little over my budget</b>. Let's see what else they have.",
+        "translation": "Для меня это дороговато.",
+        "ipa": "ðæts ə ˈlɪtəl ˈoʊvɚ maɪ ˈbʌdʒɪt",
+        "note": "Over my budget означает, что цена выше запланированной суммы. A little смягчает отказ."
+      },
+      {
+        "id": "decline_20",
+        "phrase": "Thanks, I'd rather stand",
+        "front": "A: Can I get you a chair?<br>B: <b>Thanks, I'd rather stand</b>. I've been sitting all day.",
+        "translation": "Спасибо, я лучше постою.",
+        "ipa": "θæŋks aɪd ˈræðɚ stænd",
+        "note": "После would rather ставь глагол без to. Так можно сразу предложить удобную тебе альтернативу, например I'd rather walk."
       }
     ]
   },
@@ -209,6 +401,102 @@
         "translation": "Значит, встречаемся в шесть, верно?",
         "ipa": "soʊ wɪr ˈmitɪŋ ət sɪks raɪt",
         "note": "Перескажи договорённость своими словами. So вводит твой вывод, а right? в конце приглашает собеседника подтвердить или поправить его."
+      },
+      {
+        "id": "clarify_9",
+        "phrase": "Where exactly should we meet",
+        "front": "A: I'll see you there after work.<br>B: <b>Where exactly should we meet</b>?",
+        "translation": "Где именно встретимся?",
+        "ipa": "wɛr ɪɡˈzæktli ʃʊd wi mit",
+        "note": "Exactly после where просит назвать точное место. Так же можно уточнить время — When exactly should we leave?"
+      },
+      {
+        "id": "clarify_10",
+        "phrase": "The third of which month",
+        "front": "A: Your appointment is on the third.<br>B: <b>The third of which month</b>?",
+        "translation": "Третьего числа какого месяца?",
+        "ipa": "ðə θɝd əv wɪtʃ mʌnθ",
+        "note": "Повтори ту часть даты, которую расслышал, и спроси о недостающей. При произнесении числа в дате используй порядковое числительное third."
+      },
+      {
+        "id": "clarify_11",
+        "phrase": "Is that in the morning or in the evening",
+        "front": "A: The last bus leaves at eight.<br>B: <b>Is that in the morning or in the evening</b>?",
+        "translation": "Это утром или вечером?",
+        "ipa": "ɪz ðæt ɪn ðə ˈmɔrnɪŋ ɔr ɪn ði ˈivnɪŋ",
+        "note": "Так уточняют время по 12-часовым часам. Для восьми утра можно сказать 8 a.m., для восьми вечера — 8 p.m."
+      },
+      {
+        "id": "clarify_12",
+        "phrase": "Which Alex do you mean",
+        "front": "A: Send the contract to Alex, please.<br>B: <b>Which Alex do you mean</b>? We have two on the team.",
+        "translation": "Какого Алекса ты имеешь в виду?",
+        "ipa": "wɪtʃ ˈælɪks du ju min",
+        "note": "Which помогает выбрать из известных вариантов. Подставь другое слово, например Which file do you mean?"
+      },
+      {
+        "id": "clarify_13",
+        "phrase": "What does “refundable” mean",
+        "front": "A: It's a refundable deposit.<br>B: <b>What does “refundable” mean</b>?",
+        "translation": "Что значит «refundable»?",
+        "ipa": "wʌt dʌz rɪˈfʌndəbəl min",
+        "note": "Вопрос о значении слова. Does берёт на себя форму третьего лица, поэтому дальше идёт mean. Здесь refundable значит «подлежащий возврату»."
+      },
+      {
+        "id": "clarify_14",
+        "phrase": "Would a bank statement work",
+        "front": "A: You'll need proof of address.<br>B: <b>Would a bank statement work</b>?",
+        "translation": "Выписка из банка подойдёт?",
+        "ipa": "wʊd ə bæŋk ˈsteɪtmənt wɝk",
+        "note": "Предложи конкретный вариант, чтобы проверить требование. Work здесь означает «подойти». Можно заменить документ, например Would a phone bill work?"
+      },
+      {
+        "id": "clarify_15",
+        "phrase": "Does that include lunch",
+        "front": "A: The fee is forty dollars per person.<br>B: <b>Does that include lunch</b>?",
+        "translation": "Обед входит в эту сумму?",
+        "ipa": "dʌz ðæt ɪnˈklud lʌntʃ",
+        "note": "That заменяет названную сумму. Об одной услуге можно спросить и так — Is lunch included?"
+      },
+      {
+        "id": "clarify_16",
+        "phrase": "Do you mean this Friday or next Friday",
+        "front": "A: We can deliver it on Friday.<br>B: <b>Do you mean this Friday or next Friday</b>?",
+        "translation": "Ты имеешь в виду эту пятницу или следующую?",
+        "ipa": "du ju min ðɪs ˈfraɪdeɪ ɔr nɛkst ˈfraɪdeɪ",
+        "note": "Так уточняют, о какой неделе идёт речь. Если сроки важны, назови ещё и число, например Friday the twelfth?"
+      },
+      {
+        "id": "clarify_17",
+        "phrase": "Could you show me where it is",
+        "front": "A: The printer is just past reception.<br>B: <b>Could you show me where it is</b>?",
+        "translation": "Можете показать, где он находится?",
+        "ipa": "kʊd ju ʃoʊ mi wɛr ɪt ɪz",
+        "note": "Прямой вопрос звучит Where is it? Внутри просьбы после where идёт обычный порядок слов — it is."
+      },
+      {
+        "id": "clarify_18",
+        "phrase": "Could you put that another way",
+        "front": "A: We need to streamline the process.<br>B: <b>Could you put that another way</b>?",
+        "translation": "Можете сказать это другими словами?",
+        "ipa": "kʊd ju pʊt ðæt əˈnʌðɚ weɪ",
+        "note": "Ты всё расслышал, но хочешь более понятную формулировку. Put здесь значит «выразить мысль»."
+      },
+      {
+        "id": "clarify_19",
+        "phrase": "Let me make sure I understood",
+        "front": "A: If the light turns red, press the top button.<br>B: <b>Let me make sure I understood</b>. Red means I press the top button, right?",
+        "translation": "Хочу убедиться, что я правильно понял.",
+        "ipa": "lɛt mi meɪk ʃʊr aɪ ˌʌndɚˈstʊd",
+        "note": "Полезно перед тем, как пересказать инструкцию своими словами. После let me нужен глагол без to."
+      },
+      {
+        "id": "clarify_20",
+        "phrase": "Could you write that down for me",
+        "front": "A: The address is 48 Beauchamp Road.<br>B: <b>Could you write that down for me</b>?",
+        "translation": "Не могли бы вы это для меня записать?",
+        "ipa": "kʊd ju raɪt ðæt daʊn fɚ mi",
+        "note": "Когда трудно разобрать название на слух, попроси показать его на письме. For me уточняет, кому нужна запись."
       }
     ]
   },
@@ -280,6 +568,102 @@
         "translation": "Лично я считаю, что мы готовы.",
         "ipa": "əz fɑr əz aɪm kənˈsɝnd wɪr ˈrɛdi",
         "note": "Так можно уверенно высказать свою позицию, оставив другим право решить за себя. У as far as I know другой смысл — «насколько я знаю»."
+      },
+      {
+        "id": "opinion_9",
+        "phrase": "I prefer tea to coffee",
+        "front": "A: Which do you prefer, tea or coffee?<br>B: <b>I prefer tea to coffee</b>.",
+        "translation": "Чай мне нравится больше, чем кофе.",
+        "ipa": "aɪ prɪˈfɝ ti tə ˈkɔfi",
+        "note": "Сначала назови то, что больше нравится. В сравнении prefer tea to coffee два варианта соединяет to."
+      },
+      {
+        "id": "opinion_10",
+        "phrase": "I'd rather take the train",
+        "front": "A: Do you want to drive or take the train?<br>B: <b>I'd rather take the train</b>. I can read on the way.",
+        "translation": "Я бы лучше поехал на поезде.",
+        "ipa": "aɪd ˈræðɚ teɪk ðə treɪn",
+        "note": "Для выбора действия удобно I'd rather и глагол без to. Если называешь оба варианта, добавь than — I'd rather walk than drive."
+      },
+      {
+        "id": "opinion_11",
+        "phrase": "I liked the kitchen best",
+        "front": "A: Did you like the apartment?<br>B: <b>I liked the kitchen best</b>.",
+        "translation": "Больше всего мне понравилась кухня.",
+        "ipa": "aɪ laɪkt ðə ˈkɪtʃən bɛst",
+        "note": "После I liked можно назвать самую удачную часть и добавить best. Про нынешнее впечатление скажи I like the kitchen best."
+      },
+      {
+        "id": "opinion_12",
+        "phrase": "It depends on what you need",
+        "front": "A: Is the new office better?<br>B: <b>It depends on what you need</b>. It's quieter, but it's farther away.",
+        "translation": "Смотря что тебе нужно.",
+        "ipa": "ɪt dɪˈpɛndz ɑn wʌt ju nid",
+        "note": "После depends on назови условие. Внутри фразы what you need сохраняет обычный порядок слов без do."
+      },
+      {
+        "id": "opinion_13",
+        "phrase": "I have mixed feelings about it",
+        "front": "A: Should we move closer to the city?<br>B: <b>I have mixed feelings about it</b>. I'd miss our garden.",
+        "translation": "У меня на этот счёт смешанные чувства.",
+        "ipa": "aɪ hæv mɪkst ˈfilɪŋz əˈbaʊt ɪt",
+        "note": "Подходит, когда ты видишь и плюсы, и минусы. Тему можно назвать прямо, например I have mixed feelings about moving."
+      },
+      {
+        "id": "opinion_14",
+        "phrase": "I don't think so",
+        "front": "A: Do we really need a second car?<br>B: <b>I don't think so</b>. We barely use the first one.",
+        "translation": "Думаю, что нет.",
+        "ipa": "aɪ doʊnt θɪŋk soʊ",
+        "note": "So заменяет мысль из вопроса. Короткий ответ звучит мягче, чем категоричное No."
+      },
+      {
+        "id": "opinion_15",
+        "phrase": "I doubt it",
+        "front": "A: Will the new route save us time?<br>B: <b>I doubt it</b>. There's a lot of traffic near the bridge.",
+        "translation": "Сомневаюсь.",
+        "ipa": "aɪ daʊt ɪt",
+        "note": "В этом ответе ты склоняешься к «нет». Буква b в doubt не произносится."
+      },
+      {
+        "id": "opinion_16",
+        "phrase": "I see it differently",
+        "front": "A: Everyone says the new menu is better.<br>B: <b>I see it differently</b>. There are fewer choices now.",
+        "translation": "Я смотрю на это иначе.",
+        "ipa": "aɪ si ɪt ˈdɪfərəntli",
+        "note": "Спокойный способ обозначить другую точку зрения. Следом назови причину, чтобы собеседник понял твою позицию."
+      },
+      {
+        "id": "opinion_17",
+        "phrase": "I'd say it's worth it",
+        "front": "A: Should we rent a car for the trip?<br>B: <b>I'd say it's worth it</b>. We'll visit more places.",
+        "translation": "Я бы сказал, оно того стоит.",
+        "ipa": "aɪd seɪ ɪts wɝθ ɪt",
+        "note": "I'd say смягчает оценку. В worth it последнее it отсылает к затратам времени, сил или денег."
+      },
+      {
+        "id": "opinion_18",
+        "phrase": "It's not really my thing",
+        "front": "A: Would you recommend that book?<br>B: <b>It's not really my thing</b>. I prefer true stories.",
+        "translation": "Это не совсем моё.",
+        "ipa": "ɪts nɑt ˈrɪli maɪ θɪŋ",
+        "note": "Неформально говоришь о личном вкусе, оставляя другим возможность оценить книгу иначе. Так можно сказать и о музыке или спорте."
+      },
+      {
+        "id": "opinion_19",
+        "phrase": "I'm leaning toward the first one",
+        "front": "A: Which design should we choose?<br>B: <b>I'm leaning toward the first one</b>. It's easier to read.",
+        "translation": "Я склоняюсь к первому варианту.",
+        "ipa": "aɪm ˈlinɪŋ təˈwɔrd ðə fɝst wʌn",
+        "note": "Ты уже видишь более удачный вариант, но решение ещё открыто. One подставляем вместо уже названного design."
+      },
+      {
+        "id": "opinion_20",
+        "phrase": "My main concern is the late shift",
+        "front": "A: What do you think of the new schedule?<br>B: <b>My main concern is the late shift</b>. The last bus leaves at ten.",
+        "translation": "Больше всего меня беспокоит поздняя смена.",
+        "ipa": "maɪ meɪn kənˈsɝn ɪz ðə leɪt ʃɪft",
+        "note": "Чтобы выделить главное опасение, после My main concern is назови проблему. Можно добавить целую мысль — My main concern is that we'll miss the bus."
       }
     ]
   }

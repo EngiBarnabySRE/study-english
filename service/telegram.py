@@ -165,15 +165,15 @@ def set_button(state, text, action):
 
 def choice(state):
     text = ("Что будем учить?\n\n"
-            "Вся колода — слова на разные темы.\n"
-            "Набор — новые слова из выбранного набора.\n"
+            "Основная колода — слова на разные темы без новых фразовых глаголов.\n"
+            "В наборах можно выбрать уровень, тему или фразовые глаголы.\n"
             "В обоих случаях повторяем все знакомые слова по расписанию.\n\n"
             "Изменить выбор можно через /sets. Прогресс сохранится.")
     if not state["needs_choice"]:
-        active = "Вся колода" if state["active"] == "all" else state["deck"]
+        active = "Основная колода" if state["active"] == "all" else state["deck"]
         text = f"Сейчас выбрано «{active}».\n\n" + text
     return {"text": text, "parse_mode": None, "reply_markup": InlineKeyboardMarkup(inline_keyboard=[
-        [set_button(state, "Вся колода", "all")],
+        [set_button(state, "Основная колода", "all")],
         [set_button(state, "Выбрать набор", "@")],
     ])}
 
@@ -186,9 +186,9 @@ def set_list(state, groups, section=None, page=0):
             sections[key].append(group)
     available = [key for key, items in sections.items() if items]
     if not available:
-        return {"text": "Пока нет наборов со словами. Можно начать со всей колоды.",
+        return {"text": "Пока нет наборов со словами. Можно начать с основной колоды.",
                 "reply_markup": InlineKeyboardMarkup(inline_keyboard=[
-                    [set_button(state, "Вся колода", "all")]])}
+                    [set_button(state, "Основная колода", "all")]])}
     section = section or available[0]
     if section not in available or page < 0 or page * PAGE_SIZE >= len(sections[section]):
         raise Conflict
@@ -209,7 +209,7 @@ def set_list(state, groups, section=None, page=0):
     rows.append([set_button(state, "К выбору режима", "?")])
     title = SECTIONS[section] + (f" · {page+1} из {pages}" if pages > 1 else "")
     if section == "levels":
-        title += "\nУровни примерные. Это подборки для практики, а не полный словарь уровня."
+        title += "\nУровень слова примерный, по CEFR-J Wordlist 1.5 (Yukio Tono, TUFS)."
     return {"text": title + "\nНовые слова пойдут из набора, повторения — из всей колоды.",
             "reply_markup": InlineKeyboardMarkup(inline_keyboard=rows)}
 
@@ -539,7 +539,7 @@ async def serve_bot(cfg, store, *, local_username=None, pairing=None, ready=None
                 + ("В «Сегодня» собраны план, тексты, диалоги, пять режимов тренировки слов и дневник ошибок.\n\n"
                    "/friends — пригласить друга или посмотреть запросы\n"
                    if link else "") +
-                "/study — заниматься в чате\n/sets — выбрать набор или всю колоду\n"
+                "/study — заниматься в чате\n/sets — выбрать набор или основную колоду\n"
                 "/grammar — грамматика в контексте\n"
                 "/stats — прогресс по карточкам\n/week — итоги семи дней\n"
                 "/weekly on — получать отчёты по воскресеньям\n/weekly off — отключить отчёты\n"
@@ -608,7 +608,7 @@ async def serve_bot(cfg, store, *, local_username=None, pairing=None, ready=None
             await bot.set_chat_menu_button(menu_button=menu)
         commands = [
             ("start", "Открыть «Сегодня»" if link else "Начать занятие"),
-            ("study", "Заниматься в чате"), ("sets", "Выбрать набор или всю колоду"),
+            ("study", "Заниматься в чате"), ("sets", "Выбрать набор или основную колоду"),
             ("grammar", "Грамматика в контексте"), ("stats", "Прогресс по карточкам"),
             ("pace", "Темп, совет по нагрузке и автооптимизация FSRS"),
             ("limit", "Лимит новых карточек в день"),

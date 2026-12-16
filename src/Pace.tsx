@@ -119,7 +119,7 @@ export function Pace({state, busy, edit, save, choose, feedback}:Props){
     </form>
     <section className="surface pace-other">
       <button type="button" disabled={busy} onClick={choose}><Layers size={19}/>
-        <span>Что учить<small>{state.needs_choice?'Выбери набор или всю колоду':state.active==='all'?'Вся колода':state.deck}</small></span>
+        <span>Что учить<small>{state.needs_choice?'Выбери набор или основную колоду':state.deck}</small></span>
         <ChevronRight size={18}/>
       </button>
       <details>

@@ -5,7 +5,7 @@ import re
 import secrets
 
 from .activity import init, record, today
-from .library import normal, plain
+from .library import VERBS, normal, plain
 
 
 MODES = {
@@ -16,6 +16,7 @@ MODES = {
     "translate": "Самостоятельный перевод",
 }
 TRANSLATIONS = json.loads(Path(__file__).with_name("translations.json").read_text("utf8"))
+TRANSLATIONS.update({plain(item["front"]): item["example_ru"] for item in VERBS})
 RNG = secrets.SystemRandom()
 
 

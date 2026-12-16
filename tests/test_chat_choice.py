@@ -78,7 +78,7 @@ class ChatChoiceTest(unittest.IsolatedAsyncioTestCase):
             first = await send("/study")
             self.assertNotIn("word", first.text)
             modes = self.buttons(first.reply_markup)
-            self.assertEqual(set(modes), {"Вся колода", "Выбрать набор"})
+            self.assertEqual(set(modes), {"Основная колода", "Выбрать набор"})
             situations = await send(modes["Выбрать набор"])
             tabs = self.buttons(situations.reply_markup)
             self.assertIn("В кафе · 15", tabs)
@@ -91,11 +91,11 @@ class ChatChoiceTest(unittest.IsolatedAsyncioTestCase):
             self.assertIn("Тема 24", card.text)
             self.assertIn("Показать ответ", self.buttons(card.reply_markup))
             self.assertEqual((await send("/study")).text, card.text)
-            self.assertIn("/sets", (await send(modes["Вся колода"])).text)
+            self.assertIn("/sets", (await send(modes["Основная колода"])).text)
             self.assertEqual(self.state["active"], "t24")
             again = await send("/sets")
             self.assertIn("Тема 24", again.text)
-            full = await send(self.buttons(again.reply_markup)["Вся колода"])
+            full = await send(self.buttons(again.reply_markup)["Основная колода"])
             self.assertIn("word", full.text)
             self.assertEqual(self.state["active"], "all")
 
@@ -123,7 +123,7 @@ class ChatChoiceTest(unittest.IsolatedAsyncioTestCase):
 
     async def test_empty_list_and_invalid_page(self):
         empty = set_list(self.state, self.groups[:1])
-        self.assertIn("Вся колода", self.buttons(empty["reply_markup"]))
+        self.assertIn("Основная колода", self.buttons(empty["reply_markup"]))
         with self.assertRaises(Conflict):
             await choose_set(self.store, 7, "s:" + self.state["version"] + ":@topics:99")
 

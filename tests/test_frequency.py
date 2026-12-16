@@ -10,7 +10,7 @@ from unittest.mock import patch
 
 from service import frequency
 from service.cards import Vocabulary
-from service.library import normal
+from service.library import normal, VERBS, VERB_TERMS, PHRASAL
 
 
 def sample(word):
@@ -169,11 +169,14 @@ class PackagedVocabularyTest(unittest.TestCase):
             with closing(Vocabulary(path, seed, limit=8)) as v:
                 words = {cid: normal(e.word) for cid, e in v.library.entries.items()}
                 dialogs = set(v.library.dialogs.values())
-                self.assertEqual(len({word for cid, word in words.items() if cid not in dialogs}), 7000)
+                self.assertEqual(len({word for cid, word in words.items() if cid not in dialogs}), 7000 + len(VERBS))
+                self.assertEqual(len(v.library.groups[PHRASAL][2]), len(VERB_TERMS))
+                self.assertFalse({cid for cid, w in words.items() if w in VERB_TERMS} & v.library.groups["all"][2])
+                self.assertIn("two hours", v.library.entries[v.library.first["take"]].front)
                 positions = v.col.db.all("select id, due from cards order by due, id")
-                self.assertEqual(len(positions), 7155)
+                self.assertEqual(len(positions), 7123 + len(dialogs) + len(VERBS))
                 self.assertEqual(len({pos for _, pos in positions}), len(positions))
-                self.assertEqual({cid for cid, _ in positions[-32:]}, dialogs)
+                self.assertEqual({cid for cid, _ in positions[-len(dialogs):]}, dialogs)
                 order = [ranks.get(words[cid], 1_000_000) if " " not in words[cid] else 1_000_000
                          for cid, _ in positions if cid not in dialogs]
                 self.assertEqual(order, sorted(order))

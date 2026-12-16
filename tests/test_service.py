@@ -19,11 +19,11 @@ from service.cards import Conflict
 from service.chat import Pairing, click, render
 from service.invites import Invitations
 from service.feedback import Feedback, TooSoon
-from service.library import CATALOG, PHRASES
+from service.library import CATALOG, PHRASES, VERBS, VERB_TERMS, PHRASAL
 from service.telegram import choose_set, deliver_next, serve_bot
 
 
-DIALOG_COUNT = sum(len(g["items"]) for g in PHRASES)
+EXTRA_COUNT = sum(len(g["items"]) for g in PHRASES) + len(VERBS)
 
 
 class DeckTest(unittest.TestCase):
@@ -161,11 +161,11 @@ class DeckTest(unittest.TestCase):
                 "version":limited["version"],"word":"read",
                 "sentence":"I read every day.", "answer":"читать"
             }).json()
-            self.assertEqual(added["total"], 6 + DIALOG_COUNT)
+            self.assertEqual(added["total"], 6 + EXTRA_COUNT)
         with TestClient(create(self.cfg)) as client:
             state = client.get(url).json()
             self.assertEqual(state["daily"], 0)
-            self.assertEqual(state["total"], 6 + DIALOG_COUNT)
+            self.assertEqual(state["total"], 6 + EXTRA_COUNT)
 
     def test_fsrs_and_import(self):
         s = Vocabulary(self.root / "first")
@@ -181,7 +181,7 @@ class DeckTest(unittest.TestCase):
         other = Vocabulary(self.root / "second", path)
         try:
             self.assertEqual(other.view()["seen"], 0)
-            self.assertEqual(other.view()["total"], 5 + DIALOG_COUNT)
+            self.assertEqual(other.view()["total"], 5 + EXTRA_COUNT)
             self.assertFalse(other.col.db.scalar("select count(*) from revlog"))
         finally:
             other.close()
@@ -198,7 +198,7 @@ class DeckTest(unittest.TestCase):
             start = client.get("/api/vocabulary").json()
             item = client.get("/api/library", params={"q":"тёплый"}).json()["results"][0]
             self.assertEqual(item["word"],"warm")
-            self.assertEqual(client.get("/api/library?q=still").json()["total"],1)
+            self.assertEqual(client.get("/api/library?q=is+still+warm").json()["total"],1)
             self.assertIn("warm",client.get("/api/library/"+str(item["id"])).json()["back"])
             url="/api/library"
             new=client.post(url,json={"action":"create","version":start["version"],
@@ -216,7 +216,7 @@ class DeckTest(unittest.TestCase):
 
             start = view()
             self.assertTrue(start["needs_choice"])
-            self.assertEqual(client.get("/api/library?q=warm").json()["total"], 1)
+            self.assertEqual(client.get("/api/library?q=warm").json()["results"][0]["word"], "warm")
             created = client.post("/api/library", json={"action": "create", "name": "Лето",
                                   "version": start["version"]}).json()
             self.assertTrue(created["state"]["needs_choice"])
@@ -321,10 +321,11 @@ class DeckTest(unittest.TestCase):
             self.assertEqual(reopened.browse(key)["total"],2)
             reopened.edit_set(reopened.view()["version"],"delete",key)
             self.assertEqual(reopened.view()["active"],"all")
-            self.assertEqual(reopened.view()["total"],6+DIALOG_COUNT)
+            self.assertEqual(reopened.view()["total"],6+EXTRA_COUNT)
             self.assertEqual(reopened.view()["seen"],1)
             self.assertEqual(reopened.browse(other)["total"],1)
-            self.assertEqual(reopened.col.db.scalar("select count(distinct did) from cards"),1)
+            self.assertEqual(reopened.col.db.scalar("select count(distinct did) from cards"),2)
+            self.assertEqual(reopened.view()["main_count"], 6 + EXTRA_COUNT - len(VERBS))
         finally:
             reopened.close()
 
@@ -337,20 +338,25 @@ class DeckTest(unittest.TestCase):
             self.assertTrue(topic["words"])
             self.assertIn(topic.get("section", "topics"), {"topics", "situations", "levels", "goals", "phrasal"})
         terms = {word for topic in groups for word in topic["words"]}
-        self.assertGreaterEqual(len(terms), 674)
+        self.assertGreaterEqual(len(terms), 4800)
         self.assertEqual(len({g["key"] for g in groups+PHRASES}), len(groups)+len(PHRASES))
         levels = [g for g in groups if g.get("section") == "levels"]
         self.assertEqual({g["key"] for g in levels}, {"level_a1", "level_a2", "level_b1", "level_b2"})
-        self.assertEqual(len({word for g in levels for word in g["words"]}),160)
+        level_words = [word for g in levels for word in g["words"]]
+        self.assertTrue(all(len(g["words"]) >= 700 for g in levels))
+        self.assertEqual(len(set(level_words)), len(level_words))
+        self.assertTrue(VERB_TERMS.isdisjoint(level_words))
         self.assertEqual(sum(g.get("section") == "goals" for g in groups), 4)
-        self.assertEqual(sum(g.get("section") == "phrasal" for g in groups), 2)
+        self.assertEqual(sum(g.get("section") == "phrasal" for g in groups), 7)
+        self.assertTrue(all(VERB_TERMS.isdisjoint(g["words"]) for g in groups if g.get("section") != "phrasal"))
         self.assertTrue(set(CATALOG["icons"]) <= terms)
         sample = Path(os.getenv("TEST_SEED", ""))
         if sample.is_file():
             v = Vocabulary(self.root/"all-terms",sample)
             try:
-                self.assertEqual(v.view()["total"], DIALOG_COUNT + (7123 if (Path(__file__).parents[1] / "service/vocabulary.json.gz").is_file() else 5542))
-                self.assertEqual(len(v.browse()["groups"]),1+len(groups)+len(PHRASES))
+                self.assertEqual(v.view()["total"], EXTRA_COUNT + (7123 if (Path(__file__).parents[1] / "service/vocabulary.json.gz").is_file() else 5542))
+                self.assertEqual(len(v.browse()["groups"]),2+len(groups)+len(PHRASES))
+                self.assertEqual(v.browse(PHRASAL)["total"],len(VERB_TERMS))
                 self.assertEqual(v.browse("food","пицца")["results"][0]["word"],"pizza")
                 sections = {g["key"]:g["section"] for g in v.browse()["groups"]}
                 self.assertEqual(sections["cafe"], "situations")
@@ -362,7 +368,10 @@ class DeckTest(unittest.TestCase):
                 self.assertEqual(sections["all"], "all")
                 self.assertEqual(sum(1 for e in v.library.entries.values() if e.icon), len(CATALOG["icons"]))
                 for topic in groups:
-                    self.assertEqual(v.browse(topic["key"])["total"],len(topic["words"]))
+                    expected = set(topic["words"])
+                    if (Path(__file__).parents[1] / "service/vocabulary.json.gz").is_file():
+                        self.assertFalse(expected - v.library.first.keys())
+                    self.assertEqual(v.browse(topic["key"])["total"], len(expected & v.library.first.keys()))
                 self.assertTrue(v.view()["needs_choice"])
                 v.edit_set(v.view()["version"], "study", "cafe")
                 self.assertIn(v.view()["card"]["id"], v.library.groups["cafe"][2])
@@ -463,9 +472,11 @@ class PrivateProfiles(unittest.IsolatedAsyncioTestCase):
                 self.assertNotIn("тёплый", first["text"])
                 answer = await click(store, 1, button(first))
                 self.assertIn("тёплый", answer["text"])
-                more = await click(store, 1, button(answer))
-                self.assertIn("молоко", more["text"])
-                grade = button(more,2)
+                self.assertIn("молоко", answer["text"])
+                short = await click(store, 1, button(answer))
+                self.assertNotIn("молоко", short["text"])
+                self.assertEqual((await click(store, 1, button(short)))["text"], answer["text"])
+                grade = button(answer,2)
                 self.assertLessEqual(len(grade.encode()),64)
                 second = await click(store, 1, grade)
                 with self.assertRaises(Conflict):

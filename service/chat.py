@@ -57,7 +57,7 @@ def render(state, face="front"):
     if card:
         message += display(card["front"])
         if face == "front":
-            keys.append([button("Показать ответ", "show")])
+            keys.append([button("Показать ответ", "full")])
         else:
             short, _, details = card["back"].partition("<br><br>")
             message += "\n\n" + display(short)
@@ -94,7 +94,7 @@ async def click(store, uid, data):
     if action in {"1", "2", "3", "4"}:
         return render(await store.call(uid, "grade", version, int(action)))
     if action == "undo":
-        return render(await store.call(uid, "undo", version), "show")
+        return render(await store.call(uid, "undo", version), "full")
     if action not in {"show", "full", "refresh"}:
         raise Conflict
     return render(state, "front" if action == "refresh" else action)

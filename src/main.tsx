@@ -48,6 +48,7 @@ export type Snapshot = {
   pace: PaceInfo
   counts: number[]
   total: number
+  main_count: number
   seen: number
   week: {date: string, reviews: number}[]
   card: {id:number,review:boolean,dialog:boolean,icon?:string,mine?:string[],front: string, back: string, intervals: string[]} | null
@@ -223,12 +224,12 @@ function App(){
       <p>Выбери, откуда брать новые слова. Знакомые слова из всей колоды будем повторять по расписанию.</p>
       <button className="surface option" disabled={busy} onClick={studyAll}>
         <span className="option-art"><Layers size={28}/></span>
-        <span>Вся колода<small>Учи слова из разных тем. В колоде {cardCount(state.total)}.</small></span>
+        <span>Основная колода<small>{cardCount(state.main_count)} из разных тем. Новые фразовые глаголы учим отдельно.</small></span>
         <ChevronRight size={20}/>
       </button>
       <button className="surface option" disabled={busy} onClick={()=>go('pick')}>
         <span className="option-art"><PanelsTopLeft size={27}/></span>
-        <span>Выбрать набор<small>Подбери слова по уровню, теме или цели. Например, для собеседования.</small></span>
+        <span>Выбрать набор<small>Выбери уровень, тему, цель или фразовые глаголы.</small></span>
         <ChevronRight size={20}/>
       </button>
       <button className="surface option" disabled={busy} onClick={()=>go('grammar')}>
@@ -246,7 +247,7 @@ function App(){
       </div>
       {state.active!=='all' && <div className="scope">
         <span>{card?.review?'Новые из набора «'+state.deck+'»':'Повторения из всей колоды'}</span>
-        <button disabled={busy} onClick={studyAll}>Вся колода <ChevronRight size={15}/></button>
+        <button disabled={busy} onClick={studyAll}>Основная колода <ChevronRight size={15}/></button>
       </div>}
       <div className="counts">{['Новые','В работе','Повторить'].map((label,i)=>
         <span key={label}><i/>{label} <b>{state.counts[i]}</b></span>)}</div>
@@ -261,7 +262,7 @@ function App(){
           {show && <div className="answer">
             <Drawing id={card.icon} size={84}/>
             <div className="short" aria-live="polite" dangerouslySetInnerHTML={{__html:answer}}/>
-            {sections.length>0 && <details><summary>Разбор и примеры <ChevronDown size={18}/></summary>
+            {sections.length>0 && <details open><summary>Разбор и примеры <ChevronDown size={18}/></summary>
               {sections.map((text,i)=><div key={i} className="explain" dangerouslySetInnerHTML={{__html:text}}/>)}
               <button className="link" onClick={e=>{e.currentTarget.closest('details')!.open=false;window.scrollTo(0,0)}}>
                 <ChevronsUp size={16}/>Свернуть</button>

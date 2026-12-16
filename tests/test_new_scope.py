@@ -121,7 +121,7 @@ class StudyScopeTest(unittest.TestCase):
     def test_dialogs_installed_once_and_keep_history(self):
         with closing(Vocabulary(self.path)) as deck:
             groups = {g["key"]: g["count"] for g in deck.browse()["groups"] if g["section"] == "phrases"}
-            self.assertEqual(groups, {"agree": 8, "decline": 8, "clarify": 8, "opinion": 8})
+            self.assertEqual(groups, {"agree": 20, "decline": 20, "clarify": 20, "opinion": 20})
             ids = {}
             for group in PHRASES:
                 results = deck.browse(group["key"])["results"]
@@ -134,8 +134,8 @@ class StudyScopeTest(unittest.TestCase):
                     self.assertIn(f'/{item["ipa"]}/', detail["back"])
                     self.assertIn(item["translation"], detail["back"])
                     self.assertIn(item["note"], detail["back"])
-            self.assertEqual(len(ids), 32)
-            self.assertEqual(len(set(ids.values())), 32)
+            self.assertEqual(len(ids), 80)
+            self.assertEqual(len(set(ids.values())), 80)
             state = self.study(deck, "opinion")
             total = state["total"]
             cid = state["card"]["id"]
@@ -145,5 +145,5 @@ class StudyScopeTest(unittest.TestCase):
             self.assertEqual(deck.view()["total"], total)
             self.assertEqual(deck.library.dialogs, ids)
             self.assertEqual(deck.col.get_card(cid).reps, 1)
-            self.assertEqual(deck.browse("opinion")["total"], 8)
+            self.assertEqual(deck.browse("opinion")["total"], 20)
             self.assertEqual(deck.view()["seen"], 1)
