@@ -242,6 +242,39 @@ async def deliver_next(bot, box):
     return True
 
 
+def friends_button(link, text, *, code=None):
+    # Only the invited learner's preview needs the code, kept in the fragment.
+    fragment = "friend=" + code if code else "friends=1"
+    target = WebAppInfo(url=link.url.partition("#")[0] + "#" + fragment)
+    return InlineKeyboardMarkup(inline_keyboard=[[InlineKeyboardButton(text=text, web_app=target)]])
+
+
+async def friend_notifications(bot, store, link, allowed):
+    """Best effort only. Opening the inbox never acts on a request."""
+    queue = store.friend_requests
+    button = friends_button(link, "Посмотреть запрос")
+    while True:
+        event = await queue.get()
+        try:
+            uid, ref = event
+            if type(uid) is not int or uid <= 0 or not isinstance(ref, str) or not ref or not allowed(uid):
+                continue
+            # The guest may have withdrawn the request while it was queued.
+            if not any(item["ref"] == ref for item in (await store.call(uid, "friends"))["incoming"]):
+                continue
+            if not allowed(uid):
+                continue
+            await bot.send_message(
+                uid, "У тебя новый запрос в друзья. Проверь псевдоним в приложении и реши, принять запрос или отклонить.",
+                parse_mode=None, reply_markup=button,
+            )
+        except Exception:
+            # Transport errors may include the target chat or request body.
+            log.warning("Friend request notification unavailable")
+        finally:
+            queue.task_done()
+
+
 async def serve_bot(cfg, store, *, local_username=None, pairing=None, ready=None, feedback=None):
     bot = Bot(cfg.token)
     dp = Dispatcher()
@@ -392,13 +425,20 @@ async def serve_bot(cfg, store, *, local_username=None, pairing=None, ready=None
             await message.answer(f"Твой Telegram ID — {uid}.")
             return
         if link and cmd == "/start" and re.fullmatch(rf"friend_[{ALPHABET}]{{16}}", value):
-            # Public registration (or verification of private membership) has already run.
-            # Keep the bearer code out of server access logs. The Mini App only previews it.
-            target = link.url.split("#", 1)[0] + "#friend=" + value[7:]
-            button = InlineKeyboardButton(text="Открыть приглашение", web_app=WebAppInfo(url=target))
-            await message.answer("Тебя приглашают заниматься английским вместе. Открой приглашение "
-                                 "и проверь псевдоним друга. Итоги недели станут видны только с согласия обоих.",
-                                 reply_markup=InlineKeyboardMarkup(inline_keyboard=[[button]]))
+            await message.answer(
+                "Тебя приглашают заниматься английским вместе. Открой приглашение и проверь псевдоним друга. "
+                "Если всё верно, выбери, чем делиться, и отправь запрос.\n\n"
+                "После подтверждения вы сможете сравнить итоги за последние 7 дней. "
+                "Все периоды доступны, только если вы оба выберете этот вариант.",
+                reply_markup=friends_button(link, "Открыть приглашение", code=value[7:]),
+            )
+            return
+        if link and cmd == "/friends":
+            await message.answer(
+                "В разделе «Друзья» можно пригласить друга, ответить на запрос или посмотреть общие результаты. "
+                "Каждый выбирает, чем делиться. Обмен можно прекратить в любой момент.",
+                reply_markup=friends_button(link, "Открыть раздел «Друзья»"),
+            )
             return
         if cfg.public and (cmd == "/about" or (cmd == "/start" and link)):
             await message.answer(WELCOME.format(daily=cfg.daily) + "\n\n"
@@ -476,6 +516,7 @@ async def serve_bot(cfg, store, *, local_username=None, pairing=None, ready=None
             await message.answer(
                 "Репетитор · Английский\n\n"
                 + ("В «Сегодня» собраны план, тексты, диалоги, пять режимов тренировки слов и дневник ошибок.\n\n"
+                   "/friends — пригласить друга или посмотреть запросы\n"
                    if link else "") +
                 "/study — заниматься в чате\n/sets — выбрать набор или всю колоду\n"
                 "/grammar — грамматика в контексте\n"
@@ -522,6 +563,7 @@ async def serve_bot(cfg, store, *, local_username=None, pairing=None, ready=None
     timer = None
     delivery = None
     weekly_timer = None
+    friend_task = None
     try:
         if local_username:
             info = await bot.get_me()
@@ -550,6 +592,8 @@ async def serve_bot(cfg, store, *, local_username=None, pairing=None, ready=None
             ("limit", "Лимит новых карточек в день"),
             ("week", "Отчёт за семь дней"), ("weekly", "Настроить воскресные отчёты"),
         ]
+        if link:
+            commands.append(("friends", "Друзья, приглашения и запросы"))
         if feedback:
             commands.extend([("about", "Как устроены занятия"), ("feedback", "Написать автору")])
             delivery = asyncio.create_task(forward())
@@ -557,11 +601,16 @@ async def serve_bot(cfg, store, *, local_username=None, pairing=None, ready=None
         await bot.set_my_commands(commands=[BotCommand(command=cmd, description=title) for cmd, title in commands])
         timer = asyncio.create_task(reminders())
         weekly_timer = asyncio.create_task(weekly_reports())
+        if link and isinstance(getattr(store, "friend_requests", None), asyncio.Queue):
+            friend_task = asyncio.create_task(friend_notifications(bot, store, link, allowed))
         if ready is not None:
             ready.set()
         await dp.start_polling(bot, handle_signals=False, close_bot_session=False,
                                tasks_concurrency_limit=24)
     finally:
+        if friend_task:
+            friend_task.cancel()
+            await asyncio.gather(friend_task, return_exceptions=True)
         if weekly_timer:
             weekly_timer.cancel()
             await asyncio.gather(weekly_timer, return_exceptions=True)

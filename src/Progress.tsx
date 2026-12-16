@@ -193,7 +193,7 @@ export function Progress({d,go,initData}:Props){
       <Journey d={d} data={data} calendar={()=>show(1)}/>
       <Trends data={data} go={go}/>
       <button className="surface pg-friends" onClick={()=>go('friends')}>
-        <Users size={23}/><span>Друзья<small>Сравнить результаты за неделю</small></span><ChevronRight size={18}/>
+        <Users size={23}/><span>Друзья<small>Сравнить прогресс за разные периоды</small></span><ChevronRight size={18}/>
       </button>
       <Memory d={d} data={data}/>
       <Forecast data={data}/>

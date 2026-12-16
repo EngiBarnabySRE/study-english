@@ -23,9 +23,11 @@ type Telegram = {
 }
 const tg = (window as Window & {Telegram?: {WebApp?: Telegram}}).Telegram?.WebApp
 const botName = (import.meta.env.VITE_BOT_USERNAME ?? '').replace(/^@/, '')
-const friendCode = new URLSearchParams(location.hash.slice(1)).get('friend') || ''
+const fragment = new URLSearchParams(location.hash.slice(1))
+const friendCode = fragment.get('friend') || ''
 const invitation = /^[2-9A-HJ-NP-Z]{16}$/.test(friendCode) ? friendCode : ''
-if (invitation) history.replaceState(null, '', location.pathname + location.search)
+const openFriends = Boolean(invitation || fragment.get('friends')==='1')
+if (openFriends) history.replaceState(null, '', location.pathname + location.search)
 tg?.ready()
 tg?.expand()
 
@@ -52,7 +54,7 @@ const interval = (raw:string) => raw.replace(/[\u2066-\u2069]/g,'').replace(/(mo
 function App(){
   const [invite,consume] = useState(invitation)
   const [state, snapshot] = useState<Snapshot>()
-  const [panel, setPanel] = useState<Panel>('cards')
+  const [panel, setPanel] = useState<Panel>(openFriends&&tg?.initData?'friends':'cards')
   const [overview,summary]=useState<Overview>()
   const [origin,source]=useState<HubPanel|'cards'>('home')
   const [intent,mode]=useState<Intent>('menu')
@@ -101,7 +103,10 @@ function App(){
       setBusy(false)
     }
   }
-  useEffect(()=>{ void req('/today',{},invite?'friends':'home') },[])
+  useEffect(()=>{
+    // Invitations and notifications open without loading or creating an Anki collection.
+    if(!openFriends||!tg?.initData)void req('/today',{},openFriends?'friends':'home')
+  },[])
   async function sendFeedback(){
     if (lock.current || !draft.trim()) return
     lock.current=true
@@ -200,7 +205,7 @@ function App(){
           <button className="link" onClick={()=>reveal(true)}>Показать ответ</button>}
       </section>
       <div className="entry">
-        <a className="primary" href={'https://t.me/'+botName}>Открыть в Telegram</a>
+        <a className="primary" href={'https://t.me/'+botName+(invite?'?start=friend_'+invite:'')}>Открыть в Telegram</a>
         <p>В чате нажми «Запустить», затем «Открыть карточки». В твоём профиле сохранятся оценки и расписание повторений.</p>
       </div>
     </>}

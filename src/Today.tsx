@@ -28,7 +28,7 @@ const date=(d:string)=>new Date(d+'T12:00')
 const icons={cards:Layers,grammar:BookOpen,course:BookOpen,drills:PenLine,reading:NotebookPen,dialogues:MessagesSquare,
   mistakes:ClipboardCheck,library:LibraryBig,friends:Users}
 type Row={to:keyof typeof icons, title:string, note:string, done?:boolean,intent?:Intent}
-const friends:Row={to:'friends', title:'Друзья', note:'Сравнить результаты за 7 дней по приглашению'}
+const friends:Row={to:'friends', title:'Друзья', note:'Пригласить в Telegram и сравнить результаты'}
 function Rows({items,go,daily}:{items:Row[],go:Props['go'],daily?:number}){
   return <div className="surface study-rows">{items.map(item=>{
     const Icon=icons[item.to]

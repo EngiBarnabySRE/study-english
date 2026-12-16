@@ -90,13 +90,24 @@ def identity(settings, raw: str, pairing=None) -> int:
 class Profiles:
     """Every call runs on the same worker, including backup, undo and close."""
     max_open = 10
-    def __init__(self, settings):
+    def __init__(self, settings, *, loop=None):
         self.settings = settings
         self.worker = ThreadPoolExecutor(max_workers=1)
         self.personalizer = Personalizer()
         self.open = OrderedDict()
         self.saved = {}
-        self.friends = Friends(settings.root, settings.demo, self.open)
+        self.friend_requests = asyncio.Queue(maxsize=256)
+
+        def enqueue(owner, ref):
+            # Notification is optional. The committed request always stays in the app.
+            if not self.friend_requests.full():
+                self.friend_requests.put_nowait((owner, ref))
+
+        def notify(owner, ref):
+            loop.call_soon_threadsafe(enqueue, owner, ref)
+
+        enabled = loop is not None and settings.token and settings.url and not settings.demo
+        self.friends = Friends(settings.root, settings.demo, self.open, on_request=notify if enabled else None)
 
     def _run(self, uid, action, *args):
         cfg = self.settings
@@ -218,7 +229,7 @@ def create(settings=None):
         if not cfg.demo and not (cfg.root / "seed.apkg").is_file():
             raise RuntimeError("Place a trusted Basic deck at DATA_DIR/seed.apkg first.")
         cfg.root.mkdir(parents=True, exist_ok=True)
-        store = Profiles(cfg)
+        store = Profiles(cfg, loop=asyncio.get_running_loop())
         app.state.profiles = store
         app.state.pairing = Invitations(cfg.root) if cfg.invitations or cfg.public else None
         app.state.feedback = Feedback(cfg.root) if cfg.public else None
