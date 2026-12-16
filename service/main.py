@@ -1,0 +1,209 @@
+import asyncio
+import os
+import time
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import asynccontextmanager
+from dataclasses import dataclass
+from datetime import date
+from functools import partial
+from pathlib import Path
+from urllib.parse import urlparse
+
+from aiogram.utils.web_app import safe_parse_webapp_init_data
+from fastapi import Depends, FastAPI, Header, HTTPException, Request
+from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, Field
+
+from .cards import Conflict, Vocabulary
+from .telegram import serve_bot
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+@dataclass(frozen=True)
+class Settings:
+    root: Path
+    token: str
+    url: str
+    users: frozenset[int]
+    demo: bool = False
+    daily: int = 5
+
+    @classmethod
+    def load(cls):
+        demo = os.environ.get("DEMO_MODE") == "1"
+        token = os.environ.get("BOT_TOKEN", "").strip()
+        url = os.environ.get("WEBAPP_URL", "").strip()
+        users = frozenset(int(uid) for uid in os.environ.get("ALLOWED_IDS", "").split(",") if uid.strip())
+        if demo and token:
+            raise RuntimeError("Use a separate environment for the demo.")
+        if not demo and (not token or urlparse(url).scheme != "https" or not urlparse(url).hostname):
+            raise RuntimeError("Configure BOT_TOKEN and an HTTPS WEBAPP_URL, or use DEMO_MODE=1 locally.")
+        daily = int(os.getenv("DAILY_NEW", "5"))
+        if not 0 <= daily <= 100:
+            raise ValueError("DAILY_NEW must be between 0 and 100.")
+        return cls(Path(os.getenv("DATA_DIR", ROOT / "data")).resolve(), token, url, users, demo, daily)
+
+
+def identity(settings, raw: str) -> int:
+    try:
+        data = safe_parse_webapp_init_data(token=settings.token, init_data=raw)
+        if not data.user or not -30 <= time.time() - data.auth_date.timestamp() < 3600:
+            raise ValueError()
+    except (ValueError, KeyError, TypeError, OverflowError, OSError):
+        raise HTTPException(401, "Открой приложение заново через меню бота.") from None
+    if data.user.id not in settings.users:
+        raise HTTPException(403, "Нет доступа. Узнай свой ID через /id в боте.")
+    return data.user.id
+
+
+class Profiles:
+    """Every call runs on the same worker, including backup, undo and close."""
+    def __init__(self, settings):
+        self.settings = settings
+        self.worker = ThreadPoolExecutor(max_workers=1)
+        self.open = {}
+        self.saved = {}
+
+    def _run(self, uid, action, *args):
+        cfg = self.settings
+        home = cfg.root / ("demo" if cfg.demo else "profiles") / str(uid)
+        if uid not in self.open:
+            seed = cfg.root / "seed.apkg"
+            initial = None if cfg.demo else seed
+            self.open[uid] = Vocabulary(home / "vocabulary", initial, cfg.daily)
+        profile = self.open[uid]
+        today = date.today()
+        if not cfg.demo and self.saved.get(uid) != today:
+            # A snapshot before the first session of the day.
+            folder = home / "backups"
+            folder.mkdir(exist_ok=True)
+            target = folder / f"{today}.apkg"
+            if not target.exists():
+                tmp = target.with_suffix(".tmp")
+                tmp.write_bytes(profile.export())
+                tmp.replace(target)
+                for expired in sorted(folder.glob("????-??-??.apkg"))[:-7]:
+                    expired.unlink()
+            self.saved[uid] = today
+        return getattr(profile, action)(*args)
+
+    async def call(self, uid, action, *args):
+        return await asyncio.get_running_loop().run_in_executor(
+            self.worker, partial(self._run, uid, action, *args)
+        )
+
+    async def close(self):
+        for profile in self.open.values():
+            await asyncio.get_running_loop().run_in_executor(self.worker, profile.close)
+        self.worker.shutdown()
+
+
+class Version(BaseModel):
+    version: str = Field(min_length=32, max_length=32)
+
+
+class Grade(Version):
+    rating: int = Field(strict=True, ge=1, le=4)
+
+
+class Limit(Version):
+    number: int = Field(strict=True, ge=0, le=100)
+
+
+class Add(Version):
+    sentence: str = Field(min_length=1, max_length=300)
+    word: str = Field(min_length=1, max_length=100)
+    answer: str = Field(min_length=1, max_length=2000)
+
+
+def create(settings=None):
+    @asynccontextmanager
+    async def lifespan(app):
+        cfg = settings or Settings.load()
+        app.state.settings = cfg
+        if not cfg.demo and not (cfg.root / "seed.apkg").is_file():
+            raise RuntimeError("Place a trusted Basic deck at DATA_DIR/seed.apkg first.")
+        cfg.root.mkdir(parents=True, exist_ok=True)
+        store = Profiles(cfg)
+        app.state.profiles = store
+        task = None if cfg.demo else asyncio.create_task(serve_bot(cfg, store))
+        app.state.bot = task
+        try:
+            yield
+        finally:
+            if task:
+                task.cancel()
+                await asyncio.gather(task, return_exceptions=True)
+            await store.close()
+
+    app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
+
+    async def user(request: Request, x_telegram_init_data: str = Header(default="")):
+        cfg = request.app.state.settings
+        if cfg.demo:
+            if request.client.host not in {"127.0.0.1", "::1", "testclient"}:
+                raise HTTPException(403, "Локальный режим.")
+            return 1
+        if not x_telegram_init_data or len(x_telegram_init_data)>8192:
+            raise HTTPException(401, "Открой приложение из Telegram.")
+        return identity(cfg, x_telegram_init_data)
+
+    @app.middleware("http")
+    async def privacy(request, call_next):
+        if request.method == "POST" and int(request.headers.get("content-length", "0")) > 32768:
+            return JSONResponse({"detail":"Слишком большой запрос."}, status_code=413)
+        res = await call_next(request)
+        res.headers["Cache-Control"] = "no-store"
+        res.headers["Referrer-Policy"] = "no-referrer"
+        res.headers["X-Content-Type-Options"] = "nosniff"
+        res.headers["Content-Security-Policy"] = (
+            "default-src 'self'; script-src 'self' https://telegram.org; style-src 'self' 'unsafe-inline'; "
+            "img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'"
+        )
+        return res
+
+    async def change(uid, name, *args):
+        try:
+            return await app.state.profiles.call(uid, name, *args)
+        except Conflict:
+            raise HTTPException(409, "Карточка уже изменилась. Открой текущую.") from None
+        except ValueError as err:
+            if name == "add":
+                raise HTTPException(422, str(err)) from None
+            raise
+
+    @app.get("/api/health")
+    async def health():
+        task = app.state.bot
+        if task and task.done():
+            raise HTTPException(503, "Bot stopped")
+        return {"ok": True}
+
+    @app.get("/api/vocabulary")
+    async def review(uid: int = Depends(user)):
+        return await change(uid, "view")
+
+    @app.post("/api/vocabulary/answer")
+    async def answer(body: Grade, uid: int = Depends(user)):
+        return await change(uid, "grade", body.version, body.rating)
+
+    @app.post("/api/vocabulary/undo")
+    async def undo(body: Version, uid: int = Depends(user)):
+        return await change(uid, "undo", body.version)
+
+    @app.post("/api/vocabulary/limit")
+    async def limit(body: Limit, uid: int = Depends(user)):
+        return await change(uid, "limit", body.version, body.number)
+
+    @app.post("/api/vocabulary/add")
+    async def add(body: Add, uid: int = Depends(user)):
+        return await change(uid, "add", body.version, body.sentence.strip(), body.word.strip(), body.answer.strip())
+
+    if (ROOT / "dist").is_dir():
+        app.mount("/", StaticFiles(directory=ROOT / "dist", html=True), name="frontend")
+    return app
+
+
+app = create()

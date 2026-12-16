@@ -1,0 +1,1 @@
+"""Вспомни. Telegram Mini App."""

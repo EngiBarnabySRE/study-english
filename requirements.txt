@@ -1,0 +1,5 @@
+anki==26.11
+fastapi==0.168.1
+aiogram==3.34.0
+uvicorn==0.57.0
+tzdata>=2025.2

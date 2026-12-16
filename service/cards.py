@@ -1,0 +1,235 @@
+"""One isolated Anki collection per learner. The caller serializes all Anki operations."""
+import html
+import secrets
+import tempfile
+from datetime import date, timedelta
+from html.parser import HTMLParser
+from pathlib import Path
+
+from anki.collection import (
+    Collection,
+    ExportAnkiPackageOptions,
+    ImportAnkiPackageOptions,
+    ImportAnkiPackageRequest,
+)
+from anki.decks import DeckId
+
+STARTER = [
+    ("The bread is still <b>warm</b>.", "warm", "wɔːrm", "прил. тёплый", "warm milk", "тёплое молоко"),
+    ("I usually <b>walk</b> home after class.", "walk", "wɔːk", "гл. ходить пешком", "walk to school", "идти пешком в школу"),
+    ("The next bus is already <b>late</b>.", "late", "leɪt", "прил. опаздывающий", "be late for work", "опоздать на работу"),
+    ("I put the tickets in my <b>pocket</b>.", "pocket", "ˈpɑːkɪt", "сущ. карман", "a coat pocket", "карман пальто"),
+    ("Please <b>close</b> the window before leaving.", "close", "kloʊz", "гл. закрывать", "close the door", "закрыть дверь"),
+]
+
+
+class Conflict(Exception):
+    """The displayed question was already answered or is out of date."""
+
+
+class CardText(HTMLParser):
+    """Keep only the formatting needed for the Basic fields. Never execute a template."""
+    allowed = {"b", "i", "em", "strong", "u", "s", "code", "sup", "sub"}
+
+    def __init__(self):
+        super().__init__()
+        self.text = []
+        self.stack = []
+        self.skip = 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag in ("style", "script"):
+            self.skip += 1
+        elif not self.skip:
+            if tag in self.allowed:
+                self.stack.append(tag)
+                self.text.append(f"<{tag}>")
+            elif tag == "br" or (tag in ("p", "div") and self.text):
+                self.text.append("<br>")
+
+    def handle_endtag(self, tag):
+        if tag in ("style", "script"):
+            self.skip = max(0, self.skip - 1)
+        elif not self.skip and self.stack and tag == self.stack[-1]:
+            self.text.append(f"</{self.stack.pop()}>")
+
+    def handle_data(self, data):
+        if not self.skip:
+            self.text.append(html.escape(data, quote=False))
+
+
+def safe_text(field):
+    parser = CardText()
+    parser.feed(field)
+    parser.close()
+    return "".join(parser.text) + "".join(f"</{tag}>" for tag in reversed(parser.stack))
+
+
+def configure(col, new_limit):
+    col.set_config("fsrs", True)
+    for config in col.decks.all_config():
+        config["new"]["perDay"] = new_limit
+        config["rev"]["perDay"] = 500
+        config["desiredRetention"] = 0.9
+        col.decks.update_config(config)
+
+
+def seed_profile(folder: Path, seed: Path | None, limit: int):
+    """Create a complete profile before making it visible. Ignore the donor's history."""
+    folder.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=folder.parent) as td:
+        staging = Path(td) / "init"
+        staging.mkdir()
+        col = Collection(str(staging / "collection.anki2"))
+        try:
+            if seed:
+                if not seed.is_file():
+                    raise ValueError("Missing seed package")
+                col.import_anki_package(ImportAnkiPackageRequest(
+                    package_path=str(seed),
+                    options=ImportAnkiPackageOptions(with_scheduling=False, with_deck_configs=False),
+                ))
+                ids = col.db.list("select distinct did from cards")
+                if len(ids) != 1 or col.db.scalar("select count(*) from revlog"):
+                    raise ValueError("Expected a single fresh deck")
+                for mid in col.db.list("select distinct mid from notes"):
+                    model = col.models.get(mid)
+                    if [f["name"] for f in model["flds"]] != ["Front", "Back"] or len(model["tmpls"]) != 1:
+                        raise ValueError("Only Basic (Front/Back) decks are supported")
+                did = DeckId(ids[0])
+            else:
+                did = col.decks.id("Daily English")
+                model = col.models.current()
+                model["tmpls"][0]["qfmt"] = "{{Front}}\n{{tts en_US:Front}}"
+                col.models.update_dict(model)
+                for sentence, word, ipa, meaning, ex, tr in STARTER:
+                    note = col.new_note(model)
+                    note["Front"] = sentence
+                    note["Back"] = f'<b>{word}</b> /{ipa}/ — {meaning}<br><br><i>"{ex}"</i> — {tr}.'
+                    col.add_note(note, did)
+            col.decks.select(did)
+            configure(col, limit)
+        finally:
+            col.close()
+        staging.rename(folder)
+
+
+class Vocabulary:
+    def __init__(self, folder: Path, seed: Path | None = None, limit=5):
+        folder = folder.resolve()
+        if not folder.exists():
+            seed_profile(folder, seed.resolve() if seed else None, limit)
+        file = folder / "collection.anki2"
+        if not file.is_file():
+            raise ValueError("Incomplete profile")
+        self.col = Collection(str(file))
+        self.current = None
+        self.can_undo = False
+        self.version = secrets.token_hex(16)
+
+    def close(self):
+        self.col.close()
+
+    def _change(self, undo=False):
+        self.current = None
+        self.version = secrets.token_hex(16)
+        self.can_undo = undo
+
+    def _check(self, version):
+        if version != self.version:
+            raise Conflict
+
+    def _week(self):
+        cutoff = self.col.sched.day_cutoff
+        last_day = date.fromtimestamp(cutoff) - timedelta(days=1)
+        since = (cutoff - 7 * 86400) * 1000
+        days = dict(self.col.db.all(
+            "select cast((id-?)/86400000 as integer), count(*) from revlog "
+            "where id >= ? and ease between 1 and 4 group by 1", since, since
+        ))
+        return [{"date": (last_day - timedelta(days=6-i)).isoformat(),
+                 "reviews": days.get(i, 0)} for i in range(7)]
+
+    def view(self):
+        col = self.col
+        sched = col.sched
+        queue = sched.get_queued_cards()
+        current = None
+        if queue.cards:
+            first = queue.cards[0]
+            if self.current is None or self.current.id != first.card.id:
+                self.version = secrets.token_hex(16)
+                self.current = sched.getCard()
+            note = self.current.note()
+            current = {
+                "front": safe_text(note["Front"]),
+                "back": safe_text(note["Back"]),
+                "intervals": list(sched.describe_next_states(first.states)),
+            }
+        else:
+            self.current = None
+        did = col.decks.selected()
+        return {
+            "version": self.version,
+            "card": current,
+            "undo": self.can_undo,
+            "deck": col.decks.name(did),
+            "daily": col.decks.config_dict_for_deck_id(did)["new"]["perDay"],
+            "total": col.card_count(),
+            "seen": col.db.scalar("select count(*) from cards where reps>0"),
+            "counts": [queue.new_count, queue.learning_count, queue.review_count],
+            "week": self._week(),
+        }
+
+    def grade(self, version, rating):
+        self._check(version)
+        queue = self.col.sched.get_queued_cards()
+        if not self.current or not queue.cards or self.current.id != queue.cards[0].card.id:
+            raise Conflict
+        if rating not in (1, 2, 3, 4):
+            raise ValueError("Invalid grade")
+        self.col.sched.answerCard(self.current, rating)
+        self._change(undo=True)
+        return self.view()
+
+    def undo(self, version):
+        self._check(version)
+        if not self.can_undo:
+            raise Conflict
+        self.col.undo()
+        self._change()
+        return self.view()
+
+    def limit(self, version, number):
+        self._check(version)
+        if not 0 <= number <= 100:
+            raise ValueError("Invalid limit")
+        configure(self.col, number)
+        self._change()
+        return self.view()
+
+    def add(self, version, sentence, word, answer):
+        self._check(version)
+        if not word or word not in sentence or not answer:
+            raise ValueError("Укажи слово точно как в предложении и добавь перевод.")
+        if any(ord(c)<32 and c != "\n" for c in sentence+word+answer):
+            raise ValueError("Недопустимый символ.")
+        before, _, after = sentence.partition(word)
+        front = html.escape(before) + "<b>" + html.escape(word) + "</b>" + html.escape(after)
+        if self.col.db.scalar("select 1 from notes where sfld=? limit 1", sentence):
+            raise ValueError("Это предложение уже есть в колоде.")
+        mid = self.col.db.scalar("select mid from notes limit 1")
+        note = self.col.new_note(self.col.models.get(mid))
+        note["Front"] = front
+        note["Back"] = "<b>" + html.escape(word) + "</b> — " + html.escape(answer).replace("\n", "<br>")
+        self.col.add_note(note, self.col.decks.selected())
+        self._change()
+        return self.view()
+
+    def export(self):
+        with tempfile.TemporaryDirectory() as td:
+            dest = Path(td) / "vocabulary.apkg"
+            self.col.export_anki_package(out_path=str(dest), options=ExportAnkiPackageOptions(
+                with_scheduling=True, with_media=True, with_deck_configs=True, legacy=False
+            ), limit=None)
+            return dest.read_bytes()
