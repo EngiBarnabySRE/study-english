@@ -1,8 +1,9 @@
 import {Fragment,useState} from 'react'
-import {ArrowRight,BookOpen,ChartNoAxesColumn,Check,ChevronRight,ClipboardCheck,Compass,Flame,Gauge,House,Layers,LibraryBig,MessagesSquare,NotebookPen,PenLine,Settings2,Trophy,Target,Users} from 'lucide-react'
+import {ArrowRight,BookOpen,ChartNoAxesColumn,Check,ChevronRight,ClipboardCheck,Compass,Flame,Gauge,House,Layers,LibraryBig,MessagesSquare,NotebookPen,PenLine,Settings2,Target,Users} from 'lucide-react'
 import type {Snapshot} from './main'
 import {CourseBanner} from './GrammarCourse'
 import './today.css'
+import {Progress} from './Progress'
 
 export type Overview={
   state:Snapshot,day:string,goal:number,streak:number,activeDays:number,
@@ -19,7 +20,7 @@ export type HubPanel='home'|'practice'|'stats'|'mistakes'
 export type Course='cards'|'settings'|'pick'|'drills'|'grammar'|'course'|'dialogues'|'reading'|'library'|'feedback'|'friends'|HubPanel
 export type Intent='quick'|'review'|'errors'|'next'|'menu'|'remember'
 type Props={d:Overview, screen:HubPanel, go:(where:Course,initial?:Intent)=>void,
-  setGoal:(n:number)=>void, all:()=>void, busy:boolean, feedback:boolean}
+  setGoal:(n:number)=>void, all:()=>void, busy:boolean, feedback:boolean, initData:string}
 const plural=new Intl.PluralRules('ru')
 function days(n:number){const form=plural.select(n);return n+' '+(form==='one'?'день':form==='few'?'дня':'дней')}
 function activities(n:number){const form=plural.select(n);return n+' '+(form==='one'?'занятие':form==='few'?'занятия':'занятий')}
@@ -43,62 +44,7 @@ function Rows({items,go,daily}:{items:Row[],go:Props['go'],daily?:number}){
     </Fragment>
   })}</div>
 }
-function Chart({values,label,day,future=false}:{values:number[],label:string,day:string,future?:boolean}){
-  const max=Math.max(...values,1)
-  const base=date(day)
-  return <div className="surface chart">
-    <h3>{label}</h3>
-    <div className="bars">{values.map((value,i)=>{
-      const stamp=new Date(base);stamp.setDate(base.getDate()+i+(future?1:-6))
-      return <div key={i}><span>{value}</span><i style={{height:Math.max(value/max*72,2)}}/>
-        {stamp.toLocaleDateString('ru',{weekday:'short'})}</div>
-    })}</div>
-    {future&&<p>Сколько карточек уже назначено на каждый из следующих семи дней. Новые ответы изменят прогноз.</p>}
-  </div>
-}
-
-function Progress({d,go}:{d:Overview,go:Props['go']}){
-  const [detail,select]=useState(d.calendar.length-1)
-  const active=d.calendar[detail]
-  const labels={words:'Карточки',drills:'Тренировка слов',grammar:'Грамматика',reading:'Тексты',dialogues:'Диалоги'}
-  const {state:s}=d
-  return <div className="progress-page">
-    <div className="surface calendar">
-      <div className="line"><h3>Календарь</h3><b>{days(d.streak)} подряд</b></div>
-      <p>{days(d.activeDays)} с занятиями за всё время</p>
-      <div className="day-grid">
-        {d.calendar.slice(0,7).map(v=><small key={v.day}>{date(v.day).toLocaleDateString('ru',{weekday:'short'})}</small>)}
-        {d.calendar.map(({day,count},i)=>
-          <button className={'density-'+(count>=15?3:count>=5?2:count?1:0)} key={day}
-            aria-label={day+', действий '+count} aria-pressed={detail===i} onClick={()=>select(i)}>{date(day).getDate()}</button>)}
-      </div>
-      <p role="status">{date(active.day).toLocaleDateString('ru',{day:'numeric',month:'long'})} · {active.count?'Ответов и завершённых заданий — '+active.count:'Нет занятий'}</p>
-    </div>
-    <div className="surface chart">
-      <h3>Последние 7 дней</h3>
-      {Object.entries(labels).map(([k,label])=><div className="line stat-line" key={k}><span>{label}</span><b>{d.week[k]||0}</b></div>)}
-      <p>Считаем ответы на карточки и упражнения, а также завершённые тексты и диалоги.</p>
-      <div className="rule"/><div className="line"><b>Начато карточек</b><span>{s.seen} из {s.total}</span></div>
-      <progress max={s.total} value={s.seen} aria-label="Начатые карточки"/>
-      <p>За неделю добавилось {d.gained}. Курс грамматики · {d.course.solved} из {d.course.total}. Короткие темы · {d.grammar.solved} из {d.grammar.total}.</p>
-    </div>
-    <Rows items={[friends]} go={go}/>
-    <Chart values={d.trend} label="Рост словаря · начатые карточки" day={d.day}/>
-    <Chart values={d.forecast} label="Прогноз повторений" day={d.day} future/>
-    <div className="surface chart"><h3>Тренировка слов за сегодня</h3>
-      {!d.drills.modes.length?<p>После тренировки здесь появятся результаты по каждому режиму.</p>:
-        d.drills.modes.map(m=><div key={m.name} className="line stat-line"><span>{m.name}</span><b>{m.correct} из {m.attempts}</b></div>)}
-    </div>
-    <div className="surface chart"><h3>Достижения</h3><div className="rewards">
-      {d.badges.map(([name,done])=><div className={done?'earned':''} key={name}>
-        <Trophy size={22}/>{name}<small>{done?'Получено':'Впереди'}</small>
-      </div>)}
-    </div><p>Дни без занятий сохраняют все полученные достижения. Учебный день начинается в 04:00 по времени сервера.</p></div>
-    <p className="digest">В чате отправь /week для отчёта за неделю. Включить отчёт по воскресеньям — /weekly on, отключить — /weekly off.</p>
-  </div>
-}
-
-export function Today({d,screen,go,setGoal,all,busy,feedback}:Props){
+export function Today({d,screen,go,setGoal,all,busy,feedback,initData}:Props){
   const [edit,setEdit]=useState(false)
   const s=d.state
   const [fresh,learning,review]=s.counts
@@ -178,7 +124,7 @@ export function Today({d,screen,go,setGoal,all,busy,feedback}:Props){
       <CourseBanner onClick={()=>go('course')} busy={busy} solved={c.solved} total={c.total}/>
       <Rows items={extras} go={go}/>
     </>}
-    {screen==='stats'&&<Progress d={d} go={go}/>}
+    {screen==='stats'&&<Progress d={d} go={go} initData={initData}/>}
     {screen==='mistakes'&&<>
       <p className="hub-hint">{mistakes?'Вернись к заданиям, которые вызвали трудности.':'Здесь появятся задания, в которых ты ошибся. Пока можно потренироваться в любом разделе.'}</p>
       <Rows go={go} items={[

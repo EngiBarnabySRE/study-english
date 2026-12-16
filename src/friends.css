@@ -1,6 +1,5 @@
 .friends-home{margin-top:14px}
 .row-friends .study-icon{background:light-dark(#e0f5f6,#134449);color:light-dark(#02686f,#8ae0e4)}
-.progress-page .study-rows.surface{padding:0 15px}
 .friends{overflow-wrap:anywhere}
 .friends header{margin-bottom:17px}
 .friends header button:last-child{color:var(--accent)}

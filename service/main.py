@@ -23,6 +23,7 @@ from pydantic import BaseModel, Field
 from .cards import Conflict, StorageFull, Vocabulary
 from .grammar import StalePractice
 from .dashboard import stored_report
+from .progress import stored_progress
 from .pace import Personalizer
 from .feedback import Feedback, TooSoon
 from .friends import Friends
@@ -102,6 +103,10 @@ class Profiles:
         if action == "friends":
             return self.friends(uid, *args)
         home = cfg.root / ("demo" if cfg.demo else "profiles") / str(uid)
+        if action == "progress":
+            if uid in self.open:
+                return self.open[uid].progress()
+            return stored_progress(home / "vocabulary")
         if action == "report" and uid not in self.open:
             return stored_report(home / "vocabulary")
         if uid not in self.open:
@@ -314,6 +319,10 @@ def create(settings=None):
     @app.get("/api/today")
     async def dashboard(uid: int = Depends(user)):
         return await change(uid, "dashboard")
+
+    @app.get("/api/progress")
+    async def progress(uid: int = Depends(user)):
+        return await change(uid, "progress")
 
     @app.post("/api/today")
     async def goal(body: DayGoal, uid: int = Depends(user)):

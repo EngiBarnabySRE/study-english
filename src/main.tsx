@@ -162,7 +162,7 @@ function App(){
     <button disabled={busy} onClick={home}>Обновить</button></div>
   if(overview&&hub(panel))return <main>
     {alert}
-    <Today d={overview} screen={panel} go={go} all={studyAll} busy={busy} feedback={!!tg?.initData}
+    <Today d={overview} initData={tg?.initData||''} screen={panel} go={go} all={studyAll} busy={busy} feedback={!!tg?.initData}
       setGoal={goal=>void req('/today',{goal},'home')}/>
   </main>
   if(panel==='course')return <main>{alert}<GrammarCourse {...child} quick={intent==='next'}

@@ -88,10 +88,6 @@ footer button,.link,.message button{color:var(--accent)}
 .rule{height:1px;background:var(--rule)}
 .panel span{color:var(--muted)}
 progress{width:100%;accent-color:var(--primary);height:9px}
-.bars{display:flex;justify-content:space-around;align-items:flex-end}
-.bars div{text-align:center;color:var(--muted);font-size:12px;min-width:10%}
-.bars i{background:var(--tint);display:block;border-radius:6px;margin:5px auto}
-.bars div:last-child i{background:var(--primary)}
 label{display:grid;gap:6px;font-size:15px;font-weight:550}
 input,textarea{border-radius:12px;background:var(--bg);padding:12px;font-size:16px;width:100%;min-width:0;font-weight:400}
 textarea{resize:vertical}

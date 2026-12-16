@@ -45,30 +45,5 @@
 .day-nav button{font-size:12px;font-weight:500;line-height:1.2;flex:1;flex-direction:column;gap:4px;color:var(--muted);min-height:52px;padding:0}
 .day-nav button[aria-current=page]{color:var(--accent);font-weight:650;background:var(--tint)}
 .day-nav svg{width:21px;height:21px}
-.progress-page{display:grid;gap:15px}
-.progress-page .surface{padding:18px}
-.progress-page p{line-height:1.36;margin-top:8px}
-.chart .bars{margin:15px 0}
-.chart .bars div{font-size:11px;width:14%;min-width:0}
-.chart .bars span{font-size:12px}
-.chart .rule{margin:14px 0}
-.calendar .line b{font-size:14px;color:var(--accent)}
-.day-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:16px 0 12px;text-align:center}
-.day-grid button{border-radius:9px;aspect-ratio:1.12;min-height:32px;min-width:0;font-size:13px;padding:0}
-.day-grid small{font-size:12px}
-.day-grid button[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:2px}
-.density-0{background:var(--bg);color:var(--muted)}
-.density-1{background:#b5e6d4;color:#135443}
-.density-2{background:#5fc9a2;color:#073329}
-.density-3{background:#08775a;color:white}
-.stat-line{padding:9px 0;font-size:14px;border-bottom:1px solid var(--rule)}
-.stat-line b{white-space:nowrap}
-.rewards{display:grid;grid-template-columns:repeat(3,1fr);margin-top:15px;gap:7px}
-.rewards>div{text-align:center;border-radius:13px;font-size:13px;line-height:1.25;background:var(--bg);padding:11px 4px;color:var(--muted)}
-.rewards svg{margin:0 auto 6px;display:block}
-.rewards small{font-size:11px;margin-top:4px}
-.rewards .earned{background:light-dark(#fff1d6,#533c29);color:light-dark(#864508,#ffd099)}
-.rewards .earned small{color:inherit}
-.digest{padding:0 6px}
 @media(min-width:586px){.day-nav{border-radius:20px 20px 0 0;padding-inline:12px}}
-@media(max-width:359px){.goal-card{padding-inline:14px;grid-template-columns:1fr 70px;gap:8px}.goal-ring{height:70px}.study-row{gap:9px;font-size:15px;grid-template-columns:39px 1fr 18px}.study-row small{font-size:12px}.first-words button{font-size:13px}.progress-page .surface{padding:14px}.day-grid{gap:4px}.today header{margin-bottom:12px}.today h2{font-size:19px}}
+@media(max-width:359px){.goal-card{padding-inline:14px;grid-template-columns:1fr 70px;gap:8px}.goal-ring{height:70px}.study-row{gap:9px;font-size:15px;grid-template-columns:39px 1fr 18px}.study-row small{font-size:12px}.first-words button{font-size:13px}.today header{margin-bottom:12px}.today h2{font-size:19px}}

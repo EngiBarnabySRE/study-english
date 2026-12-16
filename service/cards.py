@@ -17,6 +17,7 @@ from anki.decks import DeckId
 from .library import Library, ALL
 from .grammar import Grammar
 from .dashboard import dashboard, report
+from .progress import progress
 from .pace import Pace
 
 STARTER = [
@@ -126,6 +127,7 @@ def seed_profile(folder: Path, seed: Path | None, limit: int):
 class Vocabulary:
     dashboard = dashboard
     report = report
+    progress = progress
 
     @cached_property
     def drills(self):
