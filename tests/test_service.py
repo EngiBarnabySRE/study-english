@@ -1,6 +1,7 @@
 import hashlib
 import hmac
 import json
+import sqlite3
 import tempfile
 import time
 import unittest
@@ -12,6 +13,8 @@ from fastapi.testclient import TestClient
 from anki.collection import Collection, ImportAnkiPackageRequest, ImportAnkiPackageOptions
 from service.cards import Vocabulary, safe_text
 from service.main import create, Settings, identity, Profiles
+from service.cards import Conflict
+from service.chat import Pairing, click, render
 
 
 class DeckTest(unittest.TestCase):
@@ -93,8 +96,45 @@ class DeckTest(unittest.TestCase):
         text = safe_text('<b onclick="test()">word</b><script>test()</script><img src=x> &lt;b&gt;')
         self.assertEqual(text, '<b>word</b> &lt;b&gt;')
 
+    def test_one_time_invitations(self):
+        db = sqlite3.connect(":memory:", isolation_level=None)
+        self.addCleanup(db.close)
+        p = Pairing(db)
+        a, b = p.codes
+        self.assertTrue(p.accept(23, a))
+        self.assertFalse(p.accept(23, b))
+        self.assertFalse(p.accept(24, a))
+        self.assertFalse(p.allowed(24))
+        after_restart = Pairing(db)
+        self.assertFalse(after_restart.accept(24, b))
+        self.assertTrue(after_restart.allowed(23))
+        self.assertTrue(after_restart.accept(24, after_restart.codes[0]))
+        self.assertFalse(Pairing(db).codes)
+
 
 class PrivateProfiles(unittest.IsolatedAsyncioTestCase):
+    async def test_chat(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            store = Profiles(Settings(Path(tmp),"","",frozenset(),True))
+            try:
+                def button(view, row=0, col=0):
+                    return view["reply_markup"].inline_keyboard[row][col].callback_data
+                first = render(await store.call(1, "view"))
+                self.assertNotIn("тёплый", first["text"])
+                answer = await click(store, 1, button(first))
+                self.assertIn("тёплый", answer["text"])
+                more = await click(store, 1, button(answer))
+                self.assertIn("молоко", more["text"])
+                grade = button(more,2)
+                self.assertLessEqual(len(grade.encode()),64)
+                second = await click(store, 1, grade)
+                with self.assertRaises(Conflict):
+                    await click(store, 1, grade)
+                restored = await click(store, 1, button(second, -1))
+                self.assertEqual(restored["text"], answer["text"])
+            finally:
+                await store.close()
+
     async def test_separate_collections(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
