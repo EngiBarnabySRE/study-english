@@ -166,7 +166,13 @@ class Library:
             selected.update(self.groups[key][2])
             selected.update(started)
         name = self.deck_name + "::Подборка"
-        focus = col.decks.id(name, create=key != ALL)
+        focus = col.decks.id(name, create=False)
+        if not focus and key != ALL:
+            focus = col.decks.id(name)
+            # A topic is a filter on the home deck, including its personal preset.
+            home_config = col.decks.config_dict_for_deck_id(self.home)
+            if col.decks.config_dict_for_deck_id(focus)["id"] != home_config["id"]:
+                col.decks.set_config_id_for_deck_dict(col.decks.get(focus), home_config["id"])
         in_focus = set(col.db.list("select id from cards where did=?", focus)) if focus else set()
         # Use native Anki subdeck scheduling. No copies, suspensions or direct Anki SQL writes.
         def move(ids, destination):

@@ -1,0 +1,64 @@
+.study-row.row-cards:has(+.pace-home){padding-bottom:0;min-height:0}
+.pace-home{color:var(--accent);font-size:13px;gap:7px;padding:0 3px;margin:0 auto 4px 52px;min-height:44px}
+.pace-home svg:last-child{margin-left:-5px}
+.pace-home+.study-row{border-top:1px solid var(--rule)}
+.pace{--gap:14px;--pad:18px;margin-top:-7px}
+.pace .surface{border-radius:21px;padding:var(--pad);margin-bottom:var(--gap)}
+.pace :is(h2,h3){display:flex;align-items:center;gap:8px;margin:0 0 7px;line-height:1.25;letter-spacing:-.45px}
+.pace h2{font-size:21px}
+.pace h2 svg{color:var(--accent)}
+.pace h3{font-size:16px;letter-spacing:-.22px}
+.pace p{font-size:14px;line-height:1.42;text-wrap:pretty}
+.pace svg{flex-shrink:0}
+.pace button:disabled{cursor:default}
+.pace-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:16px 0}
+.pace-options button{position:relative;flex-direction:column;align-items:flex-start;gap:4px;border-radius:16px;
+  padding:11px 13px 9px;border:1px solid var(--rule);font-size:15px;line-height:1.2}
+.pace-options b{display:flex;align-items:center;min-height:29px;font-size:24px;line-height:1.1;font-variant-numeric:tabular-nums}
+.pace-options button[aria-pressed=true]{color:var(--accent);background:var(--tint);border-color:currentColor;box-shadow:inset 0 0 0 .5px}
+.pace-options button>svg{position:absolute;bottom:15px;right:13px}
+.pace-custom{margin:0 0 16px}
+.pace-stepper{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:8px;margin:6px 0}
+.pace-stepper button{padding:0;background:var(--tint);color:var(--accent)}
+.pace-stepper input{font-size:19px;text-align:center;font-weight:600;height:48px;appearance:textfield}
+.pace-stepper input::-webkit-inner-spin-button,.pace-stepper input::-webkit-outer-spin-button{appearance:none;margin:0}
+.pace-stepper:has([aria-invalid=true])+p{color:light-dark(#aa2942,#ffb8c4)}
+.pace .pace-limits{padding-bottom:5px}
+.pace-advice{border-top:1px solid var(--rule);padding-top:15px}
+.pace-advice h3 svg{color:light-dark(#ab5d00,#ffbe65)}
+.pace-advice>button{width:100%;min-height:45px;color:var(--accent);background:var(--tint);font-size:15px;margin-top:12px}
+.pace-advice details{border:0}
+.pace-advice summary{font-size:14px}
+.pace-advice dl{font-size:14px;margin:0 0 6px}
+.pace-advice dl div{display:flex;align-items:baseline;justify-content:space-between;padding:4px 0;gap:8px}
+.pace-advice dd{margin:0;text-align:right;font-weight:650;font-variant-numeric:tabular-nums}
+.pace details p{font-size:13px;margin:0 0 12px}
+.pace-toggle{width:100%;justify-content:space-between;text-align:left;line-height:1.2;gap:10px;padding:0;margin:-6px 0 6px;
+  font-size:17px;font-weight:670;letter-spacing:-.35px}
+.pace-toggle span{position:relative;display:flex;align-items:center;padding-left:7px;flex:none;width:50px;height:30px;
+  border-radius:16px;background:var(--muted);color:#fff}
+.pace-toggle span:before{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;background:white;border-radius:50%;
+  box-shadow:0 1px 4px #0003}
+.pace-toggle[aria-checked=true] span{background:var(--primary)}
+.pace-toggle[aria-checked=true] span:before{left:23px}
+.pace-state{background:var(--bg);margin:14px 0 0;padding:12px 14px;border-radius:15px}
+.pace-state strong{font-size:14px}
+.pace-state p,.pace-state .line{font-size:13px;margin-top:4px}
+.pace-state .line{margin-top:10px;flex-wrap:wrap;gap:4px 12px}
+.pace-state progress{display:block;margin-top:6px}
+.pace-state small{margin-top:7px}
+.pace-save{margin-top:-12px;margin-bottom:10px}
+.pace-save p{text-align:center;font-size:13px;padding:0 0 7px;font-variant-numeric:tabular-nums}
+.pace .pace-other{padding-block:4px}
+.pace-other>button{width:100%;padding:10px 0;min-height:52px;justify-content:flex-start;text-align:left;gap:9px;color:var(--accent)}
+.pace-other>button svg:last-child{margin-left:auto}
+.pace-other>button+details,.pace-other details+button{border-top:1px solid var(--rule)}
+.pace-other small{font-size:13px;font-weight:400}
+@media(max-width:359px){
+  .pace-home{margin-left:45px;font-size:12px;gap:5px}
+  .pace{--pad:14px}
+  .pace-options{gap:7px}
+  .pace-options button{font-size:14px;padding-inline:9px}
+  .pace-toggle{font-size:16px}
+  .pace-state{padding:10px}
+}

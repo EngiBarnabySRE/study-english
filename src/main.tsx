@@ -1,7 +1,7 @@
 /// <reference types="vite/client" />
 import { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { ArrowLeft, BookOpen, ChartNoAxesColumn, Check, ChevronDown, ChevronsUp, CircleCheck, Layers, MessageCircle, Plus, RotateCcw, Settings2, X } from 'lucide-react'
+import { ArrowLeft, BookOpen, ChartNoAxesColumn, ChevronDown, ChevronsUp, CircleCheck, Layers, MessageCircle, Plus, RotateCcw, Settings2, X } from 'lucide-react'
 import './style.css'
 import { Bookmark, ChevronRight, LibraryBig, PanelsTopLeft, Search } from 'lucide-react'
 import { cardCount, Drawing, Library } from './Library'
@@ -12,6 +12,7 @@ import { Dialogues } from './Dialogues'
 import { Reading } from './Reading'
 import { Friends } from './Friends'
 import { Today, type Overview, type Course, type Intent, type HubPanel } from './Today'
+import { Pace, type PaceInfo } from './Pace'
 
 type Telegram = {
   initData: string
@@ -34,6 +35,7 @@ export type Snapshot = {
   version: string
   deck: string
   daily: number
+  pace: PaceInfo
   counts: number[]
   total: number
   seen: number
@@ -87,11 +89,13 @@ function App(){
       reveal(action==='/undo')
       setPanel(target)
       if (action==='/add') setNotice('Карточка добавлена')
-      if (action==='/limit') setNotice('Лимит сохранён')
+      if (action==='/pace') setNotice('Настройки сохранены')
       window.scrollTo(0,0)
     } catch (err) {
       setError(err instanceof Error && err.name==='Error' ? err.message :
+        action==='/pace' ? 'Не удалось подтвердить сохранение. Обнови настройки или попробуй ещё раз.' :
         'Не удалось получить ответ. Обнови карточку, чтобы проверить результат.')
+      if (action==='/pace') window.scrollTo(0,0)
     } finally {
       lock.current=false
       setBusy(false)
@@ -185,7 +189,7 @@ function App(){
       </div>}
     </header>
     {error && <div className="message" role="alert">{error}
-      {panel!=='feedback' && <button onClick={()=>state?req():home()} disabled={busy}>Обновить</button>}</div>}
+      {panel!=='feedback' && <button onClick={()=>panel==='settings'?req('',{},'settings'):state?req():home()} disabled={busy}>Обновить</button>}</div>}
     {notice && <div role="status" className="message">{notice}<button aria-label="Закрыть" onClick={()=>setNotice('')}><X size={18}/></button></div>}
     {outside && <>
       <section className="surface review">
@@ -287,21 +291,9 @@ function App(){
       <p>Отправится только текст. Если хочешь получить ответ, добавь свой @username. Не указывай пароли и личные данные.</p>
       <button className="primary" type="submit" disabled={busy||!draft.trim()}><MessageCircle size={19}/>{busy?'Отправляем…':'Отправить отзыв'}</button>
     </form>}
-    {state && panel==='settings' && <form className="surface panel" onSubmit={event=>{
-      event.preventDefault()
-      const number = Number(new FormData(event.currentTarget).get('number'))
-      void req('/limit',{number})
-    }}>
-      <label>Новых карточек в день<input name="number" type="number" inputMode="numeric" defaultValue={state.daily} min="0" max="100" required/></label>
-      <p>Поставь 0, чтобы только повторять знакомые слова.</p>
-      <p>Набор определяет, откуда брать новые слова. Все начатые карточки возвращаются в свой срок, даже если сменить набор.</p>
-      <button className="link" type="button" disabled={busy} onClick={()=>open('choice')}><Layers size={18}/>Что учить</button>
-      <div className="rule"/><div className="line"><b>Алгоритм</b><span>FSRS · 90%</span></div>
-      <p>Оценивай значение слова в самой фразе. Если ответ не вспомнился, нажми «Снова». Верный ответ с трудом — «Трудно». Уверенный ответ — «Хорошо». Сразу и без усилий — «Легко».</p>
-      {tg?.initData && <p>В чате с ботом можно включить напоминания командой /remind 09:30 и получить свою колоду командой /export.</p>}
-      {tg?.initData && <button className="link" type="button" onClick={()=>open('feedback')}><MessageCircle size={18}/>Написать автору</button>}
-      <button className="primary" disabled={busy}><Check size={18}/>Сохранить</button>
-    </form>}
+    {state && panel==='settings' && <Pace key={state.version} state={state} busy={busy}
+      save={values=>void req('/pace',values,'settings')} edit={()=>setNotice('')}
+      choose={()=>open('choice')} feedback={tg?.initData?()=>open('feedback'):undefined}/>}
     {state && panel==='add' && <form className="surface panel" onSubmit={event=>{
       event.preventDefault()
       void req('/add',Object.fromEntries(new FormData(event.currentTarget)))

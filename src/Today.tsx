@@ -1,5 +1,5 @@
-import {useState} from 'react'
-import {ArrowRight,BookOpen,ChartNoAxesColumn,Check,ChevronRight,ClipboardCheck,Compass,Flame,House,Layers,LibraryBig,MessagesSquare,NotebookPen,PenLine,Settings2,Trophy,Target,Users} from 'lucide-react'
+import {Fragment,useState} from 'react'
+import {ArrowRight,BookOpen,ChartNoAxesColumn,Check,ChevronRight,ClipboardCheck,Compass,Flame,Gauge,House,Layers,LibraryBig,MessagesSquare,NotebookPen,PenLine,Settings2,Trophy,Target,Users} from 'lucide-react'
 import type {Snapshot} from './main'
 import {CourseBanner} from './GrammarCourse'
 import './today.css'
@@ -28,14 +28,19 @@ const icons={cards:Layers,grammar:BookOpen,course:BookOpen,drills:PenLine,readin
   mistakes:ClipboardCheck,library:LibraryBig,friends:Users}
 type Row={to:keyof typeof icons, title:string, note:string, done?:boolean,intent?:Intent}
 const friends:Row={to:'friends', title:'Друзья', note:'Сравнить результаты за 7 дней по приглашению'}
-function Rows({items,go}:{items:Row[],go:Props['go']}){
+function Rows({items,go,daily}:{items:Row[],go:Props['go'],daily?:number}){
   return <div className="surface study-rows">{items.map(item=>{
     const Icon=icons[item.to]
-    return <button className={'study-row row-'+item.to} key={item.to} onClick={()=>go(item.to,item.intent)}>
+    return <Fragment key={item.to}><button className={'study-row row-'+item.to} onClick={()=>go(item.to,item.intent)}>
       <span className="study-icon"><Icon size={21}/></span>
       <span>{item.title}<small>{item.note}</small></span>
       {item.done?<span className="tick" aria-label="Выполнено"><Check size={16}/></span>:<ChevronRight size={18}/>}
     </button>
+    {item.to==='cards'&&daily!==undefined&&
+      <button className="pace-home" onClick={()=>go('settings')}>
+        <Gauge size={16}/>Темп · {daily ? daily+(plural.select(daily)==='one'?' новая':' новых')+' в день' : 'только повторения'}<ChevronRight size={15}/>
+      </button>}
+    </Fragment>
   })}</div>
 }
 function Chart({values,label,day,future=false}:{values:number[],label:string,day:string,future?:boolean}){
@@ -165,7 +170,7 @@ export function Today({d,screen,go,setGoal,all,busy,feedback}:Props){
       </div>}
       <div className="line day-heading"><h2>План на день</h2>
         <button onClick={()=>go('mistakes')}>Ошибки · {mistakes}<ChevronRight size={15}/></button></div>
-      <Rows items={plan} go={go}/>
+      <Rows items={plan} go={go} daily={s.daily}/>
       <div className="friends-home"><Rows items={[friends]} go={go}/></div>
       {feedback&&<button className="home-feedback link" onClick={()=>go('feedback')}>Написать автору</button>}
     </>}

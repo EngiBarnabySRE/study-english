@@ -4,6 +4,7 @@ import re
 import sqlite3
 import time
 from datetime import datetime
+from html import escape
 
 from aiogram import Bot, Dispatcher, F
 from aiogram.exceptions import TelegramAPIError, TelegramForbiddenError, TelegramBadRequest, TelegramRetryAfter
@@ -32,6 +33,61 @@ SECTIONS = {"situations": "Ситуации", "topics": "Темы", "levels": "�
             "phrases": "Разговорные фразы", "phrasal": "Фразовые глаголы", "mine": "Мои наборы"}
 PAGE_SIZE = 7
 WEEKLY_BATCH = 4
+PACE_PRESETS = {"calm": ("Спокойный", 3), "standard": ("Стандартный", 5), "intensive": ("Интенсивный", 10)}
+PACE_HELP = "\n".join(
+    f"<code>/pace {key}</code> — {title.lower()}, {number} в день"
+    for key, (title, number) in PACE_PRESETS.items()
+) + (
+    "\n<code>/limit 7</code> — свой лимит от 0 до 100"
+    "\n<code>/limit 0</code> — только повторения"
+    "\n\n<code>/pace auto</code> — включить автооптимизацию FSRS"
+    "\n<code>/pace manual</code> — отключить подбор и сохранить текущие параметры"
+)
+
+
+def pace_summary(state):
+    pace = state["pace"]
+    mode = PACE_PRESETS[pace["mode"]][0] if pace["mode"] != "custom" else "Свой"
+    accuracy = pace["accuracy"]
+    result = f"Удалось вспомнить — {accuracy:g}%" if accuracy is not None else "Для оценки точности пока мало данных."
+    auto = "включена" if pace["auto"] else "выключена"
+    params = "личные" if pace["personal"] else "стандартные"
+    last = f"\nПоследняя проверка — {escape(pace['last'][:10])}" if pace["last"] else ""
+    progress = (f"\nДля подбора параметров — {pace['progress']} из {pace['threshold']}"
+                if pace["auto"] and pace["threshold"] > 0 else "")
+    advice = ("Лимит можно оставить прежним."
+              if pace["suggested"] == state["daily"] else
+              f"Если хочешь применить совет, отправь <code>/limit {pace['suggested']}</code>.")
+    return (
+        f"<b>Твой темп · {mode}</b>\nНовых карточек в день — {state['daily']}\n"
+        f"Повторений за 14 дней — {pace['reviews']}. {result}\n"
+        f"К повторению — {pace['due']}, из них просрочено — {pace['overdue']}\n\n"
+        f"<b>Совет</b>\n{escape(pace['reason'])}\n{advice}\n\n"
+        f"<b>FSRS · цель {pace['retention']:g}%</b>\n"
+        f"Параметры {params}. Автооптимизация {auto}.\n"
+        f"{escape(pace['status'])}{progress}{last}\n"
+        "Интервалы зависят от твоих ответов. Дневной лимит меняешь только ты.\n\n"
+        "<b>Команды</b>\n" + PACE_HELP + "\n\n/study — перейти к карточкам"
+    )
+
+
+async def pace_command(store, uid, value):
+    action = value.strip().lower()
+    if action and action not in PACE_PRESETS and action not in ("auto", "manual"):
+        return "Выбери одну команду. Посмотреть свой темп можно через /pace.\n\n" + PACE_HELP
+    state = await store.call(uid, "view")
+    if action:
+        pace = state["pace"]
+        if action in PACE_PRESETS:
+            mode, number, auto = action, PACE_PRESETS[action][1], pace["auto"]
+        else:
+            mode, number, auto = pace["mode"], state["daily"], action == "auto"
+        try:
+            state = await store.call(uid, "set_pace", state["version"], mode, number, auto)
+        except Conflict:
+            return "За это время настройки или очередь изменились. Проверь /pace и повтори команду."
+        return "Настройки сохранены.\n\n" + pace_summary(state)
+    return pace_summary(state)
 
 
 def init_weekly(db):
@@ -346,7 +402,7 @@ async def serve_bot(cfg, store, *, local_username=None, pairing=None, ready=None
             return
         if cfg.public and (cmd == "/about" or (cmd == "/start" and link)):
             await message.answer(WELCOME.format(daily=cfg.daily) + "\n\n"
-                                 "/study — заниматься в чате\n/feedback — написать автору",
+                                 "/study — заниматься в чате\n/pace — выбрать темп\n/feedback — написать автору",
                                  parse_mode="HTML", reply_markup=welcome_kb)
             return
         if cmd == "/week":
@@ -390,6 +446,8 @@ async def serve_bot(cfg, store, *, local_username=None, pairing=None, ready=None
                                  f"За 7 дней — {sum(d['reviews'] for d in state['week'])}\n"
                                  f"Знакомых карточек — {state['seen']} из {state['total']}\n"
                                  f"Лимит новых — {state['daily']}")
+        elif cmd == "/pace":
+            await message.answer(await pace_command(store, uid, value), parse_mode="HTML")
         elif cmd == "/limit":
             if not re.fullmatch(r"[0-9]{1,3}", value) or int(value)>100:
                 await message.answer("Укажи лимит от 0 до 100. Например, /limit 5.")
@@ -423,7 +481,8 @@ async def serve_bot(cfg, store, *, local_username=None, pairing=None, ready=None
                 "/grammar — грамматика в контексте\n"
                 "/stats — прогресс по карточкам\n/week — итоги семи дней\n"
                 "/weekly on — получать отчёты по воскресеньям\n/weekly off — отключить отчёты\n"
-                "/limit 5 — число новых карточек в день\n"
+                "/pace — темп, совет по нагрузке и автооптимизация FSRS\n"
+                "/limit 5 — число новых карточек в день от 0 до 100\n"
                 "/remind 09:30 — ежедневное напоминание по времени сервера\n"
                 "/silent — отключить ежедневное напоминание\n/export — скачать свою колоду с историей\n/id — твой ID"
                 + ("\n/about — как устроены занятия\n/feedback — написать автору" if feedback else ""),
@@ -487,6 +546,8 @@ async def serve_bot(cfg, store, *, local_username=None, pairing=None, ready=None
             ("start", "Открыть «Сегодня»" if link else "Начать занятие"),
             ("study", "Заниматься в чате"), ("sets", "Выбрать набор или всю колоду"),
             ("grammar", "Грамматика в контексте"), ("stats", "Прогресс по карточкам"),
+            ("pace", "Темп, совет по нагрузке и автооптимизация FSRS"),
+            ("limit", "Лимит новых карточек в день"),
             ("week", "Отчёт за семь дней"), ("weekly", "Настроить воскресные отчёты"),
         ]
         if feedback:

@@ -7,6 +7,8 @@
 !requirements.txt
 !service/
 !service/*.py
+!service/course/
+!service/course/*.txt
 !service/topics.json
 !service/phrases.json
 !service/grammar.json

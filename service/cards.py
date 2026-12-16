@@ -17,6 +17,7 @@ from anki.decks import DeckId
 from .library import Library, ALL
 from .grammar import Grammar
 from .dashboard import dashboard, report
+from .pace import Pace
 
 STARTER = [
     ("The bread is still <b>warm</b>.", "warm", "wɔːrm", "прил. тёплый", "warm milk", "тёплое молоко"),
@@ -152,15 +153,13 @@ class Vocabulary:
         try:
             self.library = Library(folder, self.col)
             self.grammar = Grammar(self.library.db)
-            for config in self.col.decks.all_config():
-                if config["rev"]["perDay"] == 500:
-                    config["rev"]["perDay"] = 9999
-                    self.col.decks.update_config(config)
+            self.pace = Pace(self)
         except Exception:
             self.col.close()
             raise
         self.current = None
         self.can_undo = False
+        self.undo_day = None
         self.version = secrets.token_hex(16)
 
     def close(self):
@@ -189,6 +188,7 @@ class Vocabulary:
         self.current = None
         self.version = secrets.token_hex(16)
         self.can_undo = undo
+        self.undo_day = self.pace.today if undo else None
 
     def _check(self, version):
         if version != self.version:
@@ -229,6 +229,7 @@ class Vocabulary:
         else:
             self.current = None
         did = col.decks.selected()
+        daily = col.decks.config_dict_for_deck_id(did)["new"]["perDay"]
         return {
             "version": self.version,
             "card": current,
@@ -236,7 +237,8 @@ class Vocabulary:
             "deck": self.library.deck_name if self.library.active == ALL else self.library.groups[self.library.active][0],
             "active": self.library.active,
             "needs_choice": self.library.needs_choice,
-            "daily": col.decks.config_dict_for_deck_id(did)["new"]["perDay"],
+            "daily": daily,
+            "pace": self.pace.describe(daily),
             "total": col.card_count(),
             "seen": col.db.scalar("select count(*) from cards where reps>0"),
             "counts": [queue.new_count, queue.learning_count, queue.review_count],
@@ -264,10 +266,11 @@ class Vocabulary:
         return self.view()
 
     def limit(self, version, number):
+        return self.set_pace(version, "custom", number, self.pace.auto)
+
+    def set_pace(self, version, mode, number, auto):
         self._check(version)
-        if not 0 <= number <= 100:
-            raise ValueError("Invalid limit")
-        configure(self.col, number)
+        self.pace.set(mode, number, auto)
         self._change()
         return self.view()
 

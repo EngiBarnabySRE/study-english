@@ -23,6 +23,7 @@ from pydantic import BaseModel, Field
 from .cards import Conflict, StorageFull, Vocabulary
 from .grammar import StalePractice
 from .dashboard import stored_report
+from .pace import Personalizer
 from .feedback import Feedback, TooSoon
 from .friends import Friends
 from .invites import Invitations
@@ -91,6 +92,7 @@ class Profiles:
     def __init__(self, settings):
         self.settings = settings
         self.worker = ThreadPoolExecutor(max_workers=1)
+        self.personalizer = Personalizer()
         self.open = OrderedDict()
         self.saved = {}
         self.friends = Friends(settings.root, settings.demo, self.open)
@@ -138,6 +140,8 @@ class Profiles:
                 for expired in sorted(folder.glob("????-??-??.sqlite"))[:-7]:
                     expired.unlink()
             self.saved[uid] = today
+        if action in ("view", "dashboard"):
+            self.personalizer.check(home / "vocabulary", profile)
         return getattr(profile, action)(*args)
 
     async def call(self, uid, action, *args):
@@ -146,6 +150,7 @@ class Profiles:
         )
 
     async def close(self):
+        await asyncio.to_thread(self.personalizer.close)
         for profile in self.open.values():
             await asyncio.get_running_loop().run_in_executor(self.worker, profile.close)
         self.worker.shutdown()
@@ -161,6 +166,11 @@ class Grade(Version):
 
 class Limit(Version):
     number: int = Field(strict=True, ge=0, le=100)
+
+
+class PaceSettings(Limit):
+    mode: Literal["calm", "standard", "intensive", "custom"]
+    auto: bool = Field(strict=True)
 
 
 class Note(BaseModel):
@@ -270,7 +280,7 @@ def create(settings=None):
         except StorageFull:
             raise HTTPException(503, "Сейчас не удалось создать профиль. Попробуй чуть позже.") from None
         except ValueError as err:
-            if name in ("add", "browse", "edit_set", "detail", "grammar", "reading", "dialogues", "drills", "friends"):
+            if name in ("add", "browse", "edit_set", "detail", "grammar", "reading", "dialogues", "drills", "friends", "set_pace"):
                 raise HTTPException(422, str(err)) from None
             raise
 
@@ -369,6 +379,10 @@ def create(settings=None):
     @app.post("/api/vocabulary/limit")
     async def limit(body: Limit, uid: int = Depends(user)):
         return await change(uid, "limit", body.version, body.number)
+
+    @app.post("/api/vocabulary/pace")
+    async def pace(body: PaceSettings, uid: int = Depends(user)):
+        return await change(uid, "set_pace", body.version, body.mode, body.number, body.auto)
 
     @app.post("/api/vocabulary/add")
     async def add(body: Add, uid: int = Depends(user)):
