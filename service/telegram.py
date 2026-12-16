@@ -52,7 +52,7 @@ async def serve_bot(cfg, store):
             await message.answer("Напоминания отключены.")
         else:
             await message.answer(
-                "Вспомни · Английский\n\nОткрой карточку и вспомни значение выделенного слова.\n\n"
+                "Репетитор · Английский\n\nОткрой карточку и вспомни значение выделенного слова.\n\n"
                 "/remind 09:30 — ежедневное напоминание по времени сервера\n"
                 "/silent — отключить\n/export — скачать свою колоду с историей\n/id — твой ID",
                 reply_markup=kb,
@@ -78,7 +78,7 @@ async def serve_bot(cfg, store):
 
     timer = None
     try:
-        await bot.set_chat_menu_button(menu_button=MenuButtonWebApp(text="Вспомни", web_app=link))
+        await bot.set_chat_menu_button(menu_button=MenuButtonWebApp(text="Репетитор", web_app=link))
         timer = asyncio.create_task(reminders())
         await dp.start_polling(bot, handle_signals=False, close_bot_session=False)
     finally:

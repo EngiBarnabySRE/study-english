@@ -1,1 +1,1 @@
-"""Вспомни. Telegram Mini App."""
+"""Репетитор · Английский. Telegram Mini App."""

@@ -26,7 +26,7 @@ type Snapshot = {
 }
 type Panel = 'cards' | 'stats' | 'settings' | 'add'
 const names = ['Снова', 'Трудно', 'Хорошо', 'Легко']
-const titles = { cards:'Вспомни', stats:'Статистика', settings:'Настройки', add:'Новая карточка' }
+const titles = { cards:'Репетитор', stats:'Статистика', settings:'Настройки', add:'Новая карточка' }
 const interval = (raw:string) => raw.replace(/[\u2066-\u2069]/g,'').replace(/(mo|[smhdy])$/, key =>
   ({s:' с', m:' мин',h:' ч',d:' дн',mo:' мес',y:' г'}[key] || key))
 const clean = (markup: string) => new DOMParser().parseFromString(markup,'text/html').body.textContent ?? ''
@@ -173,7 +173,7 @@ function App(){
       <label>Новых карточек в день<input name="number" type="number" inputMode="numeric" defaultValue={state.daily} min="0" max="100" required/></label>
       <p>Поставь 0, чтобы только повторять знакомые слова.</p>
       <div className="rule"/><div className="line"><b>Алгоритм</b><span>FSRS · 90%</span></div>
-      <p>Не вспомнила или не вспомнил — «Снова». Ответ верный, но дался с трудом — «Трудно». Уверенный ответ — «Хорошо». Сразу и без усилий — «Легко».</p>
+      <p>Оценивай значение слова в самой фразе. Если ответ не вспомнился, нажми «Снова». Верный ответ с трудом — «Трудно». Уверенный ответ — «Хорошо». Сразу и без усилий — «Легко».</p>
       {tg?.initData && <p>В чате с ботом можно включить напоминания командой /remind 09:30 и получить свою колоду командой /export.</p>}
       <button className="primary" disabled={busy}><Check size={18}/>Сохранить</button>
     </form>}
