@@ -20,7 +20,7 @@ from service.chat import Pairing, click, render
 from service.invites import Invitations
 from service.feedback import Feedback, TooSoon
 from service.library import CATALOG
-from service.telegram import deliver_next, serve_bot
+from service.telegram import choose_set, deliver_next, serve_bot
 
 
 class DeckTest(unittest.TestCase):
@@ -141,10 +141,12 @@ class DeckTest(unittest.TestCase):
             url = "/api/vocabulary"
             start = client.get(url).json()
             self.assertEqual(start["counts"][0], 5)
+            self.assertTrue(start["needs_choice"])
             self.assertEqual(len(start["card"]["intervals"]), 4)
             body = {"version":start["version"],"rating":3}
             response = client.post(url+"/answer", json=body)
             seen = response.json()
+            self.assertFalse(seen["needs_choice"])  # An earlier client submitted a grade directly.
             self.assertEqual(seen["week"][-1]["reviews"], 1)
             self.assertEqual(client.post(url+"/answer", json=body).status_code, 409)
             recovered = client.post(url+"/undo", json={"version":seen["version"]}).json()
@@ -204,6 +206,57 @@ class DeckTest(unittest.TestCase):
             self.assertEqual(client.post(url,json={"action":"delete","key":new["key"],
                                                     "version":start["version"]}).status_code,409)
 
+    def test_first_session_choice(self):
+        with TestClient(create(self.cfg)) as client:
+            def view():
+                return client.get("/api/vocabulary").json()
+
+            start = view()
+            self.assertTrue(start["needs_choice"])
+            self.assertEqual(client.get("/api/library?q=warm").json()["total"], 1)
+            created = client.post("/api/library", json={"action": "create", "name": "Лето",
+                                  "version": start["version"]}).json()
+            self.assertTrue(created["state"]["needs_choice"])
+            body = {"action": "study", "key": created["key"], "version": view()["version"]}
+            invalid = client.post("/api/library", json=body)
+            self.assertEqual(invalid.status_code, 422)
+            self.assertIn("добавь слова", invalid.json()["detail"])
+            self.assertTrue(view()["needs_choice"])
+            body["key"] = "all"
+            chosen = client.post("/api/library", json=body).json()["state"]
+            self.assertFalse(chosen["needs_choice"])
+            self.assertEqual(chosen["seen"], 0)
+            self.assertEqual(chosen["week"], start["week"])
+        with TestClient(create(self.cfg)) as client:
+            self.assertFalse(client.get("/api/vocabulary").json()["needs_choice"])
+
+    def test_choice_migration(self):
+        for case in ("reviewed", "selected", "new"):
+            folder = self.root / case
+            v = Vocabulary(folder)
+            try:
+                state = v.view()
+                self.assertTrue(state["needs_choice"])
+                if case == "reviewed":
+                    v.grade(state["version"], 3)
+                if case == "selected":
+                    result = v.edit_set(state["version"], "create", name="На работе", cid=state["card"]["id"])
+                    v.edit_set(result["state"]["version"], "study", result["key"])
+                    self.assertFalse(v.view()["needs_choice"])
+                before = v.view()
+                with v.library.db:
+                    v.library.db.execute("drop table preferences")  # Simulate pre-onboarding sets.sqlite.
+            finally:
+                v.close()
+            reopened = Vocabulary(folder)
+            try:
+                after = reopened.view()
+                self.assertEqual(after["needs_choice"], case == "new")
+                for field in ("active", "seen", "week"):
+                    self.assertEqual(before[field], after[field])
+            finally:
+                reopened.close()
+
     def test_study_shared_card(self):
         home=self.root/"home"
         v=Vocabulary(home,limit=2)
@@ -256,6 +309,11 @@ class DeckTest(unittest.TestCase):
             self.assertEqual(len({topic[key] for topic in groups}),len(groups))
         for topic in groups:
             self.assertEqual(len(topic["words"]),len(set(topic["words"])))
+            self.assertTrue(topic["words"])
+            self.assertIn(topic.get("section", "topics"), {"topics", "situations"})
+        terms = {word for topic in groups for word in topic["words"]}
+        self.assertGreaterEqual(len(terms), 500)
+        self.assertTrue(set(CATALOG["icons"]) <= terms)
         sample = Path(os.getenv("TEST_SEED", ""))
         if sample.is_file():
             v = Vocabulary(self.root/"all-terms",sample)
@@ -263,10 +321,17 @@ class DeckTest(unittest.TestCase):
                 self.assertEqual(v.view()["total"],5542)
                 self.assertEqual(len(v.browse()["groups"]),1+len(groups))
                 self.assertEqual(v.browse("food","пицца")["results"][0]["word"],"pizza")
-                self.assertEqual(len({word for topic in groups for word in topic["words"]}),412)
-                self.assertEqual(sum(1 for e in v.library.entries.values() if e.icon),190)
+                sections = {g["key"]:g["section"] for g in v.browse()["groups"]}
+                self.assertEqual(sections["cafe"], "situations")
+                self.assertEqual(sections["food"], "topics")
+                self.assertEqual(sections["all"], "all")
+                self.assertEqual(sum(1 for e in v.library.entries.values() if e.icon), len(CATALOG["icons"]))
                 for topic in groups:
                     self.assertEqual(v.browse(topic["key"])["total"],len(topic["words"]))
+                self.assertTrue(v.view()["needs_choice"])
+                v.edit_set(v.view()["version"], "study", "cafe")
+                self.assertIn(v.view()["card"]["id"], v.library.groups["cafe"][2])
+                self.assertFalse(v.view()["needs_choice"])
             finally:
                 v.close()
 
@@ -381,11 +446,18 @@ class PrivateProfiles(unittest.IsolatedAsyncioTestCase):
             store.max_open = 1
             try:
                 first = await store.call(5,"view")
-                await store.call(5, "edit_set", first["version"], "create", "all", "Private")
+                personal = await store.call(5, "edit_set", first["version"], "create", "all",
+                                            "Private", first["card"]["id"])
+                self.assertTrue(personal["state"]["needs_choice"])
+                message = await choose_set(store, 5, f"s:{personal['state']['version']}:{personal['key']}")
+                self.assertIn("Private", message["text"])
                 other_groups = (await store.call(6,"browse"))["groups"]
+                self.assertTrue((await store.call(6,"view"))["needs_choice"])
                 self.assertFalse(any(group["mine"] for group in other_groups))
                 self.assertNotIn("Private", [group["name"] for group in other_groups])
                 first = await store.call(5,"view")
+                self.assertFalse(first["needs_choice"])
+                self.assertEqual(first["active"], personal["key"])
                 self.assertEqual((await store.call(5,"browse"))["groups"][-1]["name"], "Private")
                 await store.call(5,"grade",first["version"],4)
                 self.assertEqual((await store.call(6,"view"))["seen"],0)

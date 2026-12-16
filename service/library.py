@@ -9,6 +9,7 @@ import sqlite3
 
 CATALOG = json.loads(Path(__file__).with_name("topics.json").read_text("utf8"))
 ALL = "all"
+SECTIONS = {ALL: "all", **{t["key"]: t.get("section", "topics") for t in CATALOG["topics"]}}
 
 
 def plain(text):
@@ -40,6 +41,7 @@ class Library:
         self.db.executescript("""
             pragma foreign_keys=on;
             create table if not exists selection (id integer primary key, base integer, active text);
+            create table if not exists preferences (key text primary key, value integer not null);
             create table if not exists sets (id integer primary key autoincrement, name text not null);
             create table if not exists items (list_id integer references sets(id) on delete cascade,
                                               cid integer not null, primary key(list_id,cid));
@@ -47,6 +49,15 @@ class Library:
         with self.db:
             self.db.execute("insert or ignore into selection values(1,?,?)", (col.decks.selected(), ALL))
         self.home, self.active = self.db.execute("select base,active from selection").fetchone()
+        choice = self.db.execute("select value from preferences where key='study_chosen'").fetchone()
+        if choice is None:
+            # A profile from before onboarding may already have reviews or a selected set.
+            chosen = self.active != ALL or bool(col.db.scalar("select 1 from cards where reps>0 limit 1"))
+            with self.db:
+                self.db.execute("insert into preferences values('study_chosen',?)", (chosen,))
+            self.needs_choice = not chosen
+        else:
+            self.needs_choice = not choice[0]
         self.deck_name = col.decks.name(self.home)
         col.set_config("applyAllParentLimits", True)
         self.entries = {}
@@ -56,6 +67,12 @@ class Library:
 
     def close(self):
         self.db.close()
+
+    def remember_choice(self):
+        if self.needs_choice:
+            with self.db:
+                self.db.execute("update preferences set value=1 where key='study_chosen'")
+            self.needs_choice = False
 
     def refresh(self):
         rows = self.col.db.all("select c.id,n.flds from cards c join notes n on n.id=c.nid order by n.id")
@@ -112,6 +129,7 @@ class Library:
     def groups_view(self):
         seen = set(self.col.db.list("select id from cards where reps>0"))
         return [{"key": key, "name": name, "icon": icon, "count": len(ids),
+                 "section": SECTIONS.get(key, "mine"),
                  "mine": key.startswith("p") and key[1:].isdigit(), "seen": len(seen & ids)}
                 for key, (name, icon, ids) in self.groups.items()]
 
@@ -140,6 +158,7 @@ class Library:
             if key not in self.groups or not self.groups[key][2]:
                 raise ValueError("Сначала добавь слова в набор.")
             self._select(key)
+            self.remember_choice()
             return key
         if cid is not None and cid not in self.entries:
             raise ValueError("Карточка не найдена.")

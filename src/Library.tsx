@@ -3,14 +3,20 @@ import {ArrowLeft, Bookmark, Check, ChevronRight, Layers, Pencil, Plus, Search, 
 import type {Snapshot} from './main'
 import './library.css'
 
-type SetInfo = {key:string, name:string, count:number, mine:boolean, icon:string|null, seen:number}
+type SetInfo = {key:string, name:string, count:number, mine:boolean, icon:string|null, seen:number, section:'all'|'situations'|'topics'|'mine'}
 type Result = {id:number, word:string, front:string, meaning:string, icon:string|null, mine:string[]}
 type Page = {active:string, groups:SetInfo[], total:number, results:Result[]}
 type Info = {id:number, front:string, back:string, icon:string|null}
 type Operation = {action:'create'|'membership'|'study'|'rename'|'delete', key?:string, name?:string, cid?:number, enabled?:boolean}
 type Props = {
-  state:Snapshot, initData:string, focus:boolean, current?:number, close:()=>void,
+  state:Snapshot, initData:string, focus:boolean, quick:boolean, current?:number, close:()=>void,
   update:(s:Snapshot, study:boolean)=>void
+}
+
+const plural = new Intl.PluralRules('ru')
+export function cardCount(n:number) {
+  const form = plural.select(n)
+  return n.toLocaleString('ru')+' '+(form==='one'?'карточка':form==='few'?'карточки':'карточек')
 }
 
 export function Drawing({id,size=44}:{id?:string|null,size?:number}) {
@@ -30,7 +36,7 @@ function Sheet({children,close}:{children:ReactNode,close:()=>void}){
   </dialog>
 }
 
-export function Library({state, initData, focus, current, close, update}:Props){
+export function Library({state, initData, focus, quick, current, close, update}:Props){
   const [key,select] = useState('all')
   const [search,query] = useState('')
   const [all,listAll] = useState(focus)
@@ -45,12 +51,16 @@ export function Library({state, initData, focus, current, close, update}:Props){
   const [editor,edit]=useState<'create'|'rename'|'delete'|'save'|null>(current?'save':null)
   const [name,rename]=useState('')
   const [message,notify]=useState('')
+  const [category,setCategory]=useState<'situations'|'topics'>('situations')
   const searchRef=useRef<HTMLInputElement>(null)
   const generation=useRef(0)
   const lock=useRef(false)
   const group = page?.groups.find(g=>g.key===key)
   const mine=page?.groups.filter(g=>g.mine)??[]
-  const topics=page?.groups.filter(g=>!g.mine&&g.key!=='all')??[]
+  const situations=page?.groups.filter(g=>g.section==='situations')??[]
+  const topics=page?.groups.filter(g=>!g.mine&&g.key!=='all'&&g.section!=='situations')??[]
+  const showSituations=category==='situations' ? situations.length>0 : !topics.length
+  const ready=showSituations?situations:topics
   const overview=key==='all'&&!all&&!search
   const selected=page?.results.find(c=>c.id===chosen)
   const headers={'X-Telegram-Init-Data':initData,'Content-Type':'application/json'}
@@ -126,14 +136,45 @@ export function Library({state, initData, focus, current, close, update}:Props){
     }catch(e){report(problem(e))}
     finally{setBusy(false);lock.current=false}
   }
-  const fail=error&&<div className="message" role="alert">{error}<button onClick={close}>К карточкам</button></div>
+  const fail=error&&<div className="message" role="alert">{error}<button onClick={close}>{quick?'Назад':'К карточкам'}</button></div>
   const title=editor==='rename'?'Название набора':editor==='delete'?'Удалить набор?':editor==='save'?'Сохранить в набор':'Новый набор'
   function groupRow(g:SetInfo){
-    return <button key={g.key} className="group-row" onClick={()=>navigate(g.key,true)}>
+    return <button key={g.key} className="group-row" disabled={busy} onClick={()=>openGroup(g)}>
       <span className="group-mark">{g.mine?<Bookmark size={19}/>:<Layers size={20}/>}</span>
       <span>{g.name}<small>Пройдено {g.seen} из {g.count}</small></span>
       {g.key===state.active&&<Check size={18}/>}<ChevronRight size={18}/>
     </button>
+  }
+  function openGroup(g:SetInfo){
+    if(quick) void apply({action:'study',key:g.key})
+    else navigate(g.key,true)
+  }
+  const catalog = ready.length>0 && <>
+    {situations.length>0 && topics.length>0 && <div className="categories" role="group" aria-label="Готовые наборы">
+      <button aria-pressed={category==='situations'} onClick={()=>setCategory('situations')}>Ситуации <span>{situations.length}</span></button>
+      <button aria-pressed={category==='topics'} onClick={()=>setCategory('topics')}>Темы <span>{topics.length}</span></button>
+    </div>}
+    <div className="topic-grid">{ready.map(g=><button key={g.key} className="topic" disabled={busy} onClick={()=>openGroup(g)}>
+        <span className="tile-art"><Drawing id={g.icon} size={46}/>{state.active===g.key&&<Check size={20}/>}</span>
+        <span>{g.name}</span>
+        <small>{quick&&!g.seen?cardCount(g.count):'Пройдено '+g.seen+' из '+g.count}</small>
+        {!quick&&<progress value={g.seen} max={g.count} aria-label={g.name}/>}
+    </button>)}</div>
+    <p className="credits">Иллюстрации <a href="https://github.com/jdecked/twemoji" target="_blank" rel="noreferrer">Twemoji</a> © Twitter и авторы Twemoji · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a></p>
+  </>
+  if(quick){
+    const personal = mine.filter(g=>g.count>0)
+    return <div className="library picker" aria-busy={busy||loading}>
+      {fail}
+      {loading&&<p role="status">Загружаем наборы…</p>}
+      {page && <>
+        {ready.length||personal.length?<p>Нажми на набор, чтобы начать. Пока он выбран, ты будешь повторять только его слова.</p>:
+          <p>В этой колоде пока нет готовых наборов. Вернись назад и начни со всей колоды.</p>}
+        {personal.length>0&&<><h2 className="lib-heading">Мои наборы</h2>
+          <div className="surface group-rows">{personal.map(groupRow)}</div></>}
+        {catalog}
+      </>}
+    </div>
   }
   return <div className="library">
     {!overview&&<div className="line library-nav">
@@ -166,14 +207,7 @@ export function Library({state, initData, focus, current, close, update}:Props){
         <button className="link" onClick={()=>{choose(undefined);edit('create')}}><Plus size={18}/>Создать</button></div>
       {mine.length?<div className="surface group-rows">{mine.map(groupRow)}</div>:
         <p className="empty-mine">Собери свой набор из найденных слов или сохрани карточку во время занятия.</p>}
-      <div className="line lib-heading"><h2>По темам</h2><small>{topics.length} наборов</small></div>
-      <div className="topic-grid">{topics.map(g=><button key={g.key} className="topic" onClick={()=>navigate(g.key,true)}>
-          <span className="tile-art"><Drawing id={g.icon} size={46}/>{state.active===g.key&&<Check size={20}/>}</span>
-          <span>{g.name}</span>
-          <small>Пройдено {g.seen} из {g.count}</small>
-          <progress value={g.seen} max={g.count} aria-label={g.name}/>
-      </button>)}</div>
-      <p className="credits">Иллюстрации <a href="https://github.com/jdecked/twemoji" target="_blank" rel="noreferrer">Twemoji</a> © Twitter и авторы Twemoji · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a></p>
+      {catalog}
     </>}
     {!overview&&!loading&&page&&<>
       <div className="line lib-heading"><p>Найдено {page.total}</p>

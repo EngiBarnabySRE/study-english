@@ -207,6 +207,7 @@ class Vocabulary:
             "undo": self.can_undo,
             "deck": self.library.deck_name if self.library.active == ALL else self.library.groups[self.library.active][0],
             "active": self.library.active,
+            "needs_choice": self.library.needs_choice,
             "daily": col.decks.config_dict_for_deck_id(did)["new"]["perDay"],
             "total": col.card_count(),
             "seen": col.db.scalar("select count(*) from cards where reps>0"),
@@ -222,6 +223,7 @@ class Vocabulary:
         if rating not in (1, 2, 3, 4):
             raise ValueError("Invalid grade")
         self.col.sched.answerCard(self.current, rating)
+        self.library.remember_choice()
         self._change(undo=True)
         return self.view()
 

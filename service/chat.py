@@ -70,7 +70,12 @@ def render(state, face="front"):
                            ("Снова", "Трудно", "Хорошо", "Легко"), card["intervals"]))]
             keys.extend([ratings[:2], ratings[2:]])
     else:
-        message += "Сейчас всё повторено. Ответов сегодня — " + str(state["week"][-1]["reviews"])
+        if state.get("active", "all") != "all":
+            message += ("В этом наборе сейчас нет карточек к повторению. "
+                        "Через /sets можно вернуться ко всей колоде.\n")
+        else:
+            message += "Сейчас всё повторено. "
+        message += "Ответов сегодня — " + str(state["week"][-1]["reviews"])
         keys.append([button("Проверить очередь", "refresh")])
     if state["undo"]:
         keys.append([button("Отменить оценку", "undo")])

@@ -3,8 +3,8 @@ import { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { ArrowLeft, BookOpen, ChartNoAxesColumn, Check, ChevronDown, ChevronsUp, CircleCheck, Layers, MessageCircle, Plus, RotateCcw, Settings2, X } from 'lucide-react'
 import './style.css'
-import { Bookmark, LibraryBig, Search } from 'lucide-react'
-import { Drawing, Library } from './Library'
+import { Bookmark, ChevronRight, LibraryBig, PanelsTopLeft, Search } from 'lucide-react'
+import { cardCount, Drawing, Library } from './Library'
 
 type Telegram = {
   initData: string
@@ -19,6 +19,7 @@ tg?.expand()
 
 export type Snapshot = {
   active: string
+  needs_choice: boolean
   version: string
   deck: string
   daily: number
@@ -29,9 +30,9 @@ export type Snapshot = {
   card: {id:number,icon?:string,mine?:string[],front: string, back: string, intervals: string[]} | null
   undo: boolean
 }
-type Panel = 'cards' | 'stats' | 'settings' | 'add' | 'feedback' | 'library'
+type Panel = 'cards' | 'stats' | 'settings' | 'add' | 'feedback' | 'library' | 'choice' | 'pick'
 const names = ['Снова', 'Трудно', 'Хорошо', 'Легко']
-const titles = { cards:'Репетитор', stats:'Статистика', settings:'Настройки', add:'Новая карточка', feedback:'Написать автору',library:'Наборы и поиск' }
+const titles = { cards:'Репетитор', stats:'Статистика', settings:'Настройки', add:'Новая карточка', feedback:'Написать автору',library:'Наборы и поиск',choice:'Репетитор',pick:'Выбери набор' }
 const interval = (raw:string) => raw.replace(/[\u2066-\u2069]/g,'').replace(/(mo|[smhdy])$/, key =>
   ({s:' с', m:' мин',h:' ч',d:' дн',mo:' мес',y:' г'}[key] || key))
 
@@ -66,7 +67,8 @@ function App(){
     lock.current = true
     setBusy(true); setError(''); setNotice('')
     try {
-      const resp = await fetch('/api/vocabulary'+action, {
+      const isLibrary = action==='/library'
+      const resp = await fetch(isLibrary ? '/api/library' : '/api/vocabulary'+action, {
         headers: {'X-Telegram-Init-Data':tg?.initData || '', 'Content-Type':'application/json'},
         method: action ? 'POST':'GET',
         body: action ? JSON.stringify({version:state?.version,...params}):undefined,
@@ -78,7 +80,7 @@ function App(){
         return
       }
       if (!resp.ok) throw new Error(typeof data.detail==='string' ? data.detail : 'Проверь заполнение полей.')
-      snapshot(data)
+      snapshot(isLibrary ? data.state : data)
       reveal(action==='/undo')
       setPanel('cards')
       if (action==='/add') setNotice('Карточка добавлена')
@@ -127,13 +129,16 @@ function App(){
   // The API only returns escaped text and a small list of formatting tags.
   const [answer,...sections]=(card?.back || '').split(/<br>\s*<br>/i)
   const reviewing = panel==='cards'
+  const choosing = panel==='choice' || (reviewing && state?.needs_choice)
+  const studyAll = () => req('/library',{action:'study',key:'all'})
+  const back = () => open(panel==='pick' && !state?.needs_choice ? 'choice' : 'cards')
   return <main>
     <header>
       {reviewing ? <div className="logo"><Layers size={24} /></div> :
-        <button className="icon" aria-label="Назад" onClick={()=>open('cards')}><ArrowLeft/></button>}
+        <button className="icon" aria-label="Назад" disabled={busy} onClick={back}><ArrowLeft/></button>}
       <div className="title"><h1>{titles[panel]}</h1>
         <small>{!tg?.initData && state?'Локальная версия':'Английский'}</small></div>
-      {reviewing && state && <div className="tools">
+      {reviewing && state && !choosing && <div className="tools">
         <button className="icon" aria-label="Добавить карточку" onClick={()=>open('add')}><Plus/></button>
         <button className="icon" aria-label="Статистика" onClick={()=>open('stats')}><ChartNoAxesColumn/></button>
         <button className="icon" aria-label="Настройки" onClick={()=>open('settings')}><Settings2/></button>
@@ -156,11 +161,30 @@ function App(){
       </div>
     </>}
     {!state && !error && !outside && <p className="empty" role="status">Открываем колоду…</p>}
-    {state && reviewing && <>
+    {state && choosing && <section className="choice" aria-labelledby="start-title">
+      <h2 id="start-title">С чего начнём?</h2>
+      <p>Выбери, какие слова учить. По твоим ответам подберём время для повторения.</p>
+      <button className="surface option" disabled={busy} onClick={studyAll}>
+        <span className="option-art"><Layers size={28}/></span>
+        <span>Вся колода<small>Учи слова из разных тем. В колоде {cardCount(state.total)}.</small></span>
+        <ChevronRight size={20}/>
+      </button>
+      <button className="surface option" disabled={busy} onClick={()=>open('pick')}>
+        <span className="option-art"><PanelsTopLeft size={27}/></span>
+        <span>Выбрать набор<small>Учи слова для одной ситуации или темы. Например, для заказа в кафе.</small></span>
+        <ChevronRight size={20}/>
+      </button>
+      <p className="choice-note">Выбор можно изменить в разделе «Наборы». История повторений сохранится.</p>
+    </section>}
+    {state && reviewing && !choosing && <>
       <div className="library-bar">
         <button onClick={()=>library('browse')} disabled={busy}><LibraryBig size={18}/>Наборы</button>
         <button onClick={()=>library('find')} disabled={busy}><Search size={17}/>Найти слово</button>
       </div>
+      {state.active!=='all' && <div className="scope">
+        <span>Сейчас учишь только этот набор</span>
+        <button disabled={busy} onClick={studyAll}>Вся колода <ChevronRight size={15}/></button>
+      </div>}
       <div className="counts">{['Новые','В работе','Повторить'].map((label,i)=>
         <span key={label}><i/>{label} <b>{state.counts[i]}</b></span>)}</div>
       {card ? <>
@@ -201,8 +225,9 @@ function App(){
       </footer>
     </>}
     {state && panel==='stats' && <Statistics state={state}/>}
-    {state && panel==='library' && <Library state={state} initData={tg?.initData||''} focus={libraryMode==='find'}
-      current={libraryMode==='save'?state.card?.id:undefined} close={()=>open('cards')}
+    {state && (panel==='library'||panel==='pick') && <Library state={state} initData={tg?.initData||''}
+      quick={panel==='pick'} focus={panel==='library'&&libraryMode==='find'}
+      current={panel==='library'&&libraryMode==='save'?state.card?.id:undefined} close={back}
       update={(next,study)=>{snapshot(next);if(next.card?.id!==card?.id||study)reveal(false);if(study)open('cards')}}/>}
     {state && panel==='feedback' && <form className="surface panel" onSubmit={event=>{
       event.preventDefault()
@@ -223,6 +248,7 @@ function App(){
     }}>
       <label>Новых карточек в день<input name="number" type="number" inputMode="numeric" defaultValue={state.daily} min="0" max="100" required/></label>
       <p>Поставь 0, чтобы только повторять знакомые слова.</p>
+      <button className="link" type="button" disabled={busy} onClick={()=>open('choice')}><Layers size={18}/>Что учить</button>
       <div className="rule"/><div className="line"><b>Алгоритм</b><span>FSRS · 90%</span></div>
       <p>Оценивай значение слова в самой фразе. Если ответ не вспомнился, нажми «Снова». Верный ответ с трудом — «Трудно». Уверенный ответ — «Хорошо». Сразу и без усилий — «Легко».</p>
       {tg?.initData && <p>В чате с ботом можно включить напоминания командой /remind 09:30 и получить свою колоду командой /export.</p>}

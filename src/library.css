@@ -32,6 +32,15 @@
 .lib-heading{min-height:45px;margin:12px 2px 4px}
 .lib-heading .link{font-size:15px}
 .empty-mine{margin:0 2px 8px;text-wrap:pretty}
+.picker>p{margin:2px 2px 16px;text-wrap:pretty}
+.categories{display:flex;background:var(--rule);padding:4px;border-radius:17px;margin:18px 0 14px}
+.categories button{flex:1;font-size:15px;color:var(--muted);gap:8px}
+.categories button[aria-pressed=true]{background:var(--paper);color:var(--accent);box-shadow:var(--lift)}
+.categories span{font-size:13px;font-weight:500}
+.group-rows+.topic-grid{margin-top:14px}
+.picker .topic{font-size:clamp(14px,4.2vw,17px)}
+.picker .topic small{font-size:13px}
+.topic-grid .topic>span:nth-child(2){max-width:100%;hyphens:auto}
 .topic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .topic{align-items:flex-start;text-align:left;gap:2px;background:var(--paper);box-shadow:var(--lift);padding:15px;border-radius:20px;line-height:1.25;justify-content:flex-start;flex-direction:column;min-width:0}
 .tile-art{display:flex;align-items:center;width:100%;justify-content:space-between;color:var(--accent);margin-bottom:10px}

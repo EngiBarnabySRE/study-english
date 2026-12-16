@@ -23,6 +23,78 @@ from .introduction import DECK, METHOD, WELCOME
 
 log = logging.getLogger(__name__)
 
+SECTIONS = {"situations": "Ситуации", "topics": "Темы", "mine": "Мои наборы"}
+PAGE_SIZE = 7
+
+
+def set_button(state, text, action):
+    data = f"s:{state['version']}:{action}"
+    if len(data.encode()) > 64:
+        raise ValueError("Слишком длинный ключ набора.")
+    return InlineKeyboardButton(text=text, callback_data=data)
+
+
+def choice(state):
+    text = ("Что будем учить?\n\n"
+            "Вся колода — слова на разные темы.\n"
+            "Набор — только слова по одной теме или ситуации.\n\n"
+            "Изменить выбор можно через /sets. Прогресс сохранится.")
+    if not state["needs_choice"]:
+        active = "Вся колода" if state["active"] == "all" else state["deck"]
+        text = f"Сейчас выбрано «{active}».\n\n" + text
+    return {"text": text, "parse_mode": None, "reply_markup": InlineKeyboardMarkup(inline_keyboard=[
+        [set_button(state, "Вся колода", "all")],
+        [set_button(state, "Выбрать набор", "@")],
+    ])}
+
+
+def set_list(state, groups, section=None, page=0):
+    sections = {key: [] for key in SECTIONS}
+    for group in groups:
+        if group["key"] != "all" and group["count"]:
+            key = "mine" if group["mine"] else group.get("section", "topics")
+            sections[key].append(group)
+    available = [key for key, items in sections.items() if items]
+    if not available:
+        return {"text": "Пока нет наборов со словами. Можно начать со всей колоды.",
+                "reply_markup": InlineKeyboardMarkup(inline_keyboard=[
+                    [set_button(state, "Вся колода", "all")]])}
+    section = section or available[0]
+    if section not in available or page < 0 or page * PAGE_SIZE >= len(sections[section]):
+        raise Conflict
+    items = sections[section]
+    pages = (len(items) + PAGE_SIZE - 1) // PAGE_SIZE
+    rows = []
+    if len(available) > 1:
+        rows.append([set_button(state, ("✓ " if key == section else "") + SECTIONS[key],
+                                f"@{key}:0") for key in available])
+    for item in items[page * PAGE_SIZE:(page + 1) * PAGE_SIZE]:
+        mark = "✓ " if not state["needs_choice"] and item["key"] == state["active"] else ""
+        rows.append([set_button(state, f"{mark}{item['name']} · {item['count']}", item["key"])])
+    if pages > 1:
+        rows.append([set_button(state, title, f"@{section}:{target}")
+                     for target, title in [(page-1, "← Назад"), (page+1, "Дальше →")]
+                     if 0 <= target < pages])
+    rows.append([set_button(state, "К выбору режима", "?")])
+    title = SECTIONS[section] + (f" · {page+1} из {pages}" if pages > 1 else "")
+    return {"text": title + "\nВыбери набор, чтобы начать. Рядом указано количество карточек.",
+            "reply_markup": InlineKeyboardMarkup(inline_keyboard=rows)}
+
+
+async def choose_set(store, uid, data):
+    _, version, action = data.split(":", 2)
+    state = await store.call(uid, "view")
+    if state["version"] != version:
+        raise Conflict
+    if action == "?":
+        return choice(state)
+    if action.startswith("@"):
+        section, _, number = action[1:].partition(":")
+        groups = (await store.call(uid, "browse"))["groups"]
+        return set_list(state, groups, section, int(number or 0))
+    result = await store.call(uid, "edit_set", version, "study", action)
+    return render(result["state"])
+
 
 async def deliver_next(bot, box):
     owner = box.owner()
@@ -77,16 +149,20 @@ async def serve_bot(cfg, store, *, local_username=None, pairing=None, ready=None
         await query.message.answer(METHOD if query.data == "about:method" else DECK,
                                    parse_mode="HTML", reply_markup=kb)
 
-    @dp.callback_query(F.data.startswith("v:"))
+    @dp.callback_query(F.data.startswith("v:") | F.data.startswith("s:"))
     async def on_card(query):
         uid = query.from_user.id
-        if not allowed(uid) or not query.message or query.message.chat.id != uid:
+        if (not allowed(uid) or not query.message or query.message.chat.type != "private"
+                or query.message.chat.id != uid):
             await query.answer("Нет доступа.")
             return
+        selecting = query.data.startswith("s:")
         try:
-            update = await click(store, uid, query.data)
+            handler = choose_set if selecting else click
+            update = await handler(store, uid, query.data)
         except (Conflict, ValueError):
-            await query.answer("Открой текущую карточку через /study.")
+            await query.answer("Открой выбор заново через /sets." if selecting
+                               else "Открой текущую карточку через /study.")
             return
         await query.answer()
         try:
@@ -156,16 +232,17 @@ async def serve_bot(cfg, store, *, local_username=None, pairing=None, ready=None
                 return
             await message.answer(f"Твой Telegram ID — {uid}.")
             return
-        if cmd in ("/start", "/about") and cfg.public:
+        if cfg.public and (cmd == "/about" or (cmd == "/start" and link)):
             await message.answer(WELCOME.format(daily=cfg.daily) + "\n\n"
                                  "/study — заниматься в чате\n/feedback — написать автору",
                                  parse_mode="HTML", reply_markup=welcome_kb)
             return
-        if cmd == "/study" or (not link and cmd == "/start"):
+        if cmd in ("/study", "/sets") or (not link and cmd == "/start"):
             if cmd == "/start":
                 await message.answer("Репетитор · Английский\n\nВспомни значение слова в предложении. "
                                      "Затем открой ответ и оцени себя. Команды — /help.")
-            await message.answer(**render(await store.call(uid, "view")))
+            state = await store.call(uid, "view")
+            await message.answer(**(choice(state) if cmd == "/sets" or state["needs_choice"] else render(state)))
         elif cmd == "/stats":
             state = await store.call(uid, "view")
             await message.answer(f"Ответов сегодня — {state['week'][-1]['reviews']}\n"
@@ -179,7 +256,7 @@ async def serve_bot(cfg, store, *, local_username=None, pairing=None, ready=None
             state = await store.call(uid, "view")
             try:
                 state = await store.call(uid, "limit", state["version"], int(value))
-                await message.answer(**render(state))
+                await message.answer(**(choice(state) if state["needs_choice"] else render(state)))
             except Conflict:
                 await message.answer("Очередь изменилась. Повтори команду.")
         elif cmd == "/export":
@@ -199,7 +276,8 @@ async def serve_bot(cfg, store, *, local_username=None, pairing=None, ready=None
         else:
             await message.answer(
                 "Репетитор · Английский\n\nОткрой карточку и вспомни значение выделенного слова.\n\n"
-                "/study — заниматься в чате\n/stats — прогресс\n/limit 5 — число новых карточек в день\n"
+                "/study — заниматься в чате\n/sets — выбрать набор или всю колоду\n"
+                "/stats — прогресс\n/limit 5 — число новых карточек в день\n"
                 "/remind 09:30 — ежедневное напоминание по времени сервера\n"
                 "/silent — отключить\n/export — скачать свою колоду с историей\n/id — твой ID"
                 + ("\n/about — как устроены занятия\n/feedback — написать автору" if feedback else ""),
@@ -244,12 +322,13 @@ async def serve_bot(cfg, store, *, local_username=None, pairing=None, ready=None
         else:
             if (await bot.get_webhook_info()).url:
                 raise RuntimeError("An existing webhook is configured")
-            await bot.set_chat_menu_button(menu_button=MenuButtonWebApp(text="Репетитор", web_app=link))
+            menu = MenuButtonWebApp(text="Репетитор", web_app=link) if link else MenuButtonCommands()
+            await bot.set_chat_menu_button(menu_button=menu)
         if feedback:
             await bot.set_my_commands(commands=[
                 BotCommand(command=cmd, description=title) for cmd, title in (
                     ("start", "Открыть карточки"), ("about", "Как устроены занятия"),
-                    ("study", "Заниматься в чате"),
+                    ("study", "Заниматься в чате"), ("sets", "Выбрать набор или всю колоду"),
                     ("stats", "Моя статистика"), ("feedback", "Написать автору"),
                     ("export", "Скачать свою колоду"), ("help", "Все команды")
                 )
