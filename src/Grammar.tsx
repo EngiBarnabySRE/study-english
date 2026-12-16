@@ -53,14 +53,20 @@ export function Grammar({initData,close,initial='roadmap'}:{
   const [busy,setBusy]=useState(false)
   const [error,fail]=useState('')
   const lock=useRef(false)
+  const drafts=useRef(new Map<string,string>())
   const lessons=plan?.lessons||[]
   const levels=Array.from(new Set(lessons.map(l=>l.level)))
   const visible=lessons.filter(l=>l.level===level)
+  const completed=visible.filter(l=>l.complete).length
   const picked=task?.picked!=null
   const correct=picked && task?.correct===task?.picked
   const byKey=(k:string)=>lessons.find(l=>l.key===k)!
-  const next=plan&&byKey(plan.daily.next)
+  const daily=plan&&byKey(plan.daily.next)
   const scheduled=lessons.filter(l=>l.due).sort((a,b)=>a.due!.localeCompare(b.due!))
+  const next=daily?.level===level?daily:
+    scheduled.find(l=>l.level===level&&l.ready)??visible.find(l=>l.writing||l.active)??
+    visible.find(l=>!l.complete)??scheduled.find(l=>l.level===level)??visible[0]
+  const afterPractice=tab==='roadmap'&&completed<visible.length?next:daily
   const wrong=plan?.diary.filter(d=>!d.fixed)||[]
   const fixed=plan?.diary.filter(d=>d.fixed)||[]
 
@@ -81,6 +87,7 @@ export function Grammar({initData,close,initial='roadmap'}:{
     finally{lock.current=false;setBusy(false)}
   }
   function open(l?:Lesson){
+    if(recall&&!recall.done&&!recall.revealed&&draft)drafts.current.set(recall.token,draft)
     select(l);setTask(undefined);setRecall(undefined);write('');fail('');window.scrollTo(0,0)
     if(l)selectLevel(l.level)
   }
@@ -89,7 +96,11 @@ export function Grammar({initData,close,initial='roadmap'}:{
     const data=await api({action:mode,key:l.key,token:id})
     open(l)
     if(mode==='start')setTask(data)
-    else setRecall(data)
+    else{
+      setRecall(data)
+      write(drafts.current.get(data.token)??'')
+      drafts.current.delete(data.token)
+    }
   }
   function recommend(l:Lesson){
     return begin(l,l.ready?'review':l.active?'start':l.writing||l.solved===l.total&&!l.written?'write':'info')
@@ -139,6 +150,9 @@ export function Grammar({initData,close,initial='roadmap'}:{
       <div className="title"><h1>Грамматика</h1>
         <small>{lesson?lesson.level+' · '+lesson.title:plan?'Пройдено тем · '+plan.daily.solved+' из '+plan.daily.total:'В контексте'}</small></div>
     </header>
+    {lesson&&<button className="gr-level-switch" disabled={busy} onClick={()=>reload('roadmap')}>
+      Сменить уровень <span aria-hidden="true">{levels[0]}–{levels[levels.length-1]}<ChevronRight size={18}/></span>
+    </button>}
     {error&&<div className="message" role="alert">{error}<button onClick={()=>reload()}>К темам</button></div>}
     {!plan&&busy&&<p role="status">Загружаем темы…</p>}
     {!lesson&&plan&&next&&<>
@@ -148,18 +162,21 @@ export function Grammar({initData,close,initial='roadmap'}:{
         </button>)}
       </nav>
       {tab==='roadmap'&&<>
+        <div className="line gr-level-label">
+          <b>Выбери уровень</b><small>Пройдено {completed} из {visible.length}</small>
+        </div>
+        <div className="levels" role="group" aria-label="Уровень">
+          {levels.map(l=><button key={l} disabled={busy} aria-pressed={l===level} onClick={()=>selectLevel(l)}>{l}</button>)}
+        </div>
         <section className="surface gr-next">
-          <small>{next.ready?'Пора повторить':plan.daily.solved===plan.daily.total?'Все темы пройдены':'Следующий шаг'} · {next.level}</small>
+          <small>{next.ready?'Пора повторить':completed===visible.length?'Уровень пройден':'Следующий шаг'} · {next.level}</small>
           <h2>{next.title}</h2>
-          <progress max={plan.daily.total} value={plan.daily.solved} aria-label="Пройденные темы"/>
+          <progress max={visible.length} value={completed} aria-label={'Пройденные темы '+level}/>
           <p>{next.ready?'Переведи новую фразу без подсказок.':next.writing||next.solved===next.total&&!next.written?
             'Остался самостоятельный перевод.':'Сравни два примера, выбери формы и переведи новую фразу самостоятельно.'}</p>
           <button className="primary" disabled={busy} onClick={()=>run(()=>recommend(next))}>
             {next.ready?'Повторить':next.active||next.writing?'Продолжить':'Открыть тему'}<ArrowRight size={18}/></button>
         </section>
-        <div className="levels" role="group" aria-label="Уровень">
-          {levels.map(l=><button key={l} aria-pressed={l===level} onClick={()=>selectLevel(l)}>{l}</button>)}
-        </div>
         <div className="surface lesson-list">{visible.map(l=>lessonRow(l))}</div>
         <p className="grammar-note">Можно начать с любого уровня. Тема засчитана после заданий с выбором и удачного самостоятельного перевода.</p>
       </>}
@@ -253,11 +270,11 @@ export function Grammar({initData,close,initial='roadmap'}:{
         </div>
       </>}
     </section>}
-    {recall?.done&&next&&<section className="surface grammar-done">
+    {recall?.done&&afterPractice&&<section className="surface grammar-done">
       <CircleCheck size={48}/><h2>{recall.success?'Получилось':'Ошибка в дневнике'}</h2>
       {recall.due&&<p>Следующее повторение · {day(recall.due)}</p>}
       {recall.gap!=null&&<p>Перерыв перед этой попыткой · {recall.gap} дн.</p>}
-      <button className="primary" disabled={busy} onClick={()=>recall.success?run(()=>recommend(next)):reload('errors')}>
+      <button className="primary" disabled={busy} onClick={()=>recall.success?run(()=>recommend(afterPractice)):reload('errors')}>
         {recall.success?'Следующий шаг':'К разбору ошибок'}</button>
       <button className="link" disabled={busy} onClick={()=>reload()}>К темам</button>
     </section>}

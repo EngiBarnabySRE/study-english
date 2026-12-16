@@ -6,6 +6,8 @@ import re
 
 from .activity import today, record
 from .library import normal
+from .reader_pool import SUBJECTS, GENRES, index
+from .selection import Selection
 from .catalog import (TOPICS, LEVELS, WORD, stories, scheduled, story_words, sections,
                       get_article, editions, features)
 
@@ -27,6 +29,7 @@ class Reading:
         """)
         with self.db:
             self.db.execute("insert or ignore into reader values(1,null,'all',null)")
+        self.selection=Selection(self)
 
     def settings(self):
         level, topic, saved = self.db.execute("select level,topic,saved_set from reader where id=1").fetchone()
@@ -47,6 +50,8 @@ class Reading:
 
     def current(self, day, level, topic):
         kind, book = self.mode()
+        if kind=="personal":
+            return self.selection.current(day) or scheduled(day,"all")
         if kind=="book" and book in editions():
             return get_article(f"book_{book}_{self.position(book)}")
         if kind=="feature" or kind=="auto" and level in ("B1","B2"):
@@ -152,7 +157,18 @@ class Reading:
         day = today()
         level, topic, saved = self.settings()
         kind, book = self.mode()
-        if action == "settings":
+        if action=="browse":
+            return self.selection.browse(payload)
+        if action in ("level","plan"):
+            prefs=payload.get("plan")
+            if action=="level":
+                prefs={**self.selection.prefs(),"level":payload.get("level")}
+                if kind!="personal" and topic!="all":
+                    prefs["topics"]=[topic]
+            self.selection.save(prefs)
+            level,topic,saved=self.settings()
+            kind,book=self.mode()
+        elif action == "settings":
             level, topic = payload.get("level"), payload.get("topic")
             kind,book = payload.get("kind","auto"),payload.get("book","")
             if (level not in LEVELS or not isinstance(topic,str) or topic not in TOPICS
@@ -160,20 +176,23 @@ class Reading:
                 or kind=="book" and book not in editions()):
                 raise ValueError("Проверь уровень, формат и тему.")
             with self.db:
+                self.selection.reset()
                 self.db.execute("update reader set level=?,topic=? where id=1", (level,topic))
                 self.db.execute("insert or replace into reading_mode values(1,?,?)",
                                 (kind,book if kind=="book" else ""))
-        elif action not in ("open","save","answer","mark","note"):
+        elif action not in ("open","save","answer","mark","note","rate"):
             raise ValueError("Неизвестное действие.")
         current = self.current(day,level,topic)
-        key = payload.get("key",current["key"]) if action!="settings" else current["key"]
+        key = payload.get("key",current["key"]) if action not in ("settings","level","plan") else current["key"]
         article = get_article(key) if isinstance(key,str) and len(key)<=90 else None
         if not article:
             raise ValueError("Текст недоступен.")
-        if action not in ("settings","open") and (payload.get("level")!=level or "key" not in payload):
+        if action not in ("settings","open","level","plan") and (payload.get("level")!=level or "key" not in payload):
             raise ValueError("Открой текст заново. Уровень изменился.")
         parts = sections(article,level)
         material = article.get("kind","short")
+        if action=="rate":
+            self.selection.rate(key,level,payload.get("rating"))
         if action=="mark":
             i = payload.get("paragraph")
             if type(i) is not int or not -1<=i<len(parts):
@@ -208,6 +227,7 @@ class Reading:
                 inserted = self.db.execute("insert or ignore into reading_log values(?,?,?,?,?)",
                                            (day,key,level,json.dumps(picks),score))
                 if inserted.rowcount:
+                    self.selection.cache=None
                     record(self.db,"reading",key,score==len(questions))
                     self.db.execute("delete from reading_bookmarks where story=?",(key,))
                     if material=="book":
@@ -224,14 +244,24 @@ class Reading:
                   "total":len(b["pages"]), "position":self.position(code),
                   "read":sum(k.startswith("book_"+code+"_") for k in read)}
                  for code,b in editions().items()]
+        plan=self.selection.prefs()
+        catalog=index(level)
+        info=catalog.get(key,{})
+        suggestions=self.selection.recommend(day)
+        matched=next((p for p in suggestions if p["key"]==key),{})
         return {"key":key,"title":article["title"],"today":current["key"],"topic":topic,"level":level,
+                "genres":{k:v for k,v in GENRES.items() if k!="book"},"count":len(catalog),
+                "genre":info.get("genre","book"),"source":article.get("source"),
+                "rating":self.selection.rating(key,level),"plan":plan,"suggestions":suggestions,
+                "fit":matched.get("fit") if kind=="personal" else None,
+                "matches":matched.get("matches",[]),"weak":matched.get("weak",[]),
                 "mode":kind,"pinned":book,"kind":material,"difficulty":article.get("level"),
                 "books":books, "book":article.get("book"), "number":article.get("number"),
                 "totalWords":sum(len(WORD.findall(p["en"])) for p in parts),
                 "mark":marks.get(key,-1), "marked":list(marks), "note":note[0] if note else "",
                 "open":article.get("open"),"glossary":article.get("glossary",{}),
-                "recommendation":self.recommend(level,key,read,topic),
-                "topics":TOPICS, "parts":self.glossary(parts,saved),"section":article["topic"],
+                "recommendation":self.recommend(level,key,read,topic) if plan["anki"] else None,
+                "topics":SUBJECTS, "parts":self.glossary(parts,saved),"section":article["topic"],
                 "savedName":self.lib.groups[saved][0] if saved in self.lib.groups else "Из чтения",
                 "questions":[{k:q[k] for k in fields} for q in questions],
                 "answers":json.loads(row[0]) if row else None,"score":row[1] if row else None,

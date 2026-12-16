@@ -148,4 +148,5 @@ def book_part(key):
 
 
 def get_article(key):
-    return stories().get(key) or features().get(key) or book_part(key)
+    from .reader_pool import extra_article
+    return stories().get(key) or features().get(key) or book_part(key) or extra_article(key)

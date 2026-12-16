@@ -9,6 +9,7 @@
 *.log
 data/
 service/books.json.gz
+service/reader.json.gz
 backups/
 private/
 node_modules/

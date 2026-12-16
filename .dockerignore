@@ -18,6 +18,9 @@
 !service/green.txt
 !service/gold.txt
 !service/books.json.gz
+!service/reader.json.gz
+!service/practice.txt
+!service/SimpleStories-LICENSE.txt
 !service/dialogues.json
 !src/
 !src/*.ts*
