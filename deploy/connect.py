@@ -49,7 +49,7 @@ def main():
     print(f"Репетитор · Английский    @{username}\n")
     current = TOKEN.read_text().strip()
     if current:
-        print("Чтобы перевыпустить только неиспользованные приглашения, нажми Enter.")
+        print("Чтобы проверить сохранённый токен, нажми Enter.")
     else:
         print("В BotFather отзови старый токен кнопкой Revoke и скопируй новый.")
     entered = getpass.getpass("Вставь новый токен и нажми Enter. Ввод скрыт. ").strip()
@@ -82,6 +82,9 @@ def main():
             pass
     else:
         raise SystemExit("Сервис ещё не готов. Проверь подключение к Telegram и повтори запуск.")
+    if conf.get("PRIVATE_INVITES") != "1":
+        print(f"Бот подключён. Открой https://t.me/{username} и нажми «Запустить».")
+        return
     print(f"Меню @{username} подключено. Личные приглашения действуют 48 часов.")
     print("Открой первую ссылку сам. Вторую передай только тому, кто будет учиться.")
     print("При переходе нажми «Запустить», затем «Открыть карточки».\n")

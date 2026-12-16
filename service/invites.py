@@ -1,4 +1,4 @@
-"""Two private seats. Only digests of unused Telegram deep links are persisted."""
+"""Telegram members for open signup and optional private invitations."""
 import hashlib
 import secrets
 import sqlite3
@@ -33,6 +33,9 @@ class Invitations:
 
     def allowed(self, uid):
         return self.db.execute("select 1 from paired where uid=?", (uid,)).fetchone() is not None
+
+    def register(self, uid):
+        self.db.execute("insert or ignore into paired values(?)", (uid,))
 
     def issue(self):
         with self.transaction():

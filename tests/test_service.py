@@ -5,6 +5,7 @@ import sqlite3
 import tempfile
 import time
 import unittest
+from unittest.mock import AsyncMock, patch
 from pathlib import Path
 from urllib.parse import urlencode
 
@@ -16,6 +17,8 @@ from service.main import create, Settings, identity, Profiles
 from service.cards import Conflict
 from service.chat import Pairing, click, render
 from service.invites import Invitations
+from service.feedback import Feedback, TooSoon
+from service.telegram import deliver_next, serve_bot
 
 
 class DeckTest(unittest.TestCase):
@@ -74,6 +77,62 @@ class DeckTest(unittest.TestCase):
         self.assertFalse(other.accept(8, c))
         self.assertTrue(other.accept(8, first.issue()[0]))
         self.assertEqual(other.issue(), [])
+
+    def test_public_registration(self):
+        members = Invitations(self.root)
+        for uid in (11, 12, 13, 11):
+            members.register(uid)
+        members.close()
+        after_restart = Invitations(self.root)
+        self.addCleanup(after_restart.close)
+        for uid in (11, 12, 13):
+            self.assertTrue(after_restart.allowed(uid))
+        self.assertFalse(after_restart.allowed(14))
+
+    def test_inbox(self):
+        box = Feedback(self.root)
+        self.addCleanup(box.close)
+        old = box.issue()
+        key = box.issue()
+        self.assertFalse(box.activate(6, old))
+        self.assertFalse(box.activate(6, "owner_"+"x"*32))
+        self.assertTrue(box.activate(11, key))
+        self.assertFalse(box.activate(6, key))
+        self.assertIsNone(box.issue())
+        self.assertEqual(box.add(6, "  Please add examples  "), 1)
+        with self.assertRaises(TooSoon):
+            box.add(6, "repeat")
+        with self.assertRaises(ValueError):
+            box.add(8, "  ")
+        self.assertEqual(box.recent(6), [])
+        self.assertEqual(box.recent(11), [(1, "Please add examples")])
+        again = Feedback(self.root)
+        self.addCleanup(again.close)
+        self.assertEqual(again.owner(), 11)
+        self.assertEqual(again.pending(), (1, "Please add examples"))
+
+    def test_feedback_endpoint(self):
+        (self.root / "seed.apkg").touch()
+        cfg = Settings(self.root, "test-key", "https://example.org", frozenset(), public=True)
+        async def idle(*args, **kwargs):
+            import asyncio
+            await asyncio.Event().wait()
+        with patch("service.main.serve_bot",idle), TestClient(create(cfg)) as client:
+            url = "/api/feedback"
+            body = {"text":"I spotted a typo"}
+            self.assertEqual(client.post(url, json=body).status_code,401)
+            user = json.dumps({"id": 44,"first_name":"Test"})
+            ts = int(time.time())
+            key = hmac.digest(b"WebAppData", cfg.token.encode(), "sha256")
+            sig = hmac.new(key, f"auth_date={ts}\nuser={user}".encode(), hashlib.sha256).hexdigest()
+            headers = {"X-Telegram-Init-Data":urlencode({"user":user,"auth_date":ts,"hash":sig})}
+            self.assertEqual(client.post(url, json=body, headers=headers).status_code, 403)
+            members = Invitations(self.root)
+            members.register(44)
+            members.close()
+            self.assertEqual(client.post(url, json=body, headers=headers).status_code, 200)
+            self.assertEqual(client.post(url, json=body, headers=headers).status_code, 429)
+            self.assertFalse((self.root / "profiles").exists())
 
     def test_review(self):
         with TestClient(create(self.cfg)) as client:
@@ -148,6 +207,62 @@ class DeckTest(unittest.TestCase):
 
 
 class PrivateProfiles(unittest.IsolatedAsyncioTestCase):
+    async def test_feedback_delivery(self):
+        with tempfile.TemporaryDirectory() as td:
+            box = Feedback(Path(td))
+            try:
+                fake = AsyncMock()
+                box.add(701, "Sample")
+                self.assertFalse(await deliver_next(fake, box))
+                box.activate(5, box.issue())
+                fake.send_message.side_effect = TimeoutError()
+                with self.assertRaises(TimeoutError):
+                    await deliver_next(fake, box)
+                self.assertIsNotNone(box.pending())
+                fake.send_message.side_effect = None
+                self.assertTrue(await deliver_next(fake, box))
+                self.assertFalse(await deliver_next(fake, box))
+                self.assertEqual(fake.send_message.call_args.args, (5,"Отзыв №1\n\nSample"))
+            finally:
+                box.close()
+
+    async def test_public_bot_commands(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            membership = Invitations(root)
+            box = Feedback(root)
+            try:
+                from aiogram.types import Update, Message, User, Chat
+                from datetime import datetime
+                cfg = Settings(root,"1:fake","https://example.org/",frozenset(),public=True)
+                async def simulate(dp,bot,**kwargs):
+                    for idx, msg in enumerate(["/start","/start","/start","/feedback","Note for developer"],1):
+                        uid = min(3,idx)
+                        message = Message(message_id=idx, date=datetime.now(), chat=Chat(id=uid,type="private"),
+                                          from_user=User(id=uid,is_bot=False,first_name="A"), text=msg)
+                        await dp.feed_update(bot, Update(update_id=idx,message=message))
+                with patch("aiogram.Bot.get_webhook_info", AsyncMock(return_value=type("Hook",(),{"url":""})())), \
+                     patch("aiogram.Bot.set_chat_menu_button",AsyncMock()), \
+                     patch("aiogram.Bot.set_my_commands",AsyncMock()), \
+                     patch("aiogram.Bot.__call__",AsyncMock()) as sends, \
+                     patch("aiogram.Dispatcher.start_polling",simulate):
+                    await serve_bot(cfg,None,pairing=membership,feedback=box)
+                welcome = sends.await_args_list[0].args[0]
+                self.assertIn("catch", welcome.text)
+                self.assertIn("FSRS", welcome.text)
+                self.assertIn("5 542", welcome.text)
+                self.assertIn("<tg-spoiler>", welcome.text)
+                self.assertLess(len(welcome.text), 1100)
+                self.assertEqual(welcome.parse_mode,"HTML")
+                self.assertEqual(welcome.reply_markup.inline_keyboard[1][1].callback_data,"about:deck")
+                self.assertEqual(welcome.reply_markup.inline_keyboard[0][0].web_app.url,cfg.url)
+                self.assertTrue(all(membership.allowed(uid) for uid in [1,2,3]))
+                self.assertIsNone(box.owner())
+                self.assertEqual(box.pending(),(1,"Note for developer"))
+            finally:
+                box.close()
+                membership.close()
+
     async def test_chat(self):
         with tempfile.TemporaryDirectory() as tmp:
             store = Profiles(Settings(Path(tmp),"","",frozenset(),True))
@@ -179,11 +294,14 @@ class PrivateProfiles(unittest.IsolatedAsyncioTestCase):
             finally:
                 source.close()
             store = Profiles(Settings(root,"test","",frozenset({5,6})))
+            store.max_open = 1
             try:
                 first = await store.call(5,"view")
                 await store.call(5,"grade",first["version"],4)
                 self.assertEqual((await store.call(6,"view"))["seen"],0)
                 self.assertEqual((await store.call(5,"view"))["seen"],1)
+                self.assertEqual(len(store.open), 1)
+                self.assertEqual((await store.call(6,"view"))["seen"],0)
                 self.assertTrue(list((root/"profiles"/"5"/"backups").glob("*.apkg")))
             finally:
                 await store.close()

@@ -15,7 +15,7 @@ Environment=DATA_DIR=/var/lib/study-english
 Environment=TZ=Europe/Moscow
 Environment=DEMO_MODE=0
 Environment=DAILY_NEW=5
-Environment=PRIVATE_INVITES=1
+Environment=PUBLIC_SIGNUP=1
 Environment=WAIT_FOR_TOKEN=1
 Environment=PYTHONDONTWRITEBYTECODE=1
 EnvironmentFile=/etc/study-english/app.env

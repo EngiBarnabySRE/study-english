@@ -1,7 +1,7 @@
 /// <reference types="vite/client" />
 import { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { ArrowLeft, BookOpen, ChartNoAxesColumn, Check, ChevronDown, ChevronsUp, CircleCheck, Layers, Plus, RotateCcw, Settings2, Volume2, X } from 'lucide-react'
+import { ArrowLeft, BookOpen, ChartNoAxesColumn, Check, ChevronDown, ChevronsUp, CircleCheck, Layers, MessageCircle, Plus, RotateCcw, Settings2, X } from 'lucide-react'
 import './style.css'
 
 type Telegram = {
@@ -26,12 +26,11 @@ type Snapshot = {
   card: {front: string, back: string, intervals: string[]} | null
   undo: boolean
 }
-type Panel = 'cards' | 'stats' | 'settings' | 'add'
+type Panel = 'cards' | 'stats' | 'settings' | 'add' | 'feedback'
 const names = ['Снова', 'Трудно', 'Хорошо', 'Легко']
-const titles = { cards:'Репетитор', stats:'Статистика', settings:'Настройки', add:'Новая карточка' }
+const titles = { cards:'Репетитор', stats:'Статистика', settings:'Настройки', add:'Новая карточка', feedback:'Написать автору' }
 const interval = (raw:string) => raw.replace(/[\u2066-\u2069]/g,'').replace(/(mo|[smhdy])$/, key =>
   ({s:' с', m:' мин',h:' ч',d:' дн',mo:' мес',y:' г'}[key] || key))
-const clean = (markup: string) => new DOMParser().parseFromString(markup,'text/html').body.textContent ?? ''
 
 function Statistics({state}: {state:Snapshot}) {
   const max = Math.max(...state.week.map(d=>d.reviews), 1)
@@ -55,10 +54,9 @@ function App(){
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
-  const [speaking, setSpeaking] = useState(false)
   const [outside, setOutside] = useState(false)
+  const [draft, setDraft] = useState('')
   const lock = useRef(false)
-  const voice = useRef<SpeechSynthesisUtterance | null>(null)
   const req = async (action='', params:Record<string,unknown>={}) => {
     if (lock.current) return
     lock.current = true
@@ -76,7 +74,6 @@ function App(){
         return
       }
       if (!resp.ok) throw new Error(typeof data.detail==='string' ? data.detail : 'Проверь заполнение полей.')
-      stopVoice()
       snapshot(data)
       reveal(action==='/undo')
       setPanel('cards')
@@ -92,28 +89,31 @@ function App(){
     }
   }
   useEffect(()=>{ void req() },[])
-  function stopVoice(){
-    if (voice.current) {
-      voice.current=null
-      window.speechSynthesis?.cancel()
-      setSpeaking(false)
+  async function sendFeedback(){
+    if (lock.current || !draft.trim()) return
+    lock.current=true
+    setBusy(true);setError('')
+    try {
+      const resp = await fetch('/api/feedback', {
+        headers:{'X-Telegram-Init-Data':tg?.initData || '', 'Content-Type':'application/json'},
+        method:'POST', body:JSON.stringify({text:draft.trim()}),signal:AbortSignal.timeout(15000)
+      })
+      const result = await resp.json()
+      if (!resp.ok) {
+        setError(typeof result.detail==='string' ? result.detail : 'Проверь длину сообщения.')
+        return
+      }
+      setDraft('')
+      open('cards')
+      setNotice('Спасибо! Отзыв №'+result.id+' сохранён для автора.')
+    } catch {
+      setError('Не удалось подтвердить отправку. Текст остался в форме.')
+    } finally {
+      lock.current=false;setBusy(false)
     }
   }
-  function speak(){
-    if(!state?.card) return
-    if (speaking) {stopVoice();return}
-    if (!('speechSynthesis' in window)) {setNotice('Озвучка недоступна в этом браузере.'); return}
-    const utter = new SpeechSynthesisUtterance(clean(state.card.front))
-    utter.lang='en-US'
-    utter.rate=.92
-    utter.onend = () => { if (voice.current===utter) setSpeaking(false) }
-    utter.onerror = () => { if (voice.current===utter) {setNotice('Не удалось воспроизвести звук.'); setSpeaking(false)} }
-    voice.current=utter
-    setSpeaking(true)
-    window.speechSynthesis.speak(utter)
-  }
   function open(next: Panel) {
-    setPanel(next);setError('');setNotice('');stopVoice();window.scrollTo(0,0)
+    setPanel(next);setError('');setNotice('');window.scrollTo(0,0)
   }
   const card=state?.card
   // The API only returns escaped text and a small list of formatting tags.
@@ -132,7 +132,7 @@ function App(){
       </div>}
     </header>
     {error && <div className="message" role="alert">{error}
-      <button onClick={()=>req()} disabled={busy}>Обновить</button></div>}
+      {panel!=='feedback' && <button onClick={()=>req()} disabled={busy}>Обновить</button>}</div>}
     {notice && <div role="status" className="message">{notice}<button aria-label="Закрыть" onClick={()=>setNotice('')}><X size={18}/></button></div>}
     {outside && <>
       <section className="surface review">
@@ -144,7 +144,7 @@ function App(){
       </section>
       <div className="entry">
         <a className="primary" href={'https://t.me/'+botName}>Открыть в Telegram</a>
-        <p>При первом входе воспользуйся личной ссылкой-приглашением. Бот сохранит твои оценки и подберёт время повторения.</p>
+        <p>В чате нажми «Запустить», затем «Открыть карточки». В твоём профиле сохранятся оценки и расписание повторений.</p>
       </div>
     </>}
     {!state && !error && !outside && <p className="empty" role="status">Открываем колоду…</p>}
@@ -154,8 +154,6 @@ function App(){
       {card ? <>
         <section className={'surface review '+(show?'revealed':'')} key={state.version}>
           <div className="line deck"><span><BookOpen size={16}/>{state.deck}</span>
-            <button className={'sound '+(speaking?'on':'')} onClick={speak}
-              aria-label={speaking?'Остановить':'Слушать предложение'} aria-pressed={speaking}><Volume2 size={22}/></button>
           </div>
           <div className="question" lang="en" dangerouslySetInnerHTML={{__html:card.front}}/>
           {!show && <div className="hint">Вспомни значение выделенного слова</div>}
@@ -181,10 +179,23 @@ function App(){
       </div>}
       <footer>
         <span>Сегодня · {state.week[6].reviews}</span>
+        {tg?.initData && <button onClick={()=>open('feedback')} disabled={busy}><MessageCircle size={16}/>Отзыв</button>}
         {state.undo && <button disabled={busy} onClick={()=>req('/undo')}><RotateCcw size={15}/>Отменить оценку</button>}
       </footer>
     </>}
     {state && panel==='stats' && <Statistics state={state}/>}
+    {state && panel==='feedback' && <form className="surface panel" onSubmit={event=>{
+      event.preventDefault()
+      void sendFeedback()
+    }}>
+      <label>Что стоит улучшить?
+        <textarea rows={6} maxLength={1500} required value={draft}
+          onChange={e=>setDraft(e.target.value)} placeholder="Ошибка в карточке, идея или вопрос…"/>
+      </label>
+      <div className="line"><p>Отзыв увидит автор приложения.</p><small>{draft.length}/1500</small></div>
+      <p>Отправится только текст. Если хочешь получить ответ, добавь свой @username. Не указывай пароли и личные данные.</p>
+      <button className="primary" type="submit" disabled={busy||!draft.trim()}><MessageCircle size={19}/>{busy?'Отправляем…':'Отправить отзыв'}</button>
+    </form>}
     {state && panel==='settings' && <form className="surface panel" onSubmit={event=>{
       event.preventDefault()
       const number = Number(new FormData(event.currentTarget).get('number'))
@@ -195,6 +206,7 @@ function App(){
       <div className="rule"/><div className="line"><b>Алгоритм</b><span>FSRS · 90%</span></div>
       <p>Оценивай значение слова в самой фразе. Если ответ не вспомнился, нажми «Снова». Верный ответ с трудом — «Трудно». Уверенный ответ — «Хорошо». Сразу и без усилий — «Легко».</p>
       {tg?.initData && <p>В чате с ботом можно включить напоминания командой /remind 09:30 и получить свою колоду командой /export.</p>}
+      {tg?.initData && <button className="link" type="button" onClick={()=>open('feedback')}><MessageCircle size={18}/>Написать автору</button>}
       <button className="primary" disabled={busy}><Check size={18}/>Сохранить</button>
     </form>}
     {state && panel==='add' && <form className="surface panel" onSubmit={event=>{

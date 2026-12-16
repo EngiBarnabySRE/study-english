@@ -1,7 +1,9 @@
 import asyncio
 import logging
 import os
+import shutil
 import time
+from collections import OrderedDict
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import asynccontextmanager
 from dataclasses import dataclass
@@ -16,7 +18,8 @@ from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from .cards import Conflict, Vocabulary
+from .cards import Conflict, StorageFull, Vocabulary
+from .feedback import Feedback, TooSoon
 from .invites import Invitations
 from .telegram import serve_bot
 
@@ -32,6 +35,7 @@ class Settings:
     demo: bool = False
     daily: int = 5
     invitations: bool = False
+    public: bool = False
 
     @classmethod
     def load(cls):
@@ -42,18 +46,19 @@ class Settings:
             token = (Path(credentials) / "bot_token").read_text().strip()
         staging = os.getenv("WAIT_FOR_TOKEN") == "1"
         invitations = os.getenv("PRIVATE_INVITES") == "1"
+        public = os.getenv("PUBLIC_SIGNUP") == "1"
         url = os.environ.get("WEBAPP_URL", "").strip()
         users = frozenset(int(uid) for uid in os.environ.get("ALLOWED_IDS", "").split(",") if uid.strip())
         if demo and token:
             raise RuntimeError("Use a separate environment for the demo.")
-        if invitations and (users or demo):
-            raise RuntimeError("Use private invitations or fixed IDs separately.")
+        if sum(map(bool, [public, invitations, users, demo])) > 1:
+            raise RuntimeError("Choose only one access mode.")
         if not demo and ((not token and not staging) or urlparse(url).scheme != "https" or not urlparse(url).hostname):
             raise RuntimeError("Configure BOT_TOKEN and an HTTPS WEBAPP_URL, or use DEMO_MODE=1 locally.")
         daily = int(os.getenv("DAILY_NEW", "5"))
         if not 0 <= daily <= 100:
             raise ValueError("DAILY_NEW must be between 0 and 100.")
-        return cls(Path(os.getenv("DATA_DIR", ROOT / "data")).resolve(), token, url, users, demo, daily, invitations)
+        return cls(Path(os.getenv("DATA_DIR", ROOT / "data")).resolve(), token, url, users, demo, daily, invitations, public)
 
 
 def identity(settings, raw: str, pairing=None) -> int:
@@ -67,6 +72,8 @@ def identity(settings, raw: str, pairing=None) -> int:
         raise HTTPException(401, "Открой приложение заново через меню бота.") from None
     if pairing is not None:
         if not pairing.allowed(data.user.id):
+            if settings.public:
+                raise HTTPException(403, "Нажми «Запустить» или отправь /start в личном чате с ботом.")
             raise HTTPException(403, "Сначала открой личную ссылку-приглашение в Telegram.")
     elif data.user.id not in settings.users:
         raise HTTPException(403, "Нет доступа. Узнай свой ID через /id в боте.")
@@ -75,20 +82,28 @@ def identity(settings, raw: str, pairing=None) -> int:
 
 class Profiles:
     """Every call runs on the same worker, including backup, undo and close."""
+    max_open = 10
     def __init__(self, settings):
         self.settings = settings
         self.worker = ThreadPoolExecutor(max_workers=1)
-        self.open = {}
+        self.open = OrderedDict()
         self.saved = {}
 
     def _run(self, uid, action, *args):
         cfg = self.settings
         home = cfg.root / ("demo" if cfg.demo else "profiles") / str(uid)
         if uid not in self.open:
+            if cfg.public and not home.exists() and shutil.disk_usage(cfg.root).free < 1024**3:
+                raise StorageFull()
+            if len(self.open) >= self.max_open:
+                old_uid, old = self.open.popitem(last=False)
+                old.close()
+                self.saved.pop(old_uid, None)
             seed = cfg.root / "seed.apkg"
             initial = None if cfg.demo else seed
             self.open[uid] = Vocabulary(home / "vocabulary", initial, cfg.daily)
         profile = self.open[uid]
+        self.open.move_to_end(uid)
         today = date.today()
         if not cfg.demo and self.saved.get(uid) != today:
             # A snapshot before the first session of the day.
@@ -127,6 +142,10 @@ class Limit(Version):
     number: int = Field(strict=True, ge=0, le=100)
 
 
+class Note(BaseModel):
+    text: str = Field(min_length=1, max_length=1500)
+
+
 class Add(Version):
     sentence: str = Field(min_length=1, max_length=300)
     word: str = Field(min_length=1, max_length=100)
@@ -143,13 +162,15 @@ def create(settings=None):
         cfg.root.mkdir(parents=True, exist_ok=True)
         store = Profiles(cfg)
         app.state.profiles = store
-        app.state.pairing = Invitations(cfg.root) if cfg.invitations else None
+        app.state.pairing = Invitations(cfg.root) if cfg.invitations or cfg.public else None
+        app.state.feedback = Feedback(cfg.root) if cfg.public else None
         app.state.ready = asyncio.Event()
 
         async def run_bot():
             while True:
                 try:
-                    await serve_bot(cfg, store, pairing=app.state.pairing, ready=app.state.ready)
+                    await serve_bot(cfg, store, pairing=app.state.pairing, ready=app.state.ready,
+                                    feedback=app.state.feedback)
                 except Exception as exc:
                     logging.warning("Telegram unavailable (%s), retrying", type(exc).__name__)
                 finally:
@@ -166,6 +187,8 @@ def create(settings=None):
                 await asyncio.gather(task, return_exceptions=True)
             if app.state.pairing is not None:
                 app.state.pairing.close()
+            if app.state.feedback is not None:
+                app.state.feedback.close()
             await store.close()
 
     app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
@@ -199,6 +222,8 @@ def create(settings=None):
             return await app.state.profiles.call(uid, name, *args)
         except Conflict:
             raise HTTPException(409, "Карточка уже изменилась. Открой текущую.") from None
+        except StorageFull:
+            raise HTTPException(503, "Сейчас не удалось создать профиль. Попробуй чуть позже.") from None
         except ValueError as err:
             if name == "add":
                 raise HTTPException(422, str(err)) from None
@@ -214,6 +239,18 @@ def create(settings=None):
     @app.get("/api/vocabulary")
     async def review(uid: int = Depends(user)):
         return await change(uid, "view")
+
+    @app.post("/api/feedback")
+    async def feedback(body: Note, uid: int = Depends(user)):
+        box = app.state.feedback
+        if box is None:
+            raise HTTPException(404, "Обратная связь не подключена.")
+        try:
+            return {"id": box.add(uid, body.text)}
+        except TooSoon as error:
+            raise HTTPException(429, str(error)) from None
+        except ValueError as error:
+            raise HTTPException(422, str(error)) from None
 
     @app.post("/api/vocabulary/answer")
     async def answer(body: Grade, uid: int = Depends(user)):

@@ -2,25 +2,43 @@ import asyncio
 import logging
 import re
 import sqlite3
+import time
 from datetime import datetime
 
 from aiogram import Bot, Dispatcher, F
 from aiogram.exceptions import TelegramAPIError, TelegramForbiddenError, TelegramBadRequest
 from aiogram.types import (
     BufferedInputFile,
+    BotCommand,
     InlineKeyboardButton,
     InlineKeyboardMarkup,
+    LinkPreviewOptions,
     MenuButtonWebApp,
     MenuButtonCommands,
     WebAppInfo,
 )
-from .cards import Conflict
+from .cards import Conflict, StorageFull
 from .chat import Pairing, click, render
+from .introduction import DECK, METHOD, WELCOME
 
 log = logging.getLogger(__name__)
 
 
-async def serve_bot(cfg, store, *, local_username=None, pairing=None, ready=None):
+async def deliver_next(bot, box):
+    owner = box.owner()
+    if owner is None:
+        return False
+    item = box.pending()
+    if not item:
+        return False
+    ident, content = item
+    await bot.send_message(owner, f"Отзыв №{ident}\n\n{content}", parse_mode=None,
+                           link_preview_options=LinkPreviewOptions(is_disabled=True))
+    box.delivered(ident)
+    return True
+
+
+async def serve_bot(cfg, store, *, local_username=None, pairing=None, ready=None, feedback=None):
     bot = Bot(cfg.token)
     dp = Dispatcher()
     db = sqlite3.connect(cfg.root / "reminders.sqlite", isolation_level=None)
@@ -29,11 +47,35 @@ async def serve_bot(cfg, store, *, local_username=None, pairing=None, ready=None
     kb = InlineKeyboardMarkup(inline_keyboard=[
         [InlineKeyboardButton(text="Открыть карточки", web_app=link)]
     ]) if link else None
+    welcome_kb = InlineKeyboardMarkup(inline_keyboard=[
+        *kb.inline_keyboard,
+        [InlineKeyboardButton(text="Как повторять", callback_data="about:method"),
+         InlineKeyboardButton(text="О колоде", callback_data="about:deck")],
+    ]) if kb else None
     if local_username:
         pairing = Pairing(db)
+    composing = {}
+
+    async def forward():
+        while True:
+            try:
+                sent = await deliver_next(bot, feedback)
+                await asyncio.sleep(2 if sent else 5)
+            except (TelegramAPIError, TimeoutError, OSError):
+                log.warning("Feedback delivery deferred")
+                await asyncio.sleep(60)
 
     def allowed(uid):
         return uid in cfg.users or bool(pairing and pairing.allowed(uid))
+
+    @dp.callback_query(F.data.in_({"about:method", "about:deck"}))
+    async def more(query):
+        if not query.message or query.message.chat.id != query.from_user.id or not allowed(query.from_user.id):
+            await query.answer("Открой личный чат с ботом.")
+            return
+        await query.answer()
+        await query.message.answer(METHOD if query.data == "about:method" else DECK,
+                                   parse_mode="HTML", reply_markup=kb)
 
     @dp.callback_query(F.data.startswith("v:"))
     async def on_card(query):
@@ -55,17 +97,69 @@ async def serve_bot(cfg, store, *, local_username=None, pairing=None, ready=None
 
     @dp.message(F.chat.type == "private", F.text)
     async def command(message):
+        try:
+            await handle(message)
+        except StorageFull:
+            await message.answer("Сейчас не удалось создать профиль. Попробуй позже или напиши /feedback.")
+
+    async def handle(message):
         if not message.from_user:
             return
         uid = message.from_user.id
-        cmd, _, value = message.text.strip().partition(" ")
-        if cmd == "/start" and pairing:
+        words = message.text.strip().split(maxsplit=1)
+        cmd = words[0].split("@", 1)[0] if words else ""
+        value = words[1] if len(words) > 1 else ""
+        if cmd == "/start" and cfg.public:
+            pairing.register(uid)
+        elif cmd == "/start" and pairing:
             pairing.accept(uid, value.strip())
+        if cfg.public and not allowed(uid):
+            await message.answer("Отправь /start, чтобы создать свой профиль.")
+            return
+        if feedback:
+            awaiting = composing.pop(uid, 0) > time.monotonic()
+            if cmd == "/start" and value.startswith("owner_"):
+                if feedback.activate(uid, value):
+                    await message.answer("Отзывы подключены. Новые будут приходить сюда. Последние пять — /inbox.")
+                elif feedback.owner() == uid:
+                    await message.answer("Отзывы уже подключены к этому чату. Последние пять — /inbox.")
+                else:
+                    await message.answer("Ссылка недействительна. Для входа отправь /start.")
+                return
+            if cmd == "/inbox" and feedback.owner() == uid:
+                items = feedback.recent(uid)
+                if not items:
+                    await message.answer("Отзывов пока нет.")
+                for ident, content in items:
+                    await message.answer(f"Отзыв №{ident}\n\n{content}", parse_mode=None,
+                                         link_preview_options=LinkPreviewOptions(is_disabled=True))
+                return
+            if cmd == "/cancel":
+                await message.answer("Ввод отзыва отменён.")
+                return
+            if cmd == "/feedback" and not value:
+                composing[uid] = time.monotonic() + 300
+                await message.answer("Напиши отзыв одним сообщением в течение пяти минут. "
+                                     "Автору придёт только текст. Если хочешь ответ, укажи свой @username. "
+                                     "До 1500 символов. Отменить — /cancel.")
+                return
+            if cmd == "/feedback" or (awaiting and not message.text.lstrip().startswith("/")):
+                try:
+                    ident = feedback.add(uid, value if cmd == "/feedback" else message.text)
+                    await message.answer(f"Спасибо! Отзыв №{ident} сохранён для автора.")
+                except ValueError as exc:
+                    await message.answer(str(exc) + " Для новой попытки отправь /feedback.")
+                return
         if cmd == "/id" or not allowed(uid):
             if pairing and not allowed(uid):
                 await message.answer("Для первого входа открой личную ссылку-приглашение и нажми «Запустить».")
                 return
-            await message.answer(f"Твой Telegram ID — {uid}. Для доступа он должен быть в списке участников.")
+            await message.answer(f"Твой Telegram ID — {uid}.")
+            return
+        if cmd in ("/start", "/about") and cfg.public:
+            await message.answer(WELCOME.format(daily=cfg.daily) + "\n\n"
+                                 "/study — заниматься в чате\n/feedback — написать автору",
+                                 parse_mode="HTML", reply_markup=welcome_kb)
             return
         if cmd == "/study" or (not link and cmd == "/start"):
             if cmd == "/start":
@@ -107,7 +201,8 @@ async def serve_bot(cfg, store, *, local_username=None, pairing=None, ready=None
                 "Репетитор · Английский\n\nОткрой карточку и вспомни значение выделенного слова.\n\n"
                 "/study — заниматься в чате\n/stats — прогресс\n/limit 5 — число новых карточек в день\n"
                 "/remind 09:30 — ежедневное напоминание по времени сервера\n"
-                "/silent — отключить\n/export — скачать свою колоду с историей\n/id — твой ID",
+                "/silent — отключить\n/export — скачать свою колоду с историей\n/id — твой ID"
+                + ("\n/about — как устроены занятия\n/feedback — написать автору" if feedback else ""),
                 reply_markup=kb,
             )
 
@@ -130,6 +225,7 @@ async def serve_bot(cfg, store, *, local_username=None, pairing=None, ready=None
             await asyncio.sleep(25)
 
     timer = None
+    delivery = None
     try:
         if local_username:
             info = await bot.get_me()
@@ -149,11 +245,25 @@ async def serve_bot(cfg, store, *, local_username=None, pairing=None, ready=None
             if (await bot.get_webhook_info()).url:
                 raise RuntimeError("An existing webhook is configured")
             await bot.set_chat_menu_button(menu_button=MenuButtonWebApp(text="Репетитор", web_app=link))
+        if feedback:
+            await bot.set_my_commands(commands=[
+                BotCommand(command=cmd, description=title) for cmd, title in (
+                    ("start", "Открыть карточки"), ("about", "Как устроены занятия"),
+                    ("study", "Заниматься в чате"),
+                    ("stats", "Моя статистика"), ("feedback", "Написать автору"),
+                    ("export", "Скачать свою колоду"), ("help", "Все команды")
+                )
+            ])
+            delivery = asyncio.create_task(forward())
         timer = asyncio.create_task(reminders())
         if ready is not None:
             ready.set()
-        await dp.start_polling(bot, handle_signals=False, close_bot_session=False)
+        await dp.start_polling(bot, handle_signals=False, close_bot_session=False,
+                               tasks_concurrency_limit=24)
     finally:
+        if delivery:
+            delivery.cancel()
+            await asyncio.gather(delivery, return_exceptions=True)
         if timer:
             timer.cancel()
             await asyncio.gather(timer, return_exceptions=True)

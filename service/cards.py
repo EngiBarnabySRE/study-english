@@ -27,6 +27,10 @@ class Conflict(Exception):
     """The displayed question was already answered or is out of date."""
 
 
+class StorageFull(Exception):
+    """Reserve storage for existing learners."""
+
+
 class CardText(HTMLParser):
     """Keep only the formatting needed for the Basic fields. Never execute a template."""
     allowed = {"b", "i", "em", "strong", "u", "s", "code", "sup", "sub"}
