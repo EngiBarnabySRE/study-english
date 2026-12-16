@@ -24,10 +24,18 @@ type Telegram = {
 const tg = (window as Window & {Telegram?: {WebApp?: Telegram}}).Telegram?.WebApp
 const botName = (import.meta.env.VITE_BOT_USERNAME ?? '').replace(/^@/, '')
 const fragment = new URLSearchParams(location.hash.slice(1))
-const friendCode = fragment.get('friend') || ''
+const query = new URLSearchParams(location.search)
+// Both formats are navigation hints only. The server verifies the Telegram
+// signature and previews the invitation without consuming it or accepting it.
+const startParam = new URLSearchParams(tg?.initData || '').get('start_param') ?? query.get('tgWebAppStartParam')
+const friendCode = startParam?.match(/^friend_([2-9A-HJ-NP-Z]{16})$/)?.[1] || fragment.get('friend') || ''
 const invitation = /^[2-9A-HJ-NP-Z]{16}$/.test(friendCode) ? friendCode : ''
 const openFriends = Boolean(invitation || fragment.get('friends')==='1')
-if (openFriends) history.replaceState(null, '', location.pathname + location.search)
+if (openFriends) {
+  query.delete('tgWebAppStartParam')
+  const rest=query.toString()
+  history.replaceState(null, '', location.pathname + (rest?'?'+rest:''))
+}
 tg?.ready()
 tg?.expand()
 

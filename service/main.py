@@ -68,7 +68,7 @@ class Settings:
         return cls(Path(os.getenv("DATA_DIR", ROOT / "data")).resolve(), token, url, users, demo, daily, invitations, public)
 
 
-def identity(settings, raw: str, pairing=None) -> int:
+def identity(settings, raw: str, pairing=None, *, launch=False) -> int:
     if not settings.token:
         raise HTTPException(503, "Бот ещё не подключён.")
     try:
@@ -79,9 +79,14 @@ def identity(settings, raw: str, pairing=None) -> int:
         raise HTTPException(401, "Открой приложение заново через меню бота.") from None
     if pairing is not None:
         if not pairing.allowed(data.user.id):
-            if settings.public:
+            if settings.public and launch:
+                # A direct Mini App launch need not be preceded by a chat /start.
+                # Only the verified Telegram user becomes a member of the public app.
+                pairing.register(data.user.id)
+            elif settings.public:
                 raise HTTPException(403, "Нажми «Запустить» или отправь /start в личном чате с ботом.")
-            raise HTTPException(403, "Сначала открой личную ссылку-приглашение в Telegram.")
+            else:
+                raise HTTPException(403, "Сначала открой личную ссылку-приглашение в Telegram.")
     elif data.user.id not in settings.users:
         raise HTTPException(403, "Нет доступа. Узнай свой ID через /id в боте.")
     return data.user.id
@@ -96,6 +101,7 @@ class Profiles:
         self.personalizer = Personalizer()
         self.open = OrderedDict()
         self.saved = {}
+        self.main_app_enabled = False
         self.friend_requests = asyncio.Queue(maxsize=256)
 
         def enqueue(owner, ref):
@@ -262,7 +268,7 @@ def create(settings=None):
 
     app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
 
-    async def user(request: Request, x_telegram_init_data: str = Header(default="")):
+    def authenticate(request: Request, x_telegram_init_data: str, *, launch=False):
         cfg = request.app.state.settings
         if cfg.demo:
             if request.client.host not in {"127.0.0.1", "::1", "testclient"}:
@@ -270,7 +276,13 @@ def create(settings=None):
             return 1
         if not x_telegram_init_data or len(x_telegram_init_data)>8192:
             raise HTTPException(401, "Открой приложение из Telegram.")
-        return identity(cfg, x_telegram_init_data, request.app.state.pairing)
+        return identity(cfg, x_telegram_init_data, request.app.state.pairing, launch=launch)
+
+    async def user(request: Request, x_telegram_init_data: str = Header(default="")):
+        return authenticate(request, x_telegram_init_data)
+
+    async def launch_user(request: Request, x_telegram_init_data: str = Header(default="")):
+        return authenticate(request, x_telegram_init_data, launch=True)
 
     @app.middleware("http")
     async def privacy(request, call_next):
@@ -311,13 +323,19 @@ def create(settings=None):
     async def review(uid: int = Depends(user)):
         return await change(uid, "view")
 
+    async def friends_result(uid, body=None):
+        result = await change(uid, "friends", body)
+        result["direct"] = bool(app.state.settings.public and app.state.profiles.main_app_enabled)
+        return result
+
     @app.get("/api/friends")
-    async def friends(uid: int = Depends(user)):
-        return await change(uid, "friends")
+    async def friends(uid: int = Depends(launch_user)):
+        return await friends_result(uid)
 
     @app.post("/api/friends")
-    async def friend_action(body: dict, uid: int = Depends(user)):
-        return await change(uid, "friends", body)
+    async def friend_action(request: Request, body: dict, x_telegram_init_data: str = Header(default="")):
+        uid = authenticate(request, x_telegram_init_data, launch=body.get("action") == "preview")
+        return await friends_result(uid, body)
 
     @app.get("/api/grammar")
     async def lessons(uid: int = Depends(user)):
@@ -328,7 +346,7 @@ def create(settings=None):
         return await change(uid, "grammar", body.action, body.key, body.token, body.picked, body.text)
 
     @app.get("/api/today")
-    async def dashboard(uid: int = Depends(user)):
+    async def dashboard(uid: int = Depends(launch_user)):
         return await change(uid, "dashboard")
 
     @app.get("/api/progress")

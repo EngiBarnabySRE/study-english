@@ -5,7 +5,7 @@ import './friends.css'
 
 type Pending=Pair&{expires:number}
 type Summary=Scores&{
-  alias:string|null,invite:{ref:string,expires:number}|null,code?:string,
+  alias:string|null,invite:{ref:string,expires:number}|null,code?:string,direct:boolean,
   preview?:{alias:string,expires:number},incoming:Pending[],outgoing:Pending[]
 }
 type Command=
@@ -32,7 +32,8 @@ function parseCode(raw:string,bot:string){
     try{
       const url=new URL(text)
       if(url.host.toLowerCase()!=='t.me'||url.pathname.toLowerCase()!=='/'+bot.toLowerCase())return ''
-      return url.searchParams.get('start')?.match(/^friend_([2-9A-HJ-NP-Z]{16})$/i)?.[1]||''
+      const param=url.searchParams.get('startapp')??url.searchParams.get('start')
+      return param?.match(/^friend_([2-9A-HJ-NP-Z]{16})$/i)?.[1]||''
     }catch{return ''}
   }
   return text.replace(/[-\s]/g,'').toUpperCase()
@@ -80,10 +81,11 @@ export function Friends({initData,close,invite,botName,share}:Props){
   const lock=useRef<{quiet:boolean,controller:AbortController}|null>(null)
   const output=useRef<HTMLInputElement>(null)
   const code=parseCode(raw,botName)
-  const link=(value:string)=>'https://t.me/'+botName+'?start=friend_'+value.replaceAll('-','')
-  function sendLink(value:string){
-    const text='Давай учить английский вместе! Нажми «Запустить» в чате с ботом, затем «Открыть приглашение». Ссылка действует 24 часа.'
-    try{share('https://t.me/share/url?url='+encodeURIComponent(link(value))+'&text='+encodeURIComponent(text))}
+  const link=(value:string,direct=data?.direct)=>'https://t.me/'+botName+(direct?'?startapp=':'?start=')+'friend_'+value.replaceAll('-','')
+  function sendLink(value:string,direct=data?.direct){
+    const text=direct?'Давай учить английский вместе! Открой приглашение и отправь мне запрос в друзья. Ссылка действует 24 часа.':
+      'Давай учить английский вместе! Нажми «Запустить» в чате с ботом, затем «Открыть приглашение». Ссылка действует 24 часа.'
+    try{share('https://t.me/share/url?url='+encodeURIComponent(link(value,direct))+'&text='+encodeURIComponent(text))}
     catch{tell('Скопируй ссылку и отправь другу в личный чат.')}
   }
   async function request(body?:Command,quiet=false,send=false){
@@ -106,7 +108,7 @@ export function Friends({initData,close,invite,botName,share}:Props){
       update(prev=>({...result,
         preview:result.preview||(!body&&prev?.preview&&prev.preview.expires>Date.now()/1000?prev.preview:undefined),
         code:result.code||(result.invite&&prev?.invite?.ref===result.invite.ref?prev?.code:undefined)}))
-      if(send&&body?.action==='issue'&&result.code)sendLink(result.code)
+      if(send&&body?.action==='issue'&&result.code)sendLink(result.code,result.direct)
       if(!quiet&&result.alias)name(result.alias)
       if(body?.action==='request'||body?.action==='disable'){enter('');tab(false)}
       if(body?.action==='issue'||!result.invite)copyState('')
@@ -173,7 +175,7 @@ export function Friends({initData,close,invite,botName,share}:Props){
       </div></div>
       {nickname}
       <Scope value={full} set={choose}/>
-      <p>Бот отправит другу уведомление. После подтверждения вы увидите дни занятий, число ответов на карточки, текстов и заданий.</p>
+      <p>После подтверждения вы увидите дни занятий, число ответов на карточки, текстов и заданий.</p>
       <button type="button" className="primary" disabled={busy||!valid}
         onClick={()=>send({action:'request',code,owner:data.preview!.alias,consent:true,history:full,...optionalAlias})}>
         <Send size={18}/>Отправить запрос</button>
@@ -204,7 +206,7 @@ export function Friends({initData,close,invite,botName,share}:Props){
           </div>
           {canShare&&<p>Код для ввода вручную · <b>{data.code}</b></p>}
         </>:<p>Ссылка уже создана. Чтобы выпустить новую, сначала отмени действующую.</p>}
-        <p>Запрос появится здесь. Бот также отправит уведомление в Telegram.</p>
+        <p>Запрос появится здесь. Если бот может писать тебе в Telegram, он также пришлёт уведомление.</p>
         <button className="link fr-center" disabled={busy} onClick={()=>send({action:'revoke',ref:data.invite!.ref})}>Отменить приглашение</button>
       </>}
       <button className="link fr-center" onClick={()=>switchForm(true)}><Link2 size={17}/>У меня есть ссылка или код</button>

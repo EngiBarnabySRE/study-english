@@ -33,6 +33,7 @@ SECTIONS = {"situations": "Ситуации", "topics": "Темы", "levels": "�
             "phrases": "Разговорные фразы", "phrasal": "Фразовые глаголы", "mine": "Мои наборы"}
 PAGE_SIZE = 7
 WEEKLY_BATCH = 4
+MAIN_APP_REFRESH = 90
 PACE_PRESETS = {"calm": ("Спокойный", 3), "standard": ("Стандартный", 5), "intensive": ("Интенсивный", 10)}
 PACE_HELP = "\n".join(
     f"<code>/pace {key}</code> — {title.lower()}, {number} в день"
@@ -273,6 +274,26 @@ async def friend_notifications(bot, store, link, allowed):
             log.warning("Friend request notification unavailable")
         finally:
             queue.task_done()
+
+
+async def watch_main_app(bot, store):
+    """Check the live BotFather setting rather than aiogram's cached bot.me()."""
+    try:
+        store.main_app_enabled = False
+    except (AttributeError, TypeError):
+        return
+    try:
+        while True:
+            try:
+                info = await bot.get_me()
+                store.main_app_enabled = (info.is_bot is True and info.id == bot.id
+                                          and getattr(info, "has_main_web_app", None) is True)
+            except Exception:
+                store.main_app_enabled = False
+                log.warning("Main Web App status unavailable")
+            await asyncio.sleep(MAIN_APP_REFRESH)
+    finally:
+        store.main_app_enabled = False
 
 
 async def serve_bot(cfg, store, *, local_username=None, pairing=None, ready=None, feedback=None):
@@ -564,6 +585,7 @@ async def serve_bot(cfg, store, *, local_username=None, pairing=None, ready=None
     delivery = None
     weekly_timer = None
     friend_task = None
+    main_app_task = None
     try:
         if local_username:
             info = await bot.get_me()
@@ -603,11 +625,16 @@ async def serve_bot(cfg, store, *, local_username=None, pairing=None, ready=None
         weekly_timer = asyncio.create_task(weekly_reports())
         if link and isinstance(getattr(store, "friend_requests", None), asyncio.Queue):
             friend_task = asyncio.create_task(friend_notifications(bot, store, link, allowed))
+        if link and cfg.public and store is not None:
+            main_app_task = asyncio.create_task(watch_main_app(bot, store))
         if ready is not None:
             ready.set()
         await dp.start_polling(bot, handle_signals=False, close_bot_session=False,
                                tasks_concurrency_limit=24)
     finally:
+        if main_app_task:
+            main_app_task.cancel()
+            await asyncio.gather(main_app_task, return_exceptions=True)
         if friend_task:
             friend_task.cancel()
             await asyncio.gather(friend_task, return_exceptions=True)

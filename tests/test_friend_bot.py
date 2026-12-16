@@ -6,7 +6,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, call, patch
 
-from aiogram.types import Chat, Message, Update, User
+from aiogram.types import BotFullInfo, Chat, Message, Update, User
 
 from service.telegram import serve_bot
 from service.main import Profiles, Settings
@@ -45,7 +45,7 @@ class FriendBotTest(unittest.IsolatedAsyncioTestCase):
         self.store = SimpleNamespace(call=AsyncMock(), friend_requests=self.queue)
         self.notify = AsyncMock()
 
-    async def simulate(self, scenario, url=URL):
+    async def simulate(self, scenario, url=URL, *, public=False):
         async def polling(dp, bot, **kwargs):
             async def send(text, uid=7, chat=7, kind="private"):
                 msg = Message(message_id=1, date=datetime.now(), chat=Chat(id=chat, type=kind),
@@ -62,9 +62,61 @@ class FriendBotTest(unittest.IsolatedAsyncioTestCase):
              patch("aiogram.Bot.__call__", AsyncMock()) as api, \
              patch("aiogram.Bot.send_message", self.notify), \
              patch("aiogram.Dispatcher.start_polling", polling):
-            cfg = SimpleNamespace(root=Path(tmp), token="1:fake", url=url, users=self.users, public=False)
+            cfg = SimpleNamespace(root=Path(tmp), token="1:fake", url=url, users=self.users, public=public)
             await serve_bot(cfg, self.store)
         return {c.command for c in menu.await_args.kwargs["commands"]}
+
+    async def test_live_main_app_flag_tracks_bot_identity_and_recovers(self):
+        info = BotFullInfo.model_construct(id=1, is_bot=True, has_main_web_app=True)
+        results = iter([info, TimeoutError("private details"), info,
+                        info.model_copy(update={"id": 2}), info.model_copy(update={"is_bot": False}),
+                        User(id=1, is_bot=True, first_name="Bot"), info.model_copy(update={"has_main_web_app": False}),
+                        info])
+        states = []
+        polling = asyncio.Event()
+        checked = asyncio.Event()
+        stopped = asyncio.Event()
+
+        async def get_me():
+            await polling.wait()
+            states.append(self.store.main_app_enabled)
+            value = next(results, None)
+            if value is None:
+                checked.set()
+                try:
+                    await asyncio.Event().wait()
+                finally:
+                    stopped.set()
+            if isinstance(value, Exception):
+                raise value
+            return value
+
+        async def scenario(send):
+            polling.set()
+            await asyncio.wait_for(checked.wait(), timeout=2)
+            self.assertTrue(self.store.main_app_enabled)
+
+        with patch("aiogram.Bot.get_me", AsyncMock(side_effect=get_me)), \
+             patch("service.telegram.MAIN_APP_REFRESH", 0.001), \
+             self.assertLogs("service.telegram", level="WARNING") as logs:
+            await asyncio.wait_for(self.simulate(scenario, public=True), timeout=5)
+        self.assertEqual(states, [False, True, False, True, False, False, False, False, True])
+        self.assertNotIn("private details", str(logs.output))
+        self.assertTrue(stopped.is_set())
+        self.assertFalse(self.store.main_app_enabled)
+
+    async def test_main_app_check_requires_webapp_public_mode_and_writable_store(self):
+        async def scenario(send):
+            await asyncio.sleep(0)
+
+        with patch("aiogram.Bot.get_me", AsyncMock()) as check:
+            await self.simulate(scenario, public=False)
+            await self.simulate(scenario, url="", public=True)
+            self.store = object()
+            await self.simulate(scenario, public=True)
+            self.store = None
+            await self.simulate(scenario, public=True)
+            check.assert_not_awaited()
 
     async def test_command_and_preview_open_different_views_without_submitting(self):
         async def scenario(send):
