@@ -1,0 +1,27 @@
+[Unit]
+Description=Encrypted and verified backup of Study English
+After=study-english.service
+StartLimitIntervalSec=1h
+StartLimitBurst=3
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -IB /opt/study-english/deploy/backup.py
+ExecStopPost=/usr/bin/python3 -IB /opt/study-english/deploy/backup.py --thaw
+TimeoutStartSec=30min
+TimeoutStopSec=25s
+Restart=on-failure
+RestartSec=10min
+UMask=0077
+RuntimeDirectory=study-english-backup
+RuntimeDirectoryMode=0700
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ReadWritePaths=/var/backups/study-english
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+NoNewPrivileges=yes
+LimitCORE=0

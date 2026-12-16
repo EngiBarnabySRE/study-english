@@ -188,7 +188,7 @@ ssh -t root@YOUR_SERVER "python3 -I /opt/study-english/deploy/connect.py"
 
 - В /opt/study-english находятся service, dist, deploy, окружение Python venv и отдельное окружение certbot. Интерфейс собирается командой `VITE_BOT_USERNAME=your_bot npm run build`. Имя бота публично. Никогда не задавайте токен в переменных VITE_.
 - В /etc/study-english/app.env определены WEBAPP_URL и BOT_USERNAME без @. До подключения в /etc/study-english/token лежит пустой файл. В этом состоянии /api/health возвращает bot=false и запросы к колоде закрыты. Поле bot=true означает, что меню настроено и обработчик запущен.
-- Каталог /var/lib/study-english доступен системному пользователю studyenglish. В нём находятся seed.apkg без прогресса, reminders.sqlite, friends.sqlite, feedback.sqlite и profiles. Для полной резервной копии остановите study-english.service и сохраните весь этот каталог. После резервного копирования запустите службу.
+- Каталог /var/lib/study-english доступен системному пользователю studyenglish. В нём находятся seed.apkg без прогресса, reminders.sqlite, friends.sqlite, feedback.sqlite и profiles. Для резервирования всего приложения см. [инструкцию по копированию и восстановлению](deploy/BACKUP.md).
 - Служба study-english слушает 127.0.0.1:8781. В шаблонах nginx и study-cert.service замените PUBLIC_IP на адрес сервера. Сертификат выпускается по [инструкции Let's Encrypt](https://letsencrypt.org/2026/03/11/shorter-certs-certbot/) с профилем shortlived и webroot /var/www/study-challenge. Сначала включите HTTP для проверки владения IP, после выпуска сертификата добавьте HTTPS. study-cert.timer проверяет продление каждые шесть часов. Сохраняйте доступ к порту 80 для последующих проверок.
 
 Для проверки выполните
