@@ -19,6 +19,8 @@
 !service/gold.txt
 !service/books.json.gz
 !service/reader.json.gz
+!service/vocabulary.json.gz
+!service/CMUdict-LICENSE.txt
 !service/practice.txt
 !service/SimpleStories-LICENSE.txt
 !service/dialogues.json

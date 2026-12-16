@@ -327,7 +327,7 @@ class DeckTest(unittest.TestCase):
         if sample.is_file():
             v = Vocabulary(self.root/"all-terms",sample)
             try:
-                self.assertEqual(v.view()["total"],5542+DIALOG_COUNT)
+                self.assertEqual(v.view()["total"], DIALOG_COUNT + (7123 if (Path(__file__).parents[1] / "service/vocabulary.json.gz").is_file() else 5542))
                 self.assertEqual(len(v.browse()["groups"]),1+len(groups)+len(PHRASES))
                 self.assertEqual(v.browse("food","пицца")["results"][0]["word"],"pizza")
                 sections = {g["key"]:g["section"] for g in v.browse()["groups"]}
@@ -398,7 +398,8 @@ class PrivateProfiles(unittest.IsolatedAsyncioTestCase):
                 from datetime import datetime
                 cfg = Settings(root,"1:fake","https://example.org/",frozenset(),public=True)
                 async def simulate(dp,bot,**kwargs):
-                    for idx, msg in enumerate(["/start","/start","/start","/feedback","Note for developer"],1):
+                    for idx, msg in enumerate(["/start","/start","/start","/feedback","Note for developer",
+                                               "/start friend_ABCDEFGH23456789", "/start friend_short"],1):
                         uid = min(3,idx)
                         message = Message(message_id=idx, date=datetime.now(), chat=Chat(id=uid,type="private"),
                                           from_user=User(id=uid,is_bot=False,first_name="A"), text=msg)
@@ -418,6 +419,11 @@ class PrivateProfiles(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual(welcome.parse_mode,"HTML")
                 self.assertEqual(welcome.reply_markup.inline_keyboard[1][1].callback_data,"about:deck")
                 self.assertEqual(welcome.reply_markup.inline_keyboard[0][0].web_app.url,cfg.url)
+                invite = sends.await_args_list[-2].args[0]
+                self.assertIn("приглашение",invite.text)
+                self.assertEqual(invite.reply_markup.inline_keyboard[0][0].web_app.url,
+                                 cfg.url+"#friend=ABCDEFGH23456789")
+                self.assertEqual(sends.await_args_list[-1].args[0].text, welcome.text)
                 self.assertTrue(all(membership.allowed(uid) for uid in [1,2,3]))
                 self.assertIsNone(box.owner())
                 self.assertEqual(box.pending(),(1,"Note for developer"))

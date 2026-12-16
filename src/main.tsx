@@ -16,10 +16,14 @@ type Telegram = {
   initData: string
   ready(): void
   expand(): void
+  openTelegramLink?(url: string): void
   HapticFeedback?: { selectionChanged(): void }
 }
 const tg = (window as Window & {Telegram?: {WebApp?: Telegram}}).Telegram?.WebApp
 const botName = (import.meta.env.VITE_BOT_USERNAME ?? '').replace(/^@/, '')
+const friendCode = new URLSearchParams(location.hash.slice(1)).get('friend') || ''
+const invitation = /^[2-9A-HJ-NP-Z]{16}$/.test(friendCode) ? friendCode : ''
+if (invitation) history.replaceState(null, '', location.pathname + location.search)
 tg?.ready()
 tg?.expand()
 
@@ -43,6 +47,7 @@ const interval = (raw:string) => raw.replace(/[\u2066-\u2069]/g,'').replace(/(mo
   ({s:' с', m:' мин',h:' ч',d:' дн',mo:' мес',y:' г'}[key] || key))
 
 function App(){
+  const [invite,consume] = useState(invitation)
   const [state, snapshot] = useState<Snapshot>()
   const [panel, setPanel] = useState<Panel>('cards')
   const [overview,summary]=useState<Overview>()
@@ -91,7 +96,7 @@ function App(){
       setBusy(false)
     }
   }
-  useEffect(()=>{ void req('/today',{},'home') },[])
+  useEffect(()=>{ void req('/today',{},invite?'friends':'home') },[])
   async function sendFeedback(){
     if (lock.current || !draft.trim()) return
     lock.current=true
@@ -161,7 +166,9 @@ function App(){
     initial={intent==='quick'||intent==='errors'?intent:'menu'}/></main>
   if(panel==='dialogues')return <main>{alert}<Dialogues {...child} initial={intent==='next'?'next':'menu'}/></main>
   if(panel==='reading')return <main>{alert}<Reading {...child}/></main>
-  if(panel==='friends')return <main>{alert}<Friends {...child}/></main>
+  if(panel==='friends')return <main>{alert}<Friends {...child} botName={botName}
+    invite={invite} close={()=>{consume('');leave()}}
+    share={url=>tg?.openTelegramLink?tg.openTelegramLink(url):location.assign(url)}/></main>
   return <main>
     <header>
       {reviewing && !state ? <div className="logo"><Layers size={24} /></div> :

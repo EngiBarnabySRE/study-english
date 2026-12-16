@@ -67,20 +67,29 @@ function Connections({items,incoming,busy,send}:{
   </section>)}</>
 }
 
-export function Friends({initData,close}:{initData:string,close:()=>void}){
+export function Friends({initData,close,invite,botName,share}:{
+  initData:string,close:()=>void,invite:string,botName:string,share:(url:string)=>void
+}){
+  const canShare=/^[a-z0-9_]+bot$/i.test(botName)
   const [data,update]=useState<Summary>()
   const [busy,setBusy]=useState(false)
   const [error,fail]=useState('')
   const [alias,name]=useState('')
-  const [code,enter]=useState('')
-  const [join,tab]=useState(false)
+  const [code,enter]=useState(invite)
+  const [join,tab]=useState(!!invite)
   const [copied,copyState]=useState('')
   const [confirm,ask]=useState('')
   const [notice,tell]=useState('')
   const lock=useRef(false)
   const output=useRef<HTMLInputElement>(null)
 
-  async function request(body?:Command,quiet=false){
+  function sendLink(value:string){
+    const url='https://t.me/'+botName+'?start=friend_'+value.replaceAll('-','')
+    const text='Давай учить английский вместе! Открой приглашение в «Репетиторе» и отправь мне запрос.'
+    try{share('https://t.me/share/url?'+new URLSearchParams({url,text}).toString())}
+    catch{tell('Не удалось открыть Telegram. Скопируй одноразовый код и передай другу.')}
+  }
+  async function request(body?:Command,quiet=false,send=false){
     if(lock.current)return
     lock.current=true
     setBusy(true)
@@ -94,7 +103,10 @@ export function Friends({initData,close}:{initData:string,close:()=>void}){
       })
       const result=await response.json()
       if(!response.ok)throw new Error(typeof result.detail==='string'?result.detail:'Не удалось обновить список.')
-      update(prev=>({...result, code:result.code||(result.invite&&prev?.invite?.ref===result.invite.ref?prev?.code:undefined)}))
+      update(prev=>({...result,
+        preview:result.preview||(!body&&prev?.preview&&prev.preview.expires>Date.now()/1000?prev.preview:undefined),
+        code:result.code||(result.invite&&prev?.invite?.ref===result.invite.ref?prev?.code:undefined)}))
+      if(send&&body?.action==='issue'&&result.code)sendLink(result.code)
       if(!quiet||body)name(result.alias||'')
       if(body?.action==='request'||body?.action==='disable'){enter('');tab(false)}
       if(body?.action==='issue'||!result.invite)copyState('')
@@ -109,6 +121,13 @@ export function Friends({initData,close}:{initData:string,close:()=>void}){
       window.scrollTo(0,0)
     }finally{lock.current=false;setBusy(false)}
   }
+  const checked=useRef(false)
+  useEffect(()=>{
+    if(!checked.current&&invite&&code===invite&&data?.alias&&join&&!busy){
+      checked.current=true
+      void request({action:'preview',code})
+    }
+  },[data?.alias,busy,join])
   useEffect(()=>{
     void request()
     function resume(){if(!document.hidden)void request(undefined,true)}
@@ -156,33 +175,42 @@ export function Friends({initData,close}:{initData:string,close:()=>void}){
       </div>
       {!data.alias&&<section className="surface">
         <h2>Занимайтесь вместе</h2>
-        <p>Выбери псевдоним. Затем создай код или введи код друга. Обмен начнётся после подтверждения с обеих сторон.</p>
+        <p>{invite?'Тебя пригласили в друзья. Выбери псевдоним, чтобы увидеть приглашение.':
+          'Выбери псевдоним, затем пригласи друга через Telegram.'} Обмен начнётся после подтверждения с обеих сторон.</p>
         {aliasForm}
       </section>}
       <Connections items={data.incoming} incoming busy={busy} send={request}/>
       <Connections items={data.outgoing} incoming={false} busy={busy} send={request}/>
-      <Comparison data={data}/>
       {data.alias&&<>
         <section className="surface">
-          <h2><UserPlus size={21}/>Добавить друга</h2>
+          <h2><UserPlus size={21}/>{join&&code&&code===invite?'Приглашение в друзья':'Добавить друга'}</h2>
           <p>Твой псевдоним — <b>{data.alias}</b></p>
           <div className="fr-tabs" role="group" aria-label="Как подключиться">
             <button aria-pressed={!join} onClick={()=>tab(false)}>Пригласить</button>
-            <button aria-pressed={join} onClick={()=>tab(true)}>Ввести код</button>
+            <button aria-pressed={join} onClick={()=>tab(true)}>{invite&&code===invite?'Приглашение':'Ввести код'}</button>
           </div>
           {!join&&!data.invite&&<>
-            <p>Код действует сутки и подходит для одного запроса. Передай его лично другу. По коду можно увидеть твой псевдоним.</p>
-            <button className="primary" disabled={busy} onClick={()=>request({action:'issue'})}>Создать код</button>
+            <p>Приглашение действует сутки для одного запроса. Отправь его в личный чат. Получатель увидит твой псевдоним.</p>
+            {canShare&&<button className="primary" disabled={busy}
+              onClick={()=>request({action:'issue'},false,true)}>Пригласить друга в Telegram</button>}
+            <button className={canShare?'link fr-center':'primary'} disabled={busy} onClick={()=>request({action:'issue'})}>Создать код</button>
           </>}
           {!join&&data.invite&&<>
-            {data.code?<div className="fr-code">
+            {data.code?<>{canShare&&<button className="primary" disabled={busy}
+              onClick={()=>sendLink(data.code!)}>Поделиться в Telegram</button>}<div className="fr-code">
               <input ref={output} aria-label="Твой одноразовый код" value={data.code} onFocus={e=>e.target.select()} readOnly/>
               <button className="link" onClick={copy}>{copied?<Check size={18}/>:<Copy size={18}/>}{copied||'Скопировать код'}</button>
-            </div>:<p>Код уже создан. Если ты его не сохранил, отмени и создай новый.</p>}
+            </div></>:<p>Приглашение уже создано. Для новой ссылки отмени действующее приглашение.</p>}
             <p>Действует до {deadline(data.invite.expires)}. Когда друг отправит запрос, обнови этот экран и подтверди обмен.</p>
             <button className="link fr-center" disabled={busy} onClick={()=>request({action:'revoke',ref:data.invite!.ref})}>Отменить код</button>
           </>}
-          {join&&<form onSubmit={e=>{e.preventDefault();if(!data.preview)void request({action:'preview',code})}}>
+          {join&&code===invite&&invite&&data.preview?<div>
+            <h2>{data.preview.alias}</h2>
+            <p>Ссылка действует до {deadline(data.preview.expires)}. Отправь запрос, если узнаёшь друга. После его подтверждения вы увидите итоги друг друга за неделю.</p>
+            <button type="button" className="primary" disabled={busy}
+              onClick={()=>request({action:'request',code,owner:data.preview!.alias,consent:true})}>Принять и отправить запрос</button>
+            <button className="link fr-center" disabled={busy} onClick={close}>Не сейчас</button>
+          </div>:join&&<form onSubmit={e=>{e.preventDefault();if(!data.preview)void request({action:'preview',code})}}>
             <label htmlFor="friend-code">Одноразовый код друга</label>
             <input id="friend-code" autoComplete="off" autoCapitalize="characters" spellCheck={false}
               value={code} disabled={busy} onChange={e=>changeCode(e.target.value)} maxLength={32} placeholder="XXXX-XXXX-XXXX-XXXX"/>
@@ -193,6 +221,9 @@ export function Friends({initData,close}:{initData:string,close:()=>void}){
             </>}
           </form>}
         </section>
+      </>}
+      <Comparison data={data}/>
+      {data.alias&&<>
         <section className="surface fr-manage">
           <h2>Управление доступом</h2>
           {data.friends.map(friend=><div className="fr-friend" key={friend.ref}>

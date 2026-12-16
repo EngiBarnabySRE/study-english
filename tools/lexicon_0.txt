@@ -1,0 +1,611 @@
+#Кто участвует в разговоре
+you|d ты, вы|Can ~ keep a secret until Friday?|a letter for ~|just between ~ and me
+she|d она|Is ~ coming to dinner tonight?|~ knows the answer|where does ~ work
+they|d они|I wonder where ~ met each other.|~ live nearby|did ~ call
+him|d его, ему|We gave ~ the best seat.|wait for ~|tell ~ the truth
+her|d её, ей|Please give ~ a little more time.|sit beside ~|ask ~ for help
+them|d их, им|I sent ~ a map yesterday.|walk with ~|bring ~ some water
+#Чьи вещи
+your|d твой, ваш|I found ~ glasses under the sofa.|~ first day|pack ~ bag
+his|d его|We met ~ parents last summer.|~ full name|borrow ~ car
+their|d их|Both children forgot ~ lunch today.|~ front door|visit ~ grandparents
+our|d наш|This is ~ favourite place for breakfast.|~ new home|join ~ club
+mine|d мой, моя, моё|The red coat by the door is ~.|a friend of ~|that seat is ~
+yours|d твой, ваш|Is this blue umbrella really ~?|a neighbour of ~|the choice is ~
+#Кто делает сам
+myself|d себя, сам|I taught ~ to play the piano.|see for ~|cook for ~
+yourself|d себя, сам|Give ~ a break after lunch.|believe in ~|introduce ~
+herself|d себя, сама|She bought ~ a warm winter coat.|make ~ comfortable|see ~ in the mirror
+themselves|d себя, сами|The children made lunch for ~ today.|help ~ to tea|look after ~
+itself|d себя, само|The door closed all by ~.|the cat washed ~|the story repeats ~
+self|n собственное я, личность|I finally feel like my old ~.|a sense of ~|your true ~
+#Указываем на предмет
+this|d этот, эта, это|Can I try ~ jacket on?|~ little box|read ~ page
+that|d тот, та, то|Who lives in ~ house across the street?|~ old bridge|look at ~ star
+these|d эти|How much are ~ green apples?|~ two chairs|wash ~ cups
+#Вопросы о людях и вещах
+who|d кто|Do you know ~ owns this bike?|~ called earlier|~ can help
+what|d что|Tell me ~ happened at the station.|~ went wrong|~ do you need
+which|d который, какой из нескольких|~ of these bags is yours?|~ way home|~ book would you prefer
+#Уточняем обстоятельства
+when|r когда|~ does the last train leave?|~ to start|since ~
+why|r почему|~ is the kitchen window open?|~ so late|~ did he leave
+how|r как|~ do you spell your surname?|~ to cook rice|~ are you
+where|r где, куда|~ did you put the spare key?|~ to stay|~ is the exit
+#Охват и выбор
+all|d все, весь|We packed ~ the boxes before dinner.|~ my friends|~ the way
+each|d каждый в отдельности|~ guest gets a small glass of juice.|~ of us|check ~ ticket
+some|d несколько, немного|I brought ~ bread for breakfast.|~ fresh fruit|buy ~ flowers
+any|d какой-нибудь, сколько-нибудь|Are there ~ clean towels left?|do you have ~ questions|without ~ help
+whole|a целый, весь|We spent the ~ day outside.|a ~ week|the ~ team
+only|r только|The shop opens ~ on Saturdays.|~ two seats|~ for adults
+#Большие и малые количества
+much|d много (о неисчисляемом)|We don't have ~ time left.|how ~ sugar|too ~ noise
+many|d много (о счётном)|How ~ guests are coming tonight?|~ different colours|too ~ cars
+several|d несколько|We tried ~ routes through the forest.|~ weeks later|~ of my classmates
+less|d меньше (о количестве)|This lamp uses ~ electricity than yours.|~ salt|~ time to cook
+little|d мало, немного (с неисчисляемыми существительными)|There is very ~ milk left.|too ~ space|so ~ money
+lot|n большое количество|We have a ~ of work today.|a ~ of people|a ~ of patience
+bit|n небольшое количество, чуточка|Add a ~ of butter to the pan.|a ~ of luck|a tiny ~ of cheese
+#Числа и подсчёт
+one|m один|There is ~ empty chair by the window.|~ more day|~ cup of coffee
+two|m два, две|The drive takes about ~ hours.|~ small bags|tickets for ~
+first|m первый|My ~ job was in a hotel.|the ~ train|her ~ visit
+double|a двойной, вдвое больший|He ordered a ~ portion of rice.|a ~ dose|pay ~ the price
+trillion|m триллион|A ~ is a million million.|one ~ dollars|three ~ stars
+number|n количество, число|The ~ of visitors grows each summer.|a small ~ of errors|count the ~ of words
+amount|n количество, объём|Use a small ~ of warm water.|a large ~ of rain|the total ~ of money
+total|n итог, общая сумма|The ~ came to thirty pounds.|a grand ~|add up the ~
+#Возможность и обязанность
+can|v мочь, уметь|My little brother ~ already swim.|~ speak English|~ you help
+should|v следует, стоит|You ~ take a coat tonight.|~ ask first|we ~ leave soon
+must|v должен, необходимо|Visitors ~ show a ticket at the door.|~ be ready|everyone ~ agree
+#Основные действия
+be|v быть, находиться|Please ~ quiet during the film.|~ at home|want to ~ useful
+have|v иметь, у кого-то есть|They ~ a little house by the lake.|~ enough time|~ two children
+do|v делать, выполнять|I'll ~ the dishes after dinner.|~ your homework|~ a good job
+make|v делать, создавать|Let's ~ a cake for her birthday.|~ a paper boat|~ a sandwich
+get|v получать|Did you ~ my message this morning?|~ a reply|~ a present
+use|v использовать, пользоваться|May I ~ your phone for a minute?|~ a dictionary|~ both hands
+#Место и расстояние
+here|r здесь, сюда|I left my bike right ~.|come over ~|wait ~
+there|r там, туда|We stayed ~ for three days.|go ~ together|sit over ~
+far|r далеко|How ~ is the nearest bus stop?|travel ~|~ from home
+distance|n расстояние|What's the ~ between these two towns?|a short ~|measure the ~
+inside|p внутри|We found a note ~ the box.|~ the house|~ my pocket
+behind|p позади, за|The dog is hiding ~ the sofa.|~ the curtain|stand ~ me
+#Взаимное расположение
+over|p над, через|A plane flew ~ our house.|a bridge ~ the river|a lamp ~ the table
+under|p под|I found my shoes ~ the bed.|~ a tree|stand ~ the roof
+above|p выше, над|The clock hangs ~ the door.|~ sea level|the shelf ~ my desk
+side|n сторона, бок|She sat on the sunny ~ of the bus.|the other ~|the left ~
+center|n центр, середина|A fountain stands in the ~ of town.|the city ~|the ~ of a circle
+#Направление движения
+up|r вверх, наверх|The balloon went straight ~ into the sky.|look ~|climb ~ slowly
+down|r вниз|The lift went ~ to the garage.|sit ~|look ~ carefully
+out|r наружу, из помещения|We went ~ for a walk.|get ~ of the car|step ~ into the street
+off|r прочь, в сторону от поверхности|One wheel came ~ as we drove.|take your shoes ~|the handle broke ~
+through|p через, сквозь|We drove ~ a long dark tunnel.|walk ~ the park|look ~ the window
+east|n восток|The sun rises in the ~.|the ~ of Scotland|from the ~
+west|n запад|The storm is coming from the ~.|the ~ of Ireland|towards the ~
+#Степень и усиление
+very|r очень|This soup is still ~ hot.|~ easy to use|~ kind of you
+quite|r довольно, достаточно|The hotel was ~ close to the station.|~ a long walk|~ good at chess
+too|r слишком|These boots are ~ big for me.|~ late to call|~ much work
+pretty|r довольно, весьма|The test was ~ easy this time.|~ sure|~ cold outside
+such|d такой|I've never seen ~ a big mushroom.|~ a nice day|~ good news
+super|r очень, крайне|The staff were ~ friendly and helpful.|~ busy|~ easy to find
+#Дополнение и уточнение
+also|r также, тоже|The hotel ~ has a small pool.|we ~ serve breakfast|she ~ speaks French
+just|r всего лишь, просто|It's ~ a small change of plan.|~ one more|~ a few minutes
+actually|r на самом деле|The walk was ~ easier than I expected.|what ~ happened|I ~ enjoyed it
+exactly|r точно, именно|The train arrived at ~ nine o'clock.|~ the same|know ~ where
+simply|r просто, всего лишь|I ~ want a little more time.|~ ask for help|~ press the button
+#В течение дня
+day|n день|We spent the entire ~ at the beach.|a sunny ~|every other ~
+morning|n утро|I walk to work every ~.|early in the ~|a cold winter ~
+night|n ночь|It rained all ~ in the mountains.|a quiet ~|late at ~
+today|r сегодня|I need to leave work early ~.|later ~|come back ~
+daily|r ежедневно|The museum opens ~ at ten.|check the mail ~|practise ~
+#Время и длительность
+year|n год|We moved here exactly one ~ ago.|last ~|a ~ abroad
+minute|n минута|Can you wait another ~ for me?|in a ~|a spare ~
+moment|n момент, мгновение|I remember the ~ we first met.|the right ~|at that ~
+mid|a середина периода в составе слова|The roses usually open in ~-June.|~-April|the ~-1990s
+#Порядок событий
+before|p до, перед|Wash your hands ~ every meal.|~ sunset|the day ~ yesterday
+after|p после|We usually go swimming ~ work.|~ a long trip|meet ~ lunch
+then|r затем, потом|We bought tickets and ~ joined the queue.|first wash, ~ dry|and ~ what
+afterward|r после этого, потом|We watched a play and had dinner ~.|shortly ~|a week ~
+ago|r тому назад|We last spoke three weeks ~.|a long time ~|five minutes ~
+#Когда это происходит
+now|r сейчас, теперь|The children are playing outside right ~.|start ~|from ~ on
+currently|r в настоящее время|The library is ~ closed for repairs.|~ available|~ working abroad
+soon|r скоро|The next train should arrive very ~.|see you ~|come back ~
+late|r поздно, с опозданием|I arrived ~ for work this morning.|stay up ~|come home ~
+recent|a недавний|The river rose after the ~ rain.|a ~ visit|in ~ years
+#Частота и повторение
+once|r один раз|I go swimming ~ a week.|~ a month|just ~
+again|r снова, ещё раз|Could you say that ~ more slowly?|try ~|meet ~ soon
+constantly|r постоянно|The weather changes ~ in the mountains.|~ checking messages|~ on the move
+#Люди вокруг нас
+people|n люди|Many ~ walk to work around here.|young ~|a crowd of ~
+person|n человек|Only one ~ knows the whole story.|a friendly ~|the right ~
+man|n мужчина|A tall ~ opened the front door.|a young ~|the ~ next door
+woman|n женщина|The ~ beside me offered some water.|a young ~|the ~ in blue
+guy|n парень, мужчина разг.|I know a ~ who repairs bikes.|a friendly ~|the new ~ at work
+sir|n сэр, вежливое обращение к мужчине|Can I take your coat, ~?|yes, ~|excuse me, ~
+#Дети и возраст
+baby|n младенец, малыш|The ~ is asleep in her cot.|a newborn ~|feed the ~
+child|n ребёнок|Every ~ needs time to play.|an only ~|as a ~
+kid|n ребёнок разг.|I loved this park as a ~.|a little ~|a smart ~
+boy|n мальчик|A little ~ waved from the train.|a quiet ~|a teenage ~
+girl|n девочка|The ~ in red won the race.|a little ~|a clever ~
+kindergarten|n детский сад, подготовительная группа|Our youngest son starts ~ next week.|a ~ teacher|children in ~
+playground|n детская площадка|The children ran straight to the ~.|a school ~|meet at the ~
+#Семья и родство
+family|n семья|My ~ lives in a small village.|a big ~|a ~ dinner
+mother|n мать|My ~ taught me how to sew.|a young ~|her ~ and father
+mom|n мама|I call my ~ every Sunday evening.|thanks, ~|visit my ~
+father|n отец|Her ~ works at the local hospital.|a proud ~|my ~ and I
+wife|n жена|My ~ plays the violin beautifully.|his ~ and children|meet my ~
+son|n сын|Their ~ is learning to ride a bike.|an only ~|our youngest ~
+daughter|n дочь|My ~ starts school next September.|their eldest ~|a father and ~
+brother|n брат|I share a room with my ~.|an older ~|my twin ~
+grandchild|n внук или внучка|They welcomed their first ~ in May.|a new ~|her youngest ~
+#Связи между людьми
+friend|n друг, подруга|A ~ drove me to the station.|my best ~|a close ~
+together|r вместе|We often cook dinner ~ on Sundays.|work ~|live ~
+alone|r в одиночестве, один|She travelled ~ for the first time.|eat ~|stay home ~
+social|a связанный с общением|He enjoys the ~ side of work.|a busy ~ life|~ skills
+community|n местное сообщество|The local ~ helped rebuild the library.|a small ~|a ~ garden
+member|n участник, член организации|She's a ~ of our book club.|a team ~|become a ~
+trust|v доверять|I ~ her with my house keys.|~ a friend|~ your own judgement
+care|v заботиться, ухаживать|They ~ for their elderly parents at home.|~ for a patient|~ for animals
+dear|a дорогой, близкий|She is a ~ friend of mine.|my ~ sister|someone ~ to me
+#Пол и ориентация
+sex|n пол|The form asks for age and ~.|people of either ~|regardless of ~
+male|a мужского пола, мужской|The choir needs two more ~ singers.|a ~ colleague|a ~ voice
+sexual|a сексуальный, половой|The survey includes questions about ~ orientation.|~ attraction|~ health
+gay|a гомосексуальный|His new film follows a ~ couple.|a ~ man|~ rights
+#Вежливые слова
+hello|i привет, здравствуйте|She smiled and said ~ to everyone.|~ there|say ~ to Dad
+yes|i да|I said ~ to the invitation.|~ please|~ of course
+thank|v благодарить|I'd like to ~ everyone for coming.|~ a colleague|~ you for waiting
+sorry|a сожалеющий, в выражениях извини|I'm ~ I missed your call.|~ for the delay|so ~ about yesterday
+#Разговор и обсуждение
+say|v сказать, произнести|Could you ~ your name again?|~ goodbye|~ a few words
+tell|v рассказать, сообщить кому-то|Please ~ me what happened yesterday.|~ her the truth|~ us a story
+discuss|v обсуждать|Let's ~ the plan after lunch.|~ a problem|~ the details
+listen|v слушать|I often ~ to music while cooking.|~ carefully|~ to a podcast
+loudly|r громко|Please speak ~ enough for everyone to hear.|laugh ~|sing ~
+about|p о, об|We talked ~ our plans for summer.|a book ~ birds|think ~ home
+according to|p по словам, согласно|~ the guide, this bridge is ancient.|~ the map|~ my teacher
+#Мысли и память
+mind|n ум, мысли|My ~ was full of questions.|a curious ~|keep in ~
+thought|n мысль|A strange ~ crossed my mind.|a sudden ~|an interesting ~
+idea|n идея, замысел|She had a great ~ for dinner.|a new ~|share an ~
+remember|v помнить, вспоминать|I still ~ my first day here.|~ a name|~ meeting her
+believe|v верить, считать правдой|I ~ every word she said.|~ his story|~ in miracles
+guess|v угадывать, догадываться|Can you ~ what's in the box?|~ the answer|~ my age
+ignorance|n незнание, неосведомлённость|He admitted his ~ of local customs.|out of ~|complete ~ of the rules
+#Правда и точка зрения
+true|a правдивый, соответствующий действительности|Is that story about the hotel ~?|a ~ story|turn out to be ~
+truth|n правда, истина|Please tell me the whole ~.|find out the ~|hide the ~
+view|n мнение, точка зрения|My ~ changed after our last conversation.|in my ~|share your ~
+subjective|a субъективный|Our ideas of beauty are often ~.|a ~ opinion|a highly ~ judgement
+explicitly|r прямо, явно|The rules ~ allow dogs on trains.|state ~|ask ~ for permission
+#Доказательства и объяснения
+reason|n причина|What's the ~ for the delay?|a good ~|for some ~
+example|n пример|Can you give me another ~?|for ~|a simple ~
+case|n случай, ситуация|The same rule applies in this ~.|a special ~|in that ~
+based|a основанный на чём-либо|The film is ~ on a true story.|~ on facts|~ on experience
+related|a связанный с чем-либо|These two problems are closely ~.|~ to work|a ~ question
+unrelated|a не связанный с чем-либо|His absence was ~ to the argument.|two ~ events|completely ~ to the topic
+#Желания и решения
+want|v хотеть|I ~ to learn another language.|~ a drink|~ to go home
+wish|v желать|We ~ you a safe journey.|~ her luck|~ you every success
+hesitate|v колебаться, медлить|Don't ~ to ask for help.|~ for a moment|~ before answering
+ready|a готовый|Are you ~ to leave now?|~ for work|get ~ to go
+chance|n возможность, шанс|I finally got a ~ to rest.|a second ~|a ~ to travel
+#Вероятность и ожидания
+probably|r вероятно, скорее всего|It will ~ rain again tonight.|~ right|~ too late
+probable|a вероятный|We discussed the most ~ cause.|a ~ result|a ~ explanation
+odds|n шансы, вероятность|The ~ of winning are quite low.|good ~|improve the ~
+prediction|n прогноз, предсказание|Her ~ about the weather was right.|make a ~|a bold ~
+definite|a определённый, точный|We still need a ~ answer.|a ~ date|a ~ plan
+destined|a суждено, предначертано|They seemed ~ to meet again.|~ for success|~ to become famous
+#Перемещение и путь
+go|v идти, ехать|We usually ~ to work by bus.|~ home|~ to the cinema
+come|v приходить, приезжать|Can you ~ to dinner tonight?|~ here|~ back tomorrow
+walk|v идти пешком, гулять|I usually ~ home after work.|~ along the river|~ to school
+depart|v отправляться, уезжать|The next train will ~ at noon.|~ from London|~ on time
+way|n путь, дорога|Is this the shortest ~ to town?|on the ~ home|find another ~
+stay|v оставаться, останавливаться|We plan to ~ here until Friday.|~ at a hotel|~ for dinner
+wait|v ждать|Please ~ for me outside the station.|~ in line|~ a minute
+#Дороги и транспорт
+transportation|n транспорт, перевозка|Public ~ is cheap in this city.|a ~ network|the cost of ~
+car|n автомобиль|We left the ~ outside the hotel.|rent a ~|travel by ~
+auto|n автомобиль, в сочетаниях авто|My uncle runs an ~ repair shop.|the ~ industry|~ insurance
+automotive|a автомобильный|She works for an ~ parts supplier.|~ engineering|an ~ company
+railroad|n железная дорога|The ~ connects several small coastal towns.|a ~ station|cross the ~ tracks
+curb|n бордюр, край тротуара|He parked close to the ~.|step off the ~|sit on the ~
+#Багаж и вещи
+luggage|n багаж|Where can I leave my ~ overnight?|carry heavy ~|collect your ~
+backpack|n рюкзак|I packed a towel in my ~.|a school ~|wear a ~
+strap|n ремешок, лямка|The ~ on my bag broke yesterday.|a leather ~|adjust the shoulder ~
+basket|n корзина|She carried a ~ of fresh apples.|a shopping ~|an empty ~
+stuff|n вещи, всякое разг.|You can leave your ~ upstairs.|pack my ~|move your ~
+thing|n вещь, предмет|What's that strange ~ on the shelf?|a useful ~|one more ~
+#Город и район
+city|n крупный город|The ~ has three big railway stations.|a busy ~|explore the ~
+town|n небольшой город|We live in a small seaside ~.|a market ~|the middle of ~
+district|n район, округ|Our hotel is in the business ~.|a shopping ~|the northern ~
+local|a местный|We bought fresh fish at the ~ market.|a ~ newspaper|~ residents
+surroundings|n окружающая обстановка|The hotel stands in beautiful green ~.|peaceful ~|familiar ~
+populate|v населять|Small fishing communities ~ the northern coast.|~ an island|birds that ~ the forest
+#Дом и его устройство
+home|n дом, жилище|We found a new ~ near the park.|a family ~|leave ~
+room|n комната|The ~ has two large windows.|a hotel ~|share a ~
+door|n дверь|Please close the ~ behind you.|the front ~|knock on the ~
+wardrobe|n шкаф для одежды|My coat is in the ~.|a wooden ~|open the ~
+balcony|n балкон|We had breakfast on the ~.|a private ~|a room with a ~
+vent|n вентиляционное отверстие|Warm air comes through this ~.|an air ~|clean the ~
+vacant|a свободный, незанятый|Are there any ~ rooms tonight?|a ~ seat|a ~ apartment
+property|n недвижимость, владение|They own a small ~ near the lake.|buy a ~|~ prices
+#Действия руками
+hand|n рука, кисть|She held the ticket in her ~.|raise your ~|my left ~
+hold|v держать|Can you ~ my bag for a minute?|~ a cup|~ hands
+give|v давать|Please ~ me a glass of water.|~ him a key|~ someone a gift
+bring|v приносить, привозить|Don't forget to ~ your passport tomorrow.|~ a friend|~ some food
+put|v класть, ставить|I ~ my keys on the table.|~ the bag down|~ milk in coffee
+lay|v класть, укладывать горизонтально|Please ~ the map on the table.|~ a carpet|~ the baby down
+retrieve|v забирать, возвращать себе|I went back to ~ my phone.|~ a lost bag|~ the ball
+#Начало и завершение
+start|v начинать|We usually ~ work at nine.|~ a conversation|~ cooking dinner
+commence|v начинаться, начинать офиц.|The ceremony will ~ at noon.|~ work|~ a new phase
+stop|v прекращать, переставать|Please ~ talking during the film.|~ working|~ making noise
+action|n действие, мера|We need to take ~ today.|immediate ~|a plan of ~
+#Наблюдение и внимание
+look|v смотреть, взглянуть|Come and ~ at this photo.|~ through the window|~ around the room
+watch|v наблюдать, смотреть|We often ~ birds from our balcony.|~ a film|~ the children play
+show|v показывать|Can you ~ me the way out?|~ your ticket|~ them a picture
+distraction|n помеха, отвлекающий фактор|My phone is a constant ~ at work.|a major ~|avoid unnecessary ~
+recognition|n узнавание, распознавание|The app uses voice ~ for searches.|speech ~|a smile of ~
+detection|n обнаружение, выявление|Early ~ of errors saves time.|fault ~|automatic language ~
+#Высота и размер
+size|n размер|What ~ shoes do you wear?|the right ~|choose a ~
+big|a большой|We need a ~ table for dinner.|a ~ house|a ~ dog
+large|a большой, крупный|They live in a ~ apartment.|a ~ garden|a ~ group
+mini|a маленький, уменьшенный|The hotel has a ~ fridge.|a ~ kitchen|a ~ version
+high|a высокий|A ~ wall surrounds the old garden.|a ~ ceiling|a ~ mountain
+low|a низкий|The room has a very ~ ceiling.|a ~ wall|a ~ shelf
+lower|a нижний|Our seats are on the ~ deck.|the ~ floor|the ~ shelf
+narrow|a узкий|We crossed the river on a ~ bridge.|a ~ street|a ~ path
+level|n уровень|The water ~ rose during the night.|sea ~|a high ~ of noise
+#Сходство и отличия
+same|a тот же, одинаковый|We take the ~ bus every morning.|the ~ size|at the ~ time
+similar|a похожий, сходный|Our new neighbours have a ~ car.|~ tastes|~ to mine
+similarity|n сходство|I noticed a ~ between the paintings.|a striking ~|a family ~
+various|a разные, различные|We tried ~ ways to fix it.|for ~ reasons|~ kinds of fruit
+kind|n вид, разновидность|What ~ of music do you like?|a different ~|one ~ of cheese
+version|n версия, вариант|I prefer the older ~ of this song.|the latest ~|a shorter ~
+original|a первоначальный, исходный|Let's go back to our ~ plan.|the ~ price|the ~ document
+new|a новый|I need a ~ pair of glasses.|a ~ neighbour|try something ~
+old|a старый|We sold our ~ car last week.|an ~ house|an ~ photograph
+#Оценка качества
+good|a хороший|That's a ~ place for lunch.|a ~ friend|a ~ idea
+great|a отличный, замечательный|We had a ~ time in Rome.|a ~ film|a ~ teacher
+fine|a в порядке, нормальный|The car looks ~ after the repair.|everything is ~|feel ~
+nice|a приятный, симпатичный|It was ~ to meet your family.|a ~ surprise|a ~ evening
+beautiful|a красивый, прекрасный|The garden looks ~ in spring.|a ~ view|a ~ dress
+well|r хорошо|She plays the piano really ~.|sleep ~|work ~ together
+quality|n качество|The sound ~ is much better now.|high ~|check the ~
+rating|n оценка, рейтинг|This hotel has a high ~ online.|a customer ~|a five-star ~
+#Значение и приоритет
+important|a важный|I have an ~ meeting tomorrow.|an ~ decision|an ~ detail
+main|a главный, основной|The ~ entrance is on the left.|the ~ road|our ~ goal
+foremost|a ведущий, первостепенный|She's one of our ~ scientists.|a ~ expert|the country's ~ historian
+notably|r особенно, в частности|Several crops failed, most ~ potatoes.|most ~ in summer|most ~ among students
+part|n часть|This is the hardest ~ of my job.|a small ~|the best ~ of the day
+#Лёгкость и трудность
+easy|a лёгкий, несложный|The instructions are ~ to follow.|an ~ question|~ to understand
+hard|a трудный, сложный|It was a ~ decision to make.|a ~ question|~ to explain
+convenience|n удобство|I like the ~ of online shopping.|for your ~|the ~ of home delivery
+sufficiently|r достаточно, в достаточной степени|The room is ~ large for everyone.|~ clear|~ warm to swim
+efficiently|r эффективно, без лишних затрат|The team finished the work quickly and ~.|use time ~|work more ~
+#Удача и положительные эмоции
+happy|a счастливый, довольный|I'm ~ to see you again.|a ~ childhood|feel ~
+bliss|n блаженство|A warm bath after work is pure ~.|a moment of ~|summer ~
+fun|n веселье, удовольствие|We had great ~ at the beach.|just for ~|a lot of ~
+fortunately|r к счастью|~, the last bus was still there.|~ for us|~ nobody fell
+thankfully|r к счастью, к облегчению|~, we found the keys in time.|~ everyone arrived safely|~ the rain stopped
+hopeful|a полный надежд|We feel ~ about the coming year.|a ~ smile|remain ~
+encouragement|n поддержка, ободрение|Her words gave me the ~ I needed.|a little ~|words of ~
+#Неприятные переживания
+stress|n стресс, напряжение|The move caused a lot of ~.|under ~|reduce ~ at work
+frustration|n досада, раздражение из-за препятствий|He sighed in ~ at another delay.|a sense of ~|growing ~ with delays
+disappointment|n разочарование|The cancelled trip was a great ~.|hide your ~|a bitter ~
+unpleasant|a неприятный|There was an ~ smell in the room.|an ~ surprise|an ~ experience
+traumatic|a травмирующий, тяжёлый|Losing their home was a ~ experience.|a ~ event|a ~ memory
+crazy|a безумный, сумасшедший разг.|That sounds like a ~ idea to me.|a ~ plan|do something ~
+#Ум, чувства и поддержка
+like|v любить, нравиться|I ~ my coffee with milk.|~ reading books|~ the idea
+psychologist|n психолог|My sister works as a school ~.|a clinical ~|talk to a ~
+counselor|n консультант по личным вопросам|She discussed her worries with a ~.|a school ~|a family ~
+psychic|a экстрасенсорный, сверхъестественный|He claims to have ~ powers.|~ abilities|a ~ connection
+imaginary|a воображаемый|The story takes place on an ~ island.|an ~ friend|an ~ world
+#Сон и отдых
+rest|n отдых|You need a little ~ after work.|get some ~|a short ~
+sleep|v спать|I usually ~ for eight hours.|~ well|~ through the night
+asleep|a спящий, в состоянии сна|The children are already fast ~.|fall ~|be half ~
+energy|n энергия, силы|I have more ~ in the morning.|full of ~|save your ~
+warmth|n тепло|We enjoyed the ~ of the sun.|the ~ of a fire|a feeling of ~
+#Органы и ткани
+body|n тело|Exercise keeps your ~ strong and active.|the human ~|~ temperature
+bodily|a телесный, физический|The brain controls many ~ functions.|~ movement|~ changes
+heart|n сердце|My ~ beats faster when I run.|a healthy ~|listen to the ~
+blood|n кровь|The hospital needs more ~ for patients.|give ~|a ~ test
+skeleton|n скелет|The museum has a complete dinosaur ~.|the human ~|a model ~
+rib|n ребро|He broke a ~ in the fall.|a cracked ~|the lower ~
+receptor|n рецептор|This ~ responds to changes in temperature.|a taste ~|a sensory ~
+#Здоровье и помощь
+health|n здоровье|She takes good care of her ~.|mental ~|in good ~
+medical|a медицинский|Please bring your ~ records tomorrow.|~ care|a ~ student
+practitioner|n практикующий специалист, врач|Our general ~ works at this clinic.|a medical ~|a nurse ~
+consultation|n консультация|I booked a ~ with the dentist.|a private ~|an initial ~
+examination|n осмотр, обследование|The doctor carried out a brief ~.|a medical ~|an eye ~
+hygiene|n гигиена|Good hand ~ is important in kitchens.|personal ~|dental ~
+allergic|a страдающий аллергией|My brother is ~ to peanuts.|~ to cats|become ~ to pollen
+#Жизнь и размножение
+biological|a биологический|Sleep follows a natural ~ rhythm.|~ processes|~ diversity
+organism|n живой организм|Every living ~ needs a source of energy.|a tiny ~|a complex ~
+reproductive|a репродуктивный, связанный с размножением|The class studied the ~ cycle of frogs.|~ organs|~ behaviour
+reproduction|n размножение|Bees play a role in plant ~.|sexual ~|the ~ of fish
+fertility|n способность к размножению, фертильность|The study looked at ~ in birds.|human ~|~ rates
+abortion|n прерывание беременности, аборт|The article discusses attitudes toward ~.|have an ~|access to ~ services
+death|n смерть|The family announced his ~ last night.|the cause of ~|a sudden ~
+dead|a мёртвый, погибший|We removed the ~ branches from the tree.|a ~ leaf|a ~ insect
+#Школа и учёба
+school|n школа|Our ~ has a small swimming pool.|a primary ~|walk to ~
+university|n университет|She studies history at a local ~.|a ~ degree|apply to ~
+student|n студент, учащийся|My brother is a first-year ~.|a law ~|a ~ card
+study|v изучать, учиться|I want to ~ history in London.|~ English|~ for an exam
+course|n учебный курс|She took a short ~ in photography.|a language ~|finish a ~
+enrollment|n запись на обучение, зачисление|~ for evening classes opens tomorrow.|online ~|student ~
+practice|n практика, тренировка|Your writing will improve with regular ~.|daily ~|speaking ~
+tutorial|n обучающее руководство, видеоурок|I watched a ~ on photo editing.|a video ~|follow a ~
+language|n язык|Which ~ do you speak at home?|a foreign ~|learn a new ~
+#Чтение и публикации
+read|v читать|I like to ~ before bed.|~ a book|~ aloud
+reading|n чтение|I do most of my ~ on trains.|summer ~|~ skills
+article|n статья|I found an interesting ~ about whales.|a newspaper ~|write an ~
+bulletin|n сводка, информационный бюллетень|The news ~ starts at six.|a weather ~|a daily ~
+post|n публикация в интернете|Her ~ about the trip went viral.|a blog ~|share a ~
+writings|n сочинения, письменные труды|His early ~ describe life at sea.|collected ~|political ~
+subscriber|n подписчик|Every ~ gets a weekly email.|a new ~|a paying ~
+#Наука и измерения
+science|n наука|He teaches ~ at a local school.|modern ~|a ~ museum
+research|n исследование, научная работа|Her ~ focuses on how children learn.|do ~|a ~ project
+mathematical|a математический|We used a ~ model to predict demand.|a ~ formula|~ skills
+dimensional|a мерный, о числе измерений|The artist made a three-~ model.|two-~ shapes|a one-~ line
+precision|n точность|The machine cuts glass with great ~.|high ~|work with ~
+apparatus|n аппарат, комплект оборудования|This ~ measures changes in air pressure.|laboratory ~|a piece of ~
+add|v прибавлять, складывать|~ these numbers to get the total.|~ five to ten|~ the amounts together
+ounce|n унция, мера массы|The letter weighs less than an ~.|an ~ of gold|half an ~
+#Работа и профессия
+job|n работа, должность|I got a new ~ at the airport.|a full-time ~|apply for a ~
+career|n карьера, профессиональный путь|She began her ~ as a teacher.|a ~ change|a ~ in music
+professional|a профессиональный|He wants to become a ~ photographer.|~ training|~ experience
+employer|n работодатель|My ~ pays for my English classes.|a former ~|a potential ~
+staff|n персонал, сотрудники|The hotel ~ speak several languages.|a ~ meeting|friendly ~
+office|n офис, рабочее помещение|Our ~ is next to the station.|an ~ building|work at the ~
+department|n отдел, подразделение|I work in the sales ~.|the finance ~|head of the ~
+listing|n объявление, запись в списке|I found the job ~ online.|a property ~|a new ~
+#Руководство и организация
+management|n руководство, администрация|The hotel ~ announced new opening hours.|senior ~|a meeting with ~
+director|n директор, руководитель|The museum ~ welcomed us personally.|a company ~|the ~ of operations
+chairman|n председатель|The ~ opened the meeting at ten.|the ~ of the board|elect a ~
+spokesman|n представитель, выступающий от имени организации|A company ~ confirmed the news today.|a government ~|a ~ for the club
+supervision|n надзор, руководство|New staff work under close ~.|adult ~|direct ~
+hierarchy|n иерархия|The company has a clear ~.|a social ~|the top of the ~
+alignment|n согласованность|We need better ~ between the two teams.|in ~ with our goals|close ~ between departments
+#Совместная работа
+project|n проект|Our latest ~ took six months.|a team ~|finish a ~
+cooperate|v сотрудничать|The two schools ~ on several projects.|~ with colleagues|~ closely
+collaborative|a совместный, коллективный|Writing this report was a ~ effort.|a ~ project|~ work
+constructive|a конструктивный, полезный|She gave us some ~ feedback.|~ criticism|a ~ discussion
+associate|v связывать в сознании, ассоциировать|I ~ this song with summer.|~ a colour with a feeling|~ success with effort
+success|n успех|Our first event was a great ~.|achieve ~|a key to ~
+#Сложности и риски
+problem|n проблема, затруднение|We have a ~ with the printer.|solve a ~|a common ~
+risk|n риск|Bad weather increases the ~ of delays.|take a ~|a serious ~
+cautious|a осторожный|She's ~ about making promises too early.|a ~ approach|be ~ with strangers
+minimize|v сводить к минимуму|We plan ahead to ~ delays.|~ costs|~ the risk
+incident|n происшествие, инцидент|The driver reported the ~ this morning.|a minor ~|describe the ~
+harmless|a безвредный|Most spiders in this garden are ~.|a ~ insect|completely ~
+con|n недостаток, довод против|The main ~ is the high price.|one ~ of renting|a pro and a ~
+due|a ожидаемый к определённому сроку|The next train is ~ at noon.|the baby is ~ in May|a report ~ tomorrow
+#Предприятия и производство
+business|n предприятие, своё дело|My parents run a small family ~.|start a ~|a successful ~
+industry|n отрасль, промышленность|Tourism is the island's biggest ~.|the film ~|the food ~
+production|n производство, выпуск|The factory increased ~ last year.|mass ~|the cost of ~
+manufacturer|n производитель, изготовитель|The ~ offers a two-year guarantee.|a car ~|contact the ~
+product|n товар, продукт|Our new ~ is already in stores.|a popular ~|launch a ~
+vendor|n продавец, поставщик|A street ~ was selling fresh peaches.|a food ~|a local ~
+#Деньги и расходы
+money|n деньги|We saved enough ~ for the trip.|spend ~|earn ~
+price|n цена|The ~ includes breakfast and airport transport.|a fair ~|check the ~
+cost|n стоимость, затраты|What's the total ~ of the repairs?|the ~ of living|at no extra ~
+cent|n цент|I counted every ~ in my pocket.|one ~|the last ~
+tax|n налог|The price includes a local ~.|income ~|pay ~
+exempt|a освобождённый от уплаты или обязанности|Children are ~ from the entrance fee.|~ from tax|~ from the rule
+compensate|v возмещать, компенсировать|The airline agreed to ~ passengers for delays.|~ workers fairly|~ someone for a loss
+loss|n убыток, потеря|The shop made a ~ last year.|a financial ~|cover the ~
+#Финансы и экономика
+financial|a финансовый|The company published its annual ~ report.|~ support|~ difficulties
+economic|a экономический|The report looks at recent ~ changes.|~ growth|an ~ crisis
+banker|n банкир, банковский работник|Her father worked as a ~ in Paris.|an investment ~|a private ~
+withdrawal|n снятие денег со счёта|The bank recorded a cash ~ yesterday.|a large ~|a ~ limit
+invest|v вкладывать деньги, инвестировать|The company plans to ~ in new equipment.|~ in property|~ money in research
+stock|n акции компании|Employees can buy company ~ at a discount.|own ~|the ~ market
+holding|n пакет акций, доля владения|She sold her ~ in the company.|a small ~|a majority ~
+venture|n деловое начинание, предприятие|Their first business ~ was a café.|a joint ~|a risky ~
+capitalist|a капиталистический|The book examines modern ~ economies.|a ~ society|the ~ system
+projection|n прогноз, расчёт на будущее|The latest ~ shows slower sales growth.|a sales ~|a budget ~
+#Происхождение и развитие
+originate|v происходить, брать начало|Where did this unusual tradition ~?|~ in Europe|~ from a single idea
+primitive|a примитивный, простейший|The first cameras were quite ~.|a ~ tool|a ~ design
+growth|n рост|We measured the plant's ~ every week.|rapid ~|population ~
+development|n развитие|Good roads support the ~ of trade.|child ~|urban ~
+developmental|a связанный с развитием|Play supports many ~ skills in children.|a ~ stage|~ changes
+#Цифровые технологии
+phone|n телефон|My ~ is charging in the kitchen.|answer the ~|a mobile ~
+online|r в интернете, через интернет|I booked our train tickets ~.|shop ~|study ~
+interactive|a интерактивный|The museum has an ~ map.|an ~ game|~ lessons
+access|n доступ|Our hotel offers free internet ~.|~ to information|limited ~
+restricted|a ограниченный|This area has ~ access after dark.|~ hours|a ~ range
+program|n компьютерная программа|This ~ helps me edit photos.|run a ~|a computer ~
+embedded|a встроенный|The guide contains an ~ video.|an ~ map|~ software
+disk|n диск, накопитель|The photos are on an external ~.|free ~ space|a hard ~
+buffer|n буфер, временная область хранения данных|The player stores video in a ~.|an audio ~|clear the ~
+#Проектирование и изобретения
+create|v создавать|Let's ~ a map of our neighbourhood.|~ a new file|~ a character
+design|n дизайн, конструкция|I love the simple ~ of this chair.|a modern ~|a clever ~
+model|n модель, макет|We built a ~ of our school.|a scale ~|a wooden ~
+invention|n изобретение|The wheel was an important ~.|a clever ~|a useful ~
+drawing|n рисунок, чертёж|He showed me a ~ of the house.|a pencil ~|a detailed ~
+illustration|n иллюстрация|Each chapter opens with a colourful ~.|a book ~|a full-page ~
+architectural|a архитектурный|The city has many interesting ~ details.|an ~ style|~ plans
+#Сюжет, сцена и кино
+story|n рассказ, история|Tell me a ~ about your childhood.|a short ~|a true ~
+character|n персонаж|Who's your favourite ~ in the book?|the main ~|a fictional ~
+puppet|n кукла для представления|The children made a ~ from a sock.|a hand ~|a ~ show
+theater|n театр|We went to the ~ last night.|a local ~|~ tickets
+play|n пьеса, спектакль|We saw a ~ about two brothers.|write a ~|a school ~
+movie|n фильм|We watched a funny ~ after dinner.|a horror ~|go to a ~
+remake|n новая версия фильма, ремейк|This film is a ~ of an Italian comedy.|a modern ~|a ~ of a classic
+video|n видео, видеозапись|I made a short ~ about our trip.|watch a ~|a music ~
+ironic|a ироничный, с иронией|He gave me an ~ smile.|an ~ comment|an ~ tone
+#Музыка и выступления
+music|n музыка|I listen to ~ on the train.|live ~|classical ~
+tune|n мелодия|I know the ~ but not the words.|a catchy ~|whistle a ~
+recording|n запись звука|We found an old ~ of her voice.|a live ~|make a ~
+pop|n поп-музыка|My sister prefers ~ to classical music.|a ~ song|a ~ singer
+hit|n хит, большой успех|Their first song became an international ~.|a big ~|a ~ single
+disco|n дискотека|We danced all evening at the school ~.|a Friday night ~|go to a ~
+fan|n поклонник, болельщик|I'm a big ~ of this band.|a music ~|a football ~
+event|n мероприятие, событие|The concert was our biggest ~ this year.|a public ~|organise an ~
+#Спорт и соперничество
+game|n игра, матч|We watched the ~ together at home.|win a ~|a ~ of chess
+football|n футбол|We play ~ in the park on Sundays.|a ~ match|a ~ team
+league|n спортивная лига|Our team finished second in the ~.|a local ~|the top ~
+fixture|n запланированный матч|Our next ~ is against last year's champions.|a home ~|a weekend ~
+goalkeeper|n вратарь|The ~ caught the ball with both hands.|a talented ~|the team's ~
+shot|n удар по мячу, бросок|His ~ went just over the goal.|a powerful ~|a ~ on target
+rivalry|n соперничество|The two clubs have a long ~.|friendly ~|a ~ between teams
+tactical|a тактический|The coach made a clever ~ change.|a ~ decision|a ~ advantage
+elimination|n выбывание из соревнования|One more defeat means ~ from the tournament.|early ~|face ~
+#Игры с мячом
+pitcher|n питчер, подающий в бейсболе|The ~ threw the ball too high.|a starting ~|a left-handed ~
+inning|n иннинг, период бейсбольной игры|Our team scored twice in the final ~.|the first ~|the end of an ~
+ace|n эйс, подача навылет в теннисе|She won the match with an ~.|serve an ~|a perfect ~
+cup|n спортивный кубок|The captain lifted the ~ above his head.|win the ~|the ~ final
+#Одежда и внешний вид
+style|n стиль, манера одеваться|I like her simple ~ of dress.|personal ~|a casual ~
+pants|n брюки, штаны амер.|These ~ are too long for me.|a pair of ~|wear black ~
+gray|a серый|He wore a ~ jacket to work.|a ~ suit|dark ~ clouds
+wan|a бледный, измождённый|Her face looked ~ after the journey.|a ~ smile|a ~ face
+#Продукты и блюда
+water|n вода|Could I have a glass of ~?|cold ~|boil the ~
+oil|n масло растительного происхождения|Heat the ~ in a large pan.|olive ~|a spoonful of ~
+apple|n яблоко|I packed an ~ for the journey.|a green ~|~ juice
+sausage|n колбаска, сосиска|He had a ~ with his eggs.|a pork ~|a grilled ~
+shrimp|n креветка, креветки|We ordered ~ with rice for dinner.|grilled ~|a ~ salad
+spicy|a острый, пряный|This soup is too ~ for me.|a ~ sauce|~ food
+picnic|n пикник|We had a ~ by the river.|a family ~|a ~ basket
+#Питание и голод
+eat|v есть, принимать пищу|We usually ~ dinner at seven.|~ an apple|~ together
+feed|v кормить|Please ~ the cat before you leave.|~ the birds|~ a baby
+suck|v сосать, высасывать|Butterflies ~ nectar from the flowers.|~ a lemon|~ juice through a straw
+starve|v голодать, умирать от голода|Without food, the young birds could ~.|~ to death|let animals ~
+#Мир и география
+world|n мир, планета|People around the ~ celebrate this holiday.|travel the ~|a map of the ~
+cosmic|a космический|The exhibition explores the origins of ~ dust.|~ rays|a ~ event
+geographic|a географический|Its ~ position makes the town important.|a ~ region|~ features
+continental|a континентальный, материковый|The island has flights to ~ Europe.|a ~ climate|the ~ United States
+foreign|a иностранный, зарубежный|She speaks three ~ languages fluently.|a ~ country|~ visitors
+international|a международный|He works for an ~ company.|an ~ conference|~ trade
+national|a национальный, общегосударственный|The match was on ~ television.|a ~ holiday|the ~ team
+#Окружающая среда
+natural|a природный, естественный|The region is rich in ~ resources.|~ beauty|a ~ lake
+ecological|a экологический|The study examines the ~ impact of tourism.|~ balance|an ~ problem
+ecosystem|n экосистема|The lake supports a rich ~.|a forest ~|a fragile ~
+preservation|n сохранение, охрана|The group supports the ~ of local forests.|wildlife ~|the ~ of historic buildings
+#Растения и земледелие
+agricultural|a сельскохозяйственный|Most of the valley is ~ land.|~ products|~ equipment
+soil|n почва, земля|These flowers grow best in rich ~.|dry ~|improve the ~
+root|n корень растения|The tree has one very long ~.|a thick ~|the ~ of a plant
+stem|n стебель|This rose has a long green ~.|a flower ~|the ~ of a plant
+greenhouse|n теплица|We grow tomatoes in a small ~.|a glass ~|heat the ~
+#Животные леса
+fox|n лиса|A ~ crossed the road at dawn.|a red ~|a young ~
+doe|n самка оленя|A ~ stood beside her young fawn.|a white-tailed ~|a ~ and her fawn
+raven|n ворон|A black ~ landed on the fence.|a large ~|the call of a ~
+tick|n клещ|I found a ~ on the dog.|a ~ bite|a tiny ~
+sting|v жалить|A bee may ~ if it feels trapped.|~ someone on the arm|some insects ~
+#Движение и столкновения
+roll|v катиться, катать|The ball began to ~ downhill.|~ down a hill|~ across the floor
+spin|v вращаться, крутиться|The wheels began to ~ faster.|~ in circles|~ around quickly
+bump|v случайно ударяться, наталкиваться|Be careful not to ~ your head.|~ into a chair|~ against the wall
+#Материалы и мастерская
+wood|n древесина, дерево как материал|This table is made of solid ~.|a piece of ~|carve ~
+axe|n топор|An old ~ hung in the woodshed.|a wooden ~ handle|a woodcutter's ~
+rope|n верёвка, канат|The boat was tied with a thick ~.|a piece of ~|a climbing ~
+foam|n поролон, вспененный материал|The cushions are filled with soft ~.|a ~ mattress|a layer of ~
+forge|v ковать, придавать металлу форму|They ~ iron into decorative garden gates.|~ a horseshoe|~ metal by hand
+burn|v гореть, сгорать|Dry leaves ~ quickly in a fire.|let a candle ~|the logs ~ slowly
+#Вера и обряды
+god|n бог, божество|The ancient temple honoured the ~ of music.|a Greek ~|the ~ of the sea
+pray|v молиться|They ~ for peace every evening.|~ together|~ for rain
+hell|n ад|The painting shows scenes of heaven and ~.|the gates of ~|go to ~
+offering|n подношение|Visitors leave flowers as an ~ here.|a small ~|an ~ of fruit
+righteous|a праведный, нравственный|They believed he was a ~ man.|a ~ life|a ~ act
+#Общество и идентичность
+name|n имя, название|Please write your full ~ here.|a family ~|remember her ~
+society|n общество|Technology has changed many parts of modern ~.|a fair ~|the role of art in ~
+culture|n культура|Food is an important part of local ~.|popular ~|learn about another ~
+tribal|a племенной, относящийся к племени|The museum displays traditional ~ art.|a ~ council|~ customs
+race|n раса, расовая принадлежность|The law protects people regardless of ~.|discrimination based on ~|questions about ~
+prejudice|n предубеждение, предвзятость|She faced ~ because of her accent.|racial ~|challenge a ~
+racist|a расистский|The club apologised for the ~ remarks.|a ~ comment|~ attitudes
+predominantly|r преимущественно, главным образом|The population of this area is ~ urban.|a ~ rural region|a ~ young audience
+#Власть и политика
+party|n политическая партия|She joined a political ~ last year.|the ruling ~|a ~ leader
+election|n выборы|The next ~ will take place in May.|a general ~|win an ~
+vote|v голосовать|Residents will ~ on the proposal tomorrow.|~ for a candidate|~ against a plan
+policy|n политика, курс действий или правило|The company changed its hiring ~.|foreign ~|a new return ~
+federal|a федеральный|The project received money from the ~ government.|~ law|a ~ agency
+minister|n министр|The education ~ visited our school yesterday.|the finance ~|a government ~
+faction|n фракция, группировка|A small ~ opposed the new leader.|a rival ~|a ~ within the party
+royalty|n члены королевской семьи|The guests included several members of European ~.|British ~|a visit from ~
+patriotic|a патриотический|The band played a familiar ~ song.|a ~ speech|~ feelings
+#Права и судебная система
+right|n право|Everyone has the ~ to an education.|the ~ to vote|a legal ~
+legal|a юридический, правовой|The family asked for ~ advice.|a ~ question|~ documents
+amend|v вносить поправки, изменять|Parliament voted to ~ the law.|~ a contract|~ the rules
+proceeding|n разбирательство, процесс юр.|The court held a brief ~ yesterday.|a legal ~|a civil ~
+deed|n документ о праве собственности|The ~ lists both owners of the house.|a title ~|sign the ~
+offender|n правонарушитель|The judge questioned the young ~.|a first-time ~|a repeat ~
+imprison|v заключать в тюрьму|The court decided to ~ the offender.|~ someone for theft|~ a suspect unlawfully
+probation|n испытательный срок по приговору суда|The judge placed him on ~ for a year.|be on ~|a ~ officer
+#Общественный порядок и конфликты
+police|n полиция|The ~ found the missing boy yesterday.|call the ~|a ~ station
+constable|n констебль, полицейский|A local ~ helped us find the station.|a police ~|a village ~
+war|n война|The ~ ended over fifty years ago.|a civil ~|the end of the ~
+military|a военный|The museum has a ~ history section.|~ service|a ~ uniform
+fight|n драка, ссора|A ~ broke out outside the club.|a street ~|get into a ~
+terrorist|n террорист|The novel follows the trial of a ~.|a suspected ~|a former ~
+raider|n налётчик|The witness could not identify the ~.|a masked ~|an armed ~
+rebellion|n восстание, бунт|The ~ began in the northern provinces.|a popular ~|a ~ against the king
+oppression|n угнетение, притеснение|The novel describes years of political ~.|social ~|freedom from ~

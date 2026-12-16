@@ -10,6 +10,7 @@
 data/
 service/books.json.gz
 service/reader.json.gz
+service/vocabulary.json.gz
 backups/
 private/
 node_modules/

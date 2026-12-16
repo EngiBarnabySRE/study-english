@@ -20,10 +20,13 @@ from aiogram.types import (
 from .cards import Conflict, StorageFull
 from .chat import Pairing, click, render
 from .introduction import DECK, METHOD, WELCOME
+from .friends import ALPHABET
 from .grammar import StalePractice
 from .grammar_chat import practice_screen
 
 log = logging.getLogger(__name__)
+
+
 
 SECTIONS = {"situations": "Ситуации", "topics": "Темы", "levels": "Уровни", "goals": "Цели",
             "phrases": "Разговорные фразы", "phrasal": "Фразовые глаголы", "mine": "Мои наборы"}
@@ -331,6 +334,15 @@ async def serve_bot(cfg, store, *, local_username=None, pairing=None, ready=None
                 await message.answer("Для первого входа открой личную ссылку-приглашение и нажми «Запустить».")
                 return
             await message.answer(f"Твой Telegram ID — {uid}.")
+            return
+        if link and cmd == "/start" and re.fullmatch(rf"friend_[{ALPHABET}]{{16}}", value):
+            # Public registration (or verification of private membership) has already run.
+            # Keep the bearer code out of server access logs. The Mini App only previews it.
+            target = link.url.split("#", 1)[0] + "#friend=" + value[7:]
+            button = InlineKeyboardButton(text="Открыть приглашение", web_app=WebAppInfo(url=target))
+            await message.answer("Тебя приглашают заниматься английским вместе. Открой приглашение "
+                                 "и проверь псевдоним друга. Итоги недели станут видны только с согласия обоих.",
+                                 reply_markup=InlineKeyboardMarkup(inline_keyboard=[[button]]))
             return
         if cfg.public and (cmd == "/about" or (cmd == "/start" and link)):
             await message.answer(WELCOME.format(daily=cfg.daily) + "\n\n"

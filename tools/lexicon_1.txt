@@ -1,0 +1,605 @@
+#Вулканы и горные породы
+volcano|n вулкан|A quiet ~ towers over the town.|an active ~|the foot of a ~
+volcanic|a вулканический|Fine ~ ash covered the airport runway.|a ~ island|dark ~ rock
+lava|n лава|Hot ~ flowed into the sea overnight.|a river of ~|a field of cooled ~
+geology|n геология|We studied the ~ of the Alps.|a ~ professor|a degree in ~
+limestone|n известняк|Rainwater slowly carved caves in the ~.|a ~ cliff|blocks of ~
+boulder|n валун|A fallen ~ blocked the mountain road.|a huge ~|climb over a ~
+gravel|n гравий|I heard tires crunch on the ~.|a ~ path|a truckload of ~
+#Пейзаж и местность
+prairie|n прерия|Wild horses ran across the open ~.|tall ~ grass|a fire on the ~
+highland|a высокогорный|Many ~ villages lose power in winter.|a ~ lake|the ~ climate
+vista|n живописный вид, панорама|A wide ~ opened up below us.|a mountain ~|a sweeping ~
+tract|n участок земли, обширная территория|They bought a large ~ of forest.|a ~ of farmland|a narrow ~ of land
+pathway|n тропинка, дорожка|A stone ~ leads to the beach.|a garden ~|follow the winding ~
+outdoors|r на улице, на открытом воздухе|We eat ~ whenever the weather permits.|work ~|spend the afternoon ~
+shady|a тенистый|Let's find a ~ spot for lunch.|a ~ courtyard|a cool ~ lane
+rainy|a дождливый|I wear these boots on ~ days.|a ~ weekend|the ~ season
+#Живая природа
+ecology|n экология, наука о связях в природе|She studies the ~ of tropical forests.|marine ~|a course in ~
+flora|n растительный мир, флора|This guide describes the island's native ~.|alpine ~|the local ~
+vegetation|n растительность|Dense ~ hid the old stone steps.|desert ~|clear away the ~
+extinction|n вымирание|Several rare birds are close to ~.|mass ~|save a species from ~
+genus|n род в биологии|These mushrooms belong to the same ~.|a new ~|species within a ~
+specimen|n образец, экземпляр|The museum owns a rare butterfly ~.|a plant ~|collect a ~
+#Деревья и сельское хозяйство
+cedar|n кедр|A tall ~ shades our front porch.|a ~ forest|the scent of ~
+vine|n виноградная лоза|Ripe grapes hung from the ~.|prune the ~|grapes on the ~
+plantation|n плантация|My grandmother ran a small tea ~.|a coffee ~|workers on a ~
+tractor|n трактор|The farmer drove his ~ across the field.|a ~ driver|repair a ~
+drainage|n дренаж, отвод воды|Heavy rain exposed our garden's poor ~.|a ~ ditch|improve soil ~
+turf|n дёрн, газон|The players left deep marks in the ~.|freshly laid ~|a patch of ~
+pod|n стручок|Six peas rolled out of the ~.|a vanilla ~|split open a ~
+#Детёныши и стада
+mammal|n млекопитающее|A dolphin is a ~ that lives underwater.|a large ~|a flying ~
+herd|n стадо|A ~ of cattle crossed the road.|a ~ of elephants|follow the ~
+calf|n телёнок|The newborn ~ struggled to stand up.|feed a ~|a cow and her ~
+offspring|n потомство, детёныши|Both parents help feed their young ~.|protect their ~|produce healthy ~
+stray|a бездомный, бродячий|A ~ dog followed me home yesterday.|a ~ kitten|a shelter for ~ animals
+veterinary|a ветеринарный|Our dog needs urgent ~ care.|a ~ clinic|a degree in ~ medicine
+#Дикие животные
+predator|n хищник|The wolf is the main ~ here.|a natural ~|escape a ~
+falcon|n сокол|A ~ circled above the church tower.|a hunting ~|a ~ in flight
+penguin|n пингвин|The ~ slid across the ice on its belly.|a ~ chick|an emperor ~
+dinosaur|n динозавр|Workers found a ~ bone near the river.|a ~ footprint|a giant ~ skeleton
+worm|n червь|A blackbird pulled a ~ from the ground.|a garden ~|a ~ in the soil
+solitary|a одиночный, живущий в одиночку|The tiger is usually a ~ hunter.|a ~ animal|lead a ~ life
+#Под водой
+trout|n форель|We watched a ~ swim against the current.|rainbow ~|a stream full of ~
+crab|n краб|A small ~ crawled under the rock.|a ~ shell|the claws of a ~
+fin|n плавник|A dark ~ rose above the water.|a shark's ~|a long tail ~
+#Фрукты и ягоды
+peach|n персик|I packed a ripe ~ for lunch.|a ~ tree|a slice of ~
+grape|n виноградина|One green ~ rolled under the fridge.|a seedless ~|the skin of a ~
+strawberry|n клубника, ягода клубники|She put a fresh ~ on each cake.|a ~ plant|pick a ripe ~
+juicy|a сочный|This orange is so ~ and sweet.|a ~ pear|a thick ~ steak
+#На кухне
+herb|n пряная трава|Basil is my favorite ~ for pasta.|a fresh ~|an ~ garden
+mushroom|n гриб|Slice the ~ as thinly as possible.|a large brown ~|cream of ~ soup
+pinch|n щепотка|Add a ~ of salt to the dough.|a ~ of pepper|a generous ~ of sugar
+cinnamon|n корица|I sprinkle ~ on my morning coffee.|ground ~|a stick of ~
+salty|a солёный|The soup tastes too ~ today.|a ~ snack|slightly ~ butter
+cutter|n резак, форма для вырезания|She used a pizza ~ on the dough.|a cookie ~|a pastry ~
+foil|n фольга|Wrap the potatoes in ~ before baking.|aluminum ~|a sheet of ~
+grease|n жир, жировой налёт|Hot ~ splashed onto the kitchen wall.|wipe off the ~|a layer of ~
+#Еда и перекусы
+supper|n ужин|What are we having for ~ tonight?|a light ~|invite friends to ~
+cereal|n сухой завтрак, хлопья|My son eats ~ with cold milk.|a bowl of ~|a box of ~
+crust|n корочка хлеба или пирога|The bread has a thick golden ~.|a pizza ~|a crisp ~
+noodle|n лапшинка, полоска лапши|One long ~ hung from my fork.|a rice ~|a single ~
+vegetarian|a вегетарианский|The cafe offers several ~ dishes.|a ~ menu|a ~ sandwich
+popcorn|n попкорн|We shared some ~ during the movie.|buttered ~|a bag of ~
+tray|n поднос|He carried the cups on a ~.|a breakfast ~|put down the ~
+#Напитки и сладости
+brew|v заваривать|I ~ fresh coffee every morning.|~ some tea|let the coffee ~
+whiskey|n виски|He poured a little ~ into his glass.|Irish ~|a bottle of ~
+cola|n кола|Would you like some ice with your ~?|a can of ~|sugar-free ~
+cork|n пробка из пробкового дерева|The ~ broke inside the wine bottle.|pull out the ~|a champagne ~
+thirsty|a испытывающий жажду|I'm always ~ after a long run.|feel ~|get really ~
+syrup|n сироп|We poured maple ~ over warm pancakes.|vanilla ~|fruit in ~
+jelly|n желе|The lemon ~ shook on the plate.|a bowl of ~|make fruit ~
+lick|v лизать, облизывать|Can I ~ the spoon now, Dad?|~ your lips|~ the ice cream
+#Магазины и покупки
+supermarket|n супермаркет|Our local ~ stays open all night.|the ~ checkout|a trip to the ~
+butcher|n мясник, продавец мяса|The ~ cut two steaks for us.|a local ~|ask the ~
+gallon|n галлон, мера объёма|We bought a ~ of milk yesterday.|half a ~|a ~ of water
+laden|a нагруженный|She came home ~ with shopping bags.|a heavily ~ cart|a table ~ with food
+#Строение тела
+limb|n конечность|The injured bird could barely move one ~.|an upper ~|an artificial ~
+thigh|n бедро, часть ноги выше колена|My left ~ hurts when I climb stairs.|a ~ muscle|the back of the ~
+vein|n вена|A blue ~ showed through his skin.|a swollen ~|a ~ in the arm
+airway|n дыхательный путь|The doctor checked the baby's ~ first.|a blocked ~|the upper ~
+eyebrow|n бровь|She raised one ~ at my suggestion.|a thick ~|an ~ pencil
+iris|n радужная оболочка глаза|The ~ gives the eye its color.|a blue ~|the edge of the ~
+#Питание и обмен веществ
+metabolism|n обмен веществ|Sleep can affect your body's ~.|a fast ~|energy ~
+nutrient|n питательное вещество|Protein is an essential ~ for growth.|a key ~|~ content
+digest|v переваривать пищу|I find raw onions hard to ~.|~ food|easy to ~
+glucose|n глюкоза|The nurse checked my blood ~ level.|a ~ test|a source of ~
+cholesterol|n холестерин|My doctor asked about my ~ levels.|high ~|a blood ~ test
+dietary|a пищевой, связанный с рационом|Please tell us about any ~ restrictions.|~ habits|~ fiber
+overweight|a с избыточным весом|Our vet says the cat is slightly ~.|become ~|an ~ dog
+unhealthy|a вредный для здоровья|He wants to break his ~ habits.|an ~ lifestyle|an ~ diet
+#Заболевания и инфекции
+asthma|n астма|My sister has had ~ since childhood.|an ~ attack|severe ~
+pneumonia|n пневмония, воспаление лёгких|He spent a week in hospital with ~.|develop ~|recover from ~
+bacterial|a бактериальный|The lab confirmed a ~ infection.|~ growth|a ~ disease
+inflammation|n воспаление|The scan showed ~ around the joint.|chronic ~|signs of ~
+inflammatory|a воспалительный|Doctors are studying the body's ~ response.|an ~ disease|an ~ process
+antibiotic|n антибиотик|The doctor prescribed an ~ for the infection.|a new ~|~ resistance
+capsule|n капсула с лекарством|The pharmacist showed me the tiny ~.|a gelatin ~|swallow a ~
+#Симптомы и течение болезни
+onset|n начало, появление первых признаков|The ~ of symptoms was surprisingly sudden.|the ~ of illness|a gradual ~
+severity|n тяжесть, степень серьёзности|The doctor assessed the ~ of her injury.|the ~ of symptoms|vary in ~
+recur|v повторяться, возникать снова|These headaches tend to ~ in winter.|symptoms may ~|problems that ~
+abnormal|a отклоняющийся от нормы|The test showed an ~ heart rhythm.|an ~ result|~ growth
+irregular|a нерегулярный, неравномерный|I noticed an ~ beat in my chest.|an ~ pulse|~ breathing
+lump|n уплотнение, шишка|She noticed a small ~ behind her ear.|a painful ~|feel a ~
+weaken|v ослаблять|A long illness can ~ your muscles.|~ the immune system|~ the heart
+#Травмы и восстановление
+fracture|n перелом кости|The X-ray revealed a small wrist ~.|a hip ~|a hairline ~
+brace|n фиксатор, ортез|He wore a knee ~ during training.|a neck ~|fit a wrist ~
+cane|n трость|My grandfather walks with a wooden ~.|lean on a ~|a walking ~
+scar|n шрам|A thin ~ runs across my chin.|a surgical ~|leave a ~
+transplant|n пересадка органа или ткани|My uncle is waiting for a kidney ~.|a heart ~|a bone marrow ~
+regain|v восстанавливать, вновь обретать|It took months to ~ my strength.|~ consciousness|~ your balance
+#Неотложные состояния
+seizure|n судорожный приступ|She had her first ~ at school.|an epileptic ~|a brief ~
+coma|n кома|He woke from a ~ last spring.|fall into a ~|remain in a ~
+choke|v подавиться, задыхаться|Small children can ~ on whole grapes.|~ on food|begin to ~
+drowning|n утопление|The lifeguards teach families about ~ prevention.|a fatal ~|the risk of ~
+#Мозг и психическое здоровье
+neuron|n нейрон, нервная клетка|Each ~ can receive signals from other cells.|a motor ~|a single ~
+neural|a нервный, относящийся к нейронам|The team studied ~ activity during sleep.|~ pathways|~ connections
+dementia|n деменция|Our center supports families affected by ~.|early signs of ~|live with ~
+psychiatrist|n психиатр|She works as a ~ at the clinic.|a child ~|see a ~
+paranoid|a чрезмерно подозрительный|I get ~ about strangers reading my messages.|feel ~|sound a little ~
+insanity|n безумие, полное безрассудство|Driving through that storm was sheer ~.|an act of ~|the ~ of war
+#Спорт и физическая форма
+boxer|n боксёр|The young ~ trains twice a day.|a professional ~|a heavyweight ~
+challenger|n претендент на победу или титул|The ~ won the final round easily.|a serious ~|a title ~
+endurance|n выносливость|Long swims help me build ~.|physical ~|a test of ~
+flex|v напрягать мышцы|Can you ~ your arm muscles for me?|~ your biceps|~ your abs
+polo|n поло, командная игра верхом|They play ~ on horseback every Sunday.|a ~ match|a ~ club
+rebound|n подбор мяча после отскока|She grabbed the ~ and scored again.|an offensive ~|go for the ~
+energetic|a энергичный, полный сил|I feel more ~ after a short walk.|an ~ child|an ~ start
+#Предметы одежды
+apparel|n одежда, предметы гардероба|The store sells sports ~ and shoes.|outdoor ~|a line of ~
+sweater|n свитер, джемпер|My favorite ~ shrank in the wash.|a wool ~|pull on a ~
+jumper|n джемпер, свитер в британском английском|Mum knitted me a warm winter ~.|a cotton ~|a striped ~
+vest|n жилет|He wore a gray ~ over his shirt.|a suit ~|a padded ~
+bikini|n бикини, раздельный купальник|She packed a ~ for the beach.|a ~ top|a bright blue ~
+gown|n длинное нарядное платье|Her silk ~ swept across the floor.|a wedding ~|an evening ~
+lightweight|a лёгкий по весу|Pack a ~ jacket for cool evenings.|a ~ backpack|~ running shoes
+#Ткани и узоры
+textile|n текстиль, ткань|The museum displays ~ samples from India.|the ~ industry|a ~ factory
+velvet|n бархат|The curtains were made of red ~.|a ~ sofa|a strip of ~
+mesh|n сетка, сетчатый материал|Fine ~ keeps insects out of our tent.|wire ~|a ~ pocket
+stripe|n полоса на ткани или поверхности|The shirt has a single blue ~.|a narrow ~|a white racing ~
+floral|a с цветочным узором|She chose a ~ dress for the wedding.|a ~ print|~ wallpaper
+tightly|r плотно, туго|She tied her scarf ~ around her neck.|~ woven fabric|hold on ~
+#Уход и внешний вид
+haircut|n стрижка|I need a ~ before the interview.|a short ~|get a ~
+perfume|n духи|I recognized her ~ in the elevator.|a bottle of ~|wear ~
+razor|n бритва|I left my ~ in the bathroom.|an electric ~|a disposable ~
+bracelet|n браслет|He gave me a silver ~ yesterday.|a charm ~|fasten a ~
+cosmetic|a косметический|The company tests its new ~ products here.|a ~ brand|~ ingredients
+classy|a элегантный, со вкусом|That little black dress looks really ~.|a ~ outfit|a ~ restaurant
+masculine|a мужской, мужественный|The jacket gives the outfit a ~ look.|a ~ voice|a traditionally ~ style
+#Семья и забота
+newborn|a новорождённый|The ~ baby slept through lunch.|a ~ child|a ~ kitten
+parental|a родительский|The trip requires written ~ consent.|~ leave|~ support
+maternal|a материнский|She felt a strong ~ instinct.|~ care|a ~ bond
+elder|a старший по возрасту|My ~ sister taught me to swim.|his ~ brother|the ~ of two daughters
+sweetheart|n любимый человек, возлюбленный|He married his high school ~ last June.|a childhood ~|a letter from my ~
+reunite|v воссоединяться|Our family will ~ for the holidays.|~ with old friends|~ after years apart
+adore|v обожать|My kids ~ their new baby cousin.|~ your grandchildren|absolutely ~ someone
+#Закон и обязательные правила
+enact|v принимать закон|Parliament plans to ~ new privacy laws.|~ legislation|~ a ban
+statutory|a установленный законом|Employees receive the ~ minimum wage.|a ~ duty|~ rights
+prohibition|n запрет|The city lifted its ~ on outdoor dining.|a strict ~|a ~ on smoking
+unlawful|a незаконный|The court declared the search ~.|~ conduct|an ~ dismissal
+directive|n официальное распоряжение, директива|The ministry issued a new safety ~.|a government ~|follow a ~
+compulsory|a обязательный, установленный правилами|School uniforms are ~ at this school.|~ education|a ~ course
+oblige|v обязывать|The rules ~ us to report accidents.|~ employers to pay|~ drivers to stop
+#Суд и наказание
+magistrate|n судья низшей судебной инстанции|The ~ heard three cases that morning.|a local ~|appear before a ~
+felony|n тяжкое уголовное преступление в США|The state treats this offense as a ~.|a ~ charge|convicted of a ~
+indictment|n официальное обвинение в преступлении|The ~ lists three charges against him.|a criminal ~|face an ~
+parole|n условно-досрочное освобождение|The board denied his request for ~.|be on ~|eligible for ~
+precedent|n прецедент|This ruling could set a dangerous ~.|a legal ~|follow a ~
+objection|n возражение|The judge listened to the lawyer's ~.|raise an ~|withdraw an ~
+arbitration|n арбитраж, третейское разбирательство|Both companies agreed to settle through ~.|binding ~|an ~ hearing
+summon|v вызывать официально|The court may ~ another witness tomorrow.|~ a jury|~ someone to court
+#Расследование
+policeman|n полицейский|A ~ was directing traffic outside the station.|a uniformed ~|ask a ~
+undercover|a работающий под прикрытием|An ~ reporter joined the company in May.|an ~ officer|an ~ investigation
+forensic|a судебно-экспертный, криминалистический|The team sent samples for ~ analysis.|~ evidence|a ~ laboratory
+disappearance|n исчезновение, пропажа|Police are investigating the painting's sudden ~.|a mysterious ~|report a ~
+corpse|n труп, мёртвое тело|The detective found a ~ in the cellar.|identify a ~|an unknown person's ~
+scrutiny|n тщательная проверка, пристальное внимание|His expenses came under close ~.|public ~|escape ~
+uncover|v обнаруживать скрытое, раскрывать|The audit helped ~ a major fraud.|~ the truth|~ new evidence
+conceal|v скрывать, утаивать|The company tried to ~ its losses.|~ information|~ your identity
+disguise|n маскировка, изменённая внешность|Nobody recognized the actor in his ~.|wear a ~|a clever ~
+#Разрешения и документы
+authorization|n официальное разрешение|You need written ~ to enter this area.|request ~|without prior ~
+eligibility|n соответствие условиям, право на участие|Check your ~ before submitting the application.|~ criteria|confirm your ~
+invalid|a недействительный|My passport became ~ after the name change.|an ~ ticket|an ~ signature
+credential|n документ, подтверждающий квалификацию|This professional ~ requires two years of training.|earn a ~|a teaching ~
+enclose|v вкладывать в письмо, прилагать|Please ~ a copy of your passport.|~ a receipt|~ a signed form
+designation|n официальное обозначение, наименование|The park received its official ~ in May.|a formal ~|a job ~
+#Власть и общество
+incumbent|n действующий обладатель выборной должности|The ~ won another term as mayor.|challenge the ~|defeat the ~
+constituent|n избиратель данного округа|A ~ wrote to her local representative.|meet a ~|a concerned ~
+municipality|n муниципалитет|The ~ owns two public swimming pools.|a local ~|the neighboring ~
+proclaim|v официально провозглашать|The council voted to ~ a holiday.|~ independence|~ a republic
+unpopular|a непопулярный, не пользующийся поддержкой|The new taxes proved deeply ~.|an ~ decision|~ with voters
+systemic|a системный, затрагивающий всю систему|The report identified ~ problems in education.|~ change|~ failures
+fairness|n справедливость, беспристрастность|Voters questioned the ~ of the election.|a sense of ~|ensure ~
+#Переговоры между странами
+diplomacy|n дипломатия|Both sides hope ~ can resolve the crisis.|international ~|quiet ~
+bilateral|a двусторонний|The ministers met for ~ trade talks.|a ~ agreement|~ relations
+counterpart|n коллега на аналогичной должности|Our mayor met her Italian ~ yesterday.|a foreign ~|talk to your ~
+pact|n пакт, официальное соглашение|The two countries signed a trade ~.|a peace ~|break a ~
+jointly|r совместно|The two cities ~ funded the project.|work ~|a ~ owned company
+reconciliation|n примирение|Both communities are working toward lasting ~.|a gesture of ~|national ~
+salute|v отдавать честь, приветствовать торжественно|The sailors stood to ~ the captain.|~ the flag|~ an officer
+#Конфликты и протесты
+revolt|n восстание, бунт|The tax increase sparked a peasant ~.|lead a ~|an open ~
+uprising|n массовое восстание|The ~ began with a peaceful march.|a popular ~|the start of an ~
+persecution|n преследование, гонения|Many families fled religious ~ at home.|political ~|escape ~
+confrontation|n противостояние, открытый конфликт|The neighbors wanted to avoid another ~.|a direct ~|risk a ~
+domination|n господство, преобладание|The colony endured decades of foreign ~.|political ~|resist ~
+instability|n нестабильность|Economic ~ forced many businesses to close.|political ~|a period of ~
+cruelty|n жестокость|The law protects animals from human ~.|an act of ~|needless ~
+#История и завоевания
+fortress|n крепость|The old ~ overlooks the river valley.|a stone ~|the walls of a ~
+invade|v вторгаться|The king planned to ~ a neighboring country.|~ an island|~ foreign territory
+conquer|v завоёвывать|The empire failed to ~ the north.|~ a kingdom|~ new lands
+conquest|n завоевание|The ~ changed the language of the region.|the Norman ~|a war of ~
+captive|n пленник|The last ~ returned home in April.|free a ~|release a ~
+unarmed|a безоружный|The guards at the entrance were ~.|an ~ civilian|an ~ patrol
+enlist|v поступать на военную службу|She decided to ~ after finishing college.|~ in the navy|~ as a volunteer
+settler|n переселенец, поселенец|The first ~ built a small cabin.|an early ~|a new ~
+#Происхождение и идентичность
+ethnicity|n этническая принадлежность|The survey includes a question about ~.|shared ~|regardless of ~
+nationality|n гражданство, государственная принадлежность|The passport lists her ~ as Canadian.|dual ~|a person's ~
+descended|a происходящий от кого-либо по родству|Both families are ~ from the same couple.|~ from farmers|directly ~ from royalty
+bisexual|a бисексуальный|My friend came out as ~ last year.|a ~ person|the ~ community
+#Вера и религия
+clergy|n духовенство|Local ~ organized a meal for everyone.|a member of the ~|the parish ~
+scripture|n священное писание|He read a short passage from ~.|study ~|a verse of ~
+theological|a богословский|The library holds several rare ~ works.|a ~ debate|~ studies
+shrine|n святилище, святыня|Visitors leave flowers at the mountain ~.|a sacred ~|visit a ~
+creed|n вероучение, система убеждений|The community welcomes people of every ~.|a religious ~|a common ~
+covenant|n завет, священный союз|The story describes a ~ with God.|a sacred ~|the terms of the ~
+devotion|n преданность, глубокая приверженность|Her ~ to her faith never wavered.|lifelong ~|a sign of ~
+almighty|a всемогущий|They prayed to an ~ god.|an ~ creator|the ~ ruler of heaven
+#Предания и чудеса
+prophecy|n пророчество|According to the ~, a stranger would arrive.|an ancient ~|fulfill a ~
+apocalypse|n конец света|The novel imagines life after the ~.|predict the ~|a coming ~
+resurrection|n воскрешение, воскресение|The painting shows the ~ of Christ.|belief in ~|~ from the dead
+immortal|a бессмертный|In this tale, the queen is ~.|an ~ hero|become ~
+heavenly|a небесный, райский|The choir imitated a host of ~ voices.|a ~ messenger|a ~ light
+halo|n нимб|The artist painted a golden ~ above her head.|an angel's ~|a glowing ~
+phantom|n призрак|A ~ haunts the empty hotel every winter.|a mysterious ~|see a ~
+dwarf|n гном, сказочный карлик|The ~ offered the traveler a silver ring.|a mountain ~|a bearded ~
+behold|v узреть, увидеть в книжной речи|Climb this tower and ~ the whole kingdom.|a sight to ~|~ a wonder
+#Студенческая жизнь
+lecturer|n преподаватель вуза, лектор|Our ~ answered questions after the class.|a university ~|a guest ~
+seminar|n семинар|I attended a ~ on modern poetry.|a research ~|lead a ~
+dissertation|n диссертация, выпускная исследовательская работа|She's writing her ~ on urban history.|a doctoral ~|defend a ~
+diploma|n диплом, свидетельство об образовании|He framed his ~ and hung it up.|a high school ~|earn a ~
+quad|n внутренний двор учебного заведения|We ate our lunch in the ~.|the college ~|walk across the ~
+accredited|a имеющий официальную аккредитацию|She studied at an ~ business school.|an ~ university|an ~ training program
+#Школьные занятия
+textbook|n учебник|Open your ~ to page twenty, please.|a history ~|a chapter in the ~
+notebook|n тетрадь, блокнот|I keep a ~ beside my bed.|a spiral-bound ~|write in a ~
+teaching|n преподавание|She returned to ~ after a long break.|~ experience|a career in ~
+excel|v преуспевать, показывать отличные результаты|Both boys ~ at math and science.|~ in sports|~ at school
+comprehend|v понимать, постигать|I couldn't ~ the final paragraph.|fully ~ the risks|difficult to ~
+prom|n школьный выпускной бал в США|Who are you taking to the ~?|a ~ dress|go to ~
+expel|v исключать из учебного заведения|The school decided to ~ two students.|~ a pupil|~ someone for cheating
+#Язык и грамматика
+alphabet|n алфавит|Our daughter can recite the entire ~.|the Greek ~|a letter of the ~
+verb|n глагол|Find the main ~ in this sentence.|a regular ~|a ~ ending
+auxiliary|a вспомогательный|This question needs an ~ verb.|an ~ verb in the past tense|an ~ verb in questions
+singular|a в единственном числе|This verb needs a ~ subject.|a ~ noun|the ~ form
+literal|a буквальный, дословный|The ~ translation sounds strange in English.|the ~ meaning|a ~ reading
+linguistic|a языковой, лингвистический|The region has a rich ~ heritage.|~ diversity|~ research
+variant|n вариант, разновидность|This spelling is a rare British ~.|a regional ~|a common ~
+meaningless|a бессмысленный, лишённый значения|Without context, these numbers are almost ~.|a ~ phrase|a ~ gesture
+#Письмо и литература
+prose|n проза|Her ~ is easier to read aloud.|write in ~|elegant ~
+memoir|n мемуары, книга воспоминаний|His ~ describes growing up in Alaska.|publish a ~|a personal ~
+chronicle|n хроника, летопись|The ~ describes daily life in medieval London.|a family ~|a detailed ~
+metaphor|n метафора|The poet uses winter as a ~ for grief.|a powerful ~|extend a ~
+analogy|n аналогия, поясняющее сравнение|She explained electricity using a simple ~.|draw an ~|a useful ~
+depict|v изображать, описывать|His novels ~ life in small towns.|~ a scene|~ someone as a hero
+emphasize|v подчёркивать, особо выделять|I want to ~ one important point.|~ the difference|~ the need for change
+#Общество и научные исследования
+sociology|n социология|He teaches ~ at a local university.|a degree in ~|the ~ of work
+philosopher|n философ|The Greek ~ questioned the meaning of justice.|a moral ~|a modern ~
+respondent|n респондент, участник опроса|Each ~ answered the same ten questions.|a survey ~|an anonymous ~
+quantitative|a количественный|We need ~ data on energy use.|~ analysis|a ~ study
+comparative|a сравнительный|The team published a ~ study of schools.|~ research|~ literature
+analytical|a аналитический|The job requires strong ~ skills.|an ~ approach|~ thinking
+baseline|n исходный уровень для сравнения|Our first survey established a useful ~.|set a ~|measure progress against a ~
+relevance|n отношение к делу, значимость|I question the ~ of this evidence.|direct ~|lose ~ over time
+#Счёт и числа
+digit|n цифра|I forgot the final ~ of my code.|a single ~|the first ~
+seventy|m семьдесят|The theater seats exactly ~ people.|~ dollars|nearly ~ years
+eighty|m восемьдесят|My grandmother turns ~ next month.|~ pages|about ~ miles
+nineteenth|m девятнадцатый|This house dates from the ~ century.|her ~ birthday|the ~ floor
+mil|n миллион в разговорной речи|They sold the house for two ~.|half a ~|a few ~
+#Математика и геометрия
+algebra|n алгебра|We learned to solve equations in ~.|an ~ class|basic ~
+theorem|n теорема|Can you prove this ~ without a diagram?|a mathematical ~|apply a ~
+finite|a конечный, ограниченный по количеству|The game has a ~ number of moves.|a ~ set|~ resources
+cubic|a кубический|The tank holds five ~ meters of water.|a ~ foot|ten ~ centimeters
+pyramid|n пирамида|The children built a ~ from wooden blocks.|a square ~|the base of a ~
+apex|n вершина, наивысшая точка|A flag marks the ~ of the roof.|the ~ of a triangle|reach the ~
+spatial|a пространственный|The puzzle tests your ~ reasoning skills.|~ awareness|~ relationships
+thickness|n толщина|Measure the ~ of the glass carefully.|wall ~|double the ~
+#Космос и наблюдения
+observatory|n обсерватория|We visited the hilltop ~ at night.|a solar ~|an ~ dome
+telescope|n телескоп|Saturn looks amazing through this ~.|a space ~|adjust the ~
+lunar|a лунный|The ~ surface is covered with craters.|a ~ eclipse|a ~ mission
+stellar|a звёздный, относящийся к звёздам|Her research focuses on ~ evolution.|~ winds|a ~ atmosphere
+spacecraft|n космический аппарат|The ~ sent its first pictures of Mars.|launch a ~|an unmanned ~
+aerospace|a аэрокосмический|He designs software for the ~ industry.|~ engineering|an ~ company
+#Вещество и излучение
+atom|n атом|Each water molecule contains one oxygen ~.|a carbon ~|the nucleus of an ~
+nitrogen|n азот|Most of Earth's atmosphere consists of ~.|liquid ~|~ gas
+radioactive|a радиоактивный|The lab measures traces of ~ material.|~ waste|a ~ element
+infrared|a инфракрасный|An ~ camera recorded foxes at night.|~ light|an ~ sensor
+gamma|n гамма, третья буква греческого алфавита|Our professor drew a lowercase ~ on the board.|a capital ~|the Greek letter ~
+magnet|n магнит|A small ~ holds the note in place.|a fridge ~|a powerful ~
+induction|n электромагнитная индукция|The teacher demonstrated electromagnetic ~ with a coil.|~ heating|an ~ motor
+coil|n катушка, виток провода|A copper ~ surrounds the iron core.|a ~ of wire|an electric ~
+#Лаборатория
+genome|n геном|Researchers mapped the entire ~ of this plant.|the human ~|sequence a ~
+amino|a амино- (amino acid — аминокислота)|Each ~ acid has a distinct structure.|essential ~ acids|an ~ acid sequence
+catalyst|n катализатор, ускоритель химической реакции|The reaction needs a ~ to proceed quickly.|a metal ~|act as a ~
+potent|a сильнодействующий, мощный|Scientists discovered a ~ new compound.|a ~ drug|a ~ chemical
+contaminate|v загрязнять вредными веществами|Industrial waste can ~ local water supplies.|~ the soil|~ a sample
+contamination|n загрязнение опасными примесями|Tests revealed ~ in the river water.|soil ~|prevent ~
+#На компьютере
+folder|n папка для файлов|Save your photos in a separate ~.|a shared ~|rename a ~
+template|n шаблон|Use this ~ for your weekly report.|an email ~|edit a ~
+pixel|n пиксель|One ~ on my screen stays red.|a dead ~|~ density
+functionality|n функциональные возможности|The update adds search ~ to the app.|basic ~|test the new ~
+manually|r вручную|I entered each address ~ last night.|install updates ~|~ adjust the settings
+macro|n макрос, автоматическая последовательность команд|I wrote a ~ to format spreadsheets.|run a ~|record a ~
+null|a пустой, без заданного значения в программировании|This field accepts a ~ value.|a ~ reference|a ~ pointer
+#Работа сети и устройств
+proxy|n прокси-сервер, сервер-посредник|Our browser connects through a company ~.|a web ~|configure a ~
+ping|v проверять доступность узла командой ping|Can you ~ the server from home?|~ a host|~ the router
+remotely|r удалённо|Our team can restart the system ~.|access files ~|work ~
+antenna|n антенна|I adjusted the ~ for better reception.|a radio ~|a rooftop ~
+analog|a аналоговый|My grandfather still uses an ~ camera.|an ~ signal|an ~ clock
+idle|a бездействующий, простаивающий|The server sits ~ most nights.|an ~ machine|leave equipment ~
+#Бухгалтерия и бюджет
+accountant|n бухгалтер|Our ~ found a mistake in the invoice.|a tax ~|hire an ~
+payroll|n зарплатная ведомость, список оплачиваемых сотрудников|The company has forty people on its ~.|join the ~|a ~ system
+expenditure|n расходы, затраты|The city reduced its ~ on road repairs.|government ~|annual ~
+allocation|n выделение, распределение средств|The committee oversees the ~ of funds.|budget ~|the ~ of resources
+subsidy|n субсидия, денежная помощь|The farm receives a small government ~.|a housing ~|apply for a ~
+unpaid|a неоплаченный|Three invoices remain ~ after two months.|~ bills|an ~ debt
+hourly|a почасовой|My ~ rate includes preparation time.|an ~ wage|~ pay
+#Деньги и состояние
+millionaire|n миллионер|Her first invention made her a ~.|a young ~|become a ~
+yen|n иена, денежная единица Японии|The train ticket costs nine hundred ~.|the Japanese ~|pay in ~
+bankrupt|a обанкротившийся|The airline went ~ during the winter.|declare a company ~|a ~ business
+accumulate|v накапливать|You can ~ points with every purchase.|~ wealth|~ debts
+bounty|n награда за поимку или находку|The company offers a ~ for missing equipment.|claim a ~|a cash ~
+greed|n жадность, алчность|His ~ cost him several close friends.|human ~|motivated by ~
+greedy|a жадный, алчный|The ~ landlord doubled the rent overnight.|a ~ businessman|get too ~
+#Компании и рынок
+turnover|n оборот, сумма продаж за период|Our annual ~ doubled in three years.|total ~|a ~ of ten million
+valuation|n денежная оценка стоимости|The bank requested a fresh property ~.|a company ~|an independent ~
+merge|v объединяться, сливаться|The two airlines plan to ~ next year.|~ with a rival|~ into one company
+consolidation|n объединение, укрупнение|The industry saw rapid ~ last year.|bank ~|the ~ of several firms
+insider|n человек внутри организации, инсайдер|An industry ~ confirmed the news yesterday.|a company ~|a political ~
+volatile|a нестабильный, подверженный резким колебаниям|Energy prices remain ~ this summer.|a ~ market|~ exchange rates
+marginal|a незначительный, небольшой|The change produced only a ~ improvement.|a ~ increase|a ~ difference
+#Карьера и трудовой договор
+apprentice|n ученик мастера, подмастерье|The carpenter hired an ~ last week.|a young ~|work as an ~
+occupational|a связанный с профессией или работой|Noise is an ~ hazard for musicians.|~ health|an ~ disease
+disciplinary|a дисциплинарный|The employee faces ~ action for misconduct.|a ~ hearing|~ measures
+dismissal|n увольнение|She challenged her ~ from the company.|unfair ~|grounds for ~
+termination|n прекращение действия, расторжение|The letter confirmed the ~ of our contract.|early ~|a ~ clause
+professionally|r профессионально, в качестве профессии|She started dancing ~ at eighteen.|play tennis ~|write ~
+voluntarily|r добровольно|Six employees left the company ~.|take part ~|resign ~
+internally|r внутри организации|The company advertised the position ~ first.|recruit ~|resolve the matter ~
+#Марка и продвижение
+flagship|a флагманский, главный в линейке|The brand opened its ~ store downtown.|a ~ product|the ~ model
+endorsement|n публичная поддержка, одобрение|The campaign received a famous athlete's ~.|a celebrity ~|win an ~
+sponsorship|n спонсорская поддержка|The club needs ~ for its next tournament.|corporate ~|a ~ deal
+slogan|n рекламный лозунг, слоган|Everyone remembers the airline's catchy ~.|a campaign ~|invent a ~
+motto|n девиз|Our school ~ hangs above the entrance.|a personal ~|live by a ~
+prestige|n престиж, высокий статус|Winning the prize brought the school international ~.|gain ~|a position of ~
+unveil|v впервые представлять публике|They plan to ~ the new logo tomorrow.|~ a statue|~ a collection
+sticker|n наклейка|Every box carries a small red ~.|a price ~|peel off a ~
+#Заказ и доставка
+shipment|n партия отправленного товара, груз|Our first ~ of books arrived yesterday.|a delayed ~|track a ~
+dispatch|v отправлять, отгружать|We ~ orders within two working days.|~ a parcel|~ goods overseas
+cancellation|n отмена|We received a ~ notice by email.|a ~ fee|a last-minute ~
+defect|n дефект, изъян|We noticed a small ~ in the fabric.|a manufacturing ~|report a ~
+warranty|n гарантия на товар|The repair is covered by our ~.|a two-year ~|extend the ~
+deluxe|a улучшенный, класса люкс|We ordered the ~ edition as a gift.|a ~ room|a ~ package
+await|v ожидать|We still ~ confirmation of the delivery date.|~ a reply|~ further instructions
+#Дорога и транспорт
+pedestrian|n пешеход|A ~ stepped off the crowded sidewalk.|a passing ~|a ~ crossing
+boulevard|n бульвар, широкий городской проспект|Tall trees line the main ~.|a busy ~|walk along the ~
+bypass|n объездная дорога|The new ~ takes trucks around town.|a highway ~|take the ~
+petrol|n бензин в британском английском|We ran out of ~ near London.|a ~ station|the price of ~
+convoy|n колонна транспортных средств|A ~ of trucks crossed the bridge.|a relief ~|drive in a ~
+tow|v буксировать|Can your truck ~ our broken car?|~ a trailer|~ a boat
+baggage|n багаж|Our ~ arrived on a later flight.|checked ~|a ~ allowance
+#Скорость и сцепление
+accelerate|v ускоряться, набирать скорость|The train began to ~ outside the station.|~ smoothly|~ to full speed
+acceleration|n ускорение, разгон|The electric car has surprisingly quick ~.|a sudden burst of ~|measure ~
+traction|n сцепление колёс с поверхностью|These tires provide excellent ~ on snow.|lose ~|better ~ on ice
+friction|n трение|Oil reduces ~ between the moving parts.|surface ~|heat from ~
+slick|a скользкий|The road was ~ after the storm.|a ~ surface|steps ~ with ice
+#В море
+sailor|n моряк, матрос|The young ~ returned after six months abroad.|an experienced ~|a merchant ~
+liner|n пассажирский лайнер|The ocean ~ docked just before sunrise.|a luxury ~|travel by ~
+compass|n компас|My ~ points north even in fog.|a pocket ~|read a ~
+beacon|n сигнальный огонь, маяк|A flashing ~ marked the harbor entrance.|a coastal ~|a warning ~
+knot|n узел на верёвке|The sailor tied a secure ~ in the rope.|a loose ~|untie a ~
+slack|a ослабленный, провисший|The rope went ~ as the boat drifted closer.|a ~ line|pull a ~ rope tight
+#Безопасность и происшествия
+warning|n предупреждение|The town issued a flood ~ overnight.|a storm ~|ignore a ~
+beware|v остерегаться|The sign says to ~ of falling rocks.|~ of dogs|~ of scams
+hazardous|a опасный для здоровья или жизни|Thick fog made the journey ~.|~ conditions|~ waste
+evacuation|n эвакуация|The fire alarm triggered an immediate ~.|a mass ~|an ~ route
+disruption|n нарушение нормальной работы, перебои|The storm caused major ~ to rail services.|a service ~|minimize ~
+horrific|a ужасающий, жуткий|The newspaper described a ~ road accident.|a ~ injury|a ~ experience
+torch|n фонарик в британском английском|I used a ~ to find my keys.|a pocket ~|switch on the ~
+#Дом и ремонт
+dwelling|n жилище, жилое помещение|They converted the old barn into a ~.|a private ~|a temporary ~
+villager|n житель деревни|A ~ showed us the nearest well.|an elderly ~|a local ~
+renovation|n ремонт, обновление здания|The library closed for ~ last month.|a kitchen ~|a major ~ project
+downstairs|r внизу, на нижнем этаже|The children are watching a movie ~.|wait ~|sleep ~
+tile|n плитка|We replaced a cracked ~ near the sink.|a floor ~|a bathroom ~
+mortar|n строительный раствор|Fresh ~ filled the gaps between bricks.|mix the ~|a layer of ~
+boiler|n отопительный котёл|Our ~ stopped working in January.|a gas ~|replace the ~
+recycling|n переработка отходов|Our school collects used paper for ~.|a ~ bin|plastic ~
+#Мастерская и механизмы
+hydraulic|a гидравлический|A ~ lift raised the car slowly.|~ brakes|a ~ pump
+rust|n ржавчина|I noticed ~ on my bike chain.|remove ~|a patch of ~
+stainless|a нержавеющий|The sink is made of ~ steel.|a ~ steel pan|~ steel cutlery
+rigid|a жёсткий, негнущийся|A ~ frame supports the glass panels.|~ plastic|a ~ structure
+rotate|v вращать, поворачивать|Slowly ~ the handle to the left.|~ the wheel|~ an image
+notch|n выемка, зарубка|The hook fits into a small ~.|a deep ~|cut a ~
+miniature|a миниатюрный, уменьшенный|He built a ~ railway in his garden.|a ~ car|a ~ village
+#Живопись и ремёсла
+palette|n палитра художника|She mixed three colors on her ~.|a wooden ~|clean the ~
+pottery|n гончарное искусство|I took up ~ last winter.|a ~ class|teach ~
+ceramic|a керамический|He made two ~ bowls for the kitchen.|a ~ vase|~ tiles
+photographic|a фотографический, связанный с фотографией|The museum opened its ~ archive online.|~ equipment|a ~ exhibition
+caption|n подпись к изображению|The ~ identifies everyone in the photograph.|a short ~|write a ~
+complement|v гармонично дополнять|These blue curtains ~ the wooden furniture.|~ each other|~ the design
+simplicity|n простота|I love the ~ of this design.|elegant ~|the beauty of ~
+#В театре
+audition|n прослушивание, пробы|My first ~ lasted only five minutes.|a dance ~|prepare for an ~
+prop|n предмет сценического реквизита|The actor used a broom as a ~.|a stage ~|a ~ table
+cue|n сигнал к действию, реплика для вступления|That line is my ~ to enter.|miss a ~|wait for your ~
+interval|n антракт, перерыв между частями представления|We bought coffee during the ~.|a short ~|after the ~
+bravo|i браво|People shouted ~ as the curtain fell.|~ to the cast!|~ for that performance!
+acclaim|n признание, восторженные отзывы|Her first play received widespread critical ~.|international ~|win ~
+patron|n покровитель, меценат|A wealthy ~ paid for the theater's repairs.|a ~ of the arts|a generous ~
+#Живая музыка
+violin|n скрипка|She plays the ~ in our orchestra.|a ~ lesson|tune a ~
+symphony|n симфония|The orchestra performed Beethoven's fifth ~ last night.|compose a ~|a ~ in four movements
+ensemble|n ансамбль, группа исполнителей|A small jazz ~ performed at dinner.|a string ~|join an ~
+tempo|n темп музыки|The drummer gradually increased the ~.|a slow ~|keep a steady ~
+groove|n грув, увлекающий музыкальный ритм|The bass gives this song its ~.|a funky ~|settle into a ~
+funk|n фанк, стиль музыки|The band mixes ~ with modern jazz.|a ~ band|classic ~
+fest|n фестиваль в разговорной речи|Our town hosts a summer music ~.|a jazz ~|a local film ~
+#Эфир и звукозапись
+microphone|n микрофон|Please speak directly into the ~.|a wireless ~|turn off the ~
+recorder|n устройство для записи звука, диктофон|I brought a digital ~ to the interview.|a voice ~|a portable ~
+stereo|n стереосистема|We played old records on Dad's ~.|a car ~|turn down the ~
+listener|n слушатель|A ~ called the radio station yesterday.|a regular ~|a loyal ~
+presenter|n ведущий передачи|The ~ introduced her next guest.|a TV ~|a radio ~
+commentator|n комментатор|The ~ described the winning goal twice.|a sports ~|a football ~
+newsletter|n информационная рассылка, бюллетень|Our library sends a monthly ~.|a weekly ~|subscribe to a ~
+contributor|n автор материалов для издания|She's a regular ~ to our magazine.|a guest ~|a frequent ~
+#Юмор и развлечения
+amusement|n веселье, чувство забавы|She watched the kittens with obvious ~.|hide your ~|much to my ~
+amusing|a забавный, смешной|He told an ~ story about school.|an ~ incident|find something ~
+arcade|n зал игровых автоматов|We spent our coins at the ~.|a video ~|an ~ game
+parody|n пародия|The students filmed a ~ of the show.|a clever ~|write a ~
+prank|n розыгрыш, проделка|My brothers played a ~ on me.|a harmless ~|a school ~
+joker|n шутник|Every office has at least one ~.|a practical ~|the family ~
+troll|n интернет-тролль, провокатор|An online ~ kept posting rude comments.|ignore a ~|a forum ~
+childish|a ребяческий, незрелый|Their ~ argument spoiled the evening.|a ~ joke|~ behavior
+#Настроение и самочувствие
+moody|a с переменчивым настроением|I get ~ when I miss sleep.|a ~ teenager|become ~
+insecure|a неуверенный в себе|I feel ~ about my English sometimes.|an ~ child|deeply ~
+hopeless|a безнадёжный|The situation seemed ~ after our third defeat.|a ~ case|look ~
+sorrow|n печаль, скорбь|She felt deep ~ after losing her friend.|express ~|tears of ~
+embarrassment|n смущение, неловкость|My face turned red with ~.|hide your ~|a moment of ~
+relaxation|n отдых, расслабление|Gardening is my favorite form of ~.|deep ~|time for ~
+comfortably|r с комфортом, удобно|Six people can sit ~ around this table.|travel ~|sleep ~
+#Характер и привычки
+naive|a наивный, слишком доверчивый|I was ~ enough to believe him.|a ~ assumption|seem rather ~
+vain|a тщеславный, самовлюблённый|He's too ~ to wear glasses.|a ~ man|too ~ to admit it
+vanity|n тщеславие, самолюбование|His ~ made him easy to flatter.|personal ~|appeal to someone's ~
+mentality|n образ мышления, склад ума|It's hard to change that competitive ~.|a winning ~|a herd ~
+impulse|n порыв, внезапное побуждение|I bought these shoes on ~.|a sudden ~|resist the ~
+temptation|n искушение, соблазн|I resisted the ~ to check my phone.|give in to ~|avoid ~
+spontaneous|a спонтанный, незапланированный|We took a ~ trip to Paris.|a ~ decision|a ~ reaction
+intentional|a намеренный, умышленный|Was that long pause really ~?|an ~ choice|~ damage
+#Отношения с людьми
+greet|v приветствовать, встречать|I'll ~ our guests at the door.|~ someone warmly|~ visitors with a smile
+empathy|n сопереживание, эмпатия|A good manager shows ~ for employees.|feel ~|a lack of ~
+respectful|a уважительный|Please keep your comments polite and ~.|a ~ tone|be ~ of others
+contempt|n презрение|He spoke about his rivals with ~.|show ~|treat someone with ~
+jealousy|n ревность|His ~ put pressure on their marriage.|a fit of ~|feelings of ~
+betray|v предавать|I would never ~ a close friend.|~ someone's trust|~ your country
+misunderstanding|n недоразумение, неверное понимание|A simple ~ caused the whole argument.|clear up a ~|avoid a ~
+softly|r тихо, негромко|She spoke ~ to the frightened child.|whisper ~|laugh ~
+#Репутация и успех
+respectable|a достойный уважения, уважаемый|He built a reputation as a ~ businessman.|a ~ family|a ~ profession
+disgrace|n позор, бесчестье|The scandal brought ~ on the family.|resign in ~|a public ~
+infamous|a печально известный|The hotel is ~ for poor service.|an ~ scandal|become ~
+greatness|n величие|Few doubted her ~ as a writer.|achieve ~|a sign of ~
+strive|v стремиться, прилагать усилия|We ~ to improve with every performance.|~ for excellence|~ to succeed
+accomplishment|n достижение|Finishing that marathon was my biggest ~.|a major ~|a sense of ~
+milestone|n важная веха, этап|Her first exhibition marked a career ~.|reach a ~|a historic ~
+proudly|r с гордостью|He ~ showed us his first medal.|smile ~|display a trophy ~
+inspirational|a вдохновляющий|Her ~ speech encouraged me to apply.|an ~ teacher|an ~ story
+#Направление движения
+backward|r назад|The dog stepped ~ into the hallway.|walk ~|lean ~
+downward|a направленный вниз|A ~ arrow points to the exit.|a ~ slope|a ~ movement
+upward|a направленный вверх|The chart shows a steady ~ trend.|an ~ curve|an ~ glance
+upwards|r вверх|The balloons floated slowly ~ into the clouds.|look ~|point ~
+lateral|a боковой, направленный в сторону|The dance begins with a ~ step.|~ movement|a ~ shift
+upright|a вертикальный, прямой|Keep the bottle ~ during the trip.|an ~ position|an ~ posture
+#Планы и сроки
+forthcoming|a предстоящий, готовящийся к выходу|Her ~ book explores life at sea.|a ~ election|the ~ conference
+postpone|v откладывать, переносить на более поздний срок|We had to ~ our trip until May.|~ a meeting|~ making a decision
+precede|v предшествовать, происходить раньше|A short talk will ~ the concert.|~ the main event|~ a ceremony
+presently|r в настоящее время|Our manager is ~ working from home.|~ on leave|~ under review
+anticipation|n предвкушение, радостное ожидание|The children waited for the show with ~.|eager ~|a sense of ~
+preferably|r желательно, предпочтительно|Call me tomorrow, ~ before lunch.|~ in writing|~ by train
+ideally|r в идеале|We should ~ arrive before the crowds.|~ before noon|~ within a week
+#Длительность и постоянство
+lifelong|a длящийся всю жизнь|Learning languages has been my ~ passion.|a ~ friendship|a ~ dream
+longtime|a давний, многолетний|She's a ~ friend of my parents.|a ~ resident|a ~ customer
+continuation|n продолжение|This book is a ~ of her earlier work.|the ~ of talks|a direct ~
+continuity|n непрерывность, преемственность|Regular meetings ensure ~ between project stages.|~ of care|maintain ~
+unchanged|a неизменившийся|The menu has remained ~ for years.|leave prices ~|virtually ~
+routinely|r регулярно, в обычном порядке|Our team ~ checks the backup files.|~ inspect equipment|~ collect data
+#Появление и развитие
+conception|n зарождение замысла|I followed the project from ~ to completion.|the ~ of a plan|the original ~ of the idea
+emergence|n появление, возникновение|The book explores the ~ of jazz.|the ~ of cities|a sudden ~
+eventual|a конечный, достигнутый со временем|Her patience led to ~ success.|the ~ outcome|the ~ winner
+vanish|v исчезать, пропадать|We watched the ship ~ into fog.|~ from sight|~ without a trace
+unfinished|a незаконченный|I left an ~ letter on my desk.|an ~ project|remain ~
+#Суждения и доводы
+reckon|v полагать, считать в разговорной речи|I ~ we'll get there by noon.|~ it's possible|~ you're right
+contention|n утверждение, довод в споре|The figures support her ~ about rising rents.|a central ~|challenge a ~
+credible|a заслуживающий доверия|The witness gave a ~ account of events.|a ~ source|sound ~
+questionable|a сомнительный|Some of his business practices seem ~.|a ~ decision|of ~ value
+understandable|a понятный, объяснимый|Your frustration is ~ after such a delay.|an ~ mistake|perfectly ~
+unsure|a неуверенный, сомневающийся|I'm ~ which address to use.|feel ~|~ about the answer
+rightly|r справедливо, обоснованно|The judges ~ praised her careful research.|~ criticized|~ proud of yourself
+#Выбор и последствия
+dilemma|n дилемма, трудный выбор|Two competing job offers created a ~.|face a ~|a moral ~
+disadvantage|n недостаток, невыгодное положение|The main ~ is the long commute.|a major ~|at a ~
+worthwhile|a стоящий затраченных усилий|The view made the long climb ~.|a ~ investment|a ~ experience
+paramount|a первостепенный, важнейший|Passenger safety is our ~ concern.|of ~ importance|a ~ duty
+unwanted|a нежелательный, ненужный|This filter blocks most ~ messages.|~ attention|~ gifts
+unsuccessful|a неудачный, безуспешный|Our first attempt at baking bread was ~.|an ~ search|an ~ bid
+#Возможности и требования
+ample|a более чем достаточный|We have ~ time to catch the train.|~ space|~ evidence
+insufficient|a недостаточный|The funds were ~ to finish construction.|~ information|~ resources
+incapable|a неспособный|This printer is ~ of printing photos.|~ of lying|~ of independent thought
+unreasonable|a необоснованный, чрезмерный|They gave us an ~ deadline.|an ~ demand|an ~ price
+outrageous|a возмутительный, вопиющий|They charge an ~ fee for parking.|~ behavior|an ~ insult
+hustle|v поторопиться, действовать быстро|We'll have to ~ to catch that bus.|~ to finish|~ back to work
+#Ожидания и неожиданности
+predictable|a предсказуемый|The movie had a rather ~ ending.|a ~ reaction|a ~ pattern
+unexpectedly|r неожиданно|My cousin arrived ~ on Friday evening.|end ~|~ cold weather
+ironically|r по иронии судьбы|~, the fire station itself caught fire.|~, the expert was wrong|~, our shortcut took longer
+realization|n осознание|The ~ hit me on the way home.|a sudden ~|come to the ~ that
+awakening|n прозрение, пробуждение сознания|Her trip abroad sparked a political ~.|a spiritual ~|a rude ~
+#Сила впечатления
+delightful|a восхитительный, очень приятный|We spent a ~ evening by the lake.|a ~ surprise|a ~ little cafe
+splendid|a великолепный|The balcony offers a ~ view of Rome.|a ~ idea|a ~ performance
+phenomenal|a феноменальный, поразительный|The band enjoyed ~ success last year.|~ growth|a ~ talent
+exceptionally|r исключительно, необычайно|This winter has been ~ mild.|~ talented|~ good service
+remarkably|r удивительно, поразительно|She stayed ~ calm during the delay.|~ similar|recover ~ quickly
+wildly|r чрезвычайно, очень сильно|The show became ~ popular among teenagers.|~ successful|~ different opinions
+#Связи и сопоставления
+akin|a сходный, близкий по характеру|The sound was ~ to distant thunder.|something ~ to fear|closely ~ to poetry
+fundamentally|r в своей основе, принципиально|Our approaches are ~ different in several ways.|~ change society|~ the same
+indirectly|r косвенно, опосредованно|The new law affects our business ~.|~ related|benefit ~
+whereby|r посредством которого, благодаря чему|We introduced a system ~ tenants share costs.|a process ~ cells divide|an agreement ~ profits are shared
+appropriately|r уместно, в соответствии с обстоятельствами|Please dress ~ for the occasion.|respond ~|behave ~
+prevalent|a широко распространённый|This custom is still ~ in rural areas.|a ~ belief|particularly ~ among students

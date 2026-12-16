@@ -7,6 +7,8 @@ from pathlib import Path
 import re
 import sqlite3
 
+from . import frequency
+
 CATALOG = json.loads(Path(__file__).with_name("topics.json").read_text("utf8"))
 PHRASES = json.loads(Path(__file__).with_name("phrases.json").read_text("utf8"))
 ALL = "all"
@@ -103,6 +105,23 @@ class Library:
             self.needs_choice = False
 
     def refresh(self):
+        self._index_entries()
+        # Only opening the profile and adding a note may change positions. Never
+        # insert an Anki operation between an answer and the learner's undo.
+        if len(self.first) >= frequency.MIN_SEED:
+            focus = self.col.decks.id(self.deck_name + "::Подборка", create=False)
+            decks = self.home, focus or self.home
+            dialogs = set(self.dialogs.values())
+            words = {cid: normal(e.word) for cid, e in self.entries.items()}
+            pack = frequency.for_profile(self.col, decks, words, dialogs)
+            if pack:
+                if frequency.add_missing(self.col, self.home, pack["cards"], self.first, normal):
+                    self._index_entries()
+                    words = {cid: normal(e.word) for cid, e in self.entries.items()}
+                frequency.order_new(self.col, decks, words, dialogs, pack["ranks"])
+        self.rebuild()
+
+    def _index_entries(self):
         rows = self.col.db.all("select c.id,n.flds from cards c join notes n on n.id=c.nid order by n.id")
         for cid, fields in rows:
             if cid in self.entries:
@@ -117,7 +136,6 @@ class Library:
             meaning = header.split("—", 1)[-1].strip()
             photo = picture(CATALOG["icons"].get(key)) if first else None
             self.entries[cid] = Entry(cid, term, question, meaning, normal(header+" "+question), photo)
-        self.rebuild()
 
     def rebuild(self):
         self.groups = {ALL: ("Вся колода", None, set(self.entries))}
