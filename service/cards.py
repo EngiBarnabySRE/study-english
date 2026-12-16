@@ -13,6 +13,7 @@ from anki.collection import (
     ImportAnkiPackageRequest,
 )
 from anki.decks import DeckId
+from .library import Library, ALL
 
 STARTER = [
     ("The bread is still <b>warm</b>.", "warm", "wɔːrm", "прил. тёплый", "warm milk", "тёплое молоко"),
@@ -127,12 +128,36 @@ class Vocabulary:
         if not file.is_file():
             raise ValueError("Incomplete profile")
         self.col = Collection(str(file))
+        try:
+            self.library = Library(folder, self.col)
+        except Exception:
+            self.col.close()
+            raise
         self.current = None
         self.can_undo = False
         self.version = secrets.token_hex(16)
 
     def close(self):
+        self.library.close()
         self.col.close()
+
+    def browse(self, key=ALL, query="", offset=0):
+        return self.library.search(key, query, offset)
+
+    def detail(self, cid):
+        if cid not in self.library.entries:
+            raise ValueError("Карточка не найдена.")
+        note = self.col.get_card(cid).note()
+        return {"id": cid, "front": safe_text(note["Front"]), "back": safe_text(note["Back"]),
+                "icon": self.library.entries[cid].icon}
+
+    def edit_set(self, version, action, key=ALL, name="", cid=None, enabled=None):
+        self._check(version)
+        current = self.library.active
+        changed = self.library.edit(action, key, name, cid, enabled)
+        if action == "study" or current == changed:
+            self._change()
+        return {"key": changed, "state": self.view()}
 
     def _change(self, undo=False):
         self.current = None
@@ -166,6 +191,9 @@ class Vocabulary:
                 self.current = sched.getCard()
             note = self.current.note()
             current = {
+                "id": self.current.id,
+                "icon": self.library.entries[self.current.id].icon,
+                "mine": sorted(self.library.mine.get(self.current.id, set())),
                 "front": safe_text(note["Front"]),
                 "back": safe_text(note["Back"]),
                 "intervals": list(sched.describe_next_states(first.states)),
@@ -177,7 +205,8 @@ class Vocabulary:
             "version": self.version,
             "card": current,
             "undo": self.can_undo,
-            "deck": col.decks.name(did),
+            "deck": self.library.deck_name if self.library.active == ALL else self.library.groups[self.library.active][0],
+            "active": self.library.active,
             "daily": col.decks.config_dict_for_deck_id(did)["new"]["perDay"],
             "total": col.card_count(),
             "seen": col.db.scalar("select count(*) from cards where reps>0"),
@@ -226,7 +255,11 @@ class Vocabulary:
         note = self.col.new_note(self.col.models.get(mid))
         note["Front"] = front
         note["Back"] = "<b>" + html.escape(word) + "</b> — " + html.escape(answer).replace("\n", "<br>")
-        self.col.add_note(note, self.col.decks.selected())
+        self.col.add_note(note, self.library.home)
+        self.library.refresh()
+        if self.library.active.startswith("p") and self.library.active[1:].isdigit():
+            cid = self.col.db.scalar("select id from cards where nid=?", note.id)
+            self.library.edit("membership", self.library.active, "", cid, True)
         self._change()
         return self.view()
 

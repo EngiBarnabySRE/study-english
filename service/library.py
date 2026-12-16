@@ -1,0 +1,168 @@
+"""Per-profile set membership. One Anki card keeps one history across all sets."""
+from collections import defaultdict
+from dataclasses import dataclass
+import html
+import json
+from pathlib import Path
+import re
+import sqlite3
+
+CATALOG = json.loads(Path(__file__).with_name("topics.json").read_text("utf8"))
+ALL = "all"
+
+
+def plain(text):
+    return " ".join(html.unescape(re.sub("<[^>]*>", "", text)).split())
+
+
+def normal(s):
+    return " ".join(s.casefold().replace("ё", "е").split())
+
+
+def picture(value):
+    return "-".join(format(ord(c), "x") for c in value) if value else None
+
+
+@dataclass(slots=True)
+class Entry:
+    id: int
+    word: str
+    front: str
+    short: str
+    index: str
+    icon: str | None
+
+
+class Library:
+    def __init__(self, folder: Path, col):
+        self.col = col
+        self.db = sqlite3.connect(folder / "sets.sqlite")
+        self.db.executescript("""
+            pragma foreign_keys=on;
+            create table if not exists selection (id integer primary key, base integer, active text);
+            create table if not exists sets (id integer primary key autoincrement, name text not null);
+            create table if not exists items (list_id integer references sets(id) on delete cascade,
+                                              cid integer not null, primary key(list_id,cid));
+        """)
+        with self.db:
+            self.db.execute("insert or ignore into selection values(1,?,?)", (col.decks.selected(), ALL))
+        self.home, self.active = self.db.execute("select base,active from selection").fetchone()
+        self.deck_name = col.decks.name(self.home)
+        col.set_config("applyAllParentLimits", True)
+        self.entries = {}
+        self.first = {}
+        self.refresh()
+        self._select(self.active)
+
+    def close(self):
+        self.db.close()
+
+    def refresh(self):
+        rows = self.col.db.all("select c.id,n.flds from cards c join notes n on n.id=c.nid order by n.id")
+        for cid, fields in rows:
+            if cid in self.entries:
+                continue
+            front, back = fields.split("\x1f", 1)
+            match = re.search(r"<b>(.+?)</b>", back, re.I)
+            term = plain(match[1]) if match else plain(front)
+            key = normal(term)
+            first = self.first.setdefault(key, cid) == cid
+            question = plain(front)
+            header = plain(re.split(r"<br\s*/?>", back, maxsplit=1, flags=re.I)[0])
+            meaning = header.split("—", 1)[-1].strip()
+            photo = picture(CATALOG["icons"].get(key)) if first else None
+            self.entries[cid] = Entry(cid, term, question, meaning, normal(header+" "+question), photo)
+        self.rebuild()
+
+    def rebuild(self):
+        self.groups = {ALL: ("Вся колода", None, set(self.entries))}
+        for topic in CATALOG["topics"]:
+            cards = {self.first[t] for t in topic["words"] if t in self.first}
+            if cards:
+                self.groups[topic["key"]] = (topic["name"], picture(topic["icon"]), cards)
+        self.mine = defaultdict(set)
+        for sid, name in self.db.execute("select id,name from sets order by id"):
+            self.groups[f"p{sid}"] = (name, None, set())
+        for sid, cid in self.db.execute("select list_id,cid from items"):
+            if cid in self.entries:
+                self.groups[f"p{sid}"][2].add(cid)
+                self.mine[cid].add(f"p{sid}")
+
+    def _select(self, key):
+        if key not in self.groups:
+            raise ValueError("Набор не найден.")
+        col = self.col
+        selected = self.groups[key][2] if key != ALL else set()
+        name = self.deck_name + "::Подборка"
+        focus = col.decks.id(name, create=key != ALL)
+        in_focus = set(col.db.list("select id from cards where did=?", focus)) if focus else set()
+        # Use native Anki subdeck scheduling. No copies, suspensions or direct Anki SQL writes.
+        if in_focus - selected:
+            col.set_deck(list(in_focus - selected), self.home)
+        if selected - in_focus:
+            col.set_deck(list(selected - in_focus), focus)
+        target = self.home if key == ALL else focus
+        if col.decks.selected() != target:
+            col.decks.select(target)
+        if key != self.active:
+            with self.db:
+                self.db.execute("update selection set active=? where id=1", (key,))
+            self.active = key
+
+    def groups_view(self):
+        seen = set(self.col.db.list("select id from cards where reps>0"))
+        return [{"key": key, "name": name, "icon": icon, "count": len(ids),
+                 "mine": key.startswith("p") and key[1:].isdigit(), "seen": len(seen & ids)}
+                for key, (name, icon, ids) in self.groups.items()]
+
+    def search(self, key=ALL, q="", offset=0):
+        if key not in self.groups:
+            raise ValueError("Набор не найден.")
+        query = normal(q)
+        ids = self.groups[key][2]
+        items = [e for e in self.entries.values() if e.id in ids and query in e.index]
+        if query:
+            items.sort(key=lambda e: (normal(e.word)!=query, not normal(e.word).startswith(query),
+                                      query not in normal(e.short), len(e.word)))
+        return {"active": self.active, "groups": self.groups_view(), "total": len(items),
+                "results": [{"id": e.id, "word": e.word, "front": e.front, "meaning": e.short,
+                             "icon": e.icon, "mine": sorted(self.mine.get(e.id, set()))}
+                            for e in items[offset:offset+30]]}
+
+    def edit(self, action, key, name, cid, enabled):
+        name = " ".join(name.split())
+        if action in ("create", "rename"):
+            if not 1 <= len(name) <= 48 or any(ord(ch)<32 for ch in name):
+                raise ValueError("Название должно содержать от 1 до 48 символов.")
+            if any(normal(v[0]) == normal(name) for k,v in self.groups.items() if action=="create" or k!=key):
+                raise ValueError("Такое название уже занято.")
+        if action == "study":
+            if key not in self.groups or not self.groups[key][2]:
+                raise ValueError("Сначала добавь слова в набор.")
+            self._select(key)
+            return key
+        if cid is not None and cid not in self.entries:
+            raise ValueError("Карточка не найдена.")
+        with self.db:
+            if action == "create":
+                if self.db.execute("select count(*) from sets").fetchone()[0] >= 200:
+                    raise ValueError("Создано 200 личных наборов.")
+                sid = self.db.execute("insert into sets(name) values(?)", (name,)).lastrowid
+                key = f"p{sid}"
+                if cid is not None:
+                    self.db.execute("insert into items values(?,?)", (sid, cid))
+            elif key not in self.groups or not re.fullmatch("p[0-9]+", key):
+                raise ValueError("Можно изменять только свои наборы.")
+            elif action == "membership" and cid is not None and enabled is not None:
+                sql = "insert or ignore into items values(?,?)" if enabled else "delete from items where list_id=? and cid=?"
+                self.db.execute(sql, (int(key[1:]), cid))
+            elif action == "rename":
+                self.db.execute("update sets set name=? where id=?", (name, int(key[1:])))
+            elif action == "delete":
+                self.db.execute("delete from sets where id=?", (int(key[1:]),))
+            else:
+                raise ValueError("Неизвестное действие.")
+        self.rebuild()
+        if key == self.active:
+            self._select(key if key in self.groups and self.groups[key][2] else ALL)
+        return key

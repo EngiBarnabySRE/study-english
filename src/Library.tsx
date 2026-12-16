@@ -1,0 +1,223 @@
+import {useEffect, useRef, useState, type ReactNode} from 'react'
+import {ArrowLeft, Bookmark, Check, ChevronRight, Layers, Pencil, Plus, Search, Trash2, X} from 'lucide-react'
+import type {Snapshot} from './main'
+import './library.css'
+
+type SetInfo = {key:string, name:string, count:number, mine:boolean, icon:string|null, seen:number}
+type Result = {id:number, word:string, front:string, meaning:string, icon:string|null, mine:string[]}
+type Page = {active:string, groups:SetInfo[], total:number, results:Result[]}
+type Info = {id:number, front:string, back:string, icon:string|null}
+type Operation = {action:'create'|'membership'|'study'|'rename'|'delete', key?:string, name?:string, cid?:number, enabled?:boolean}
+type Props = {
+  state:Snapshot, initData:string, focus:boolean, current?:number, close:()=>void,
+  update:(s:Snapshot, study:boolean)=>void
+}
+
+export function Drawing({id,size=44}:{id?:string|null,size?:number}) {
+  if (!id) return null
+  return <img className="drawing" loading="lazy" width={size} height={size} src={'/pictures/'+id+'.svg'} alt=""/>
+}
+
+function Sheet({children,close}:{children:ReactNode,close:()=>void}){
+  const ref = useRef<HTMLDialogElement>(null)
+  useEffect(()=>{
+    const node=ref.current!
+    node.showModal()
+    return ()=>node.close()
+  },[])
+  return <dialog ref={ref} onCancel={close} onClick={e=>{if(e.target===ref.current)close()}}>
+    <div className="sheet">{children}</div>
+  </dialog>
+}
+
+export function Library({state, initData, focus, current, close, update}:Props){
+  const [key,select] = useState('all')
+  const [search,query] = useState('')
+  const [all,listAll] = useState(focus)
+  const [adding,pick] = useState(false)
+  const [page,setPage] = useState<Page>()
+  const [refresh,refreshPage] = useState(0)
+  const [error,report] = useState('')
+  const [loading,setLoading]=useState(true)
+  const [busy,setBusy]=useState(false)
+  const [detail,show]=useState<Info>()
+  const [chosen,choose]=useState<number|undefined>(current)
+  const [editor,edit]=useState<'create'|'rename'|'delete'|'save'|null>(current?'save':null)
+  const [name,rename]=useState('')
+  const [message,notify]=useState('')
+  const searchRef=useRef<HTMLInputElement>(null)
+  const generation=useRef(0)
+  const lock=useRef(false)
+  const group = page?.groups.find(g=>g.key===key)
+  const mine=page?.groups.filter(g=>g.mine)??[]
+  const topics=page?.groups.filter(g=>!g.mine&&g.key!=='all')??[]
+  const overview=key==='all'&&!all&&!search
+  const selected=page?.results.find(c=>c.id===chosen)
+  const headers={'X-Telegram-Init-Data':initData,'Content-Type':'application/json'}
+
+  async function get(path:string,body?:unknown){
+    const res=await fetch('/api/library'+path,{
+      method:body?'POST':'GET', headers, body:body?JSON.stringify(body):undefined,
+      signal:AbortSignal.timeout(30000)
+    })
+    const json=await res.json()
+    if(!res.ok) throw new Error(typeof json.detail==='string'?json.detail:'Проверь данные и попробуй снова.')
+    return json
+  }
+  const problem=(e:unknown)=>e instanceof Error&&e.name==='Error'?e.message:'Нет связи. Попробуй ещё раз.'
+  useEffect(()=>{
+    const serial=++generation.current
+    setLoading(true)
+    const delay=window.setTimeout(async()=>{
+      try{
+        const p:Page=await get('?'+new URLSearchParams({key:adding?'all':key,q:search}))
+        if(serial!==generation.current)return
+        setPage(p)
+        report('')
+      }catch(e){if(serial===generation.current)report(problem(e))}
+      finally{if(serial===generation.current)setLoading(false)}
+    },search?170:0)
+    return ()=>{clearTimeout(delay);generation.current++}
+  },[search,key,refresh,adding])
+  useEffect(()=>{if(focus)searchRef.current?.focus()},[])
+  function navigate(to:string,showWords=false,add=false){
+    report('');notify('');query('');pick(add);select(to);listAll(showWords);show(undefined)
+    window.scrollTo(0,0)
+  }
+  async function more(){
+    if(!page||busy)return
+    const serial=generation.current
+    setBusy(true)
+    try{
+      const next:Page=await get('?'+new URLSearchParams({key:adding?'all':key,q:search,offset:String(page.results.length)}))
+      if(serial===generation.current)setPage({...next,results:[...page.results,...next.results]})
+    }catch(e){report(problem(e))}
+    finally{setBusy(false)}
+  }
+  async function detailOf(id:number){
+    report('')
+    try{show(await get('/'+id))}catch(e){report(problem(e))}
+  }
+  function finish(){
+    edit(null);show(undefined);rename('');report('')
+    if(current)close()
+  }
+  function save(id:number){
+    choose(id);show(undefined);rename('');edit('save')
+  }
+  async function apply(op:Operation){
+    if(lock.current)return
+    lock.current=true; setBusy(true); report('');notify('')
+    try{
+      const result:{key:string,state:Snapshot}=await get('',{...op,version:state.version})
+      update(result.state,op.action==='study')
+      if(op.action==='study')return
+      if(op.action==='membership'&&adding&&page){
+        const delta=op.enabled?1:-1
+        setPage({...page,groups:page.groups.map(g=>g.key===op.key?{...g,count:g.count+delta}:g),
+          results:page.results.map(c=>c.id===op.cid?{...c,mine:op.enabled?[...c.mine,key]:c.mine.filter(k=>k!==key)}:c)})
+        return
+      }
+      finish()
+      if(op.action==='create'&&!op.cid)navigate(result.key,true,true)
+      if(op.action==='delete')navigate('all')
+      if(op.action==='membership'||op.cid)notify(op.enabled===false?'Убрано из набора':'Добавлено в набор')
+      refreshPage(x=>x+1)
+    }catch(e){report(problem(e))}
+    finally{setBusy(false);lock.current=false}
+  }
+  const fail=error&&<div className="message" role="alert">{error}<button onClick={close}>К карточкам</button></div>
+  const title=editor==='rename'?'Название набора':editor==='delete'?'Удалить набор?':editor==='save'?'Сохранить в набор':'Новый набор'
+  function groupRow(g:SetInfo){
+    return <button key={g.key} className="group-row" onClick={()=>navigate(g.key,true)}>
+      <span className="group-mark">{g.mine?<Bookmark size={19}/>:<Layers size={20}/>}</span>
+      <span>{g.name}<small>Пройдено {g.seen} из {g.count}</small></span>
+      {g.key===state.active&&<Check size={18}/>}<ChevronRight size={18}/>
+    </button>
+  }
+  return <div className="library">
+    {!overview&&<div className="line library-nav">
+      <button className="link" onClick={()=>adding?navigate(key,true):navigate('all')}><ArrowLeft size={18}/>{adding?'К набору':'Все наборы'}</button>
+      {group?.mine&&!adding&&<div className="tools">
+        <button aria-label="Переименовать" onClick={()=>{rename(group.name);edit('rename')}}><Pencil size={18}/></button>
+        <button aria-label="Удалить набор" onClick={()=>edit('delete')}><Trash2 size={18}/></button></div>}
+    </div>}
+    {key!=='all'&&group&&<div className="collection-title">
+      <Drawing id={group.icon} size={46}/>
+      <div><h2>{group.name}</h2><p>{adding?'Выбирай карточки из всей колоды':'Пройдено '+group.seen+' из '+group.count}</p></div>
+    </div>}
+    {group&&(!overview||search)&&(!search||key!=='all')&&<div className="study-controls">
+      {!adding&&<button className="primary" disabled={busy||!group.count} onClick={()=>apply({action:'study',key})}>
+        {key==='all'?'Учить всю колоду':'Учить набор'}</button>}
+      {group.mine&&<button className="secondary" disabled={busy} onClick={()=>{navigate(key,true,!adding);refreshPage(v=>v+1)}}>
+        {adding?<Check size={17}/>:<Plus size={18}/>}{adding?'Готово · '+group.count:'Добавить слова'}</button>}
+    </div>}
+    <div className="find">
+      <Search size={20}/><input type="search" ref={searchRef} maxLength={100} value={search}
+        placeholder={key==='all'||adding?'Слово, перевод или пример':'Поиск в наборе'} aria-label="Поиск карточек"
+        onChange={e=>{query(e.target.value);notify('')}}/>
+      {search&&<button aria-label="Очистить" onClick={()=>{query('');searchRef.current?.focus()}}><X size={18}/></button>}
+    </div>
+    {!editor&&fail}
+    {message&&<div className="message" role="status">{message}<button onClick={()=>notify('')}><X size={16}/></button></div>}
+    {overview&&page&&<>
+      <div className="surface group-rows">{groupRow(page.groups[0])}</div>
+      <div className="line lib-heading"><h2>Мои наборы</h2>
+        <button className="link" onClick={()=>{choose(undefined);edit('create')}}><Plus size={18}/>Создать</button></div>
+      {mine.length?<div className="surface group-rows">{mine.map(groupRow)}</div>:
+        <p className="empty-mine">Собери свой набор из найденных слов или сохрани карточку во время занятия.</p>}
+      <div className="line lib-heading"><h2>По темам</h2><small>{topics.length} наборов</small></div>
+      <div className="topic-grid">{topics.map(g=><button key={g.key} className="topic" onClick={()=>navigate(g.key,true)}>
+          <span className="tile-art"><Drawing id={g.icon} size={46}/>{state.active===g.key&&<Check size={20}/>}</span>
+          <span>{g.name}</span>
+          <small>Пройдено {g.seen} из {g.count}</small>
+          <progress value={g.seen} max={g.count} aria-label={g.name}/>
+      </button>)}</div>
+      <p className="credits">Иллюстрации <a href="https://github.com/jdecked/twemoji" target="_blank" rel="noreferrer">Twemoji</a> © Twitter и авторы Twemoji · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a></p>
+    </>}
+    {!overview&&!loading&&page&&<>
+      <div className="line lib-heading"><p>Найдено {page.total}</p>
+       {key==='all'&&<button className="link" onClick={()=>{choose(undefined);edit('create')}}><Plus size={18}/>Новый набор</button>}</div>
+      <div className="surface results">
+        {!page.total&&<p className="empty">{search?'Попробуй другое слово или часть перевода.':'Здесь пока нет слов. Нажми «Добавить слова».'}</p>}
+        {page.results.map(card=><div key={card.id} className="result">
+          <button className="preview" onClick={()=>detailOf(card.id)}>
+            <span><b>{card.word}</b> <span>{card.meaning}</span><small>{card.front}</small></span>
+          </button>
+          <button className={'tag '+(card.mine.length?'saved':'')} disabled={busy}
+            aria-label={(adding&&card.mine.includes(key)?'Убрать ':'Сохранить ')+card.word}
+            onClick={()=>adding?apply({action:'membership',key,cid:card.id,enabled:!card.mine.includes(key)}):save(card.id)}>
+            {adding?(card.mine.includes(key)?<Check/>:<Plus/>):<Bookmark fill={card.mine.length?'currentColor':'none'} size={20}/>}
+          </button>
+        </div>)}
+      </div>
+      {page.results.length<page.total&&<button onClick={more} disabled={busy} className="link load-more">Показать ещё</button>}
+    </>}
+    {loading&&(!overview||!page)&&<p className="empty">Загружаем карточки…</p>}
+    {detail&&<Sheet close={finish}>
+      <div className="line"><b>Карточка</b><button onClick={finish} aria-label="Закрыть"><X/></button></div>
+      <div className="preview-question" lang="en" dangerouslySetInnerHTML={{__html:detail.front}}/>
+      <Drawing id={detail.icon} size={76}/>
+      <button className="secondary" onClick={()=>save(detail.id)}><Bookmark size={18}/>В мой набор</button>
+      <div className="explain" dangerouslySetInnerHTML={{__html:detail.back}}/>
+    </Sheet>}
+    {editor&&<Sheet close={finish}>
+      <div className="line"><h2>{title}</h2><button onClick={finish} aria-label="Закрыть"><X/></button></div>
+      {fail}
+      {editor==='delete'?<>
+        <p>Набор «{group?.name}» исчезнет. Слова и история повторений останутся в колоде.</p>
+        <button className="primary danger" disabled={busy} onClick={()=>apply({action:'delete',key})}>Удалить только набор</button>
+      </>:<>
+        {editor==='save'&&mine.map(g=>{
+          const included=current?state.card?.mine?.includes(g.key):selected?.mine.includes(g.key)
+          return <button className="save-line" disabled={busy} key={g.key} onClick={()=>apply({action:'membership',key:g.key,cid:chosen,enabled:!included})}>
+             {included?<Check size={18}/>:<Plus size={18}/>} {g.name}<small>{included?'Убрать':'Добавить'}</small></button>
+        })}
+        <form className="new-list" onSubmit={e=>{e.preventDefault();void apply({action:editor==='rename'?'rename':'create',name,key,cid:editor==='save'?chosen:undefined})}}>
+          <label>{editor==='save'?'Или создай новый набор':'Название'}<input maxLength={48} required value={name} onChange={e=>rename(e.target.value)} placeholder="Например, Для отпуска"/></label>
+          <button className="primary" disabled={busy||!name.trim()}>{editor==='rename'?'Сохранить':editor==='save'?'Создать и добавить':'Создать набор'}</button>
+        </form>
+      </>}
+    </Sheet>}
+  </div>
+}

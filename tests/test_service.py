@@ -2,6 +2,7 @@ import hashlib
 import hmac
 import json
 import sqlite3
+import os
 import tempfile
 import time
 import unittest
@@ -18,6 +19,7 @@ from service.cards import Conflict
 from service.chat import Pairing, click, render
 from service.invites import Invitations
 from service.feedback import Feedback, TooSoon
+from service.library import CATALOG
 from service.telegram import deliver_next, serve_bot
 
 
@@ -186,6 +188,88 @@ class DeckTest(unittest.TestCase):
         finally:
             recovered.close()
 
+    def test_search_and_edit_api(self):
+        with TestClient(create(self.cfg)) as client:
+            start = client.get("/api/vocabulary").json()
+            item = client.get("/api/library", params={"q":"тёплый"}).json()["results"][0]
+            self.assertEqual(item["word"],"warm")
+            self.assertEqual(client.get("/api/library?q=still").json()["total"],1)
+            self.assertIn("warm",client.get("/api/library/"+str(item["id"])).json()["back"])
+            url="/api/library"
+            new=client.post(url,json={"action":"create","version":start["version"],
+                                     "cid":item["id"],"name":"Отпуск"}).json()
+            self.assertEqual(client.get(url+"?key="+new["key"]).json()["total"],1)
+            self.assertEqual(client.post(url,json={"action":"study","key":new["key"],
+                                                    "version":new["state"]["version"]}).status_code,200)
+            self.assertEqual(client.post(url,json={"action":"delete","key":new["key"],
+                                                    "version":start["version"]}).status_code,409)
+
+    def test_study_shared_card(self):
+        home=self.root/"home"
+        v=Vocabulary(home,limit=2)
+        try:
+            def change(action, *args, **kwargs):
+                return v.edit_set(v.view()["version"], action, *args, **kwargs)
+            initial=v.view()
+            first=initial["card"]["id"]
+            key=change("create", name="Мои слова",cid=first)["key"]
+            other=change("create",name="Повтор",cid=first)["key"]
+            with self.assertRaises(ValueError):
+                change("create",name="повтор")
+            with self.assertRaises(ValueError):
+                change("delete","all")
+            with self.assertRaises(ValueError):
+                change("membership",key,cid=1,enabled=True)
+            change("study",key)
+            state=v.view()
+            self.assertEqual(state["card"]["id"],first)
+            self.assertEqual(state["counts"][0],1)
+            v.grade(state["version"],3)
+            self.assertEqual(v.view()["seen"],1)
+            change("study",other)
+            self.assertEqual(v.view()["counts"][0],0)
+            change("study","all")
+            self.assertEqual(v.view()["counts"][0],1)
+            self.assertEqual(v.view()["week"][-1]["reviews"],1)
+            change("rename",key,name="Лето")
+            change("study",key)
+            v.add(v.view()["version"],"It's summer now.","summer","лето")
+            self.assertEqual(v.browse(key)["total"],2)
+        finally:
+            v.close()
+        reopened=Vocabulary(home)
+        try:
+            self.assertEqual(reopened.view()["deck"],"Лето")
+            self.assertEqual(reopened.browse(key)["total"],2)
+            reopened.edit_set(reopened.view()["version"],"delete",key)
+            self.assertEqual(reopened.view()["active"],"all")
+            self.assertEqual(reopened.view()["total"],6)
+            self.assertEqual(reopened.view()["seen"],1)
+            self.assertEqual(reopened.browse(other)["total"],1)
+            self.assertEqual(reopened.col.db.scalar("select count(distinct did) from cards"),1)
+        finally:
+            reopened.close()
+
+    def test_catalog(self):
+        groups = CATALOG["topics"]
+        for key in ("name", "key"):
+            self.assertEqual(len({topic[key] for topic in groups}),len(groups))
+        for topic in groups:
+            self.assertEqual(len(topic["words"]),len(set(topic["words"])))
+        sample = Path(os.getenv("TEST_SEED", ""))
+        if sample.is_file():
+            v = Vocabulary(self.root/"all-terms",sample)
+            try:
+                self.assertEqual(v.view()["total"],5542)
+                self.assertEqual(len(v.browse()["groups"]),1+len(groups))
+                self.assertEqual(v.browse("food","пицца")["results"][0]["word"],"pizza")
+                self.assertEqual(len({word for topic in groups for word in topic["words"]}),412)
+                self.assertEqual(sum(1 for e in v.library.entries.values() if e.icon),190)
+                for topic in groups:
+                    self.assertEqual(v.browse(topic["key"])["total"],len(topic["words"]))
+            finally:
+                v.close()
+
     def test_html(self):
         text = safe_text('<b onclick="test()">word</b><script>test()</script><img src=x> &lt;b&gt;')
         self.assertEqual(text, '<b>word</b> &lt;b&gt;')
@@ -297,6 +381,12 @@ class PrivateProfiles(unittest.IsolatedAsyncioTestCase):
             store.max_open = 1
             try:
                 first = await store.call(5,"view")
+                await store.call(5, "edit_set", first["version"], "create", "all", "Private")
+                other_groups = (await store.call(6,"browse"))["groups"]
+                self.assertFalse(any(group["mine"] for group in other_groups))
+                self.assertNotIn("Private", [group["name"] for group in other_groups])
+                first = await store.call(5,"view")
+                self.assertEqual((await store.call(5,"browse"))["groups"][-1]["name"], "Private")
                 await store.call(5,"grade",first["version"],4)
                 self.assertEqual((await store.call(6,"view"))["seen"],0)
                 self.assertEqual((await store.call(5,"view"))["seen"],1)

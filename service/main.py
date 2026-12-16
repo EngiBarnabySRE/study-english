@@ -2,6 +2,7 @@ import asyncio
 import logging
 import os
 import shutil
+import sqlite3
 import time
 from collections import OrderedDict
 from concurrent.futures import ThreadPoolExecutor
@@ -10,10 +11,11 @@ from dataclasses import dataclass
 from datetime import date
 from functools import partial
 from pathlib import Path
+from typing import Literal
 from urllib.parse import urlparse
 
 from aiogram.utils.web_app import safe_parse_webapp_init_data
-from fastapi import Depends, FastAPI, Header, HTTPException, Request
+from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
@@ -116,6 +118,17 @@ class Profiles:
                 tmp.replace(target)
                 for expired in sorted(folder.glob("????-??-??.apkg"))[:-7]:
                     expired.unlink()
+            sets_file = folder / f"{today}.sqlite"
+            if not sets_file.exists():
+                tmp = sets_file.with_suffix(".partial")
+                backup = sqlite3.connect(tmp)
+                try:
+                    profile.library.db.backup(backup)
+                finally:
+                    backup.close()
+                tmp.replace(sets_file)
+                for expired in sorted(folder.glob("????-??-??.sqlite"))[:-7]:
+                    expired.unlink()
             self.saved[uid] = today
         return getattr(profile, action)(*args)
 
@@ -150,6 +163,14 @@ class Add(Version):
     sentence: str = Field(min_length=1, max_length=300)
     word: str = Field(min_length=1, max_length=100)
     answer: str = Field(min_length=1, max_length=2000)
+
+
+class SetEdit(Version):
+    action: Literal["create", "rename", "membership", "delete", "study"]
+    key: str = Field(default="all", max_length=32)
+    name: str = Field(default="", max_length=48)
+    cid: int | None = Field(default=None, gt=0, le=9007199254740991)
+    enabled: bool | None = None
 
 
 def create(settings=None):
@@ -225,7 +246,7 @@ def create(settings=None):
         except StorageFull:
             raise HTTPException(503, "Сейчас не удалось создать профиль. Попробуй чуть позже.") from None
         except ValueError as err:
-            if name == "add":
+            if name in ("add", "browse", "edit_set", "detail"):
                 raise HTTPException(422, str(err)) from None
             raise
 
@@ -239,6 +260,19 @@ def create(settings=None):
     @app.get("/api/vocabulary")
     async def review(uid: int = Depends(user)):
         return await change(uid, "view")
+
+    @app.get("/api/library")
+    async def library(key: str = Query("all", max_length=32), q: str = Query("", max_length=100),
+                      offset: int = Query(0, ge=0, le=1000000), uid: int = Depends(user)):
+        return await change(uid, "browse", key, q, offset)
+
+    @app.get("/api/library/{cid}")
+    async def detail(cid: int, uid: int = Depends(user)):
+        return await change(uid, "detail", cid)
+
+    @app.post("/api/library")
+    async def edit(body: SetEdit, uid: int = Depends(user)):
+        return await change(uid, "edit_set", body.version, body.action, body.key, body.name, body.cid, body.enabled)
 
     @app.post("/api/feedback")
     async def feedback(body: Note, uid: int = Depends(user)):

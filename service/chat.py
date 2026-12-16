@@ -51,6 +51,8 @@ def render(state, face="front"):
 
     new, learning, review = state["counts"]
     message = f"Новые  {new}   ·   В работе  {learning}   ·   Повторить  {review}\n\n"
+    if state.get("active","all") != "all":
+        message = "<b>"+html.escape(state["deck"])+"</b>\n"+message
     if card:
         message += display(card["front"])
         if face == "front":

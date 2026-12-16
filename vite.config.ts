@@ -1,2 +1,32 @@
 import { defineConfig } from 'vite'
-export default defineConfig({ server: { proxy: { '/api': 'http://127.0.0.1:8000' } } })
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+
+const catalog = JSON.parse(readFileSync('service/topics.json', 'utf8'))
+const drawings = [...catalog.topics.map((s:{icon:string})=>s.icon), ...Object.values(catalog.icons)]
+const filenames = new Set<string>(drawings.map((s:string)=>
+  [...s].map(ch=>ch.codePointAt(0)!.toString(16)).join('-')+'.svg'
+))
+const art = (name:string)=>readFileSync(resolve('node_modules/@twemoji/svg',name))
+export default defineConfig({
+  server: { proxy: { '/api': 'http://127.0.0.1:8000' } },
+  plugins: [{
+    name:'topic-pictures',
+    apply:'build',
+    generateBundle() {
+      for (const name of filenames) {
+        this.emitFile({ type:'asset', fileName:'pictures/'+name, source:art(name) })
+      }
+    }
+  },{
+    name:'topic-dev',
+    configureServer(server){
+      server.middlewares.use('/pictures/',(req,res,next)=>{
+        const name=req.url?.slice(1)
+        if(!name || !filenames.has(name)) return next()
+        res.setHeader('Content-Type','image/svg+xml')
+        res.end(art(name))
+      })
+    }
+  }]
+})
