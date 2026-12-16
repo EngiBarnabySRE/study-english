@@ -9,6 +9,7 @@ import { Grammar } from './Grammar'
 import { Drills } from './Drills'
 import { Dialogues } from './Dialogues'
 import { Reading } from './Reading'
+import { Friends } from './Friends'
 import { Today, type Overview, type Course, type Intent, type HubPanel } from './Today'
 
 type Telegram = {
@@ -160,6 +161,7 @@ function App(){
     initial={intent==='quick'||intent==='errors'?intent:'menu'}/></main>
   if(panel==='dialogues')return <main>{alert}<Dialogues {...child} initial={intent==='next'?'next':'menu'}/></main>
   if(panel==='reading')return <main>{alert}<Reading {...child}/></main>
+  if(panel==='friends')return <main>{alert}<Friends {...child}/></main>
   return <main>
     <header>
       {reviewing && !state ? <div className="logo"><Layers size={24} /></div> :

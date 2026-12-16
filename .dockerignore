@@ -13,6 +13,11 @@
 !service/grammar_review.json
 !service/translations.json
 !service/reading_*.json
+!service/features_*.json
+!service/blue.txt
+!service/green.txt
+!service/gold.txt
+!service/books.json.gz
 !service/dialogues.json
 !src/
 !src/*.ts*

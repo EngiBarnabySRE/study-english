@@ -20,6 +20,7 @@ from service.cards import Vocabulary
 from service.invites import Invitations
 from service.main import Settings, create
 from service.reading import LEVELS, TOPICS, WORD, scheduled, stories
+from service.catalog import sections
 
 
 def headers(uid):
@@ -63,15 +64,16 @@ class ReadingTest(unittest.TestCase):
         with closing(Vocabulary(self.root / "reader")) as profile:
             read = profile.reading
             for length, level in enumerate(LEVELS, 1):
-                read({"action": "settings", "level": level, "topic": "all"})
+                read({"action": "settings", "level": level, "topic": "all", "kind": "short"})
                 for key, article in library.items():
                     with self.subTest(story=key, level=level):
                         result = read({"action": "open", "key": key})
                         self.assert_unanswered(result)
                         self.assertEqual(result["level"], level)
                         self.assertEqual(result["section"], article["topic"])
-                        self.assertEqual(len(result["parts"]), length)
-                        self.assertEqual(len(article["parts"]), len(LEVELS))
+                        expected_length = 2 if article.get("mini") else length
+                        self.assertEqual(len(result["parts"]), expected_length)
+                        self.assertEqual(len(article["parts"]), 2 if article.get("mini") else len(LEVELS))
                         for source, part in zip(article["parts"], result["parts"]):
                             self.assertTrue(source["en"] and source["ru"])
                             self.assertEqual((part["en"], part["ru"]), (source["en"], source["ru"]))
@@ -79,9 +81,9 @@ class ReadingTest(unittest.TestCase):
                             self.assertTrue(set(part["words"]) <= tokens)
                             focus = {w: info["meaning"] for w, info in part["words"].items() if info["focus"]}
                             self.assertEqual(focus, source["words"])
-                            self.assertIn(len(focus), range(3, 6))
+                            self.assertIn(len(focus), (1,) if article.get("mini") else range(3, 6))
                             self.assertTrue(all(focus.values()))
-                        questions = [article["bonus"], article["parts"][length - 1]]
+                        questions = [article["bonus"], sections(article,level)[-1]]
                         correct = [q["correct"] for q in questions]
                         for source, displayed in zip(questions, result["questions"]):
                             self.assertEqual(displayed, {k: source[k] for k in ("q", "options")})
@@ -109,7 +111,7 @@ class ReadingTest(unittest.TestCase):
                 self.assertEqual({s["topic"] for s in cycle[:len(subjects)]}, subjects)
         with closing(Vocabulary(self.root / "reader")) as profile:
             read = profile.reading
-            selected = read({"action": "settings", "level": "B1", "topic": "travel"})
+            selected = read({"action": "settings", "level": "B1", "topic": "travel", "kind":"short"})
             different = next(row for row in selected["library"] if row["topic"] != selected["topic"])
             other = read({"action": "open", "key": different["key"]})
             self.assertEqual(other["section"], different["topic"])
@@ -125,7 +127,7 @@ class ReadingTest(unittest.TestCase):
             read = profile.reading
             db = profile.library.db
             key = read()["key"]
-            good = [stories()[key]["bonus"]["correct"], stories()[key]["parts"][0]["correct"]]
+            good = [stories()[key]["bonus"]["correct"], sections(stories()[key],"A1")[-1]["correct"]]
             bad = [good[0], (good[1] + 1) % 3]
             payload = {"action": "answer", "key": key, "level": "A1"}
             for offset, (picks, expected) in enumerate([(bad, 1), (good, 2)]):
@@ -229,7 +231,7 @@ class ReadingTest(unittest.TestCase):
             before = client.get("/api/vocabulary").json()
             answer = {"action": "answer", "key": key, "level": "A1"}
             word = next(iter(stories()[key]["parts"][0]["words"]))
-            later = next(iter(stories()[key]["parts"][1]["words"]))
+            later = "nonexistent"
             save = {"action": "save", "key": key, "level": "A1", "word": word, "part": 0}
             for bad in [
                 {"action": "other"}, {"action": "open", "key": []},

@@ -24,6 +24,7 @@ from .cards import Conflict, StorageFull, Vocabulary
 from .grammar import StalePractice
 from .dashboard import stored_report
 from .feedback import Feedback, TooSoon
+from .friends import Friends
 from .invites import Invitations
 from .telegram import serve_bot
 
@@ -92,9 +93,12 @@ class Profiles:
         self.worker = ThreadPoolExecutor(max_workers=1)
         self.open = OrderedDict()
         self.saved = {}
+        self.friends = Friends(settings.root, settings.demo, self.open)
 
     def _run(self, uid, action, *args):
         cfg = self.settings
+        if action == "friends":
+            return self.friends(uid, *args)
         home = cfg.root / ("demo" if cfg.demo else "profiles") / str(uid)
         if action == "report" and uid not in self.open:
             return stored_report(home / "vocabulary")
@@ -264,7 +268,7 @@ def create(settings=None):
         except StorageFull:
             raise HTTPException(503, "Сейчас не удалось создать профиль. Попробуй чуть позже.") from None
         except ValueError as err:
-            if name in ("add", "browse", "edit_set", "detail", "grammar", "reading", "dialogues", "drills"):
+            if name in ("add", "browse", "edit_set", "detail", "grammar", "reading", "dialogues", "drills", "friends"):
                 raise HTTPException(422, str(err)) from None
             raise
 
@@ -278,6 +282,14 @@ def create(settings=None):
     @app.get("/api/vocabulary")
     async def review(uid: int = Depends(user)):
         return await change(uid, "view")
+
+    @app.get("/api/friends")
+    async def friends(uid: int = Depends(user)):
+        return await change(uid, "friends")
+
+    @app.post("/api/friends")
+    async def friend_action(body: dict, uid: int = Depends(user)):
+        return await change(uid, "friends", body)
 
     @app.get("/api/grammar")
     async def lessons(uid: int = Depends(user)):

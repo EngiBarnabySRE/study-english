@@ -1,0 +1,453 @@
+[
+  {
+    "topic": "tech",
+    "title": "A Button for Yesterday",
+    "level": "B1",
+    "paragraphs": [
+      "At eight on Monday morning, a woman came into the computer repair shop carrying a small grey suitcase. She put it on the counter and asked for a button. I opened the drawer where we kept spare parts. “What kind of button?” I asked. “A button for yesterday,” she said. Then she opened the suitcase and took out a laptop, a charger and a very large piece of cheese.",
+      "Her name was Dora. She bought milk from five farms and made cheese in an old building near the river. Every evening she entered the amount of milk from each farm into a little program on her computer. On Sunday, while she was cleaning the keyboard, she had pressed something. Now the list for the whole month was empty.",
+      "My boss was away at a wedding. I was nineteen, with three weeks of experience and a new shirt that said “Technical Service” on the front. I turned the laptop towards me. “Do you have a copy of the information anywhere else?” Dora pointed at her head. “I remember what we got this morning. How about you? What did you have for lunch last Wednesday?”",
+      "I couldn't remember. She cut a slice of cheese with a small knife and offered it to me on a piece of bread. While we ate, I looked through her folders. There were hundreds of pictures of cows, fifteen different versions of a letter to the local council and a file called MILK. The file was almost as old as I was.",
+      "The program had a simple grey window with a row of farms down one side. At the top, the date was correct. I clicked on the little arrow beside it and a calendar appeared. I clicked on Friday. Nothing. I chose the day before. Still nothing. Dora took out her phone and began calling the farmers, starting with the smallest farm.",
+      "I was about to close the window when I noticed a thin blue line at the bottom of the screen. I pulled it up. A second date appeared below the table. It was the first of May. I looked at the calendar on the wall. Today was the twenty-sixth of April. The big date at the top of the window was today's date. The small one told us which month we were looking at.",
+      "“What happened on Sunday?” I asked. Dora thought for a moment. She had seen a little box on the screen while she was cleaning. It had said something about a new month. She had meant to close it, but the cloth had caught the corner of the keyboard. We tried pressing the space bar together. A message appeared. Did we want to start a new month in June?",
+      "This time we chose “No”. We found the missing figures under a menu called “Previous periods”. Dora called the farmers again. Then she sat very still, looking at the screen. I was waiting for a smile. Instead, she asked me to close the program and open it again. We were back in the empty month. “Now,” she said, “show me how I would find that menu tomorrow.”",
+      "It took seven clicks. Two of the buttons had pictures on them that meant nothing to either of us. One looked like a small dog. I wrote the steps down on the back of a bill, and Dora followed them twice. On the third try, she gave me the pen. “Your handwriting is worse than mine. Let me draw it.”",
+      "By lunchtime we had a card with seven little pictures on it. We also had a copy of the milk records on a separate drive. I showed Dora how to make another copy each Friday. She paid for an hour of work and left the cheese for the whole shop. My boss came back at four and ate most of it himself.",
+      "Three months later, I visited Dora to repair a printer. On the wall above her desk I saw our card, now in a thick plastic cover. Beside it was a second card, with three pictures and a word at the top. The word was “Today”. Her nephew had worked out how to start the program in the current month.",
+      "“Do you still need my card?” I asked. Dora pointed to a boy at the next desk. He was checking last spring's milk prices against this year's. He followed the seven pictures, found the right month and wrote a number in his notebook. On his desk was a new card of his own. He had drawn a tiny dog on it, complete with ears and a tail."
+    ],
+    "glossary": {
+      "counter": "прилавок",
+      "amount": "количество",
+      "entered": "вносила данные",
+      "pressed": "нажала",
+      "slice": "ломтик",
+      "folders": "папки",
+      "figures": "числовые данные",
+      "previous": "предыдущие",
+      "handwriting": "почерк",
+      "drive": "накопитель"
+    },
+    "questions": [
+      {
+        "q": "What did Dora enter into the program each evening?",
+        "options": [
+          "Milk deliveries from each farm",
+          "Prices at the local market",
+          "The number of cows at each farm"
+        ],
+        "correct": 0,
+        "why": "Дора записывала, сколько молока она получила от каждого из пяти хозяйств."
+      },
+      {
+        "q": "Where did the narrator find the missing records?",
+        "options": [
+          "In a folder of photographs",
+          "On the nephew's phone",
+          "Under a menu for previous periods"
+        ],
+        "correct": 2,
+        "why": "Данные сохранились в разделе Previous periods. На экране при запуске открывался другой месяц."
+      },
+      {
+        "q": "Why did Dora keep the card after her nephew fixed the starting month?",
+        "options": [
+          "She wanted to keep a picture of a real dog.",
+          "The pictures still helped people find older information.",
+          "Her printer could not print new instructions."
+        ],
+        "correct": 1,
+        "why": "Мальчик использует рисунки, чтобы найти прошлогодние цены. Доступ к архиву остался полезен и после настройки программы."
+      }
+    ],
+    "open": "What everyday task would be easier to learn from pictures than from written instructions?"
+  },
+  {
+    "topic": "team",
+    "title": "The Names in Small Print",
+    "level": "B2",
+    "paragraphs": [
+      "The morning our film was due to leave for the festival, I received an email from a woman whose name I had spent half the night trying to spell. It contained a single sentence. “Please take me out of the credits.” I knew exactly where her name appeared. I had put it beside mine under the word “Translation”, and I had been rather proud of doing so.",
+      "For six months, a group of us had been making a documentary about men and women who spent their working lives on a small passenger ferry. Most of the crew spoke a local variety of Spanish. I understood the interviews well enough until someone told a joke. At that point, ten people would start laughing and my carefully prepared English subtitles would say something remarkable like “There is a spoon on the table.”",
+      "Lucia, a retired ferry captain, had agreed to listen to the recordings with me. We met every Thursday in a noisy café, where she explained which words were rude, which stories were old favourites and which jokes required a knowledge of the captain's habit of eating soup during a storm. She refused payment but always let me buy the second pot of tea.",
+      "I called her straight away. A bus passed her window and for a moment I could barely hear her. Then she said, “I told you what my friends meant. I never agreed to tell the world how they speak.” I asked whether she was unhappy with the English. “Some of it is beautiful,” she replied. “I wish you could hear how strange that sounds to me.”",
+      "The rest of the team was already in the editing room. We had until four to send the final version. Our producer suggested removing Lucia's name and getting on with the sound check. Our director, Rafael, wanted to leave it in. In his view, taking her name away would mean accepting praise for somebody else's work. Neither suggestion helped me understand what had upset her.",
+      "We decided to watch the film without the sound. Halfway through, the youngest woman on the crew described her first attempt to bring the ferry into harbour. Her English subtitle read, “I was overcome by a great sense of responsibility.” The woman on the screen was laughing so hard that she could hardly keep her head up. Our sound engineer reached for the volume control.",
+      "In Spanish she had said something closer to “I suddenly remembered all those cars behind me.” I had replaced the cars with an explanation because I thought foreign viewers might miss the point. The ferry was so small that the captain could see the drivers in her mirror. They were watching every move she made. A look at our opening scene would have told the audience that.",
+      "“Find me another one,” I said. Rafael stared at the clock. Then he took a packet of yellow paper from his bag and handed a sheet to each of us. We watched the remaining twenty minutes in silence, writing down the moments when the faces on the screen seemed to belong to a different conversation.",
+      "There were eleven. We divided them between us. The producer checked whether the new lines would fit on the screen, the engineer played the original voices, and Rafael looked for images that could do some of the explaining. I called Lucia and asked her to come over. “I have a dentist's appointment,” she said. “Send me the one about the cars.”",
+      "At half past two she rang back from the waiting room. A stranger sitting beside her had read the new subtitle over her shoulder and laughed. Lucia had shown him the scene again, this time with the sound on. It turned out that he had taken that ferry to school for nine years. “So you still need to find somebody from abroad,” she said.",
+      "We sent the film at three forty. Lucia's name was gone from the translation credit. At her request, we had put a short line of thanks to the entire ferry crew after the final scene. My own name stood alone under “English subtitles”, which made me slightly uncomfortable each time I saw it.",
+      "At the festival, a woman from a mountain village stood up during the discussion. She had never been on a ferry, she said, but she drove a school bus along a narrow road. She wanted to know whether the young captain ever got used to all those eyes in the mirror. I wrote her question down exactly as she asked it. On Thursday, over our second pot of tea, I read it to Lucia."
+    ],
+    "glossary": {
+      "credits": "титры",
+      "crew": "экипаж",
+      "subtitles": "субтитры",
+      "recordings": "записи",
+      "praise": "похвала",
+      "harbour": "гавань",
+      "viewers": "зрители",
+      "remaining": "оставшиеся",
+      "appointment": "запись на приём",
+      "abroad": "за границей"
+    },
+    "questions": [
+      {
+        "q": "What was Lucia's job before she retired?",
+        "options": [
+          "She taught Spanish.",
+          "She was a ferry captain.",
+          "She edited films."
+        ],
+        "correct": 1,
+        "why": "Лусия раньше командовала паромом. Это помогает понять, почему она так хорошо знает речь экипажа."
+      },
+      {
+        "q": "What did the team do with the yellow paper?",
+        "options": [
+          "They listed the scenes where the words and faces did not match.",
+          "They drew a new opening scene.",
+          "They wrote invitations for the festival."
+        ],
+        "correct": 0,
+        "why": "При просмотре без звука участники отмечали места, где текст субтитров расходился с выражениями лиц."
+      },
+      {
+        "q": "Why was the bus driver's question important to the narrator?",
+        "options": [
+          "It showed that a detail from the ferry made sense to someone with a different background.",
+          "It proved that the captain had made a dangerous mistake.",
+          "It gave the team a reason to make another film."
+        ],
+        "correct": 0,
+        "why": "Женщина никогда не ездила на пароме, но поняла чувство молодой капитанши благодаря конкретной детали о взглядах в зеркале."
+      }
+    ],
+    "open": "When would you explain a local joke to a visitor, and when would you let the situation speak for itself?"
+  },
+  {
+    "topic": "city",
+    "title": "A Night at Number Forty",
+    "level": "B1",
+    "paragraphs": [
+      "If you walk down King Street today, you can see two houses with the number forty. One is a tall red building with a dentist on the ground floor. The other is a little white house with blue curtains. On Fridays, I sleep in both of them. I have a comfortable bed in the red house and a very uncomfortable wooden seat in the white one.",
+      "The trouble began when I moved to the city for a job at the hospital. I worked at night and came home just after seven in the morning. By eight I was usually asleep. On Fridays, however, a group of people arrived outside my window at nine and began to sing. They sang the same four lines again and again, sometimes for an hour.",
+      "I tried closing the window. I tried sleeping in the kitchen, where I could hear my neighbour making tea but very little from the street. Finally I put on my coat over my night clothes and went downstairs. There were five singers, a young woman with a guitar and a man carrying a large white house on his back.",
+      "The house was just big enough for one person to stand inside. It had a door at the back and a square window at the front. A small sign above the window said “King Street Theatre”. As I watched, two wooden heads appeared between the curtains. One of them looked exactly like the dentist who worked below my flat.",
+      "“Could you please practise somewhere else?” I asked the woman with the guitar. “I need to sleep.” She looked up at the red building. “Do you live in number forty?” I nodded. She called to the others, and the music stopped. A minute later, the little house was moving towards the end of the street on a pair of small wheels.",
+      "That evening, on my way to work, I found a letter under my door. The theatre group was preparing a show about our street for the summer festival. Each Friday they visited a different building and asked the people who lived there to tell them a story. They had been waiting for someone from my building to come down. So far, I was the only person who had.",
+      "I felt a bit sorry about my first words to them. I also had a free evening the next Friday. I went along to their meeting in the back room of a bookshop. A long table was covered with little wooden people. I could see the baker, the woman from the bank and even the tall man who sold socks outside the station.",
+      "“What happens here at night?” the woman with the guitar asked me. Her name was Tessa. I told her about the night bus that stopped outside the hospital. Its driver always waited an extra minute for the kitchen staff. I told her about the man who cleaned the market and put the best flowers he found in a jar by the bus stop.",
+      "“Who sees him do that?” she asked. “Well, I do,” I said. She took a plain wooden head from a box and gave it a pair of round glasses just like mine. “Then you have to be in the story too.” She asked me to come back the following week and bring an old blue shirt.",
+      "We made a little hospital uniform from the shirt. I spent three Friday evenings learning to move the wooden figure around the window of the white house. The hard part was making it look tired. Every time I lowered its head, it seemed to be looking for something on the floor. In the end, Tessa showed me how to make it sit down slowly.",
+      "On the night of the festival, the whole street came out to watch. My little nurse got off the bus, picked a flower from the jar and walked home to number forty. Then she sat down and fell asleep. Behind the blue curtains, I sat on my wooden seat with my eyes closed. I woke up when a small hand knocked against my knee.",
+      "It was Tessa's son. “They're waiting for you to come out,” he whispered. The audience was still there, and the man from the market was standing in front with a bunch of flowers. We do the show every Friday now, at seven in the evening. I still fall asleep during the last scene. These days Tessa allows an extra minute for me, just like the bus driver."
+    ],
+    "glossary": {
+      "curtains": "шторы",
+      "wooden": "деревянный",
+      "neighbour": "сосед или соседка",
+      "wheels": "колёса",
+      "festival": "фестиваль",
+      "uniform": "форма",
+      "figure": "фигурка",
+      "lowered": "опустила",
+      "whispered": "прошептал",
+      "audience": "зрители"
+    },
+    "questions": [
+      {
+        "q": "Why did the singing disturb the narrator?",
+        "options": [
+          "She was recording music.",
+          "She had a baby at home.",
+          "She slept in the morning after working at night."
+        ],
+        "correct": 2,
+        "why": "Рассказчица возвращалась из больницы после ночной смены и к девяти утра обычно уже спала."
+      },
+      {
+        "q": "What did the man who cleaned the market do with the flowers?",
+        "options": [
+          "He gave them to a dentist.",
+          "He left them in a jar by the bus stop.",
+          "He sold them at the station."
+        ],
+        "correct": 1,
+        "why": "После уборки мужчина ставил лучшие из найденных цветов в банку возле остановки."
+      },
+      {
+        "q": "Why did Tessa make a wooden person with round glasses?",
+        "options": [
+          "She wanted a new dentist for the play.",
+          "She wanted to include the person who saw the street at night.",
+          "She needed to replace a broken figure."
+        ],
+        "correct": 1,
+        "why": "Тесса поняла, что ночные истории улицы кто-то наблюдает. Поэтому она сделала героиней саму рассказчицу."
+      }
+    ],
+    "open": "Which ordinary street scene from your town would you put into a play, and who would tell the story?"
+  },
+  {
+    "topic": "food",
+    "title": "The Price of a Pear",
+    "level": "B2",
+    "paragraphs": [
+      "My mother used to judge a restaurant by the way it treated a pear. If the pear arrived buried under chocolate sauce, she would take a polite bite and push the plate across the table to me. If it arrived on its own, warm from the oven and soft enough to eat with a spoon, she would ask the waiter where the fruit came from.",
+      "Years later, when I became the person who ordered fruit for a restaurant, I understood how difficult it was to answer that question. In October we might buy pears from three farms in the same week. One farmer delivered them in wooden boxes with his surname painted on the side. The others used plain brown boxes that went straight into the recycling bin.",
+      "The year I turned thirty, a woman called Celia arrived at our back entrance with a basket of small, hard pears. A storm had damaged several trees in her orchard, and she had picked the fruit early. She was looking for somewhere to sell it before the weekend. The price she asked was nearly twice what I usually paid for pears of that size.",
+      "I picked one up. There was a dark line across its skin where a branch had rubbed against it. “I could offer you half,” I said. Celia took it from me, cut a slice and handed it back on the blade of her little kitchen knife. It tasted sharp, almost like a green apple. “Try it with your fish,” she said.",
+      "We were serving a rich, oily fish that week, with potatoes and a little salad. I cut the pear into thin strips and added them to the leaves. Our chef, David, tasted the result and went back to his work without saying a word. Ten minutes later he came looking for the rest of the pear. We bought the basket at Celia's price.",
+      "By Saturday the salad was the most popular dish on the lunch menu. By Monday the remaining pears were too soft to cut into strips. I rang Celia to ask when she could bring another basket of hard ones. She laughed. “Next autumn, if we get another storm.” I had built our best dish around a problem she hoped she would never have again.",
+      "David wanted to replace the pears with green apples. We tried four kinds, spending an afternoon cutting, mixing and tasting. The last apple came close, though its strong smell covered the taste of the fish. Meanwhile, the ripe pears sat in their basket on a shelf beside us. Every time somebody passed, the sweet smell grew stronger.",
+      "At the end of the afternoon I put six pears in a pan with a little water and pushed them into the oven. I meant to eat them with the staff after closing. Half an hour later a waiter came in to ask what we were baking. A customer at the table nearest the kitchen had already ordered two portions of it, whatever it was.",
+      "We served the pears on white plates, with a spoon and a small jug of their own juice. One of the plates came back empty. On the other were two little piles of seeds, carefully separated from the rest. The customer wanted to grow a tree in her garden and wondered whether we knew the name of the variety.",
+      "I went outside to call Celia. She told me the trees had been there when her parents bought the land. Different branches on the same tree could produce different pears because her father had joined pieces of several varieties to a single trunk. A tree grown from one of those seeds might produce something quite unexpected.",
+      "“Would she like a branch instead?” Celia asked. She could cut a piece in winter and show the customer how to attach it to a young tree. I carried this offer back to the dining room, where the woman wrote down her number on the back of the bill. Her husband asked whether the arrangement included lunch. He was already looking at the menu again.",
+      "For the next few weeks our menu changed as Celia's fruit softened. The salad disappeared, the baked pears stayed, and the last few went into a thick sauce for a pork dish. I started writing the date of each delivery on the kitchen wall, beside a short note about what the fruit could do that day.",
+      "My mother visited in November. She ordered the pear, finished it slowly and asked the waiter her usual question. He pointed through the window towards a small woman in a green coat, who was unloading boxes from a van. My mother got up, took her spoon with her and went outside to meet Celia."
+    ],
+    "glossary": {
+      "orchard": "фруктовый сад",
+      "branch": "ветка",
+      "sharp": "резкий, кислый на вкус",
+      "strips": "полоски",
+      "ripe": "спелые",
+      "portions": "порции",
+      "variety": "сорт",
+      "trunk": "ствол",
+      "arrangement": "договорённость",
+      "unloading": "выгружая"
+    },
+    "questions": [
+      {
+        "q": "What made Celia pick the pears early?",
+        "options": [
+          "A restaurant placed a large order.",
+          "A storm damaged the trees.",
+          "Her family needed the boxes."
+        ],
+        "correct": 1,
+        "why": "Буря повредила несколько деревьев. Снятые раньше срока груши оказались твёрдыми и кислыми."
+      },
+      {
+        "q": "Who first ordered the baked pears?",
+        "options": [
+          "A customer sitting near the kitchen",
+          "The narrator's mother",
+          "A member of the kitchen staff"
+        ],
+        "correct": 0,
+        "why": "Гостья почувствовала запах из кухни и заказала две порции, даже не зная, что именно там пекут."
+      },
+      {
+        "q": "Why did Celia offer a branch rather than recommend planting the seeds?",
+        "options": [
+          "The customer had no space for a tree.",
+          "Celia wanted to sell the seeds separately.",
+          "A new tree from seed might produce very different fruit."
+        ],
+        "correct": 2,
+        "why": "На деревьях росло несколько привитых сортов. Семечко могло дать совсем другие плоды, а ветка позволяла сохранить нужный сорт."
+      }
+    ],
+    "open": "How would your favourite restaurant change if its menu depended on what local farmers had that week?"
+  },
+  {
+    "topic": "hobby",
+    "title": "The Other End of the Telescope",
+    "level": "B1",
+    "paragraphs": [
+      "June had promised herself a telescope for her sixtieth birthday. When the day came, she took the money out of an old coffee tin and went to the shop by the station. The young man behind the counter asked what she wanted to see. “The moon,” she said. “And perhaps a planet or two, if there is any money left.”",
+      "He found her a small telescope with a strong stand and showed her how to put the pieces together. There was enough money left for a book about the night sky. June carried everything home on the bus, made a pot of tea and sat down to wait for the sun to go down. By six, the sky was full of clouds.",
+      "For the next nine nights it rained. June learnt the names of the stars in her book. She practised setting up the stand in the living room. She even took the telescope apart and put it back together with her eyes closed. On the tenth evening she saw a bright white moon above the flats opposite her house.",
+      "The moon was easy to find with her eyes. Through the telescope, however, it was almost impossible. She moved the long black tube a little to the left and saw a grey wall. She moved it to the right and saw nothing at all. A small dog began to bark in the next garden. June said several things that she hoped the neighbours could not hear.",
+      "A head appeared above the fence. It belonged to a boy of about ten who had recently moved into the house next door. “My dad can help,” he said. “He used to have one.” Before June could answer, the boy was gone. A few minutes later, the garden gate opened and a tall man in a blue dressing gown walked in.",
+      "His name was Robin. He asked June to find the top of the church tower in the distance. It was much easier than finding the moon because the tower stayed in the same place. Once June could see the little metal bird on the roof, Robin showed her how to point the small finder on the side of the telescope at exactly the same bird.",
+      "“Now use the little one to find the moon,” he said. June bent down, moved the tube and looked through the main telescope. The moon filled the circle of glass. She could see dark flat areas and the bright edges of mountains. Along the line between light and dark, long shadows made the surface look rough enough to touch.",
+      "She stepped away to let Robin have a look. He shook his head. “I sold mine when we moved,” he said. “We needed a washing machine. If I look through yours, I'll want another one.” His son, who had followed him through the gate, had no such problem. He looked for so long that June had time to go inside and make hot chocolate.",
+      "The next morning she found a drawing in her letter box. It showed three people in a garden, a dog and a moon as big as a dinner plate. At the bottom, in small careful letters, the boy had written a question. Could he bring a friend on Saturday? June turned the paper over, wrote “Yes” and slipped it through the letter box in his front door.",
+      "By Saturday the friend had become a family of four. Everyone wanted a turn. June asked each visitor to draw what they saw while they waited for a second look. One woman drew a rabbit on the moon. Her husband drew a face with a very long nose. Their little girl drew the grey metal bird on the church tower, which she liked much better.",
+      "Robin spent most of the evening in the kitchen, washing cups. Just before the guests left, June asked him to check something. “I think the little finder has moved,” she said. He came outside, put his eye to the glass and stayed there for nearly a minute. Then he stood up and gave her a long look. “There's nothing wrong with that finder.”",
+      "“I know,” said June. She handed him a pencil and a piece of paper.",
+      "His drawing is still on her kitchen wall. It shows a line of mountains, with careful marks for each long shadow. Every Saturday that the sky is clear, Robin comes through the gate with a fresh packet of biscuits. He always asks the same question before he takes off his coat. “Does anything need checking tonight?”"
+    ],
+    "glossary": {
+      "tin": "жестяная банка",
+      "stand": "штатив",
+      "clouds": "облака",
+      "tube": "труба телескопа",
+      "fence": "забор",
+      "finder": "искатель телескопа",
+      "surface": "поверхность",
+      "shadows": "тени",
+      "rough": "неровный",
+      "guests": "гости"
+    },
+    "questions": [
+      {
+        "q": "What did June buy with the money left after she bought the telescope?",
+        "options": [
+          "A second stand",
+          "A camera",
+          "A book about the night sky"
+        ],
+        "correct": 2,
+        "why": "После покупки телескопа со штативом денег хватило на книгу о ночном небе."
+      },
+      {
+        "q": "Which object helped June set up the small finder?",
+        "options": [
+          "A metal bird on a tower",
+          "A window in another flat",
+          "A sign at the bus stop"
+        ],
+        "correct": 0,
+        "why": "Робин предложил навести обе трубы на неподвижную фигурку птицы на церковной башне."
+      },
+      {
+        "q": "Why did June ask Robin to check the finder at the end of the evening?",
+        "options": [
+          "She thought the children had broken it.",
+          "She wanted to give him a reason to enjoy the moon again.",
+          "She was too tired to draw the mountains herself."
+        ],
+        "correct": 1,
+        "why": "Робин боялся, что снова захочет купить телескоп. Джун дала ему повод посмотреть на Луну, хотя знала, что искатель исправен."
+      }
+    ],
+    "open": "Which hobby would you enjoy sharing with a neighbour, and what could each of you bring to it?"
+  },
+  {
+    "topic": "sport",
+    "title": "The Last Hundred Metres",
+    "level": "B2",
+    "paragraphs": [
+      "The first person to complain about the length of the race was the woman who had won it. She came over to the timing desk with her medal in one hand and a paper cup of tea in the other. “Would you mind holding on to this?” she asked. I reached for the tea. She handed me the medal.",
+      "It was the first Sunday in September, the day our little athletics club held its annual ten-kilometre race along the coast. Nearly four hundred runners had paid to enter. Local businesses had provided fruit, water and a pair of expensive running shoes for the winner. My job was to check the results before they went up on the club website.",
+      "The winner, Alice Wood, had finished in just under thirty-five minutes. It was a personal best by almost a minute, an enormous improvement for someone who had spent the previous four years trying to get a few seconds faster. Her coach was already on the phone to a local newspaper. Alice wanted me to stop him.",
+      "“Look at the last kilometre,” she said. Her watch had recorded the time it took her to reach each distance sign along the route. Up to the ninth sign, the numbers were remarkably similar. Then, according to her watch, she had run the final kilometre at a speed she had only ever managed for half that distance on a track.",
+      "Runners' watches often disagree, particularly near the tall buildings by the harbour. I normally heard from people whose watches suggested they had run further than necessary. A short course was a different matter. If the distance was wrong, hundreds of people would go home with times they could never quite trust. Several were hoping to use their results to enter larger events.",
+      "I asked Alice to draw the last section of the route on the back of a paper plate. She drew the fish market, the old railway bridge and a wide turn around the fountain. Then she drew a straight line along the waterfront to the finish. I turned the plate round and pointed to the space between the fountain and the sea. “Where was the ice cream van?”",
+      "The question sounded ridiculous, even to me. For as long as I could remember, a green van had stood at the far end of the car park on race day. Our runners usually passed it twice, once on their way towards the sea and again on their return to the road. Alice shook her head. She had seen the van, but only from a distance.",
+      "I left a volunteer at the desk and borrowed a bicycle. At the fountain I found two club members collecting the last of the orange cones. They had marked the turn exactly where the instructions told them to, on the far side of the white line at the entrance to the car park. There were two white lines. One had been painted the previous Thursday.",
+      "The new line was fifty metres closer to the road. By turning there, each runner had missed fifty metres on the way out and fifty on the way back. I rode back slowly, trying to decide what to tell the crowd. A hundred metres seemed a small distance from the seat of a bicycle. I knew how long it could feel at the end of a race.",
+      "Our club secretary suggested adding an average time for the missing distance. Alice disagreed. “You have no idea how fast I could have run that last bit,” she said. “I don't know either. That's one of the reasons I came here.” In the end, we published the order of finish and the times under the actual distance of nine kilometres and nine hundred metres.",
+      "Alice took her medal back. She had beaten every other runner on the same course, and she was quite happy to accept the shoes as well. The newspaper ran a photograph of her holding the paper plate. For the next month, strangers kept asking me whether the club had any plans to organise a full ten kilometres.",
+      "We did. On a cold Sunday in November, everyone who had entered the September race was invited back free of charge. This time I stood beside the ice cream van. Its owner had agreed to park exactly at the turning point, and we had measured the route twice before breakfast.",
+      "Alice came second. She finished eight seconds faster than her old personal best over the full distance. At the timing desk, she asked me to hold something again. This time it was her tea. She needed both hands to send a photograph of the result to her coach."
+    ],
+    "glossary": {
+      "medal": "медаль",
+      "coast": "побережье",
+      "coach": "тренер",
+      "track": "беговая дорожка стадиона",
+      "route": "маршрут",
+      "waterfront": "набережная",
+      "cones": "дорожные конусы",
+      "average": "средний",
+      "measured": "измерили",
+      "charge": "плата"
+    },
+    "questions": [
+      {
+        "q": "What first made Alice doubt the length of the race?",
+        "options": [
+          "Her time for the last kilometre seemed unusually fast.",
+          "The winner's medal had the wrong date.",
+          "Her coach had missed the start."
+        ],
+        "correct": 0,
+        "why": "Последний отрезок вышел слишком быстрым. На стадионе Алиса поддерживала такую скорость лишь на вдвое меньшей дистанции."
+      },
+      {
+        "q": "How much of the route did the runners miss in total?",
+        "options": [
+          "Fifty metres",
+          "Two hundred metres",
+          "One hundred metres"
+        ],
+        "correct": 2,
+        "why": "Они развернулись на пятьдесят метров раньше, поэтому пробежали на пятьдесят метров меньше и туда, и обратно."
+      },
+      {
+        "q": "Why did Alice accept the medal but refuse an adjusted time?",
+        "options": [
+          "She only wanted to appear in the newspaper.",
+          "Everyone ran the same route, but nobody knew how quickly she would have finished a longer one.",
+          "She had already decided to stop racing."
+        ],
+        "correct": 1,
+        "why": "Победительницу можно определить по фактическому порядку финиша. Неизвестно, сколько времени заняли бы у неё пропущенные метры."
+      }
+    ],
+    "open": "Would you rather win a race on an unusual course or finish second with your best time, and why?"
+  },
+  {
+    "topic": "design",
+    "title": "Room for a Coat",
+    "level": "B1",
+    "paragraphs": [
+      "The train left at six every evening. By five thirty, the waiting room was full of people, and almost half of them were standing. This was strange because the station had forty seats, and there were rarely more than thirty passengers. A man called Victor had spent a week counting them. On Friday he brought his numbers to my office in a little green notebook.",
+      "I worked for a company that made furniture for schools, stations and public buildings. Victor was the station manager. He wanted to order twenty more seats before the busy summer season began. We looked at the plan of the waiting room together. There was space for six extra seats if we moved the ticket machine. There was space for another four if we took away the plants.",
+      "“Leave the plants alone,” Victor said. “A lady comes in every Tuesday to water them. She has been doing it for fifteen years.” I asked him what would happen if we took away the old seats and put in long wooden benches. “People might sit closer together,” I said. “Or they might lie down,” he replied.",
+      "We agreed that I would visit the station the following Monday. I arrived at five with a camera, a tape measure and an empty shopping bag. Victor had asked me to bring the bag. He gave me a newspaper and a heavy winter coat as well. “Go and sit down,” he said. “I'll come and find you when the train arrives.”",
+      "I chose a seat beside a window. It was raining outside, and the floor was wet, so I put the bag on the seat to my left. The back of my chair was too low for the coat. When I tried to hang it there, half of it lay on the floor. I put it on the seat to my right and opened the newspaper.",
+      "Ten minutes later I looked up. A woman with a child was standing beside me. I quickly moved the coat onto my knees. Then another passenger came along, and I picked up the bag. By the time Victor returned, the coat, the newspaper and the bag were all on my knees. My arms were full, and turning a page was almost impossible.",
+      "At the office the next day, I took one of our old station chairs and began to make changes. First I put a basket under the seat. The bag went in easily, but I had to bend down a long way to get it out. Next I added a hook to the back. It held the coat well, but I couldn't see it from where I sat.",
+      "For my third attempt I used a piece of wood from an old desk. I fixed it to the side of the chair, just below the arm. It was wide enough to hold a shopping bag and high enough to keep it dry. I made the back of the seat taller and gave it two round corners to hold the shoulders of a coat.",
+      "Victor let me take four of these chairs to the station for a week. On the first evening, every seat was full. Three bags stood on the little shelves. On the fourth shelf a man had put a cup of tea and a rather large piece of cake. I took a photograph and sent it to the people in our workshop.",
+      "On Thursday, a woman came to see me while I was measuring the space between two chairs. She liked the shelf, she said, but she had left a bag on it the night before. When the train came, the man in the next seat had stood up and walked away with his own bag. His long coat had hidden hers from view.",
+      "We moved the shelves forward a little and painted the front edge yellow. Now people could see the corner of the shelf as they got up. Victor ordered enough new backs and shelves for the old chairs. The final bill was lower than the price of ten new seats, and the ticket machine stayed exactly where it was.",
+      "A month later I caught the evening train myself. There were thirty passengers in the waiting room. One person was standing. She was an older woman in a yellow jacket, and she had a green watering can in her hand. It was Tuesday."
+    ],
+    "glossary": {
+      "passengers": "пассажиры",
+      "furniture": "мебель",
+      "benches": "скамьи",
+      "knees": "колени",
+      "hook": "крючок",
+      "attempt": "попытка",
+      "shoulders": "плечи",
+      "shelves": "полки",
+      "hidden": "скрыла",
+      "edge": "край"
+    },
+    "questions": [
+      {
+        "q": "How many seats did the waiting room have at the start?",
+        "options": [
+          "Twenty",
+          "Thirty",
+          "Forty"
+        ],
+        "correct": 2,
+        "why": "В зале было сорок мест. Число тридцать относится к обычному количеству пассажиров."
+      },
+      {
+        "q": "What did one passenger put on the new shelf instead of a bag?",
+        "options": [
+          "A newspaper and a hat",
+          "Tea and a piece of cake",
+          "A camera and a coat"
+        ],
+        "correct": 1,
+        "why": "На четвёртой полке мужчина разместил чашку чая и большой кусок торта."
+      },
+      {
+        "q": "Why did Victor ask the designer to sit down with several things to carry?",
+        "options": [
+          "He wanted the designer to see why one traveller might use several seats.",
+          "He needed help moving his own things.",
+          "He wanted to know how heavy a winter coat was."
+        ],
+        "correct": 0,
+        "why": "Рассказчик на собственном опыте понял, почему при мокром полу пассажир кладёт вещи на соседние сиденья."
+      }
+    ],
+    "open": "Think of a place where people often have to wait. What small change would make it more comfortable?"
+  }
+]

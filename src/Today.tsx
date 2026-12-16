@@ -1,5 +1,5 @@
 import {useState} from 'react'
-import {ArrowRight,BookOpen,ChartNoAxesColumn,Check,ChevronRight,ClipboardCheck,Compass,Flame,House,Layers,LibraryBig,MessagesSquare,NotebookPen,PenLine,Settings2,Trophy,Target} from 'lucide-react'
+import {ArrowRight,BookOpen,ChartNoAxesColumn,Check,ChevronRight,ClipboardCheck,Compass,Flame,House,Layers,LibraryBig,MessagesSquare,NotebookPen,PenLine,Settings2,Trophy,Target,Users} from 'lucide-react'
 import type {Snapshot} from './main'
 import './today.css'
 
@@ -14,7 +14,7 @@ export type Overview={
   reading:{key:string,title:string,level:string,topic:string}
 }
 export type HubPanel='home'|'practice'|'stats'|'mistakes'
-export type Course='cards'|'settings'|'pick'|'drills'|'grammar'|'dialogues'|'reading'|'library'|'feedback'|HubPanel
+export type Course='cards'|'settings'|'pick'|'drills'|'grammar'|'dialogues'|'reading'|'library'|'feedback'|'friends'|HubPanel
 export type Intent='quick'|'review'|'errors'|'next'|'menu'
 type Props={d:Overview, screen:HubPanel, go:(where:Course,initial?:Intent)=>void,
   setGoal:(n:number)=>void, all:()=>void, busy:boolean, feedback:boolean}
@@ -23,8 +23,9 @@ function days(n:number){const form=plural.select(n);return n+' '+(form==='one'?'
 function activities(n:number){const form=plural.select(n);return n+' '+(form==='one'?'занятие':form==='few'?'занятия':'занятий')}
 const date=(d:string)=>new Date(d+'T12:00')
 const icons={cards:Layers,grammar:BookOpen,drills:PenLine,reading:NotebookPen,dialogues:MessagesSquare,
-  mistakes:ClipboardCheck,library:LibraryBig}
+  mistakes:ClipboardCheck,library:LibraryBig,friends:Users}
 type Row={to:keyof typeof icons, title:string, note:string, done?:boolean,intent?:Intent}
+const friends:Row={to:'friends', title:'Друзья', note:'Сравнить результаты за 7 дней по приглашению'}
 function Rows({items,go}:{items:Row[],go:Props['go']}){
   return <div className="surface study-rows">{items.map(item=>{
     const Icon=icons[item.to]
@@ -49,7 +50,7 @@ function Chart({values,label,day,future=false}:{values:number[],label:string,day
   </div>
 }
 
-function Progress({d}:{d:Overview}){
+function Progress({d,go}:{d:Overview,go:Props['go']}){
   const [detail,select]=useState(d.calendar.length-1)
   const active=d.calendar[detail]
   const labels={words:'Карточки',drills:'Тренировка слов',grammar:'Грамматика',reading:'Тексты',dialogues:'Диалоги'}
@@ -74,6 +75,7 @@ function Progress({d}:{d:Overview}){
       <progress max={s.total} value={s.seen} aria-label="Начатые карточки"/>
       <p>За неделю добавилось {d.gained}. Грамматика — пройдено тем {d.grammar.solved} из {d.grammar.total}.</p>
     </div>
+    <Rows items={[friends]} go={go}/>
     <Chart values={d.trend} label="Рост словаря · начатые карточки" day={d.day}/>
     <Chart values={d.forecast} label="Прогноз повторений" day={d.day} future/>
     <div className="surface chart"><h3>Тренировка слов за сегодня</h3>
@@ -119,7 +121,8 @@ export function Today({d,screen,go,setGoal,all,busy,feedback}:Props){
     {to:'grammar',title:'Дорожная карта',note:'Грамматика от A1 до B2 · '+g.solved+' из '+g.total},
     {to:'mistakes',title:'Дневник ошибок',note:mistakes?'Ещё раз разобрать · '+mistakes:'Слова и грамматика'},
     {to:'reading',title:'Чтение',note:'Текст дня и библиотека'},
-    {to:'dialogues',title:'Диалоги',note:'Сценариев · '+d.dialogues.total}
+    {to:'dialogues',title:'Диалоги',note:'Сценариев · '+d.dialogues.total},
+    friends
   ]
   const dateText=date(d.day).toLocaleDateString('ru',{weekday:'long',month:'long',day:'numeric'})
   return <div className="today">
@@ -158,10 +161,11 @@ export function Today({d,screen,go,setGoal,all,busy,feedback}:Props){
       <div className="line day-heading"><h2>План на день</h2>
         <button onClick={()=>go('mistakes')}>Ошибки · {mistakes}<ChevronRight size={15}/></button></div>
       <Rows items={plan} go={go}/>
+      <div className="friends-home"><Rows items={[friends]} go={go}/></div>
       {feedback&&<button className="home-feedback link" onClick={()=>go('feedback')}>Написать автору</button>}
     </>}
     {screen==='practice'&&<><p className="hub-hint">Выбирай любой раздел. Результаты появятся в плане на сегодня.</p><Rows items={extras} go={go}/></>}
-    {screen==='stats'&&<Progress d={d}/>}
+    {screen==='stats'&&<Progress d={d} go={go}/>}
     {screen==='mistakes'&&<>
       <p className="hub-hint">{mistakes?'Вернись к заданиям, которые вызвали трудности.':'Здесь появятся задания, в которых ты ошибся. Пока можно потренироваться в любом разделе.'}</p>
       <Rows go={go} items={[

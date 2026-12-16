@@ -35,3 +35,36 @@
 .reading .sheet .primary{padding:10px;line-height:1.3}
 .reading .sheet button:disabled{opacity:.85}
 .reading .sheet h2{text-transform:none}
+.r-tabs,.r-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;background:var(--tint);border-radius:16px;padding:4px;margin:0 0 15px}
+.r-tabs button,.r-nav button{border-radius:13px;font-size:14px;color:var(--muted);padding:9px 0;min-width:0;display:flex;gap:4px;align-items:center;justify-content:center;flex-direction:column}
+.r-tabs button[aria-pressed=true],.r-nav button[aria-pressed=true]{color:var(--accent);background:var(--paper);box-shadow:0 2px 5px #12345615}
+.r-nav svg{width:18px;height:18px}
+.r-tabs small{color:inherit}
+.r-controls,.r-turn{gap:6px;margin:10px 0 15px;flex-wrap:wrap}
+.r-controls button,.r-search,.r-controls select,.r-turn select{border:none;background:var(--paper);border-radius:12px;padding:11px;color:var(--text);font-size:14px;min-width:0}
+.r-controls select{flex:1;max-width:60%}
+.r-controls button[aria-pressed=true]{color:var(--accent);background:var(--tint)}
+.r-turn select{background:var(--bg);max-width:58%;padding:8px 4px}
+.r-search{display:flex;gap:8px;align-items:center;margin-top:12px}
+.r-search input{border:0;min-width:0;font-size:16px;background:none;color:inherit;width:100%}
+.reader-settings label,.reader-settings select{max-width:100%;min-width:0}
+.reader-settings{grid-template-columns:minmax(0,1fr)}
+.r-gloss,.r-writing,.r-book{margin-top:14px}
+.r-book h3,.r-book progress,.r-writing p,.r-writing textarea{margin:10px 0}
+.r-book .line,.r-book .line button,.r-turn button{font-size:13px}
+.r-book progress{width:100%;height:6px;accent-color:var(--accent)}
+.r-gloss summary{cursor:pointer;font-weight:650}
+.r-gloss button{display:grid;grid-template-columns:40% 1fr;width:100%;text-align:left;margin:10px 0;gap:8px;font-size:15px;overflow-wrap:anywhere;align-items:start}
+.r-gloss b,.r-marked .r-mark,.r-gloss summary,.story a{color:var(--accent)}
+.r-options{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:12px;gap:10px}
+.r-options small,.r-writing small{line-height:1.4;display:block}
+.r-writing textarea{display:block;border:0;background:var(--bg);border-radius:12px;color:var(--text);padding:10px;font:inherit;width:100%}
+.r-writing button{margin-top:14px}
+.r-chapter{display:block;margin-bottom:8px;font-weight:bold}
+.passage{scroll-margin-top:80px;overflow-wrap:anywhere}
+.r-mark{float:right;color:var(--muted);width:35px;height:34px;margin-right:-8px}
+.r-marked{box-shadow:-3px 0 var(--accent);padding-left:9px}
+.reading .comprehension legend{white-space:pre-line}
+.reading .shelf button>span,.r-book h3{overflow-wrap:anywhere}
+.reading .shelf{margin-bottom:12px}
+@media(max-width:360px){.r-nav button,.r-tabs button,.r-controls select,.r-controls button,.r-turn select{font-size:12px}.r-controls button{padding:10px 7px}}

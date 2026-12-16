@@ -8,6 +8,7 @@
 *.db*
 *.log
 data/
+service/books.json.gz
 backups/
 private/
 node_modules/
