@@ -2,6 +2,7 @@
 import html
 import secrets
 import tempfile
+from functools import cached_property
 from datetime import date, timedelta
 from html.parser import HTMLParser
 from pathlib import Path
@@ -15,6 +16,7 @@ from anki.collection import (
 from anki.decks import DeckId
 from .library import Library, ALL
 from .grammar import Grammar
+from .dashboard import dashboard, report
 
 STARTER = [
     ("The bread is still <b>warm</b>.", "warm", "wɔːrm", "прил. тёплый", "warm milk", "тёплое молоко"),
@@ -121,6 +123,24 @@ def seed_profile(folder: Path, seed: Path | None, limit: int):
 
 
 class Vocabulary:
+    dashboard = dashboard
+    report = report
+
+    @cached_property
+    def drills(self):
+        from .drills import Drills
+        return Drills(self.library)
+
+    @cached_property
+    def dialogues(self):
+        from .dialogues import Dialogues
+        return Dialogues(self.library.db)
+
+    @cached_property
+    def reading(self):
+        from .reading import Reading
+        return Reading(self)
+
     def __init__(self, folder: Path, seed: Path | None = None, limit=5):
         folder = folder.resolve()
         if not folder.exists():

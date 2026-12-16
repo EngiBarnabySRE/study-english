@@ -1,0 +1,37 @@
+.reading header{margin-bottom:18px}
+.reading h2{font-size:23px;line-height:1.2;letter-spacing:-.55px}
+.reader-settings{display:grid;gap:16px}
+.reader-settings select{font:inherit;color:var(--text);background:var(--bg);border:none;padding:13px;border-radius:13px}
+.shelf{margin-top:15px;padding-block:6px}
+.suggested-text{width:100%;padding:14px 16px;background:var(--tint);color:var(--accent);justify-content:space-between;text-align:left;margin:14px 0}
+.suggested-text small{font-size:13px;font-weight:400}
+.shelf button{width:100%;justify-content:space-between;padding:13px 0;text-align:left;line-height:1.3;border-radius:0}
+.shelf button+button{border-top:1px solid var(--rule)}
+.shelf svg{flex-shrink:0;color:var(--accent);width:19px}
+.shelf small{font-size:13px;margin-top:4px;font-weight:400}
+.reading-level{color:var(--accent);font-size:14px;font-weight:600}
+.story h2{margin:13px 0 10px;font-size:28px}
+.story>p{font-size:13px;line-height:1.4;margin:12px 0 19px}
+.passage{font-size:20px;line-height:1.8}
+.passage+.passage{margin-top:9px}
+.passage button.link{padding-inline:0;font-size:14px}
+.passage p{font-size:16px;line-height:1.52;margin-bottom:16px}
+.passage .lookup{display:inline;padding:0;min-height:0;border-radius:3px;color:inherit;text-decoration:underline dotted var(--muted);text-underline-offset:4px;font:inherit}
+.passage .lookup.focus{background:var(--tint);color:var(--accent);font-weight:600;text-decoration:underline}
+.passage .lookup.familiar{background:light-dark(#dcf6eb,#164738);color:light-dark(#0a7150,#8cf1ca)}
+.reading .comprehension{margin-top:16px}
+.comprehension>p{margin-top:10px}
+.comprehension fieldset{border:none;margin:22px 0;padding:0;min-width:0}
+.comprehension legend{padding:0;margin-bottom:9px;font-weight:600;font-size:16px}
+.comprehension fieldset button{display:flex;justify-content:flex-start;width:100%;text-align:left;padding:10px 13px;gap:13px;background:var(--bg);font-size:15px;line-height:1.35;margin:6px 0;font-weight:500}
+.comprehension fieldset button[aria-pressed=true]{background:var(--tint);color:var(--accent)}
+.comprehension fieldset button span,.comprehension fieldset button svg{flex:none;width:16px}
+.comprehension fieldset button:disabled{opacity:1;cursor:default}
+.comprehension fieldset button.good{background:light-dark(#ddf6eb,#174639);color:light-dark(#096345,#87eac6)}
+.comprehension fieldset button.bad{background:light-dark(#ffecee,#4d2635);color:light-dark(#b53640,#ffb2b8)}
+.comprehension fieldset p{margin:10px 0}
+.reading .library-link{margin:12px auto}
+.reading .sheet p{font-size:17px;color:var(--text)}
+.reading .sheet .primary{padding:10px;line-height:1.3}
+.reading .sheet button:disabled{opacity:.85}
+.reading .sheet h2{text-transform:none}

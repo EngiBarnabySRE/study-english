@@ -6,6 +6,10 @@ import './style.css'
 import { Bookmark, ChevronRight, LibraryBig, PanelsTopLeft, Search } from 'lucide-react'
 import { cardCount, Drawing, Library } from './Library'
 import { Grammar } from './Grammar'
+import { Drills } from './Drills'
+import { Dialogues } from './Dialogues'
+import { Reading } from './Reading'
+import { Today, type Overview, type Course, type Intent, type HubPanel } from './Today'
 
 type Telegram = {
   initData: string
@@ -31,30 +35,18 @@ export type Snapshot = {
   card: {id:number,review:boolean,dialog:boolean,icon?:string,mine?:string[],front: string, back: string, intervals: string[]} | null
   undo: boolean
 }
-type Panel = 'cards' | 'stats' | 'settings' | 'add' | 'feedback' | 'library' | 'choice' | 'pick' | 'grammar'
+type Panel = Course | 'add' | 'choice'
 const names = ['Снова', 'Трудно', 'Хорошо', 'Легко']
-const titles = { cards:'Репетитор', stats:'Статистика', settings:'Настройки', add:'Новая карточка', feedback:'Написать автору',library:'Наборы и поиск',choice:'Репетитор',pick:'Выбери набор' }
+const titles:Partial<Record<Panel,string>> = { cards:'Репетитор', stats:'Статистика', settings:'Настройки', add:'Новая карточка', feedback:'Написать автору',library:'Наборы и поиск',choice:'Репетитор',pick:'Выбери набор' }
 const interval = (raw:string) => raw.replace(/[\u2066-\u2069]/g,'').replace(/(mo|[smhdy])$/, key =>
   ({s:' с', m:' мин',h:' ч',d:' дн',mo:' мес',y:' г'}[key] || key))
-
-function Statistics({state}: {state:Snapshot}) {
-  const max = Math.max(...state.week.map(d=>d.reviews), 1)
-  return <div className="surface panel">
-    <p>Ответов сегодня</p><h2>{state.week[6].reviews}</h2>
-    <div className="bars">{state.week.map(({date,reviews})=>
-      <div key={date}><span>{reviews}</span><i style={{height:Math.max(reviews/max*97,3)}}/>
-        {new Date(date+'T12:00').toLocaleDateString('ru',{weekday:'short'})}
-      </div>)}</div>
-    <div className="rule"/>
-    <div className="line"><b>Уже встречались</b><span>{state.seen} из {state.total}</span></div>
-    <progress max={state.total} value={state.seen} aria-label="Просмотренные карточки"/>
-    <p>За день считаются все ответы, включая повторные. Новый день начинается в 4 утра по времени сервера.</p>
-  </div>
-}
 
 function App(){
   const [state, snapshot] = useState<Snapshot>()
   const [panel, setPanel] = useState<Panel>('cards')
+  const [overview,summary]=useState<Overview>()
+  const [origin,source]=useState<HubPanel|'cards'>('home')
+  const [intent,mode]=useState<Intent>('menu')
   const [show, reveal] = useState(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
@@ -63,16 +55,18 @@ function App(){
   const [draft, setDraft] = useState('')
   const [libraryMode, setLibrary] = useState<'browse'|'find'|'save'>('browse')
   const lock = useRef(false)
-  const req = async (action='', params:Record<string,unknown>={}) => {
+  const req = async (action='', params:Record<string,unknown>={},target:Panel='cards') => {
     if (lock.current) return
     lock.current = true
     setBusy(true); setError(''); setNotice('')
     try {
       const isLibrary = action==='/library'
-      const resp = await fetch(isLibrary ? '/api/library' : '/api/vocabulary'+action, {
+      const plan = action==='/today'
+      const post = plan ? params.goal!=null : !!action
+      const resp = await fetch(plan?'/api/today':isLibrary ? '/api/library' : '/api/vocabulary'+action, {
         headers: {'X-Telegram-Init-Data':tg?.initData || '', 'Content-Type':'application/json'},
-        method: action ? 'POST':'GET',
-        body: action ? JSON.stringify({version:state?.version,...params}):undefined,
+        method: post ? 'POST':'GET',
+        body: post ? JSON.stringify(plan?params:{version:state?.version,...params}):undefined,
         signal: AbortSignal.timeout(30000)
       })
       const data = await resp.json()
@@ -81,9 +75,10 @@ function App(){
         return
       }
       if (!resp.ok) throw new Error(typeof data.detail==='string' ? data.detail : 'Проверь заполнение полей.')
-      snapshot(isLibrary ? data.state : data)
+      if(plan)summary(data)
+      snapshot(isLibrary||plan ? data.state : data)
       reveal(action==='/undo')
-      setPanel('cards')
+      setPanel(target)
       if (action==='/add') setNotice('Карточка добавлена')
       if (action==='/limit') setNotice('Лимит сохранён')
       window.scrollTo(0,0)
@@ -95,7 +90,7 @@ function App(){
       setBusy(false)
     }
   }
-  useEffect(()=>{ void req() },[])
+  useEffect(()=>{ void req('/today',{},'home') },[])
   async function sendFeedback(){
     if (lock.current || !draft.trim()) return
     lock.current=true
@@ -123,8 +118,20 @@ function App(){
     setPanel(next);setError('');setNotice('');window.scrollTo(0,0)
   }
   function library(mode:'browse'|'find'|'save'){
+    if(panel==='cards')source('cards')
     setLibrary(mode)
     open('library')
+  }
+  const hub = (p:Panel):p is HubPanel => p==='home'||p==='practice'||p==='stats'||p==='mistakes'
+  const home=()=>void req('/today',{},'home')
+  const leave=()=>{ if(origin==='cards')void req(); else void req('/today',{},origin) }
+  function go(to:Course, initial:Intent='menu'){
+    if(busy)return
+    if(hub(to)){void req('/today',{},to);return}
+    source(hub(panel)?panel:'cards')
+    mode(initial)
+    if(to==='library')library('browse')
+    else open(to)
   }
   const card=state?.card
   // The API only returns escaped text and a small list of formatting tags.
@@ -132,22 +139,41 @@ function App(){
   const reviewing = panel==='cards'
   const choosing = panel==='choice' || (reviewing && state?.needs_choice)
   const studyAll = () => req('/library',{action:'study',key:'all'})
-  const back = () => open(panel==='pick' && !state?.needs_choice ? 'choice' : 'cards')
-  if(panel==='grammar')return <main><Grammar initData={tg?.initData||''} close={()=>open('cards')}/></main>
+  const back = () => {
+    if(panel==='pick'&&!state?.needs_choice){open('choice');return}
+    if(reviewing)home()
+    else if(panel==='choice'||panel==='add')open('cards')
+    else if(origin==='cards')open('cards')
+    else leave()
+  }
+  const child={initData:tg?.initData||'',close:leave}
+  const alert=error&&<div className="message" role="alert">{error}
+    <button disabled={busy} onClick={home}>Обновить</button></div>
+  if(overview&&hub(panel))return <main>
+    {alert}
+    <Today d={overview} screen={panel} go={go} all={studyAll} busy={busy} feedback={!!tg?.initData}
+      setGoal={goal=>void req('/today',{goal},'home')}/>
+  </main>
+  if(panel==='grammar')return <main>{alert}<Grammar {...child}
+    initial={intent==='review'||intent==='errors'||intent==='next'?intent:'roadmap'}/></main>
+  if(panel==='drills')return <main>{alert}<Drills {...child}
+    initial={intent==='quick'||intent==='errors'?intent:'menu'}/></main>
+  if(panel==='dialogues')return <main>{alert}<Dialogues {...child} initial={intent==='next'?'next':'menu'}/></main>
+  if(panel==='reading')return <main>{alert}<Reading {...child}/></main>
   return <main>
     <header>
-      {reviewing ? <div className="logo"><Layers size={24} /></div> :
+      {reviewing && !state ? <div className="logo"><Layers size={24} /></div> :
         <button className="icon" aria-label="Назад" disabled={busy} onClick={back}><ArrowLeft/></button>}
       <div className="title"><h1>{titles[panel]}</h1>
         <small>{!tg?.initData && state?'Локальная версия':'Английский'}</small></div>
       {reviewing && state && !choosing && <div className="tools">
         <button className="icon" aria-label="Добавить карточку" onClick={()=>open('add')}><Plus/></button>
-        <button className="icon" aria-label="Статистика" onClick={()=>open('stats')}><ChartNoAxesColumn/></button>
-        <button className="icon" aria-label="Настройки" onClick={()=>open('settings')}><Settings2/></button>
+        <button className="icon" aria-label="Статистика" disabled={busy} onClick={()=>go('stats')}><ChartNoAxesColumn/></button>
+        <button className="icon" aria-label="Настройки" disabled={busy} onClick={()=>go('settings')}><Settings2/></button>
       </div>}
     </header>
     {error && <div className="message" role="alert">{error}
-      {panel!=='feedback' && <button onClick={()=>req()} disabled={busy}>Обновить</button>}</div>}
+      {panel!=='feedback' && <button onClick={()=>state?req():home()} disabled={busy}>Обновить</button>}</div>}
     {notice && <div role="status" className="message">{notice}<button aria-label="Закрыть" onClick={()=>setNotice('')}><X size={18}/></button></div>}
     {outside && <>
       <section className="surface review">
@@ -162,7 +188,7 @@ function App(){
         <p>В чате нажми «Запустить», затем «Открыть карточки». В твоём профиле сохранятся оценки и расписание повторений.</p>
       </div>
     </>}
-    {!state && !error && !outside && <p className="empty" role="status">Открываем колоду…</p>}
+    {!state && !error && !outside && <p className="empty" role="status">Собираем план…</p>}
     {state && choosing && <section className="choice" aria-labelledby="start-title">
       <h2 id="start-title">С чего начнём?</h2>
       <p>Выбери, откуда брать новые слова. Знакомые слова из всей колоды будем повторять по расписанию.</p>
@@ -171,12 +197,12 @@ function App(){
         <span>Вся колода<small>Учи слова из разных тем. В колоде {cardCount(state.total)}.</small></span>
         <ChevronRight size={20}/>
       </button>
-      <button className="surface option" disabled={busy} onClick={()=>open('pick')}>
+      <button className="surface option" disabled={busy} onClick={()=>go('pick')}>
         <span className="option-art"><PanelsTopLeft size={27}/></span>
         <span>Выбрать набор<small>Подбери слова по уровню, теме или цели. Например, для собеседования.</small></span>
         <ChevronRight size={20}/>
       </button>
-      <button className="surface option" disabled={busy} onClick={()=>open('grammar')}>
+      <button className="surface option" disabled={busy} onClick={()=>go('grammar')}>
         <span className="option-art"><BookOpen size={27}/></span>
         <span>Грамматика<small>Разбери правило на примере и попробуй применить его в жизни.</small></span>
         <ChevronRight size={20}/>
@@ -187,7 +213,7 @@ function App(){
       <div className="library-bar">
         <button onClick={()=>library('browse')} disabled={busy}><LibraryBig size={18}/>Наборы</button>
         <button onClick={()=>library('find')} disabled={busy}><Search size={17}/>Поиск</button>
-        <button onClick={()=>open('grammar')} disabled={busy}><BookOpen size={18}/>Грамматика</button>
+        <button onClick={()=>go('grammar')} disabled={busy}><BookOpen size={18}/>Грамматика</button>
       </div>
       {state.active!=='all' && <div className="scope">
         <span>{card?.review?'Новые из набора «'+state.deck+'»':'Повторения из всей колоды'}</span>
@@ -223,16 +249,16 @@ function App(){
         <CircleCheck size={42}/><h2>{state.active!=='all'?state.deck:'Сейчас всё повторено'}</h2>
         {state.active!=='all'&&<p>Сейчас нет повторений. В наборе закончились новые слова или достигнут общий лимит на сегодня.</p>}
         <p>Ответов сегодня — {state.week[6].reviews}</p>
+        <button className="primary" disabled={busy} onClick={home}>К плану на сегодня</button>
         <button className="link" disabled={busy} onClick={()=>req()}>Проверить очередь</button>
         {state.active!=='all'&&<button className="link" disabled={busy} onClick={()=>library('browse')}>Сменить набор</button>}
       </div>}
       <footer>
-        <span>Сегодня · {state.week[6].reviews}</span>
+        <button disabled={busy} onClick={home}>К плану · {state.week[6].reviews}</button>
         {tg?.initData && <button onClick={()=>open('feedback')} disabled={busy}><MessageCircle size={16}/>Отзыв</button>}
         {state.undo && <button disabled={busy} onClick={()=>req('/undo')}><RotateCcw size={15}/>Отменить оценку</button>}
       </footer>
     </>}
-    {state && panel==='stats' && <Statistics state={state}/>}
     {state && (panel==='library'||panel==='pick') && <Library state={state} initData={tg?.initData||''}
       quick={panel==='pick'} focus={panel==='library'&&libraryMode==='find'}
       current={panel==='library'&&libraryMode==='save'?state.card?.id:undefined} close={back}

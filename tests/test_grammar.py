@@ -1,11 +1,14 @@
 import asyncio
+from datetime import date, timedelta
+import sqlite3
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 
-from service.grammar import LESSONS, StalePractice
+from service.grammar import Grammar, LESSONS, REVIEW, StalePractice
 from service.grammar_chat import LEVELS, practice_screen
 from service.main import Profiles, Settings, create
 
@@ -23,9 +26,14 @@ class GrammarTest(unittest.IsolatedAsyncioTestCase):
     def test_lesson_content(self):
         self.assertEqual({lesson["level"] for lesson in LESSONS}, set(LEVELS))
         self.assertEqual(len({lesson["key"] for lesson in LESSONS}), len(LESSONS))
+        self.assertEqual(set(REVIEW), {lesson["key"] for lesson in LESSONS})
         ids = set()
         for lesson in LESSONS:
             with self.subTest(lesson=lesson["key"]):
+                examples = REVIEW[lesson["key"]]
+                self.assertGreaterEqual(len({ex["context"] for ex in examples}), 6)
+                self.assertGreaterEqual(len({ex["example"] for ex in examples}), 6)
+                self.assertTrue(all(ex["why"].strip() for ex in examples))
                 self.assertRegex(lesson["key"], r"^[a-z0-9_]{1,24}$")
                 for field in LESSON_FIELDS:
                     self.assertTrue(lesson[field].strip())
@@ -206,3 +214,96 @@ class GrammarTest(unittest.IsolatedAsyncioTestCase):
                         self.assertIn(task["why"], result)
                         text, buttons = await screen(actions["Дальше"])
                     self.assertIn("g:start:" + key, buttons.values())
+
+    def test_spaced_recall_real_gaps_journal_and_activity(self):
+        db = sqlite3.connect(self.cfg.root / "sets.sqlite")
+        self.addCleanup(db.close)
+        key = LESSONS[0]["key"]
+        day = date(2027, 2, 1)
+        with patch("service.grammar.today", lambda: day.isoformat()), \
+             patch("service.activity.today", lambda: day.isoformat()):
+            grammar = Grammar(db)
+
+            def submit(mode, correct, token=""):
+                q = grammar(mode, key, token)
+                self.assertNotIn("example", q)
+                self.assertNotIn("why", q)
+                with self.assertRaises(StalePractice):
+                    grammar("rate", key, q["token"], correct)
+                shown = grammar("reveal", key, q["token"], text="My own answer")
+                with self.assertRaises(StalePractice):
+                    grammar("reveal", key, q["token"])
+                self.assertEqual(Grammar(db)(mode, key, token), shown)
+                result = grammar("rate", key, shown["token"], correct)
+                with self.assertRaises(StalePractice):
+                    grammar("rate", key, shown["token"], correct)
+                return q["context"], result
+
+            first, result = submit("write", 1)
+            contexts = {first}
+            for delay in (1, 3, 7, 14, 30):
+                self.assertEqual(grammar.daily(day.isoformat())["due"], 0)
+                with self.assertRaises(StalePractice):
+                    grammar("review", key)
+                day += timedelta(days=delay)
+                self.assertEqual(result["due"], day.isoformat())
+                self.assertEqual(grammar.daily(day.isoformat())["due"], 1)
+                context, result = submit("review", 1)
+                if delay == 7:
+                    trends = grammar()["trends"]
+                    self.assertIn(dict(key=key,mode="review",previous=2,oldOk=2,current=1,nowOk=1),trends)
+                    self.assertIn(dict(key=key,mode="write",previous=1,oldOk=1,current=0,nowOk=0),trends)
+                self.assertEqual(result["gap"], delay)
+                contexts.add(context)
+            self.assertEqual(len(contexts), 6)
+            self.assertIsNone(result["due"])
+            failed, _ = submit("write", 0)
+            journal = grammar()["diary"]
+            self.assertEqual(journal[0]["answer"], "My own answer")
+            self.assertEqual(grammar()["daily"]["errors"], 1)
+            self.assertEqual(submit("retry", 1, journal[0]["id"])[0], failed)
+            self.assertTrue(grammar()["diary"][0]["fixed"])
+            self.assertEqual(grammar()["daily"]["errors"], 0)
+            day += timedelta(days=4)
+            _, result = submit("review", 0)
+            self.assertEqual(result["gap"], 4)
+            self.assertEqual(result["due"], (day + timedelta(days=1)).isoformat())
+            self.assertEqual(grammar()["stats"]["review"], {"attempts": 6, "correct": 5})
+            self.assertEqual(grammar()["stats"]["retry"], {"attempts": 1, "correct": 1})
+            self.assertEqual(db.execute("select sum(attempts),sum(correct) from activity where area='grammar'").fetchone(),
+                             (9, 7))
+
+    async def test_written_review_resumes_in_chat_and_moves_route(self):
+        lesson = LESSONS[0]
+        key = lesson["key"]
+        with TestClient(create(self.cfg)) as client:
+            def post(action, **kwargs):
+                response = client.post(API, json=dict(action=action, key=key, **kwargs))
+                self.assertEqual(response.status_code, 200, response.text)
+                return response.json()
+            q = await asyncio.to_thread(post, "start")
+            wrong = (lesson["tasks"][0]["correct"] + 1) % 3
+            answer = post("answer", picked=wrong, token=q["token"])
+            self.assertEqual(client.get(API).json()["diary"][0]["answer"], q["options"][wrong])
+            q = post("next", token=answer["token"])
+            for task in lesson["tasks"][1:] + lesson["tasks"][:1]:
+                answer = post("answer", picked=task["correct"], token=q["token"])
+                q = post("next", token=answer["token"])
+            self.assertEqual(client.get(API).json()["daily"]["next"], key)
+            q = post("write")
+            post("reveal", token=q["token"], text="I am in the garden.")
+        with TestClient(create(self.cfg)) as client:
+            store = client.app.state.profiles
+            shown = await practice_screen(store, 1, "g:write:" + key)
+            self.assertIn("I am in the garden.", shown["text"])
+            click = shown["reply_markup"].inline_keyboard[0][1].callback_data
+            self.assertLessEqual(len(click.encode()), 64)
+            await practice_screen(store, 1, click)
+            with self.assertRaises(StalePractice):
+                await practice_screen(store, 1, click)
+            summary = client.get(API).json()
+            self.assertEqual(summary["daily"]["solved"], 1)
+            self.assertEqual(summary["daily"]["next"], LESSONS[1]["key"])
+            self.assertEqual(summary["stats"]["choice"], {"attempts": 5, "correct": 4})
+            self.assertEqual(summary["stats"]["write"], {"attempts": 1, "correct": 1})
+            self.assertEqual((await store.call(2, "grammar"))["daily"]["solved"], 0)

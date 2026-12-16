@@ -1,0 +1,907 @@
+[
+  {
+    "key": "work_boxes",
+    "title": "The Box with Two Names",
+    "parts": [
+      {
+        "en": "Mia packs books in a small shop. One box has two names on it. She looks inside and finds a card. It is a birthday gift, so both names are right.",
+        "ru": "Мия упаковывает книги в маленьком магазине. На одной коробке два имени. Она заглядывает внутрь и находит открытку. Это подарок на день рождения, так что оба имени правильные.",
+        "words": {
+          "packs": "упаковывает",
+          "inside": "внутрь",
+          "card": "открытка",
+          "gift": "подарок"
+        },
+        "q": "Почему на коробке два имени?",
+        "options": [
+          "Пришли два заказа",
+          "Это подарок",
+          "Упаковщица ошиблась"
+        ],
+        "correct": 1,
+        "why": "Слова «a birthday gift» объясняют, почему оба имени уместны."
+      },
+      {
+        "en": "The card says, “For Sam, from Jo.” Mia puts Sam's name on the front of the box. She leaves Jo's name on the card and closes the box.",
+        "ru": "На открытке написано «Сэму от Джо». Мия помещает имя Сэма на лицевой стороне коробки. Имя Джо она оставляет на открытке и закрывает коробку.",
+        "words": {
+          "front": "лицевая сторона",
+          "leaves": "оставляет",
+          "closes": "закрывает"
+        },
+        "q": "Чьё имя Мия оставила на открытке?",
+        "options": [
+          "Джо",
+          "Сэма",
+          "Своё"
+        ],
+        "correct": 0,
+        "why": "В предложении «She leaves Jo's name on the card» прямо названо имя Джо."
+      },
+      {
+        "en": "Later, Mia checks the order on her computer. The shop's new printer puts the buyer and the person receiving the gift on the same label. The names look exactly alike, so she asks a colleague to change the layout.",
+        "ru": "Позже Мия проверяет заказ на компьютере. Новый принтер магазина печатает имена покупателя и получателя подарка на одной этикетке. Оба имени оформлены совершенно одинаково, и Мия просит коллегу изменить расположение текста.",
+        "words": {
+          "order": "заказ",
+          "buyer": "покупатель",
+          "label": "этикетка",
+          "layout": "расположение элементов"
+        },
+        "q": "Что мешало отличить отправителя от получателя?",
+        "options": [
+          "Принтер пропускал буквы",
+          "Покупатель забыл адрес",
+          "Оба имени выглядели одинаково"
+        ],
+        "correct": 2,
+        "why": "Фраза «look exactly alike» означает, что по оформлению имена нельзя было различить."
+      },
+      {
+        "en": "Rather than simply making one name larger, they decide to print the buyer's name only on the receipt. A week later, a customer thanks them for keeping a surprise secret. Her daughter had collected the parcel in person without discovering who had sent it.",
+        "ru": "Вместо того чтобы просто увеличить одно имя, они решают печатать имя покупателя только на чеке. Через неделю клиентка благодарит их за то, что сюрприз удался. Её дочь сама забрала посылку и так и не узнала, кто её отправил.",
+        "words": {
+          "receipt": "чек",
+          "parcel": "посылка",
+          "collected": "забрала",
+          "discovering": "узнавая"
+        },
+        "q": "Чем клиентке понравилось новое решение?",
+        "options": [
+          "Посылку доставили быстрее",
+          "Дочь не узнала, кто отправил подарок",
+          "Дочери выдали чек отдельно"
+        ],
+        "correct": 1,
+        "why": "Фраза «without discovering who had sent it» показывает, что отправитель остался неизвестен."
+      }
+    ],
+    "bonus": {
+      "q": "Что нашла Мия внутри коробки?",
+      "options": [
+        "Открытку",
+        "Чек",
+        "Ключ"
+      ],
+      "correct": 0,
+      "why": "В начале сказано «finds a card», то есть находит открытку."
+    }
+  },
+  {
+    "key": "work_bell",
+    "title": "A Quiet Bell",
+    "parts": [
+      {
+        "en": "Owen works in a busy cafe. A little bell rings when the food is ready. Today the music is loud. Owen cannot hear the bell, but he sees the cook and takes the food.",
+        "ru": "Оуэн работает в оживлённом кафе. Когда еда готова, звенит маленький колокольчик. Сегодня музыка играет громко. Оуэн не слышит звонка, но видит повара и забирает еду.",
+        "words": {
+          "busy": "оживлённый",
+          "bell": "колокольчик",
+          "rings": "звенит",
+          "ready": "готова",
+          "loud": "громкая"
+        },
+        "q": "Почему Оуэн не услышал колокольчик?",
+        "options": [
+          "Музыка играла слишком громко",
+          "Колокольчик сломался",
+          "Оуэн был на улице"
+        ],
+        "correct": 0,
+        "why": "В тексте сказано «the music is loud»."
+      },
+      {
+        "en": "After lunch, the cook brings a small lamp from home. She puts it near the kitchen door and turns it on every time an order is ready.",
+        "ru": "После обеда повар приносит из дома небольшую лампу. Она ставит её у двери кухни и включает каждый раз, когда заказ готов.",
+        "words": {
+          "lamp": "лампа",
+          "near": "рядом с",
+          "turns": "включает в выражении turns it on",
+          "order": "заказ"
+        },
+        "q": "Где поставили лампу?",
+        "options": [
+          "У входа в кафе",
+          "Возле кассы",
+          "У двери кухни"
+        ],
+        "correct": 2,
+        "why": "Слова «near the kitchen door» указывают на дверь кухни."
+      },
+      {
+        "en": "The lamp works well until two orders are ready at once. Owen collects the first meal and switches the light off, leaving the second meal behind. The next morning, he puts a row of numbered clips above the door.",
+        "ru": "Лампа помогает, пока одновременно не оказываются готовы два заказа. Оуэн забирает первое блюдо и выключает свет, оставляя второе блюдо на кухне. На следующее утро он крепит над дверью ряд зажимов с номерами.",
+        "words": {
+          "collects": "забирает",
+          "switches": "выключает в выражении switches off",
+          "row": "ряд",
+          "numbered": "пронумерованные",
+          "clips": "зажимы"
+        },
+        "q": "Какой недостаток обнаружился у светового сигнала?",
+        "options": [
+          "Он мешал посетителям",
+          "По нему было непонятно, сколько готово заказов",
+          "Лампа слишком быстро нагревалась"
+        ],
+        "correct": 1,
+        "why": "Фразы «two orders are ready at once» и «leaving the second meal behind» объясняют, почему Оуэн пропустил второй заказ."
+      },
+      {
+        "en": "Each clip now holds a ticket until someone collects the matching dish. The owner had expected to buy an electronic display, yet the paper system has an unexpected advantage. Even from across the room, staff can tell which tables are still waiting by the colour of the tickets.",
+        "ru": "Теперь каждый зажим держит талон, пока кто-нибудь не заберёт соответствующее блюдо. Владелец собирался купить электронное табло, но у бумажной системы обнаружилось неожиданное преимущество. Даже с другого конца зала сотрудники по цвету талонов видят, какие столики ещё ждут заказ.",
+        "words": {
+          "ticket": "талон заказа",
+          "matching": "соответствующее",
+          "display": "табло",
+          "advantage": "преимущество",
+          "staff": "персонал"
+        },
+        "q": "Как сотрудники издалека определяют, какие столики ещё ждут?",
+        "options": [
+          "По цвету талонов",
+          "По звуку колокольчика",
+          "По электронному табло"
+        ],
+        "correct": 0,
+        "why": "Подсказка «by the colour of the tickets» указывает на цвет талонов."
+      }
+    ],
+    "bonus": {
+      "q": "Когда обычно звонит колокольчик?",
+      "options": [
+        "Когда заходит гость",
+        "Когда пора закрываться",
+        "Когда еда готова"
+      ],
+      "correct": 2,
+      "why": "Обычный сигнал описан словами «when the food is ready»."
+    }
+  },
+  {
+    "key": "work_map",
+    "title": "The Missing Bench",
+    "parts": [
+      {
+        "en": "Rosa makes maps for a phone app. Today she visits a park near her office. She sees a bench under a big tree. The bench is missing from the map, so she adds it.",
+        "ru": "Роза делает карты для приложения на телефоне. Сегодня она приходит в парк рядом со своим офисом. Под большим деревом она видит скамейку. На карте скамейки нет, и Роза её добавляет.",
+        "words": {
+          "maps": "карты",
+          "app": "приложение",
+          "bench": "скамейка",
+          "missing": "отсутствует",
+          "adds": "добавляет"
+        },
+        "q": "Что Роза добавила на карту?",
+        "options": [
+          "Дерево",
+          "Офис",
+          "Скамейку"
+        ],
+        "correct": 2,
+        "why": "В предложении «The bench is missing from the map» сказано, что на карте не хватало скамейки."
+      },
+      {
+        "en": "The next day, a visitor sends her a photo of the same tree. There is no bench in the picture. Rosa goes back and finds it next to the lake.",
+        "ru": "На следующий день посетитель присылает ей фотографию того же дерева. На снимке скамейки нет. Роза возвращается и находит её у озера.",
+        "words": {
+          "visitor": "посетитель",
+          "sends": "присылает",
+          "picture": "снимок",
+          "lake": "озеро"
+        },
+        "q": "Где оказалась скамейка на следующий день?",
+        "options": [
+          "У офиса",
+          "У озера",
+          "Под другим деревом"
+        ],
+        "correct": 1,
+        "why": "Место указано словами «next to the lake»."
+      },
+      {
+        "en": "A gardener explains that the benches have wheels. On hot days, he moves them into the shade. When a concert takes place, he pushes them towards the stage so that people can sit and listen without blocking the paths.",
+        "ru": "Садовник объясняет, что у скамеек есть колёса. В жаркие дни он перемещает их в тень. Когда проходит концерт, он подвозит скамейки к сцене, чтобы люди могли сидеть и слушать, не загораживая дорожки.",
+        "words": {
+          "gardener": "садовник",
+          "wheels": "колёса",
+          "shade": "тень",
+          "stage": "сцена",
+          "blocking": "перекрывая"
+        },
+        "q": "Зачем во время концерта скамейки подвозят к сцене?",
+        "options": [
+          "Чтобы слушатели не перекрывали дорожки",
+          "Чтобы защитить их от дождя",
+          "Чтобы освободить место у сцены"
+        ],
+        "correct": 0,
+        "why": "Фраза «without blocking the paths» говорит о свободном проходе по дорожкам."
+      },
+      {
+        "en": "Instead of marking individual benches, Rosa draws a shaded area where visitors are likely to find a seat. She also marks the few benches that are fixed to the ground. This distinction matters to anyone who needs to plan regular rest stops before setting out.",
+        "ru": "Вместо того чтобы отмечать каждую скамейку, Роза выделяет на карте зону, где посетители, скорее всего, найдут место для отдыха. Она также отмечает несколько скамеек, закреплённых на земле. Это различие важно для тех, кому нужно заранее наметить регулярные остановки для отдыха.",
+        "words": {
+          "individual": "отдельные",
+          "shaded": "выделенная цветом",
+          "fixed": "закреплённые",
+          "distinction": "различие",
+          "regular": "регулярные"
+        },
+        "q": "Какие скамейки Роза отметила на карте по отдельности?",
+        "options": [
+          "Все скамейки под деревьями",
+          "Только передвижные",
+          "Закреплённые на земле"
+        ],
+        "correct": 2,
+        "why": "Выражение «fixed to the ground» означает, что скамейки остаются на месте."
+      }
+    ],
+    "bonus": {
+      "q": "Для чего Роза делает карты?",
+      "options": [
+        "Для путеводителя",
+        "Для приложения на телефоне",
+        "Для газеты"
+      ],
+      "correct": 1,
+      "why": "В первой строке сказано «for a phone app»."
+    }
+  },
+  {
+    "key": "work_rain",
+    "title": "Rain in the Studio",
+    "parts": [
+      {
+        "en": "Leo makes short films for children. He needs the sound of rain for a new film. It is sunny outside. He puts dry rice in a box and shakes it. It sounds like rain!",
+        "ru": "Лео снимает короткие фильмы для детей. Для нового фильма ему нужен звук дождя. На улице солнечно. Он насыпает в коробку сухой рис и трясёт её. Звучит как дождь!",
+        "words": {
+          "films": "фильмы",
+          "sound": "звук",
+          "rain": "дождь",
+          "dry": "сухой",
+          "shakes": "трясёт"
+        },
+        "q": "Что помогло Лео изобразить дождь?",
+        "options": [
+          "Вода в стакане",
+          "Сухой рис в коробке",
+          "Ветер за окном"
+        ],
+        "correct": 1,
+        "why": "Лео «puts dry rice in a box and shakes it», то есть трясёт коробку с рисом."
+      },
+      {
+        "en": "His friend Kim records the sound on her phone. They play it with the film, but the rain is too heavy for a scene with just a few drops.",
+        "ru": "Его подруга Ким записывает звук на телефон. Они включают запись вместе с фильмом, но дождь звучит слишком сильно для сцены, в которой падает всего несколько капель.",
+        "words": {
+          "records": "записывает",
+          "heavy": "сильный, о дожде",
+          "scene": "сцена",
+          "drops": "капли"
+        },
+        "q": "Что не устроило друзей в первой записи?",
+        "options": [
+          "Дождь звучал слишком сильно",
+          "Телефон не записал звук",
+          "Голос заглушал дождь"
+        ],
+        "correct": 0,
+        "why": "В тексте сопоставлены «too heavy» и «just a few drops»."
+      },
+      {
+        "en": "Kim removes most of the rice and lets the remaining grains roll slowly across the lid. This time the sound is softer. They keep both recordings and use the louder one at the end, when the little fox runs home.",
+        "ru": "Ким убирает почти весь рис и даёт оставшимся зёрнам медленно перекатиться по крышке. На этот раз звук тише. Друзья сохраняют обе записи и используют более громкую в конце, когда лисёнок бежит домой.",
+        "words": {
+          "remaining": "оставшиеся",
+          "grains": "зёрна",
+          "lid": "крышка",
+          "softer": "тише",
+          "recordings": "записи"
+        },
+        "q": "Куда в итоге попала более громкая запись?",
+        "options": [
+          "Её удалили",
+          "В начало фильма",
+          "В финал фильма"
+        ],
+        "correct": 2,
+        "why": "Фраза «use the louder one at the end» указывает на финал."
+      },
+      {
+        "en": "At the first screening, a child asks how the fox managed to stay dry in such a storm. Leo is delighted that nobody has questioned the sound itself. He adds a photograph of the rice box to the closing credits and waits for the audience to notice.",
+        "ru": "На первом показе ребёнок спрашивает, как лисёнку удалось остаться сухим в такую бурю. Лео рад, что в правдоподобии самого звука никто не усомнился. Он добавляет фотографию коробки с рисом в финальные титры и ждёт, когда зрители её заметят.",
+        "words": {
+          "screening": "кинопоказ",
+          "managed": "сумел",
+          "delighted": "очень рад",
+          "credits": "титры",
+          "audience": "зрители"
+        },
+        "q": "Почему Лео обрадовал вопрос ребёнка?",
+        "options": [
+          "Ребёнок угадал, как записали дождь",
+          "Зрители поверили в звук дождя",
+          "Ребёнок заметил фотографию в титрах"
+        ],
+        "correct": 1,
+        "why": "Фраза «nobody has questioned the sound itself» означает, что звук показался зрителям убедительным."
+      }
+    ],
+    "bonus": {
+      "q": "Почему Лео пришлось искать замену настоящему дождю?",
+      "options": [
+        "На улице было солнечно",
+        "У него сломалась камера",
+        "Дети боялись дождя"
+      ],
+      "correct": 0,
+      "why": "Фраза «It is sunny outside» описывает погоду во время работы."
+    }
+  },
+  {
+    "key": "work_pedal",
+    "title": "The Page Turner",
+    "parts": [
+      {
+        "en": "Eva plays the violin in a small band at a hotel. She reads music on a screen. Both hands are busy. She puts her foot on a button, and the next page appears.",
+        "ru": "Ева играет на скрипке в небольшой группе при отеле. Она читает ноты с экрана. Обе руки заняты. Она нажимает ногой на кнопку, и появляется следующая страница.",
+        "words": {
+          "violin": "скрипка",
+          "band": "музыкальная группа",
+          "screen": "экран",
+          "button": "кнопка",
+          "appears": "появляется"
+        },
+        "q": "Как Ева открывает следующую страницу?",
+        "options": [
+          "Просит коллегу",
+          "Касается экрана рукой",
+          "Нажимает ногой на кнопку"
+        ],
+        "correct": 2,
+        "why": "Она «puts her foot on a button», то есть нажимает на кнопку ногой."
+      },
+      {
+        "en": "Before a concert, Eva tries the button on the wooden stage. It slides away from her foot. A square of rubber under it keeps it in place.",
+        "ru": "Перед концертом Ева пробует кнопку на деревянной сцене. Кнопка выскальзывает из-под ноги. Ева подкладывает под неё квадратный кусочек резины, и кнопка остаётся на месте.",
+        "words": {
+          "stage": "сцена",
+          "slides": "скользит",
+          "square": "квадратный кусочек",
+          "rubber": "резина"
+        },
+        "q": "Зачем Еве понадобилась резина?",
+        "options": [
+          "Чтобы кнопка не скользила",
+          "Чтобы заглушить звук скрипки",
+          "Чтобы выровнять экран"
+        ],
+        "correct": 0,
+        "why": "Подсказка «keeps it in place» означает, что резина удерживает кнопку на месте."
+      },
+      {
+        "en": "Halfway through the concert, the singer decides to repeat a verse. Eva suddenly needs the previous page. She remembers that pressing the button twice takes her back, a trick she taught herself while practising at home.",
+        "ru": "В середине концерта певец решает повторить куплет. Еве неожиданно нужна предыдущая страница. Она вспоминает, что двойное нажатие возвращает её назад. Этому приёму она сама научилась во время домашних репетиций.",
+        "words": {
+          "halfway": "на полпути, здесь в середине",
+          "verse": "куплет",
+          "previous": "предыдущая",
+          "twice": "дважды",
+          "trick": "приём"
+        },
+        "q": "Почему Еве пришлось вернуться на предыдущую страницу?",
+        "options": [
+          "Она пропустила вступление",
+          "Певец решил повторить куплет",
+          "Экран погас во время песни"
+        ],
+        "correct": 1,
+        "why": "Причина в словах «the singer decides to repeat a verse»."
+      },
+      {
+        "en": "Afterwards, the drummer suggests attaching a second button for turning pages back. Eva prefers to keep a single one. Since she can find it by touch, she never has to glance down and risk missing a signal from the other musicians.",
+        "ru": "После концерта барабанщик предлагает добавить вторую кнопку для перелистывания назад. Ева предпочитает оставить одну. Она находит её на ощупь, поэтому ей не приходится смотреть вниз и рисковать тем, что она пропустит сигнал других музыкантов.",
+        "words": {
+          "drummer": "барабанщик",
+          "attaching": "присоединить",
+          "touch": "ощупь в выражении by touch",
+          "glance": "бросить взгляд",
+          "signal": "сигнал"
+        },
+        "q": "Почему Ева предпочитает одну кнопку?",
+        "options": [
+          "Так можно следить за музыкантами, не глядя вниз",
+          "Вторая кнопка слишком дорогая",
+          "На сцене нет места"
+        ],
+        "correct": 0,
+        "why": "Ева может «find it by touch» и поэтому не пропустит сигнал группы."
+      }
+    ],
+    "bonus": {
+      "q": "На чём играет Ева?",
+      "options": [
+        "На гитаре",
+        "На скрипке",
+        "На барабанах"
+      ],
+      "correct": 1,
+      "why": "В начале есть слова «plays the violin», то есть играет на скрипке."
+    }
+  },
+  {
+    "key": "work_greenhouse",
+    "title": "One Dry Pot",
+    "parts": [
+      {
+        "en": "Dan grows tomatoes in a greenhouse behind his house. Every morning he checks the plants. Today one pot is dry. He fills a small can with water and gives the plant a drink.",
+        "ru": "Дэн выращивает помидоры в теплице за домом. Каждое утро он проверяет растения. Сегодня земля в одном горшке сухая. Он набирает воду в маленькую лейку и поливает растение.",
+        "words": {
+          "grows": "выращивает",
+          "greenhouse": "теплица",
+          "checks": "проверяет",
+          "pot": "горшок",
+          "fills": "наполняет"
+        },
+        "q": "Что Дэн заметил утром?",
+        "options": [
+          "В одном горшке пересохла земля",
+          "Теплица закрыта",
+          "Закончилась вода"
+        ],
+        "correct": 0,
+        "why": "В тексте сказано «one pot is dry»."
+      },
+      {
+        "en": "Dan has a sensor in the middle of the greenhouse. It sends a message to his phone when the soil gets too dry. There was no message today.",
+        "ru": "В центре теплицы у Дэна стоит датчик. Он отправляет сообщение на телефон Дэна, когда почва становится слишком сухой. Сегодня сообщения не было.",
+        "words": {
+          "sensor": "датчик",
+          "middle": "середина",
+          "message": "сообщение",
+          "soil": "почва"
+        },
+        "q": "Когда датчик должен отправить сообщение?",
+        "options": [
+          "Когда помидоры созрели",
+          "Когда почва слишком сухая",
+          "Когда открыли дверь"
+        ],
+        "correct": 1,
+        "why": "Условие указано в словах «when the soil gets too dry»."
+      },
+      {
+        "en": "He tests the sensor in several pots and discovers that it works perfectly. The plants beside the glass get more afternoon sun than those in the middle. By evening their soil is already dry, even though the central pots are still damp.",
+        "ru": "Он проверяет датчик в нескольких горшках и обнаруживает, что тот работает отлично. После полудня растения у стекла получают больше солнца, чем те, что в центре. К вечеру почва у стекла уже сухая, хотя в центральных горшках она ещё влажная.",
+        "words": {
+          "tests": "проверяет",
+          "discovers": "обнаруживает",
+          "beside": "рядом с",
+          "central": "центральные",
+          "damp": "влажные"
+        },
+        "q": "Почему почва у стекла высыхает быстрее?",
+        "options": [
+          "Стекло пропускает холодный воздух",
+          "Датчик мешает поливу",
+          "Там больше солнца после полудня"
+        ],
+        "correct": 2,
+        "why": "Растения у стекла «get more afternoon sun»."
+      },
+      {
+        "en": "Dan could set the entire watering system to run more often, but that would leave some roots sitting in water. Instead, he divides the greenhouse into two zones, each with its own sensor. By the end of the month, he is using less water than before.",
+        "ru": "Дэн мог бы настроить всю систему на более частый полив, но тогда корни некоторых растений постоянно были бы в воде. Поэтому он делит теплицу на две зоны с отдельными датчиками. К концу месяца он расходует меньше воды, чем раньше.",
+        "words": {
+          "entire": "весь, целиком",
+          "watering": "полив",
+          "roots": "корни",
+          "divides": "делит",
+          "zones": "зоны"
+        },
+        "q": "Какое решение позволило экономить воду?",
+        "options": [
+          "Чаще поливать всю теплицу",
+          "Разделить теплицу на зоны с отдельными датчиками",
+          "Убрать растения из центра"
+        ],
+        "correct": 1,
+        "why": "Слова «two zones, each with its own sensor» описывают раздельный контроль влажности."
+      }
+    ],
+    "bonus": {
+      "q": "Что растёт в теплице?",
+      "options": [
+        "Огурцы",
+        "Перец",
+        "Помидоры"
+      ],
+      "correct": 2,
+      "why": "Подсказка «grows tomatoes» означает, что Дэн выращивает помидоры."
+    }
+  },
+  {
+    "key": "work_clocks",
+    "title": "Two Clocks on the Wall",
+    "parts": [
+      {
+        "en": "Aya and Max work together in different countries. For Aya it is morning. For Max it is night. Aya looks at the two clocks on her wall and calls Max later.",
+        "ru": "Ая и Макс работают вместе в разных странах. У Аи утро. У Макса ночь. Ая смотрит сначала на одни настенные часы, потом на другие и звонит Максу позже.",
+        "words": {
+          "together": "вместе",
+          "different": "разные",
+          "clocks": "часы",
+          "wall": "стена",
+          "later": "позже"
+        },
+        "q": "Почему Ая отложила звонок?",
+        "options": [
+          "У Макса была ночь",
+          "У неё сломался телефон",
+          "Макс уже звонил ей утром"
+        ],
+        "correct": 0,
+        "why": "В момент, когда Ая хотела позвонить, у коллеги была ночь — «For Max it is night»."
+      },
+      {
+        "en": "They are making a game about a lost dog. Aya draws a new street every day. Before she goes home, she sends Max a picture of it.",
+        "ru": "Они делают игру о потерявшейся собаке. Каждый день Ая рисует новую улицу. Перед уходом домой она отправляет Максу изображение этой улицы.",
+        "words": {
+          "lost": "потерявшаяся",
+          "draws": "рисует",
+          "street": "улица",
+          "sends": "отправляет"
+        },
+        "q": "Что Ая отправляет перед уходом домой?",
+        "options": [
+          "Список задач",
+          "Запись звонка",
+          "Рисунок улицы"
+        ],
+        "correct": 2,
+        "why": "Слово «it» в «a picture of it» относится к улице, которую Ая нарисовала."
+      },
+      {
+        "en": "One morning Aya finds that the dog can walk through a garden wall. Max had mistaken a pale grey line in her drawing for a path. They agree to mark every solid wall in red before sharing the next sketch.",
+        "ru": "Однажды утром Ая обнаруживает, что собака может пройти сквозь садовую стену. Макс принял бледно-серую линию на её рисунке за дорожку. Они договариваются на следующем эскизе заранее обозначить все сплошные стены красным.",
+        "words": {
+          "mistaken": "принял одно за другое в сочетании had mistaken",
+          "pale": "бледный",
+          "path": "дорожка",
+          "solid": "сплошной",
+          "sketch": "эскиз"
+        },
+        "q": "Из-за чего собака проходила сквозь стену?",
+        "options": [
+          "Ая забыла нарисовать сад",
+          "Макс принял линию стены за дорожку",
+          "В игре появилась новая способность"
+        ],
+        "correct": 1,
+        "why": "Выражение «mistaken a pale grey line in her drawing for a path» описывает ошибку Макса."
+      },
+      {
+        "en": "The red lines solve the immediate problem, but the pair soon realise that colour alone is unreliable on different screens. They introduce a set of symbols and keep a key beside each drawing. A new designer can now join the project without waiting for either colleague to wake up.",
+        "ru": "Красные линии сразу решают проблему, но вскоре коллеги понимают, что из-за разницы между экранами полагаться только на цвет нельзя. Они вводят условные обозначения и помещают пояснения рядом с каждым рисунком. Теперь новый дизайнер может присоединиться к проекту, пока оба коллеги спят.",
+        "words": {
+          "immediate": "текущий, требующий решения сейчас",
+          "unreliable": "ненадёжный",
+          "symbols": "условные обозначения",
+          "key": "расшифровка обозначений",
+          "colleague": "коллега"
+        },
+        "q": "Что означает слово key в этом рассказе?",
+        "options": [
+          "Расшифровку условных обозначений",
+          "Клавишу на клавиатуре",
+          "Ключ от дома"
+        ],
+        "correct": 0,
+        "why": "После слов «a set of symbols» речь идёт о пояснениях к этим обозначениям — «a key beside each drawing»."
+      }
+    ],
+    "bonus": {
+      "q": "Где работают Ая и Макс?",
+      "options": [
+        "В соседних офисах",
+        "В разных странах",
+        "В одной комнате"
+      ],
+      "correct": 1,
+      "why": "В самом начале сказано «in different countries», то есть в разных странах."
+    }
+  },
+  {
+    "key": "work_sail",
+    "title": "A Bag from the Sea",
+    "parts": [
+      {
+        "en": "Noah makes bags in a town by the sea. One day a woman brings him an old sail. It is white with a red star. Noah makes her a bag with the star on it.",
+        "ru": "Ной шьёт сумки в приморском городке. Однажды женщина приносит ему старый парус. Он белый с красной звездой. Ной шьёт для неё сумку с этой звездой.",
+        "words": {
+          "bags": "сумки",
+          "brings": "приносит",
+          "sail": "парус",
+          "star": "звезда"
+        },
+        "q": "Какую деталь паруса Ной сохранил на сумке?",
+        "options": [
+          "Красную полосу",
+          "Красную звезду",
+          "Название города"
+        ],
+        "correct": 1,
+        "why": "О сумке сказано «with the star on it», то есть со звездой на ней."
+      },
+      {
+        "en": "A week later, the woman takes the bag on a train. A man across from her points at the star. His father painted it many years ago.",
+        "ru": "Через неделю женщина берёт сумку с собой в поезд. Мужчина напротив указывает на звезду. Много лет назад её нарисовал его отец.",
+        "words": {
+          "train": "поезд",
+          "across": "напротив в сочетании across from",
+          "points": "указывает",
+          "painted": "нарисовал краской"
+        },
+        "q": "Кто когда-то нарисовал звезду?",
+        "options": [
+          "Отец попутчика",
+          "Сама хозяйка сумки",
+          "Ной"
+        ],
+        "correct": 0,
+        "why": "Фраза «His father painted it» относится к отцу мужчины из поезда."
+      },
+      {
+        "en": "The man shows her an old photograph of a boat with the same red star. When the woman returns to the workshop, she asks Noah whether he has kept any of the material. She wants a second bag for her new friend.",
+        "ru": "Мужчина показывает ей старую фотографию лодки с такой же красной звездой. Вернувшись в мастерскую, женщина спрашивает Ноя, сохранился ли у него материал. Она хочет заказать вторую сумку для нового знакомого.",
+        "words": {
+          "photograph": "фотография",
+          "boat": "лодка",
+          "workshop": "мастерская",
+          "kept": "сохранил",
+          "material": "материал"
+        },
+        "q": "Для кого женщина хочет заказать ещё одну сумку?",
+        "options": [
+          "Для отца Ноя",
+          "Для нового знакомого",
+          "Для себя"
+        ],
+        "correct": 1,
+        "why": "Подсказка «a second bag for her new friend» прямо называет будущего владельца."
+      },
+      {
+        "en": "Although enough fabric remains, the original star is already on the first bag. With the man's permission, Noah copies the outline from the photograph and stitches it by hand. He deliberately leaves one point slightly shorter than the others, just as the painter did.",
+        "ru": "Ткани осталось достаточно, но сама звезда уже на первой сумке. С разрешения мужчины Ной копирует контур с фотографии и вышивает его вручную. Он намеренно делает один луч чуть короче остальных, как когда-то сделал художник.",
+        "words": {
+          "fabric": "ткань",
+          "permission": "разрешение",
+          "outline": "контур",
+          "stitches": "вышивает",
+          "deliberately": "намеренно"
+        },
+        "q": "Почему у вышитой звезды один луч короче?",
+        "options": [
+          "Закончилась нить",
+          "Фотография была обрезана",
+          "Ной сохранил особенность исходного рисунка"
+        ],
+        "correct": 2,
+        "why": "Слова «deliberately» и «just as the painter did» показывают, что Ной намеренно повторил рисунок."
+      }
+    ],
+    "bonus": {
+      "q": "Где находится городок Ноя?",
+      "options": [
+        "У моря",
+        "В горах",
+        "На берегу озера"
+      ],
+      "correct": 0,
+      "why": "Фраза «a town by the sea» означает городок у моря."
+    }
+  },
+  {
+    "key": "work_light",
+    "title": "A Little House of Light",
+    "parts": [
+      {
+        "en": "Lina designs schools. Today she makes a little school out of paper. She puts a lamp near it and looks through a window. A warm yellow light falls on every tiny desk.",
+        "ru": "Лина проектирует школы. Сегодня она делает маленькую школу из бумаги. Она ставит рядом лампу и заглядывает в окно. Тёплый жёлтый свет падает на каждую крошечную парту.",
+        "words": {
+          "designs": "проектирует",
+          "paper": "бумага",
+          "through": "через",
+          "light": "свет",
+          "tiny": "крошечный"
+        },
+        "q": "Для чего Лина поставила лампу рядом с макетом?",
+        "options": [
+          "Чтобы высушить бумагу",
+          "Чтобы согреть кабинет",
+          "Чтобы увидеть, куда падает свет"
+        ],
+        "correct": 2,
+        "why": "Лина заглядывает в окно и видит, как «light falls on every tiny desk»."
+      },
+      {
+        "en": "A teacher visits Lina and brings a photo of the school garden. There is a tall tree in front of the classroom. Lina adds a paper tree to her model.",
+        "ru": "К Лине приходит учитель и приносит фотографию школьного сада. Перед классом растёт высокое дерево. Лина добавляет к макету бумажное дерево.",
+        "words": {
+          "teacher": "учитель",
+          "garden": "сад",
+          "classroom": "класс",
+          "model": "макет"
+        },
+        "q": "Что Лина добавила к макету после визита учителя?",
+        "options": [
+          "Дерево",
+          "Ещё одно окно",
+          "Спортивную площадку"
+        ],
+        "correct": 0,
+        "why": "В последней фразе есть слова «adds a paper tree»."
+      },
+      {
+        "en": "With the tree in place, the desks near the back wall are in shadow. Instead of cutting down the real tree, Lina moves the windows higher. Light can now reach the back of the room through a gap above the branches.",
+        "ru": "Когда дерево занимает своё место, парты у дальней стены оказываются в тени. Вместо того чтобы срубить настоящее дерево, Лина переносит окна выше. Теперь свет достигает дальней части комнаты через просвет над ветвями.",
+        "words": {
+          "shadow": "тень",
+          "higher": "выше",
+          "reach": "достигать",
+          "gap": "просвет",
+          "branches": "ветви"
+        },
+        "q": "Как Лина вернула свет к дальним партам?",
+        "options": [
+          "Передвинула парты вперёд",
+          "Подняла окна выше",
+          "Решила срубить дерево"
+        ],
+        "correct": 1,
+        "why": "Решение описано словами «moves the windows higher»."
+      },
+      {
+        "en": "Before approving the design, the teacher raises a concern. Younger children would have to stand up to see outside. Lina keeps the original windows and adds a narrow strip of glass near the ceiling. Her model now offers both daylight and a view of the garden.",
+        "ru": "Прежде чем одобрить проект, учитель высказывает опасение. Младшим детям пришлось бы вставать, чтобы посмотреть на улицу. Лина сохраняет прежние окна и добавляет узкую полосу стекла под потолком. Теперь в макете есть и дневной свет, и вид на сад.",
+        "words": {
+          "approving": "одобряя",
+          "concern": "опасение",
+          "narrow": "узкая",
+          "ceiling": "потолок",
+          "daylight": "дневной свет"
+        },
+        "q": "Почему Лина решила сохранить окна на прежней высоте?",
+        "options": [
+          "Так проще мыть стёкла",
+          "В комнате было слишком жарко",
+          "Чтобы дети видели сад, не вставая"
+        ],
+        "correct": 2,
+        "why": "Учитель предупредил, что иначе детям пришлось бы «stand up to see outside»."
+      }
+    ],
+    "bonus": {
+      "q": "Из чего Лина сделала маленькую школу?",
+      "options": [
+        "Из стекла",
+        "Из бумаги",
+        "Из дерева"
+      ],
+      "correct": 1,
+      "why": "Выражение «out of paper» означает, что макет сделан из бумаги."
+    }
+  },
+  {
+    "key": "work_robot",
+    "title": "The Robot with a Pencil",
+    "parts": [
+      {
+        "en": "Ben teaches art at a school. He brings a small robot to class. It has two wheels and a pencil. The robot moves across a large sheet of paper and draws a circle.",
+        "ru": "Бен преподаёт рисование в школе. Он приносит в класс маленького робота. У робота два колеса и карандаш. Он едет по большому листу бумаги и рисует круг.",
+        "words": {
+          "teaches": "преподаёт",
+          "art": "изобразительное искусство",
+          "pencil": "карандаш",
+          "sheet": "лист",
+          "circle": "круг"
+        },
+        "q": "Что нарисовал робот?",
+        "options": [
+          "Круг",
+          "Квадрат",
+          "Звезду"
+        ],
+        "correct": 0,
+        "why": "Слова «draws a circle» означают, что робот рисует круг."
+      },
+      {
+        "en": "Ben asks the class to draw a larger circle. One girl changes the speed of the left wheel. This time the robot draws a long curve and leaves the paper.",
+        "ru": "Бен просит класс нарисовать круг побольше. Одна девочка меняет скорость левого колеса. На этот раз робот рисует длинную кривую и выезжает за край бумаги.",
+        "words": {
+          "larger": "более крупный",
+          "speed": "скорость",
+          "wheel": "колесо",
+          "curve": "кривая линия"
+        },
+        "q": "Что изменила ученица?",
+        "options": [
+          "Размер листа",
+          "Длину карандаша",
+          "Скорость левого колеса"
+        ],
+        "correct": 2,
+        "why": "Она меняет «the speed of the left wheel»."
+      },
+      {
+        "en": "Rather than starting again, the children lay another sheet beside the first one. They let the robot finish its journey and measure the circle together. It is so wide that they have to move two tables to see the whole drawing.",
+        "ru": "Вместо того чтобы начинать заново, дети кладут рядом ещё один лист. Они дают роботу закончить путь и вместе измеряют круг. Он такой широкий, что детям приходится передвинуть два стола, чтобы увидеть рисунок целиком.",
+        "words": {
+          "lay": "кладут",
+          "journey": "путь",
+          "measure": "измеряют",
+          "wide": "широкий",
+          "whole": "весь, целиком"
+        },
+        "q": "Как дети дали роботу закончить рисунок?",
+        "options": [
+          "Вернули его в центр листа",
+          "Положили рядом ещё один лист",
+          "Заменили карандаш фломастером"
+        ],
+        "correct": 1,
+        "why": "Дети «lay another sheet beside the first one», то есть кладут второй лист рядом с первым."
+      },
+      {
+        "en": "For the school exhibition, the pupils scan both sheets and display the drawing on a screen, hiding the join. Visitors are invited to guess where the robot crossed the edge by following the pencil line. Surprisingly, the line is smoother there than anywhere else in the drawing.",
+        "ru": "Для школьной выставки ученики сканируют оба листа и показывают рисунок на экране, скрыв стык. Посетителям предлагают проследить карандашную линию и угадать, где робот пересёк край листа. Удивительно, но именно там линия получилась ровнее, чем где-либо ещё на рисунке.",
+        "words": {
+          "exhibition": "выставка",
+          "join": "стык",
+          "scan": "сканируют",
+          "edge": "край",
+          "smoother": "более плавная"
+        },
+        "q": "Чем удивила линия на стыке листов?",
+        "options": [
+          "На стыке она почти исчезла",
+          "Там она стала заметно толще",
+          "Там она оказалась самой ровной"
+        ],
+        "correct": 2,
+        "why": "Сравнение «smoother there than anywhere else» означает, что в этом месте линия плавнее всего."
+      }
+    ],
+    "bonus": {
+      "q": "Какой предмет преподаёт Бен?",
+      "options": [
+        "Рисование",
+        "Математику",
+        "Информатику"
+      ],
+      "correct": 0,
+      "why": "В начале сказано «teaches art», то есть преподаёт рисование."
+    }
+  }
+]

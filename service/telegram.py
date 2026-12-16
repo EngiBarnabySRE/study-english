@@ -6,7 +6,7 @@ import time
 from datetime import datetime
 
 from aiogram import Bot, Dispatcher, F
-from aiogram.exceptions import TelegramAPIError, TelegramForbiddenError, TelegramBadRequest
+from aiogram.exceptions import TelegramAPIError, TelegramForbiddenError, TelegramBadRequest, TelegramRetryAfter
 from aiogram.types import (
     BufferedInputFile,
     BotCommand,
@@ -28,6 +28,72 @@ log = logging.getLogger(__name__)
 SECTIONS = {"situations": "Ситуации", "topics": "Темы", "levels": "Уровни", "goals": "Цели",
             "phrases": "Разговорные фразы", "phrasal": "Фразовые глаголы", "mine": "Мои наборы"}
 PAGE_SIZE = 7
+WEEKLY_BATCH = 4
+
+
+def init_weekly(db):
+    db.executescript("""
+        create table if not exists weekly (
+            uid integer primary key, enabled integer not null, last_day text not null default '');
+        create index if not exists weekly_pending on weekly(last_day,uid) where enabled=1;
+    """)
+
+
+def subscribe(db, uid, enabled):
+    # Preserve the claim if the learner switches off and on again on Sunday.
+    if enabled:
+        db.execute("""insert into weekly(uid,enabled) values(?,1)
+                      on conflict(uid) do update set enabled=1""", (uid,))
+    else:
+        db.execute("update weekly set enabled=0 where uid=?", (uid,))
+
+
+def subscribed(db, uid):
+    return bool(db.execute("select 1 from weekly where uid=? and enabled=1", (uid,)).fetchone())
+
+
+def has_profile(root, uid):
+    return (root / "profiles" / str(uid) / "vocabulary" / "collection.anki2").is_file()
+
+
+async def weekly_batch(bot, store, db, root, allowed, clock=None):
+    """Claim each Sunday at most once. Never retry an ambiguous Telegram timeout."""
+    clock = clock or datetime.now
+    now = clock()
+    if now.weekday() != 6 or now.hour < 18:
+        return 0
+    day = now.date().isoformat()
+    rows = db.execute("""select uid from weekly where enabled=1 and last_day<?
+                         order by last_day,uid limit ?""", (day, WEEKLY_BATCH)).fetchall()
+    for uid, in rows:
+        if clock().date() != now.date():
+            break
+        # This connection uses autocommit. A restart or a second worker cannot
+        # send the same report again after a completed or interrupted request.
+        claim = db.execute("update weekly set last_day=? where uid=? and enabled=1 and last_day<?",
+                           (day, uid, day))
+        if not claim.rowcount or not allowed(uid) or not has_profile(root, uid):
+            continue
+        try:
+            report = await store.call(uid, "report")
+        except Exception as exc:
+            log.warning("Weekly profile unavailable (%s)", type(exc).__name__)
+            continue
+        # A learner can opt out while the profile is being opened.
+        if clock().date() != now.date() or not allowed(uid) or not subscribed(db, uid):
+            continue
+        try:
+            await bot.send_message(uid, report, parse_mode=None,
+                                   link_preview_options=LinkPreviewOptions(is_disabled=True))
+        except TelegramForbiddenError:
+            subscribe(db, uid, False)
+        except TelegramRetryAfter:
+            # Telegram explicitly rejected this request. Defer it to the next batch.
+            db.execute("update weekly set last_day='' where uid=?", (uid,))
+            raise
+        except (TelegramAPIError, TimeoutError, OSError):
+            log.warning("Weekly report delivery unconfirmed")
+    return len(rows)
 
 
 def set_button(state, text, action):
@@ -122,9 +188,10 @@ async def serve_bot(cfg, store, *, local_username=None, pairing=None, ready=None
     dp = Dispatcher()
     db = sqlite3.connect(cfg.root / "reminders.sqlite", isolation_level=None)
     db.execute("create table if not exists reminders (uid integer primary key, at_time text, last_day text)")
+    init_weekly(db)
     link = WebAppInfo(url=cfg.url) if cfg.url else None
     kb = InlineKeyboardMarkup(inline_keyboard=[
-        [InlineKeyboardButton(text="Открыть карточки", web_app=link)]
+        [InlineKeyboardButton(text="Открыть «Сегодня»", web_app=link)]
     ]) if link else None
     welcome_kb = InlineKeyboardMarkup(inline_keyboard=[
         *kb.inline_keyboard,
@@ -212,7 +279,7 @@ async def serve_bot(cfg, store, *, local_username=None, pairing=None, ready=None
             await message.answer("Сейчас не удалось создать профиль. Попробуй позже или напиши /feedback.")
 
     async def handle(message):
-        if not message.from_user:
+        if not message.from_user or message.chat.id != message.from_user.id:
             return
         uid = message.from_user.id
         words = message.text.strip().split(maxsplit=1)
@@ -270,7 +337,34 @@ async def serve_bot(cfg, store, *, local_username=None, pairing=None, ready=None
                                  "/study — заниматься в чате\n/feedback — написать автору",
                                  parse_mode="HTML", reply_markup=welcome_kb)
             return
-        if cmd == "/grammar":
+        if cmd == "/week":
+            if not has_profile(cfg.root, uid):
+                await message.answer("Для первого отчёта начни занятие через /study или /grammar.", reply_markup=kb)
+                return
+            try:
+                report = await store.call(uid, "report")
+            except Exception as exc:
+                log.warning("Weekly profile unavailable (%s)", type(exc).__name__)
+                await message.answer("Пока не удалось загрузить отчёт. Попробуй /week чуть позже.")
+                return
+            if not subscribed(db, uid):
+                report = report.removesuffix(" Отключить отчёты — /weekly off.")
+                report += "\n\nЭто разовый отчёт. Чтобы получать его по воскресеньям, отправь /weekly on."
+            await message.answer(report, parse_mode=None, reply_markup=kb)
+        elif cmd == "/weekly":
+            setting = value.strip().lower()
+            if setting == "on":
+                subscribe(db, uid, True)
+                await message.answer("Отчёты включены. По воскресеньям после 18:00 по времени сервера "
+                                     "пришлю итоги за семь дней. Отключить — /weekly off.")
+            elif setting == "off":
+                subscribe(db, uid, False)
+                await message.answer("Еженедельные отчёты отключены. Разовый отчёт доступен по /week.")
+            else:
+                await message.answer(("Отчёты включены." if subscribed(db, uid) else "Отчёты выключены.") +
+                                     " Расписание — по воскресеньям после 18:00 по времени сервера.\n"
+                                     "/weekly on — включить\n/weekly off — выключить\n/week — получить один отчёт")
+        elif cmd == "/grammar":
             await message.answer(**await practice_screen(store, uid))
         elif cmd in ("/study", "/sets") or (not link and cmd == "/start"):
             if cmd == "/start":
@@ -310,12 +404,16 @@ async def serve_bot(cfg, store, *, local_username=None, pairing=None, ready=None
             await message.answer("Напоминания отключены.")
         else:
             await message.answer(
-                "Репетитор · Английский\n\nОткрой карточку и вспомни значение выделенного слова.\n\n"
+                "Репетитор · Английский\n\n"
+                + ("В «Сегодня» собраны план, тексты, диалоги, пять режимов тренировки слов и дневник ошибок.\n\n"
+                   if link else "") +
                 "/study — заниматься в чате\n/sets — выбрать набор или всю колоду\n"
                 "/grammar — грамматика в контексте\n"
-                "/stats — прогресс\n/limit 5 — число новых карточек в день\n"
+                "/stats — прогресс по карточкам\n/week — итоги семи дней\n"
+                "/weekly on — получать отчёты по воскресеньям\n/weekly off — отключить отчёты\n"
+                "/limit 5 — число новых карточек в день\n"
                 "/remind 09:30 — ежедневное напоминание по времени сервера\n"
-                "/silent — отключить\n/export — скачать свою колоду с историей\n/id — твой ID"
+                "/silent — отключить ежедневное напоминание\n/export — скачать свою колоду с историей\n/id — твой ID"
                 + ("\n/about — как устроены занятия\n/feedback — написать автору" if feedback else ""),
                 reply_markup=kb,
             )
@@ -338,8 +436,21 @@ async def serve_bot(cfg, store, *, local_username=None, pairing=None, ready=None
                     log.warning("Reminder could not be delivered")
             await asyncio.sleep(25)
 
+    async def weekly_reports():
+        while True:
+            try:
+                count = await weekly_batch(bot, store, db, cfg.root, allowed)
+                delay = 5 if count == WEEKLY_BATCH else 60
+            except TelegramRetryAfter as exc:
+                delay = max(exc.retry_after, 5)
+            except (sqlite3.Error, OSError):
+                log.warning("Weekly report queue unavailable")
+                delay = 60
+            await asyncio.sleep(delay)
+
     timer = None
     delivery = None
+    weekly_timer = None
     try:
         if local_username:
             info = await bot.get_me()
@@ -358,25 +469,29 @@ async def serve_bot(cfg, store, *, local_username=None, pairing=None, ready=None
         else:
             if (await bot.get_webhook_info()).url:
                 raise RuntimeError("An existing webhook is configured")
-            menu = MenuButtonWebApp(text="Репетитор", web_app=link) if link else MenuButtonCommands()
+            menu = MenuButtonWebApp(text="Сегодня", web_app=link) if link else MenuButtonCommands()
             await bot.set_chat_menu_button(menu_button=menu)
+        commands = [
+            ("start", "Открыть «Сегодня»" if link else "Начать занятие"),
+            ("study", "Заниматься в чате"), ("sets", "Выбрать набор или всю колоду"),
+            ("grammar", "Грамматика в контексте"), ("stats", "Прогресс по карточкам"),
+            ("week", "Отчёт за семь дней"), ("weekly", "Настроить воскресные отчёты"),
+        ]
         if feedback:
-            await bot.set_my_commands(commands=[
-                BotCommand(command=cmd, description=title) for cmd, title in (
-                    ("start", "Открыть карточки"), ("about", "Как устроены занятия"),
-                    ("study", "Заниматься в чате"), ("sets", "Выбрать набор или всю колоду"),
-                    ("grammar", "Грамматика в контексте"),
-                    ("stats", "Моя статистика"), ("feedback", "Написать автору"),
-                    ("export", "Скачать свою колоду"), ("help", "Все команды")
-                )
-            ])
+            commands.extend([("about", "Как устроены занятия"), ("feedback", "Написать автору")])
             delivery = asyncio.create_task(forward())
+        commands.extend([("export", "Скачать свою колоду"), ("help", "Все команды")])
+        await bot.set_my_commands(commands=[BotCommand(command=cmd, description=title) for cmd, title in commands])
         timer = asyncio.create_task(reminders())
+        weekly_timer = asyncio.create_task(weekly_reports())
         if ready is not None:
             ready.set()
         await dp.start_polling(bot, handle_signals=False, close_bot_session=False,
                                tasks_concurrency_limit=24)
     finally:
+        if weekly_timer:
+            weekly_timer.cancel()
+            await asyncio.gather(weekly_timer, return_exceptions=True)
         if delivery:
             delivery.cancel()
             await asyncio.gather(delivery, return_exceptions=True)

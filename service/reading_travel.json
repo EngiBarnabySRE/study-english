@@ -1,0 +1,914 @@
+[
+  {
+    "key": "travel_ferry",
+    "title": "The Last Ferry",
+    "parts": [
+      {
+        "en": "We are on a small island with a quiet beach. Our boat leaves at six. We buy some bread and sit by the water. At six we get on the boat and go home.",
+        "ru": "Мы на маленьком острове с тихим пляжем. Наша лодка отправляется в шесть. Мы покупаем хлеб и садимся у воды. В шесть мы садимся в лодку и едем домой.",
+        "words": {
+          "island": "остров",
+          "leaves": "отправляется",
+          "bread": "хлеб",
+          "water": "вода"
+        },
+        "q": "Что путешественники покупают перед отъездом?",
+        "options": [
+          "Сыр",
+          "Хлеб",
+          "Яблоки"
+        ],
+        "correct": 1,
+        "why": "В тексте сказано We buy some bread. Слово bread означает «хлеб»."
+      },
+      {
+        "en": "It is the last ferry of the day. A girl on the seat next to us opens a paper bag. A warm smell of cinnamon fills the air.",
+        "ru": "Это последний паром за день. Девочка на соседнем сиденье открывает бумажный пакет. В воздухе разливается тёплый аромат корицы.",
+        "words": {
+          "ferry": "паром",
+          "seat": "сиденье",
+          "smell": "запах",
+          "cinnamon": "корица"
+        },
+        "q": "Что происходит, когда девочка открывает пакет?",
+        "options": [
+          "Пахнет корицей",
+          "Вылетает птица",
+          "Из пакета выпадает хлеб"
+        ],
+        "correct": 0,
+        "why": "Сразу после того, как девочка открыла пакет, в воздухе появился a warm smell of cinnamon — тёплый аромат корицы."
+      },
+      {
+        "en": "The girl explains that her father runs the island bakery. He always sends a bag of rolls to the crew on the last crossing because by the time they return, every shop near the port is closed.",
+        "ru": "Девочка объясняет, что её отец держит островную пекарню. С последним рейсом он всегда передаёт команде пакет булочек, потому что к их возвращению все магазины у порта уже закрыты.",
+        "words": {
+          "runs": "управляет",
+          "bakery": "пекарня",
+          "rolls": "булочки",
+          "crew": "команда парома",
+          "crossing": "паромная переправа"
+        },
+        "q": "Почему пекарь передаёт команде булочки?",
+        "options": [
+          "У него слишком много выпечки",
+          "Команда заказала их к празднику",
+          "К возвращению команды магазины уже закрыты"
+        ],
+        "correct": 2,
+        "why": "Причину объясняют слова by the time they return, every shop near the port is closed — к их возвращению все магазины у порта закрыты."
+      },
+      {
+        "en": "What strikes us is how quietly the exchange takes place. The captain slips a folded note into the empty bag, and the girl puts it away without reading it. Apparently, the members of the crew have been writing a detective story for the baker, one chapter per crossing.",
+        "ru": "Нас поражает, как незаметно проходит обмен. Капитан кладёт в пустой пакет сложенную записку, и девочка убирает пакет, не читая записки. Оказывается, команда пишет для пекаря детектив, по одной главе за рейс.",
+        "words": {
+          "strikes": "поражает",
+          "exchange": "обмен",
+          "slips": "незаметно кладёт",
+          "folded": "сложенная",
+          "chapter": "глава"
+        },
+        "q": "Что пекарь получает в ответ на своё угощение?",
+        "options": [
+          "Список заказов",
+          "Главу детективной истории",
+          "Билет на утренний рейс"
+        ],
+        "correct": 1,
+        "why": "В конце сказано a detective story for the baker, one chapter per crossing. С каждым рейсом пекарю передают ещё одну главу детектива."
+      }
+    ],
+    "bonus": {
+      "q": "Когда путешественники уезжают с острова?",
+      "options": [
+        "В шесть",
+        "В семь",
+        "В восемь"
+      ],
+      "correct": 0,
+      "why": "В первой части есть точное время отправления — Our boat leaves at six."
+    }
+  },
+  {
+    "key": "travel_blue_door",
+    "title": "The Blue Door",
+    "parts": [
+      {
+        "en": "My sister and I visit a new city. We see a blue door on a quiet street near the river. There is a little cafe behind it. We go in and have lunch together.",
+        "ru": "Мы с сестрой приезжаем в новый для нас город. На тихой улице у реки мы замечаем синюю дверь. За ней маленькое кафе. Мы заходим и вместе обедаем.",
+        "words": {
+          "quiet": "тихий",
+          "street": "улица",
+          "behind": "за",
+          "lunch": "обед"
+        },
+        "q": "Что находится за синей дверью?",
+        "options": [
+          "Маленькое кафе",
+          "Цветочный магазин",
+          "Музей"
+        ],
+        "correct": 0,
+        "why": "Фраза There is a little cafe behind it означает, что за дверью находится маленькое кафе."
+      },
+      {
+        "en": "The owner brings us soup and a pencil. Instead of a menu, each table has a small map. We can draw our favorite places on it.",
+        "ru": "Хозяйка приносит нам суп и карандаш. На каждом столе вместо меню лежит небольшая карта. На ней можно нарисовать свои любимые места.",
+        "words": {
+          "owner": "хозяйка",
+          "pencil": "карандаш",
+          "instead": "вместо, в сочетании instead of",
+          "map": "карта"
+        },
+        "q": "Что посетителям предлагают сделать с картой?",
+        "options": [
+          "Взять её на память",
+          "Нарисовать любимые места",
+          "Найти на ней ближайшую станцию"
+        ],
+        "correct": 1,
+        "why": "В предложении We can draw our favorite places on it слово draw значит «нарисовать»."
+      },
+      {
+        "en": "My sister marks the bench where we watched a street musician this morning. When the owner sees it, she brings over a much older map with a tiny guitar drawn in exactly the same spot.",
+        "ru": "Сестра отмечает скамейку, у которой мы утром слушали уличного музыканта. Увидев отметку, хозяйка приносит гораздо более старую карту. Точно в том же месте на ней нарисована маленькая гитара.",
+        "words": {
+          "marks": "отмечает",
+          "bench": "скамейка",
+          "musician": "музыкант",
+          "tiny": "крошечная",
+          "spot": "место"
+        },
+        "q": "Что нарисовано на старой карте там, где сестра отметила скамейку?",
+        "options": [
+          "Дерево",
+          "Синяя дверь",
+          "Гитара"
+        ],
+        "correct": 2,
+        "why": "На старой карте видна a tiny guitar drawn in exactly the same spot — маленькая гитара, нарисованная точно в том же месте."
+      },
+      {
+        "en": "It turns out that the musician drew the guitar himself, long before he could afford an instrument of his own. He had asked the owner to lend him hers for an afternoon. In return, he promised to play outside the cafe every year on her birthday.",
+        "ru": "Оказывается, гитару нарисовал сам музыкант, задолго до того, как смог позволить себе собственный инструмент. Тогда он попросил хозяйку одолжить ему её гитару на несколько часов после обеда. Взамен он пообещал каждый год играть у кафе в её день рождения.",
+        "words": {
+          "afford": "позволить себе",
+          "instrument": "инструмент",
+          "lend": "дать взаймы",
+          "hers": "её гитару",
+          "promised": "пообещал"
+        },
+        "q": "Что музыкант пообещал хозяйке кафе?",
+        "options": [
+          "Каждый год играть у кафе в её день рождения",
+          "Купить ей новую гитару",
+          "Рисовать карту для каждого гостя"
+        ],
+        "correct": 0,
+        "why": "Он promised to play outside the cafe every year on her birthday — пообещал ежегодно выступать у кафе в день её рождения."
+      }
+    ],
+    "bonus": {
+      "q": "С кем рассказчик приехал в город?",
+      "options": [
+        "С другом",
+        "С братом",
+        "С сестрой"
+      ],
+      "correct": 2,
+      "why": "Первые слова My sister and I называют обоих путешественников."
+    }
+  },
+  {
+    "key": "travel_night_train",
+    "title": "A Bed on the Train",
+    "parts": [
+      {
+        "en": "I travel by train with my dad. We have two beds in a small room with one window. I sleep on the top bunk. In the morning I open my eyes and see the sea.",
+        "ru": "Я еду на поезде с папой. У нас две полки в маленьком купе с одним окном. Я сплю на верхней. Утром я открываю глаза и вижу море.",
+        "words": {
+          "train": "поезд",
+          "beds": "спальные места",
+          "top": "верхний",
+          "sea": "море",
+          "bunk": "спальная полка"
+        },
+        "q": "На какой полке спит рассказчик?",
+        "options": [
+          "На нижней",
+          "На верхней",
+          "Он спит в кресле"
+        ],
+        "correct": 1,
+        "why": "Слова I sleep on the top bunk указывают на верхнее спальное место."
+      },
+      {
+        "en": "Dad is already awake. He has two cups of tea and a postcard from the last station. There is a train on the front of the card.",
+        "ru": "Папа уже проснулся. У него две чашки чая и открытка с последней станции, которую мы проехали. На лицевой стороне открытки изображён поезд.",
+        "words": {
+          "awake": "не спит",
+          "cups": "чашки",
+          "postcard": "открытка",
+          "station": "станция",
+          "front": "лицевая сторона"
+        },
+        "q": "Что нарисовано на открытке?",
+        "options": [
+          "Море",
+          "Две чашки чая",
+          "Поезд"
+        ],
+        "correct": 2,
+        "why": "В тексте сказано There is a train on the front of the card. На лицевой стороне изображён поезд."
+      },
+      {
+        "en": "Dad asks me to write down the first thing I noticed when I woke up. He's been collecting postcards from our trips since I was five, and he lets me choose what to write on each one.",
+        "ru": "Папа просит записать первое, что я заметил, когда проснулся. Он собирает открытки из наших поездок с тех пор, как мне исполнилось пять лет. На каждой я сам выбираю, что написать.",
+        "words": {
+          "noticed": "заметил",
+          "woke": "проснулся, в сочетании woke up",
+          "collecting": "собирает",
+          "trips": "поездки",
+          "choose": "выбирать"
+        },
+        "q": "С какого момента папа собирает открытки из поездок?",
+        "options": [
+          "С пятилетия рассказчика",
+          "С прошлой недели",
+          "С момента покупки билета"
+        ],
+        "correct": 0,
+        "why": "Слова since I was five обозначают начало этой традиции — когда рассказчику было пять лет."
+      },
+      {
+        "en": "As I turn the card over, I recognize the handwriting on the back. Dad has copied a sentence from my very first postcard, leaving a blank space underneath it. He wants to see whether the same stretch of coastline still catches my attention all these years later.",
+        "ru": "Я переворачиваю открытку и узнаю почерк на обороте. Папа переписал предложение с моей самой первой открытки и оставил под ним пустое место. Он хочет узнать, привлекает ли моё внимание тот же участок побережья спустя столько лет.",
+        "words": {
+          "recognize": "узнаю",
+          "handwriting": "почерк",
+          "underneath": "под",
+          "stretch": "участок",
+          "coastline": "побережье"
+        },
+        "q": "Зачем папа оставил место под старой записью?",
+        "options": [
+          "Чтобы вписать расписание поездов",
+          "Чтобы записать адрес гостиницы",
+          "Чтобы сравнить впечатления рассказчика в разные годы"
+        ],
+        "correct": 2,
+        "why": "Папу интересует, привлекает ли тот же берег внимание и сейчас. На это указывает still catches my attention all these years later."
+      }
+    ],
+    "bonus": {
+      "q": "Что видит рассказчик сразу после пробуждения?",
+      "options": [
+        "Горы",
+        "Море",
+        "Лес"
+      ],
+      "correct": 1,
+      "why": "Слова I open my eyes and see the sea означают «я открываю глаза и вижу море»."
+    }
+  },
+  {
+    "key": "travel_red_kite",
+    "title": "The Red Kite",
+    "parts": [
+      {
+        "en": "Our bus stops in a village. It is a windy day. A boy has a big red kite. He gives me the string, and I fly the kite with him in a field.",
+        "ru": "Наш автобус останавливается в деревне. День ветреный. У мальчика большой красный воздушный змей. Он передаёт мне верёвку, и мы вместе запускаем змея в поле.",
+        "words": {
+          "village": "деревня",
+          "windy": "ветреный",
+          "kite": "воздушный змей",
+          "string": "верёвка",
+          "field": "поле"
+        },
+        "q": "Что мальчик передаёт рассказчику?",
+        "options": [
+          "Билет",
+          "Карту",
+          "Верёвку от змея"
+        ],
+        "correct": 2,
+        "why": "Фраза He gives me the string означает, что мальчик передаёт рассказчику верёвку."
+      },
+      {
+        "en": "We have half an hour before the bus leaves. The boy shows me how to turn the kite. Soon we can make it dance above the trees.",
+        "ru": "До отправления автобуса у нас есть полчаса. Мальчик показывает мне, как поворачивать змея. Вскоре у нас получается заставить его танцевать над деревьями.",
+        "words": {
+          "half": "половина",
+          "turn": "поворачивать",
+          "dance": "танцевать",
+          "above": "над",
+          "trees": "деревья"
+        },
+        "q": "Сколько времени у путешественников до отправления автобуса?",
+        "options": [
+          "Полчаса",
+          "Десять минут",
+          "Час"
+        ],
+        "correct": 0,
+        "why": "В предложении We have half an hour before the bus leaves выражение half an hour означает «полчаса»."
+      },
+      {
+        "en": "When the driver calls us back, I try to thank the boy. We don't speak the same language, so I draw a little kite in my notebook and give him the page. He smiles and runs off.",
+        "ru": "Когда водитель зовёт нас обратно, я пытаюсь поблагодарить мальчика. Мы говорим на разных языках, поэтому я рисую маленького змея в блокноте и отдаю ему эту страницу. Он улыбается и убегает.",
+        "words": {
+          "driver": "водитель",
+          "thank": "поблагодарить",
+          "language": "язык",
+          "notebook": "блокнот",
+          "page": "страница"
+        },
+        "q": "Почему рассказчик решает выразить благодарность рисунком?",
+        "options": [
+          "Водитель попросил оставить подарок",
+          "Они с мальчиком говорят на разных языках",
+          "У мальчика нет своего змея"
+        ],
+        "correct": 1,
+        "why": "Причина указана прямо — We don't speak the same language. Рисунок помогает им понять друг друга."
+      },
+      {
+        "en": "Just as the bus pulls away, I spot the boy on a hill beside the road. He has tied my drawing to the tail of his kite. For the next few minutes, I can follow its path long after the village itself has disappeared from view.",
+        "ru": "Автобус трогается, и я замечаю мальчика на холме у дороги. Он привязал мой рисунок к хвосту воздушного змея. Ещё несколько минут я могу следить за его полётом, хотя сама деревня уже давно скрылась из виду.",
+        "words": {
+          "spot": "замечаю",
+          "hill": "холм",
+          "tied": "привязал",
+          "tail": "хвост",
+          "path": "траектория полёта"
+        },
+        "q": "Что произошло с рисунком рассказчика?",
+        "options": [
+          "Мальчик привязал его к хвосту змея",
+          "Водитель повесил его в автобусе",
+          "Мальчик оставил его в поле"
+        ],
+        "correct": 0,
+        "why": "Герой видит, что мальчик has tied my drawing to the tail of his kite — привязал рисунок к хвосту воздушного змея."
+      }
+    ],
+    "bonus": {
+      "q": "Какого цвета воздушный змей?",
+      "options": [
+        "Жёлтого",
+        "Красного",
+        "Зелёного"
+      ],
+      "correct": 1,
+      "why": "В описании a big red kite слово red означает «красный»."
+    }
+  },
+  {
+    "key": "travel_suitcase",
+    "title": "Two Green Bags",
+    "parts": [
+      {
+        "en": "We land in a new country at night. I see two green bags at the airport. One has a yellow star on it. That bag is mine, so I take it to our hotel.",
+        "ru": "Мы приземляемся в другой стране ночью. В аэропорту я вижу две зелёные сумки. На одной из них жёлтая звезда. Это моя сумка, и я везу её в нашу гостиницу.",
+        "words": {
+          "land": "приземляемся",
+          "country": "страна",
+          "airport": "аэропорт",
+          "star": "звезда",
+          "mine": "моя"
+        },
+        "q": "Как герой узнаёт свою сумку?",
+        "options": [
+          "По жёлтой звезде",
+          "По бирке с именем",
+          "По сломанной ручке"
+        ],
+        "correct": 0,
+        "why": "Его сумку отличает a yellow star — жёлтая звезда."
+      },
+      {
+        "en": "My aunt made the star from an old shirt. She sewed it onto the bag before my first flight, when I was only seven years old.",
+        "ru": "Моя тётя сделала звезду из старой рубашки. Она пришила её к сумке перед моим первым полётом, когда мне было всего семь лет.",
+        "words": {
+          "aunt": "тётя",
+          "shirt": "рубашка",
+          "sewed": "пришила",
+          "flight": "полёт"
+        },
+        "q": "Из чего тётя сделала звезду?",
+        "options": [
+          "Из старого платья",
+          "Из бумажного билета",
+          "Из старой рубашки"
+        ],
+        "correct": 2,
+        "why": "В первой фразе сказано from an old shirt — из старой рубашки."
+      },
+      {
+        "en": "This time, the owner of the other bag noticed the star too. As we waited for our taxis, she asked whether I knew anyone who could make a similar one for her daughter's first trip abroad.",
+        "ru": "В этот раз хозяйка второй сумки тоже заметила звезду. Пока мы ждали такси, она спросила, знаю ли я кого-нибудь, кто мог бы сделать похожую звезду для первой поездки её дочери за границу.",
+        "words": {
+          "owner": "хозяйка",
+          "noticed": "заметила",
+          "similar": "похожая",
+          "trip": "поездка",
+          "abroad": "за границу"
+        },
+        "q": "Для кого женщина хотела сделать похожую звезду?",
+        "options": [
+          "Для себя",
+          "Для дочери",
+          "Для тёти"
+        ],
+        "correct": 1,
+        "why": "В просьбе звучит for her daughter's first trip abroad — для первой заграничной поездки её дочери."
+      },
+      {
+        "en": "By the time my taxi arrived, we had sketched a design on the back of a receipt. Her daughter, who had been listening to every word, insisted on a moon instead. That way, she explained, we would recognize each other if our paths ever crossed again.",
+        "ru": "К приезду моего такси мы уже набросали рисунок на обороте чека. Дочка, которая внимательно слушала весь разговор, настояла на том, чтобы вместо звезды была луна. Так мы сможем узнать друг друга, пояснила она, если наши пути когда-нибудь снова пересекутся.",
+        "words": {
+          "sketched": "набросали",
+          "receipt": "чек",
+          "insisted": "настояла",
+          "moon": "луна",
+          "recognize": "узнать"
+        },
+        "q": "Зачем девочка выбрала луну?",
+        "options": [
+          "Чтобы при новой встрече узнать друг друга",
+          "Чтобы закрыть пятно на сумке",
+          "Чтобы сумка стала похожа на папину"
+        ],
+        "correct": 0,
+        "why": "Девочка объяснила свой замысел словами we would recognize each other — мы бы узнали друг друга."
+      }
+    ],
+    "bonus": {
+      "q": "Когда самолёт приземлился?",
+      "options": [
+        "Утром",
+        "Ночью",
+        "Днём"
+      ],
+      "correct": 1,
+      "why": "В первом предложении at night означает «ночью»."
+    }
+  },
+  {
+    "key": "travel_tent",
+    "title": "A Window in the Roof",
+    "parts": [
+      {
+        "en": "My friend and I sleep in a tent by a lake. The tent has a window in the roof. We lie on our backs and look at the stars. We see the moon too.",
+        "ru": "Мы с другом ночуем в палатке у озера. В крыше палатки есть окошко. Мы лежим на спине и смотрим на звёзды. Ещё мы видим луну.",
+        "words": {
+          "tent": "палатка",
+          "lake": "озеро",
+          "roof": "крыша",
+          "lie": "лежим",
+          "stars": "звёзды"
+        },
+        "q": "Где в палатке находится окно?",
+        "options": [
+          "В двери",
+          "В боковой стенке",
+          "В крыше"
+        ],
+        "correct": 2,
+        "why": "Выражение a window in the roof означает «окно в крыше»."
+      },
+      {
+        "en": "In the morning, the window is full of tiny drops of water. My friend takes a photo before the sun comes out and the drops disappear.",
+        "ru": "Утром всё окошко покрыто крошечными каплями воды. Друг успевает сделать снимок, пока не выглянуло солнце и капли не исчезли.",
+        "words": {
+          "morning": "утро",
+          "tiny": "крошечные",
+          "drops": "капли",
+          "disappear": "исчезают"
+        },
+        "q": "Что друг успевает сфотографировать утром?",
+        "options": [
+          "Капли на окошке",
+          "Луну над озером",
+          "Восход солнца"
+        ],
+        "correct": 0,
+        "why": "Снимок сделан до появления солнца, когда окно ещё покрывали tiny drops of water — крошечные капли воды."
+      },
+      {
+        "en": "Later, while we are packing up, he shows me the picture on his phone. When I look closely, I can see the trees on the opposite bank reflected in each drop, with their branches pointing down.",
+        "ru": "Позже, пока мы собираем вещи, он показывает мне снимок на телефоне. Я присматриваюсь и вижу в каждой капле отражение деревьев с противоположного берега. Их ветви направлены вниз.",
+        "words": {
+          "packing": "собираем вещи, в сочетании packing up",
+          "opposite": "противоположный",
+          "bank": "берег",
+          "branches": "ветви"
+        },
+        "q": "Как выглядят деревья в каплях на снимке?",
+        "options": [
+          "Без ветвей",
+          "Ветвями вниз",
+          "Прямо как на берегу, ветвями вверх"
+        ],
+        "correct": 1,
+        "why": "Слова branches pointing down сообщают, что ветви направлены вниз."
+      },
+      {
+        "en": "We had planned to enter a photograph of the lake in a local exhibition, but the rules require the whole lake to be visible. After some debate, we submit the picture of the drops anyway, along with a caption inviting visitors to count how many lakes they can find.",
+        "ru": "Мы собирались отправить фотографию озера на местную выставку, но по правилам озеро должно быть видно целиком. Немного поспорив, мы всё же отправляем снимок капель. В подписи предлагаем посетителям сосчитать, сколько озёр они смогут найти.",
+        "words": {
+          "exhibition": "выставка",
+          "require": "требуют",
+          "visible": "видно",
+          "submit": "отправляем на рассмотрение",
+          "caption": "подпись к снимку"
+        },
+        "q": "Что предлагают сделать посетителям выставки?",
+        "options": [
+          "Назвать озеро",
+          "Найти палатку на берегу",
+          "Посчитать озёра на фотографии"
+        ],
+        "correct": 2,
+        "why": "Подпись приглашает посетителей count how many lakes they can find — сосчитать, сколько озёр удастся найти."
+      }
+    ],
+    "bonus": {
+      "q": "Где друзья поставили палатку?",
+      "options": [
+        "У озера",
+        "На крыше дома",
+        "В саду"
+      ],
+      "correct": 0,
+      "why": "Слова in a tent by a lake показывают, что палатка стоит у озера."
+    }
+  },
+  {
+    "key": "travel_bikes",
+    "title": "The Orange Bicycle",
+    "parts": [
+      {
+        "en": "We rent two bikes near the beach. My bike is orange and my brother's bike is black. We ride along the coast to a small town. There we stop for ice cream.",
+        "ru": "Мы берём напрокат два велосипеда у пляжа. Мой велосипед оранжевый, а у брата чёрный. Мы едем вдоль побережья до маленького городка. Там мы останавливаемся поесть мороженого.",
+        "words": {
+          "rent": "берём напрокат",
+          "bikes": "велосипеды",
+          "beach": "пляж",
+          "ride": "едем на велосипедах",
+          "coast": "побережье"
+        },
+        "q": "Зачем путешественники останавливаются в городке?",
+        "options": [
+          "Чтобы починить велосипед",
+          "Чтобы поесть мороженого",
+          "Чтобы переночевать"
+        ],
+        "correct": 1,
+        "why": "Выражение stop for ice cream означает «остановиться, чтобы поесть мороженого»."
+      },
+      {
+        "en": "Outside the shop, a man asks if he can take a picture of my bike. He says he painted it himself many years ago in his workshop.",
+        "ru": "Возле магазина мужчина спрашивает, можно ли сфотографировать мой велосипед. Он говорит, что много лет назад сам покрасил его в своей мастерской.",
+        "words": {
+          "outside": "снаружи, у входа",
+          "painted": "покрасил",
+          "himself": "сам",
+          "workshop": "мастерская"
+        },
+        "q": "Какое отношение мужчина имеет к велосипеду?",
+        "options": [
+          "Он когда-то его покрасил",
+          "Он только что взял его напрокат",
+          "Он собирается его купить"
+        ],
+        "correct": 0,
+        "why": "Мужчина говорит, что painted it himself — сам его покрасил."
+      },
+      {
+        "en": "At first I wonder how he can be so sure. Then he points to a small silver fish just below the seat. He used to add one to every bike he repaired for the rental shop.",
+        "ru": "Сначала я удивляюсь, откуда у него такая уверенность. Потом он показывает на маленькую серебристую рыбку прямо под сиденьем. Раньше он добавлял такую рыбку на каждый велосипед, который ремонтировал для пункта проката.",
+        "words": {
+          "wonder": "задаюсь вопросом",
+          "silver": "серебристая",
+          "below": "под",
+          "seat": "сиденье",
+          "repaired": "ремонтировал"
+        },
+        "q": "По какому знаку мастер узнал свою работу?",
+        "options": [
+          "По номеру на раме",
+          "По чёрной полосе",
+          "По серебристой рыбке под сиденьем"
+        ],
+        "correct": 2,
+        "why": "Мастер указал на a small silver fish just below the seat — маленькую серебристую рыбку прямо под сиденьем."
+      },
+      {
+        "en": "On our way back, we check the black bicycle as well. Beneath the seat is a tiny bird, which puzzles us until the woman at the rental desk explains that her father taught her to repair bikes and encouraged her to choose a signature of her own.",
+        "ru": "На обратном пути мы проверяем и чёрный велосипед. Под сиденьем крошечная птица. Мы недоумеваем, пока сотрудница проката не объясняет, что отец научил её чинить велосипеды и предложил придумать собственный отличительный знак.",
+        "words": {
+          "beneath": "под",
+          "puzzles": "озадачивает",
+          "taught": "научил",
+          "encouraged": "предложил, поддержал идею",
+          "signature": "отличительный знак"
+        },
+        "q": "Почему на чёрном велосипеде изображена птица?",
+        "options": [
+          "Это знак другого пункта проката",
+          "Дочь мастера придумала свой знак",
+          "Он предназначен для поездок в заповедник"
+        ],
+        "correct": 1,
+        "why": "Отец предложил дочери choose a signature of her own — выбрать свой отличительный знак."
+      }
+    ],
+    "bonus": {
+      "q": "Какого цвета велосипед брата?",
+      "options": [
+        "Оранжевого",
+        "Белого",
+        "Чёрного"
+      ],
+      "correct": 2,
+      "why": "В тексте сказано my brother's bike is black — у брата чёрный велосипед."
+    }
+  },
+  {
+    "key": "travel_market",
+    "title": "A Spoon for the Road",
+    "parts": [
+      {
+        "en": "It is my last day in the city. I go to the market to buy a gift for my mother. She loves cooking. I find a beautiful wooden spoon and buy it for her.",
+        "ru": "Сегодня мой последний день в городе. Я иду на рынок купить подарок маме. Она любит готовить. Я нахожу красивую деревянную ложку и покупаю её для мамы.",
+        "words": {
+          "market": "рынок",
+          "gift": "подарок",
+          "cooking": "готовить",
+          "wooden": "деревянная",
+          "spoon": "ложка"
+        },
+        "q": "Почему путешественник выбирает именно такой подарок?",
+        "options": [
+          "Мама любит готовить",
+          "Мама собирает старые монеты",
+          "Мама попросила купить чашку"
+        ],
+        "correct": 0,
+        "why": "Про маму сказано She loves cooking — она любит готовить."
+      },
+      {
+        "en": "The woman at the stall wraps the spoon in a piece of brown paper. Before she gives it to me, she writes something on the paper in blue ink.",
+        "ru": "Женщина за прилавком заворачивает ложку в кусок коричневой бумаги. Перед тем как отдать мне свёрток, она что-то пишет на бумаге синими чернилами.",
+        "words": {
+          "stall": "прилавок",
+          "wraps": "заворачивает",
+          "brown": "коричневая",
+          "paper": "бумага",
+          "ink": "чернила"
+        },
+        "q": "Что делает продавщица перед тем, как отдать покупку?",
+        "options": [
+          "Украшает ложку лентой",
+          "Пишет что-то на обёртке",
+          "Кладёт внутрь открытку"
+        ],
+        "correct": 1,
+        "why": "Она writes something on the paper — пишет что-то на бумаге."
+      },
+      {
+        "en": "I can only read a few words in the local language, but I recognize the words for lemon and sugar. A customer behind me explains that the woman has written down her favorite recipe for jam.",
+        "ru": "Я могу прочитать лишь несколько слов на местном языке, но узнаю слова «лимон» и «сахар». Покупатель позади меня объясняет, что женщина записала свой любимый рецепт варенья.",
+        "words": {
+          "local": "местный",
+          "lemon": "лимон",
+          "sugar": "сахар",
+          "recipe": "рецепт",
+          "jam": "варенье"
+        },
+        "q": "Что именно продавщица записала на бумаге?",
+        "options": [
+          "Список покупок",
+          "Адрес своего дома",
+          "Рецепт варенья"
+        ],
+        "correct": 2,
+        "why": "Покупатель объясняет, что это her favorite recipe for jam — её любимый рецепт варенья."
+      },
+      {
+        "en": "Months later, my mother sends the woman a photograph of the first batch, together with her own recipe for pear jam. The reply arrives just as I am planning another trip. This time, the woman asks, could I bring a jar for the customer who translated for me?",
+        "ru": "Через несколько месяцев мама отправляет женщине фотографию первой партии варенья и свой рецепт грушевого варенья. Ответ приходит как раз в тот момент, когда я планирую следующую поездку. Женщина спрашивает, не могу ли я в этот раз привезти баночку для покупателя, который помог мне с переводом.",
+        "words": {
+          "batch": "партия",
+          "pear": "грушевое, в сочетании pear jam",
+          "reply": "ответ",
+          "jar": "банка",
+          "translated": "переводил"
+        },
+        "q": "Для кого продавщица просит привезти баночку варенья?",
+        "options": [
+          "Для покупателя, который помог с переводом",
+          "Для своей дочери",
+          "Для владельца рынка"
+        ],
+        "correct": 0,
+        "why": "Вопрос заканчивается словами for the customer who translated for me — для покупателя, который перевёл мне написанное."
+      }
+    ],
+    "bonus": {
+      "q": "Когда герой пошёл на рынок?",
+      "options": [
+        "В первый день поездки",
+        "В последний день в городе",
+        "Через неделю после возвращения"
+      ],
+      "correct": 1,
+      "why": "Первая фраза It is my last day in the city означает, что это последний день героя в городе."
+    }
+  },
+  {
+    "key": "travel_clock",
+    "title": "The Hotel Clock",
+    "parts": [
+      {
+        "en": "There is a big clock in our hotel. It has a white face and two black hands. Every morning a little bird comes out of the clock. My son loves the bird.",
+        "ru": "В нашей гостинице есть большие часы. У них белый циферблат и две чёрные стрелки. Каждое утро из часов появляется маленькая птичка. Она очень нравится моему сыну.",
+        "words": {
+          "clock": "часы",
+          "hotel": "гостиница",
+          "face": "циферблат",
+          "hands": "стрелки",
+          "bird": "птичка"
+        },
+        "q": "Кто появляется из часов каждое утро?",
+        "options": [
+          "Мышка",
+          "Птичка",
+          "Котёнок"
+        ],
+        "correct": 1,
+        "why": "В тексте сказано a little bird comes out of the clock — из часов появляется маленькая птичка."
+      },
+      {
+        "en": "On our last morning, we wait by the clock at eight. The little door opens, but the bird stays inside. My son looks at me and laughs.",
+        "ru": "В последнее утро поездки мы ждём у часов в восемь. Маленькая дверца открывается, но птичка остаётся внутри. Сын смотрит на меня и смеётся.",
+        "words": {
+          "wait": "ждём",
+          "door": "дверца",
+          "stays": "остаётся",
+          "inside": "внутри",
+          "laughs": "смеётся"
+        },
+        "q": "Что необычного происходит в последнее утро?",
+        "options": [
+          "Часы исчезают",
+          "Дверца не открывается",
+          "Птичка остаётся внутри"
+        ],
+        "correct": 2,
+        "why": "После открытия дверцы the bird stays inside — птичка остаётся внутри."
+      },
+      {
+        "en": "Although I think the clock is broken, my son has already worked out what happened. A small paper hat is caught in the doorway. He recognizes it because he made it at the children's club yesterday.",
+        "ru": "Мне кажется, что часы сломаны, но сын уже понял, что случилось. В дверце застряла маленькая бумажная шляпа. Сын узнаёт её, потому что вчера сам сделал её в детском клубе.",
+        "words": {
+          "broken": "сломаны",
+          "hat": "шляпа",
+          "caught": "застряла",
+          "doorway": "дверной проём",
+          "yesterday": "вчера"
+        },
+        "q": "Почему сын сразу узнал бумажную шляпу?",
+        "options": [
+          "Он сам её сделал",
+          "Её подарил ему отец",
+          "Он видел такую в магазине"
+        ],
+        "correct": 0,
+        "why": "Слова he made it at the children's club yesterday показывают, что сын сам сделал её вчера в детском клубе."
+      },
+      {
+        "en": "It turns out that the hotel manager had agreed to dress the bird for our farewell breakfast, provided the hat was small enough. Having measured the bird but forgotten about the doorway, he now has to trim the edges while my son supervises the operation from a chair.",
+        "ru": "Оказывается, управляющий гостиницей согласился нарядить птичку к нашему прощальному завтраку при условии, что шляпа будет достаточно маленькой. Он измерил птичку, но забыл про дверной проём. Теперь ему приходится подрезать края шляпы, а сын руководит всей операцией со стула.",
+        "words": {
+          "manager": "управляющий",
+          "farewell": "прощальный",
+          "measured": "измерил",
+          "trim": "подрезать",
+          "edges": "края"
+        },
+        "q": "Почему шляпа помешала птичке выйти?",
+        "options": [
+          "Она закрыла птичке глаза",
+          "Управляющий не учёл ширину дверцы",
+          "Сын привязал шляпу к часам"
+        ],
+        "correct": 1,
+        "why": "В тексте есть пояснение measured the bird but forgotten about the doorway — управляющий измерил птичку, но забыл о проёме."
+      }
+    ],
+    "bonus": {
+      "q": "Какого цвета стрелки часов?",
+      "options": [
+        "Белого",
+        "Синего",
+        "Чёрного"
+      ],
+      "correct": 2,
+      "why": "Две стрелки описаны словами two black hands. На часах hands значит «стрелки»."
+    }
+  },
+  {
+    "key": "travel_museum",
+    "title": "A Ticket for Two",
+    "parts": [
+      {
+        "en": "It is raining on Sunday. I walk to a museum near my hotel. My ticket is for two people. I call a friend, and we spend the afternoon at the museum together.",
+        "ru": "В воскресенье идёт дождь. Я иду пешком в музей рядом с гостиницей. У меня билет на двоих. Я звоню другу, и после обеда мы вместе проводим время в музее.",
+        "words": {
+          "raining": "идёт дождь",
+          "walk": "иду пешком",
+          "museum": "музей",
+          "ticket": "билет",
+          "afternoon": "вторая половина дня"
+        },
+        "q": "Почему герой может пригласить друга по своему билету?",
+        "options": [
+          "Друзья работают в музее",
+          "По воскресеньям вход свободный",
+          "Билет рассчитан на двоих"
+        ],
+        "correct": 2,
+        "why": "Фраза My ticket is for two people прямо указывает, что по билету могут войти два человека."
+      },
+      {
+        "en": "Our favorite room has no paintings. It has a row of old telephones. We pick up the phones and listen to sounds from different parts of the city.",
+        "ru": "В нашем любимом зале нет картин. Там стоит ряд старых телефонов. Мы снимаем трубки и слушаем звуки из разных уголков города.",
+        "words": {
+          "room": "зал",
+          "paintings": "картины",
+          "row": "ряд",
+          "telephones": "телефоны",
+          "sounds": "звуки"
+        },
+        "q": "Что посетители слышат в телефонных трубках?",
+        "options": [
+          "Звуки из разных частей города",
+          "Рассказ о художнике",
+          "Голоса других посетителей"
+        ],
+        "correct": 0,
+        "why": "Выражение sounds from different parts of the city означает «звуки из разных частей города»."
+      },
+      {
+        "en": "One recording begins with a bell, followed by the sound of heavy wheels on stone. My friend grew up here and immediately recognizes the old tram that used to pass his house on its way to the station.",
+        "ru": "Одна запись начинается со звонка, а потом слышен стук тяжёлых колёс по камню. Друг вырос здесь и сразу узнаёт старый трамвай, который раньше проезжал мимо его дома по пути к вокзалу.",
+        "words": {
+          "recording": "запись",
+          "bell": "звонок",
+          "wheels": "колёса",
+          "stone": "камень",
+          "tram": "трамвай"
+        },
+        "q": "Почему друг узнаёт звук старого трамвая?",
+        "options": [
+          "Он водил этот трамвай",
+          "Трамвай раньше проезжал мимо его дома",
+          "В музее показали фотографию трамвая"
+        ],
+        "correct": 1,
+        "why": "Друг вспомнил трамвай, который used to pass his house — раньше проезжал мимо его дома."
+      },
+      {
+        "en": "Before we leave, a volunteer invites us to contribute a sound we would miss if we moved away. We stand under the entrance canopy and record the rain tapping against a dozen open umbrellas, aware that by tomorrow the square may sound entirely different.",
+        "ru": "Перед уходом волонтёр предлагает нам добавить звук, по которому мы бы скучали, если бы уехали. Мы встаём под навесом у входа и записываем, как дождь стучит по дюжине раскрытых зонтов. Мы понимаем, что уже завтра площадь может звучать совсем иначе.",
+        "words": {
+          "volunteer": "волонтёр",
+          "contribute": "добавить в коллекцию",
+          "canopy": "навес",
+          "tapping": "постукивает",
+          "umbrellas": "зонты"
+        },
+        "q": "Какой звук друзья записывают для музея?",
+        "options": [
+          "Дождь, стучащий по раскрытым зонтам",
+          "Колёса трамвая на повороте",
+          "Телефонный звонок у входа"
+        ],
+        "correct": 0,
+        "why": "Они решили record the rain tapping against a dozen open umbrellas — записать стук дождя по дюжине раскрытых зонтов."
+      }
+    ],
+    "bonus": {
+      "q": "В какой день герой пошёл в музей?",
+      "options": [
+        "В воскресенье",
+        "В пятницу",
+        "В субботу"
+      ],
+      "correct": 0,
+      "why": "Вступительное предложение It is raining on Sunday сообщает день недели — воскресенье."
+    }
+  }
+]

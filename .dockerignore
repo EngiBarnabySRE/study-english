@@ -10,6 +10,10 @@
 !service/topics.json
 !service/phrases.json
 !service/grammar.json
+!service/grammar_review.json
+!service/translations.json
+!service/reading_*.json
+!service/dialogues.json
 !src/
 !src/*.ts*
 !src/*.css

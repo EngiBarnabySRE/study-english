@@ -22,6 +22,7 @@ from pydantic import BaseModel, Field
 
 from .cards import Conflict, StorageFull, Vocabulary
 from .grammar import StalePractice
+from .dashboard import stored_report
 from .feedback import Feedback, TooSoon
 from .invites import Invitations
 from .telegram import serve_bot
@@ -95,6 +96,8 @@ class Profiles:
     def _run(self, uid, action, *args):
         cfg = self.settings
         home = cfg.root / ("demo" if cfg.demo else "profiles") / str(uid)
+        if action == "report" and uid not in self.open:
+            return stored_report(home / "vocabulary")
         if uid not in self.open:
             if cfg.public and not home.exists() and shutil.disk_usage(cfg.root).free < 1024**3:
                 raise StorageFull()
@@ -167,10 +170,15 @@ class Add(Version):
 
 
 class Practice(BaseModel):
-    action: Literal["start", "answer", "next"]
+    action: Literal["start", "answer", "next", "write", "review", "retry", "reveal", "rate"]
     key: str = Field(min_length=1, max_length=48)
     token: str = Field(default="", max_length=16)
     picked: int | None = Field(default=None, strict=True, ge=0, le=2)
+    text: str = Field(default="", max_length=400)
+
+
+class DayGoal(BaseModel):
+    goal: int = Field(strict=True, ge=1, le=5)
 
 
 class SetEdit(Version):
@@ -256,7 +264,7 @@ def create(settings=None):
         except StorageFull:
             raise HTTPException(503, "Сейчас не удалось создать профиль. Попробуй чуть позже.") from None
         except ValueError as err:
-            if name in ("add", "browse", "edit_set", "detail", "grammar"):
+            if name in ("add", "browse", "edit_set", "detail", "grammar", "reading", "dialogues", "drills"):
                 raise HTTPException(422, str(err)) from None
             raise
 
@@ -277,7 +285,39 @@ def create(settings=None):
 
     @app.post("/api/grammar")
     async def practice(body: Practice, uid: int = Depends(user)):
-        return await change(uid, "grammar", body.action, body.key, body.token, body.picked)
+        return await change(uid, "grammar", body.action, body.key, body.token, body.picked, body.text)
+
+    @app.get("/api/today")
+    async def dashboard(uid: int = Depends(user)):
+        return await change(uid, "dashboard")
+
+    @app.post("/api/today")
+    async def goal(body: DayGoal, uid: int = Depends(user)):
+        return await change(uid, "dashboard", body.goal)
+
+    @app.get("/api/drills")
+    async def drills(uid: int = Depends(user)):
+        return await change(uid, "drills")
+
+    @app.post("/api/drills")
+    async def drill_action(body: dict, uid: int = Depends(user)):
+        return await change(uid, "drills", body)
+
+    @app.get("/api/dialogues")
+    async def dialogues(uid: int = Depends(user)):
+        return await change(uid, "dialogues")
+
+    @app.post("/api/dialogues")
+    async def dialogue_action(body: dict, uid: int = Depends(user)):
+        return await change(uid, "dialogues", body)
+
+    @app.get("/api/reading")
+    async def reading(uid: int = Depends(user)):
+        return await change(uid, "reading")
+
+    @app.post("/api/reading")
+    async def reading_action(body: dict, uid: int = Depends(user)):
+        return await change(uid, "reading", body)
 
     @app.get("/api/library")
     async def library(key: str = Query("all", max_length=32), q: str = Query("", max_length=100),

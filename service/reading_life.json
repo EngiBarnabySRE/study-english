@@ -1,0 +1,912 @@
+[
+  {
+    "key": "life_shadow",
+    "title": "The Bird on the Wall",
+    "parts": [
+      {
+        "en": "Mina likes to draw after school. Today she sees a big black bird on her wall. It has a long neck. Mina draws it in her blue book. Now she has a new picture.",
+        "ru": "Мина любит рисовать после школы. Сегодня она видит на стене большую чёрную птицу. У неё длинная шея. Мина рисует её в своём синем альбоме. У неё новая картинка.",
+        "words": {
+          "draw": "рисовать",
+          "bird": "птица",
+          "wall": "стена",
+          "neck": "шея"
+        },
+        "q": "Какая особенность была у птицы?",
+        "options": [
+          "Короткие лапы",
+          "Длинная шея",
+          "Белые крылья"
+        ],
+        "correct": 1,
+        "why": "Мина замечает длинную шею. Она описана словами «a long neck»."
+      },
+      {
+        "en": "When her father opens the window, the bird moves. Mina looks at a plant near the glass. One of its leaves makes a shadow like a bird's head.",
+        "ru": "Когда папа открывает окно, птица шевелится. Мина смотрит на растение у стекла. От одного из листьев падает тень, похожая на птичью голову.",
+        "words": {
+          "moves": "двигается",
+          "plant": "растение",
+          "leaves": "листья",
+          "shadow": "тень"
+        },
+        "q": "Что создавало очертания головы птицы?",
+        "options": [
+          "Оконная ручка",
+          "Рука отца",
+          "Лист растения"
+        ],
+        "correct": 2,
+        "why": "Слова «one of its leaves» указывают на лист, от которого падала тень."
+      },
+      {
+        "en": "Over the next week, Mina puts a different object on the windowsill each afternoon. She draws the shadows first and adds a few details in pencil. A fork turns into a tiny city with four tall towers.",
+        "ru": "Всю следующую неделю Мина каждый день после обеда ставит на подоконник новый предмет. Сначала рисует тени, затем добавляет несколько деталей карандашом. Вилка превращается в крошечный город с четырьмя высокими башнями.",
+        "words": {
+          "object": "предмет",
+          "windowsill": "подоконник",
+          "details": "детали",
+          "fork": "вилка",
+          "towers": "башни"
+        },
+        "q": "В какой момент Мина добавляет детали карандашом?",
+        "options": [
+          "После того как нарисует тень",
+          "Перед тем как поставить предмет",
+          "Только когда стемнеет"
+        ],
+        "correct": 0,
+        "why": "В «She draws the shadows first» слово first задаёт порядок. Сначала Мина рисует тени."
+      },
+      {
+        "en": "For a school exhibition, Mina hangs each drawing beside a photograph of the object that inspired it. She covers the photographs with little paper doors. To her surprise, visitors spend longer arguing about what the pictures might be than they do looking behind the doors.",
+        "ru": "На школьной выставке Мина вешает рядом с каждым рисунком фотографию предмета, который вдохновил её на эту работу. Фотографии она закрывает маленькими бумажными дверцами. К её удивлению, посетители дольше спорят о том, что изображено, чем рассматривают фотографии за дверцами.",
+        "words": {
+          "exhibition": "выставка",
+          "beside": "рядом с",
+          "inspired": "вдохновил",
+          "arguing": "споря, обсуждая",
+          "behind": "за"
+        },
+        "q": "Что удивило Мину на выставке?",
+        "options": [
+          "Гости сами принесли фотографии",
+          "Обсуждать догадки оказалось интереснее, чем проверять их",
+          "Никто не нашёл дверцы"
+        ],
+        "correct": 1,
+        "why": "Выражение «spend longer arguing» показывает, на что посетители потратили больше времени."
+      }
+    ],
+    "bonus": {
+      "q": "Куда Мина зарисовала птицу?",
+      "options": [
+        "В синий альбом",
+        "На стену",
+        "На школьную доску"
+      ],
+      "correct": 0,
+      "why": "Место указано во фразе «in her blue book»."
+    }
+  },
+  {
+    "key": "life_bread",
+    "title": "Two Loaves for Sunday",
+    "parts": [
+      {
+        "en": "On Sunday, Ben gets up early. He makes two loaves of bread. One is for his family. He takes the other one to his neighbor, Rosa. They have warm bread and tea together.",
+        "ru": "В воскресенье Бен встаёт рано. Он печёт две буханки хлеба. Одна для его семьи. Вторую он относит соседке Розе. Они вместе едят тёплый хлеб и пьют чай.",
+        "words": {
+          "early": "рано",
+          "loaves": "буханки",
+          "neighbor": "соседка",
+          "together": "вместе"
+        },
+        "q": "Кому Бен отнёс вторую буханку?",
+        "options": [
+          "Сестре",
+          "Пекарю",
+          "Соседке"
+        ],
+        "correct": 2,
+        "why": "Бен несёт хлеб «to his neighbor, Rosa». Роза живёт по соседству."
+      },
+      {
+        "en": "Rosa asks for the recipe. Ben tells her how much flour he uses, but he cannot tell her how much water to add. He always feels the dough with his hands.",
+        "ru": "Роза просит рецепт. Бен рассказывает, сколько берёт муки, но не может сказать, сколько добавить воды. Он всегда определяет готовность теста на ощупь.",
+        "words": {
+          "recipe": "рецепт",
+          "flour": "мука",
+          "add": "добавить",
+          "dough": "тесто"
+        },
+        "q": "Какую часть рецепта Бен не смог назвать точно?",
+        "options": [
+          "Количество воды",
+          "Количество муки",
+          "Число буханок"
+        ],
+        "correct": 0,
+        "why": "Слова «cannot tell her how much water to add» относятся к количеству воды."
+      },
+      {
+        "en": "The following Sunday, Rosa brings a kitchen scale. She weighs the water jug before Ben starts mixing and again when he finishes. By subtracting the second number from the first, she works out exactly how much water went into the bread.",
+        "ru": "В следующее воскресенье Роза приносит кухонные весы. Она взвешивает кувшин с водой перед тем, как Бен начинает замешивать тесто, а затем ещё раз, когда он заканчивает. Вычтя второе число из первого, Роза точно определяет, сколько воды ушло на хлеб.",
+        "words": {
+          "scale": "весы",
+          "weighs": "взвешивает",
+          "jug": "кувшин",
+          "subtracting": "вычитая",
+          "exactly": "точно"
+        },
+        "q": "Как Роза вычислила количество воды?",
+        "options": [
+          "Сравнила вес готовых буханок",
+          "Нашла разницу между двумя взвешиваниями кувшина",
+          "Измерила, сколько воды помещается в кувшин"
+        ],
+        "correct": 1,
+        "why": "Фраза «subtracting the second number from the first» описывает вычитание одного показания весов из другого."
+      },
+      {
+        "en": "Rosa's first loaf comes out rather dry, even though she has followed her notes precisely. It turns out that the flour she bought absorbs more water than Ben's. Under the figures in her notebook, she adds a reminder to pay attention to how the dough feels.",
+        "ru": "Первая буханка Розы получается суховатой, хотя она в точности следовала записям. Оказывается, купленная ею мука впитывает больше воды, чем мука Бена. Под цифрами в блокноте Роза дописывает напоминание проверять тесто на ощупь.",
+        "words": {
+          "dry": "сухой",
+          "precisely": "в точности",
+          "absorbs": "впитывает",
+          "figures": "цифры",
+          "reminder": "напоминание"
+        },
+        "q": "Почему при точных измерениях хлеб всё же получился суховатым?",
+        "options": [
+          "Весы оказались неисправными",
+          "Роза перепутала две записи",
+          "Мука Розы впитывала больше воды"
+        ],
+        "correct": 2,
+        "why": "Разница в свойствах муки выражена словами «absorbs more water than Ben's»."
+      }
+    ],
+    "bonus": {
+      "q": "Когда Бен встаёт, чтобы испечь хлеб?",
+      "options": [
+        "В субботу утром",
+        "В воскресенье пораньше",
+        "В воскресенье после обеда"
+      ],
+      "correct": 1,
+      "why": "В начале сказано «On Sunday, Ben gets up early»."
+    }
+  },
+  {
+    "key": "life_guitar",
+    "title": "A Song from the Kitchen",
+    "parts": [
+      {
+        "en": "Leo plays the guitar in his room. His sister is in the kitchen. She sings a little song. Leo likes it and plays it on his guitar. They sing it again together.",
+        "ru": "Лео играет на гитаре в своей комнате. Его сестра на кухне. Она напевает короткую песенку. Лео она нравится, и он подбирает её на гитаре. Они ещё раз поют песенку вместе.",
+        "words": {
+          "guitar": "гитара",
+          "kitchen": "кухня",
+          "sings": "поёт",
+          "again": "снова"
+        },
+        "q": "Где находится сестра, когда начинает петь?",
+        "options": [
+          "На кухне",
+          "В комнате Лео",
+          "В саду"
+        ],
+        "correct": 0,
+        "why": "Место сестры прямо названо во фразе «His sister is in the kitchen»."
+      },
+      {
+        "en": "Leo wants to learn the whole song, but his sister only knows the first line. She heard it every morning last summer when she bought fruit at the market.",
+        "ru": "Лео хочет выучить всю песню, но сестра знает только первую строчку. Прошлым летом она слышала её каждое утро, когда покупала фрукты на рынке.",
+        "words": {
+          "whole": "весь, целиком",
+          "line": "строчка",
+          "heard": "слышала",
+          "market": "рынок"
+        },
+        "q": "Почему сестра не может научить Лео всей песне?",
+        "options": [
+          "Она забыла мелодию",
+          "У неё нет времени",
+          "Она знает всего одну строчку"
+        ],
+        "correct": 2,
+        "why": "Ограничение даёт слово only в «only knows the first line»."
+      },
+      {
+        "en": "They visit the market and sing the line to a woman selling peaches. She laughs and points to a fruit seller across the street. Every morning he sings the names of the fruits that are on sale that day.",
+        "ru": "Они идут на рынок и поют эту строчку женщине, которая продаёт персики. Она смеётся и указывает на продавца фруктов через дорогу. Каждое утро он нараспев перечисляет названия фруктов, на которые в этот день скидка.",
+        "words": {
+          "peaches": "персики",
+          "points": "указывает",
+          "across": "на другой стороне",
+          "sale": "распродажа, скидка"
+        },
+        "q": "О чём поёт мужчина через дорогу?",
+        "options": [
+          "О том, как вырастить персики",
+          "О фруктах, на которые сегодня скидка",
+          "О происхождении названий фруктов"
+        ],
+        "correct": 1,
+        "why": "Оборот «fruits that are on sale that day» означает фрукты, которые в этот день можно купить дешевле."
+      },
+      {
+        "en": "The seller has never written the tune down, and the words change with the seasons. With his permission, Leo records a few versions over the next year. When the seller finally hears them played back in order, he can name the month of each recording.",
+        "ru": "Продавец никогда не записывал мелодию нотами, а слова меняются вместе с временами года. С его разрешения за следующий год Лео записывает несколько версий. Когда продавцу наконец дают послушать их по порядку, он может назвать месяц каждой записи.",
+        "words": {
+          "tune": "мелодия",
+          "seasons": "времена года",
+          "permission": "разрешение",
+          "versions": "версии",
+          "recording": "звукозапись"
+        },
+        "q": "Что продавец смог определить, прослушав разные версии?",
+        "options": [
+          "В каком месяце сделана каждая запись",
+          "Какая гитара звучала громче",
+          "Сколько лет Лео учится музыке"
+        ],
+        "correct": 0,
+        "why": "Слова «name the month of each recording» означают, что для каждой записи он назвал месяц."
+      }
+    ],
+    "bonus": {
+      "q": "Как Лео подхватывает песню сестры?",
+      "options": [
+        "Играет её на пианино",
+        "Включает запись",
+        "Играет её на гитаре"
+      ],
+      "correct": 2,
+      "why": "Лео подбирает песню на инструменте. Об этом говорят слова «plays it on his guitar»."
+    }
+  },
+  {
+    "key": "life_pocket",
+    "title": "The Yellow Pocket",
+    "parts": [
+      {
+        "en": "June has a green bag. She puts her keys in it every day. The keys are hard to find. June makes a small yellow pocket for them. Now she can find her keys quickly.",
+        "ru": "У Джун зелёная сумка. Каждый день она кладёт туда ключи. Их трудно найти. Джун делает для них маленький жёлтый карман. Теперь она быстро находит ключи.",
+        "words": {
+          "keys": "ключи",
+          "find": "найти",
+          "pocket": "карман",
+          "quickly": "быстро"
+        },
+        "q": "Зачем Джун сделала карман?",
+        "options": [
+          "Чтобы носить телефон",
+          "Чтобы быстрее находить ключи",
+          "Чтобы спрятать деньги"
+        ],
+        "correct": 1,
+        "why": "Результат описан в предложении «Now she can find her keys quickly»."
+      },
+      {
+        "en": "Her friend Sam likes the pocket. He often loses his glasses inside his backpack. June helps him cut a piece of soft cloth from an old shirt and sew it inside.",
+        "ru": "Её другу Сэму нравится карман. Он часто не может найти очки в рюкзаке. Джун помогает ему вырезать лоскут мягкой ткани из старой рубашки и пришить его внутри рюкзака.",
+        "words": {
+          "glasses": "очки",
+          "backpack": "рюкзак",
+          "cloth": "ткань",
+          "shirt": "рубашка",
+          "sew": "пришить"
+        },
+        "q": "Откуда друзья взяли ткань для кармана Сэма?",
+        "options": [
+          "Из старого рюкзака",
+          "Из новой сумки",
+          "Из старой рубашки"
+        ],
+        "correct": 2,
+        "why": "В тексте назван источник ткани — «from an old shirt»."
+      },
+      {
+        "en": "By spring, several friends have asked June to add pockets to their bags. Instead of doing all the sewing herself, she borrows a table at the local library and invites everyone to bring a bag and a needle.",
+        "ru": "К весне уже несколько друзей попросили Джун добавить карманы в их сумки. Чтобы не делать всю работу самой, она договаривается о столе в местной библиотеке и предлагает всем принести по сумке и иголке.",
+        "words": {
+          "sewing": "шитьё",
+          "borrows": "берёт на время",
+          "local": "местный",
+          "invites": "приглашает",
+          "needle": "иголка"
+        },
+        "q": "Почему Джун собирает друзей в библиотеке?",
+        "options": [
+          "Она хочет распределить работу и шить вместе",
+          "Она решила продать свои сумки",
+          "В библиотеке раздают новые рюкзаки"
+        ],
+        "correct": 0,
+        "why": "Оборот «Instead of doing all the sewing herself» показывает, что Джун хочет привлечь к шитью остальных."
+      },
+      {
+        "en": "One visitor, whose fingers are stiff, struggles to pull a zip open. Another suggests attaching a loop of ribbon to the zip so that she can slip a finger through it. By the end of the afternoon, the visitor has fitted a second loop to her coat.",
+        "ru": "Одной из посетительниц трудно расстегнуть молнию из-за скованности в пальцах. Кто-то предлагает прикрепить к молнии петельку из ленты, чтобы в неё можно было продеть палец. К концу дня посетительница уже сама прикрепила вторую петельку к пальто.",
+        "words": {
+          "stiff": "малоподвижные, скованные",
+          "zip": "застёжка-молния",
+          "loop": "петелька",
+          "ribbon": "лента",
+          "fitted": "прикрепила"
+        },
+        "q": "По какой детали видно, что идея с лентой пригодилась посетительнице?",
+        "options": [
+          "Она взяла в библиотеке книгу",
+          "Она сделала ещё одну петлю на пальто",
+          "Она заменила старую молнию новой"
+        ],
+        "correct": 1,
+        "why": "Фраза «fitted a second loop to her coat» показывает, что посетительница применила тот же приём на пальто."
+      }
+    ],
+    "bonus": {
+      "q": "Какого цвета сама сумка Джун?",
+      "options": [
+        "Зелёного",
+        "Жёлтого",
+        "Синего"
+      ],
+      "correct": 0,
+      "why": "В начале говорится «a green bag». Жёлтый цвет относится к карману."
+    }
+  },
+  {
+    "key": "life_chess",
+    "title": "A Postcard for Every Move",
+    "parts": [
+      {
+        "en": "Tom and his grandmother love chess. She lives in another town. Tom draws a chessboard on a postcard. He makes the first move and sends the card. Now they can play together.",
+        "ru": "Том и его бабушка любят шахматы. Она живёт в другом городе. Том рисует шахматную доску на открытке. Он делает первый ход и отправляет открытку. Теперь они могут играть вместе.",
+        "words": {
+          "chess": "шахматы",
+          "town": "город",
+          "chessboard": "шахматная доска",
+          "postcard": "почтовая открытка",
+          "move": "ход"
+        },
+        "q": "Что Том нарисовал на открытке?",
+        "options": [
+          "Дом бабушки",
+          "План города",
+          "Шахматную доску"
+        ],
+        "correct": 2,
+        "why": "В тексте сказано «draws a chessboard». Chessboard означает «шахматная доска»."
+      },
+      {
+        "en": "A week later, Tom finds a card in the letterbox. On the front is a picture of a castle. On the back, his grandmother has drawn her reply in purple ink.",
+        "ru": "Через неделю Том находит открытку в почтовом ящике. На лицевой стороне изображён замок. На обороте бабушка нарисовала свой ответ фиолетовыми чернилами.",
+        "words": {
+          "letterbox": "почтовый ящик",
+          "front": "лицевая сторона",
+          "castle": "замок",
+          "reply": "ответ",
+          "ink": "чернила"
+        },
+        "q": "Где бабушка изобразила свой ход?",
+        "options": [
+          "На обороте открытки",
+          "Поверх картинки с замком",
+          "Внутри конверта"
+        ],
+        "correct": 0,
+        "why": "Выражение «on the back» указывает на оборотную сторону открытки."
+      },
+      {
+        "en": "After a few moves, two postcards arrive on the same day. Tom cannot tell which one to read first until he notices the dates on the postmarks. His grandmother sent a correction after spotting a mistake in her drawing.",
+        "ru": "Через несколько ходов в один день приходят две открытки. Сначала Том не может понять, какую читать первой, но потом замечает даты на почтовых штемпелях. Бабушка увидела ошибку в своём рисунке и отправила исправление.",
+        "words": {
+          "arrive": "приходят",
+          "notices": "замечает",
+          "postmarks": "почтовые штемпели",
+          "correction": "исправление",
+          "mistake": "ошибка"
+        },
+        "q": "Почему бабушка отправила вторую открытку?",
+        "options": [
+          "Она решила начать новую партию",
+          "Ей нужно было исправить рисунок",
+          "Она не получила ответа от Тома"
+        ],
+        "correct": 1,
+        "why": "Слова «sent a correction after spotting a mistake» объясняют, что бабушка заметила ошибку и отправила исправление."
+      },
+      {
+        "en": "By the time the game ends in a draw, Tom has pinned a whole row of postcards above his desk. Whenever he looks up, he remembers the week each one arrived. He can even tell which move his grandmother made while she was staying at the seaside.",
+        "ru": "К тому времени, когда партия заканчивается вничью, Том прикрепляет над столом целый ряд открыток. Всякий раз, поднимая взгляд, он вспоминает, на какой неделе пришла каждая из них. Он даже может сказать, какой ход бабушка сделала, когда отдыхала у моря.",
+        "words": {
+          "draw": "ничья",
+          "pinned": "приколол, прикрепил",
+          "row": "ряд",
+          "whenever": "всякий раз, когда",
+          "seaside": "морское побережье"
+        },
+        "q": "О чём напоминают Тому открытки помимо самих ходов?",
+        "options": [
+          "О том, когда он их получал",
+          "О правилах трёх разных игр",
+          "О том, как бабушка выиграла партию"
+        ],
+        "correct": 0,
+        "why": "Фраза «remembers the week each one arrived» связывает каждую открытку с определённой неделей."
+      }
+    ],
+    "bonus": {
+      "q": "Почему Том с бабушкой играют по почте?",
+      "options": [
+        "У них нет шахматных фигур",
+        "Они живут в разных городах",
+        "Бабушка учится рисовать"
+      ],
+      "correct": 1,
+      "why": "Рассказчик объясняет, что бабушка далеко. «She lives in another town» значит «Она живёт в другом городе»."
+    }
+  },
+  {
+    "key": "life_balcony",
+    "title": "A Garden in a Boot",
+    "parts": [
+      {
+        "en": "Ada has an old red boot. She puts some soil in it. Then she plants a little flower in the boot. It looks lovely on her balcony. Ada waters it every morning.",
+        "ru": "У Ады есть старый красный сапог. Она насыпает в него немного земли. Потом сажает в сапог маленький цветок. На балконе он смотрится чудесно. Каждое утро Ада его поливает.",
+        "words": {
+          "boot": "сапог",
+          "soil": "земля, почва",
+          "plants": "сажает",
+          "balcony": "балкон",
+          "waters": "поливает"
+        },
+        "q": "Где Ада поставила цветок?",
+        "options": [
+          "На балконе",
+          "В прихожей",
+          "У кровати"
+        ],
+        "correct": 0,
+        "why": "Слова «on her balcony» указывают на балкон Ады."
+      },
+      {
+        "en": "One afternoon, Ada sees a second boot outside her door. There is a note inside. Her downstairs neighbor would like a flower for his balcony too, but he has no pots.",
+        "ru": "Однажды днём Ада видит у своей двери второй сапог. Внутри лежит записка. Сосед снизу тоже хотел бы поставить цветок на балконе, но у него нет горшков.",
+        "words": {
+          "outside": "снаружи, за дверью",
+          "note": "записка",
+          "downstairs": "живущий этажом ниже",
+          "pots": "цветочные горшки"
+        },
+        "q": "Чего не хватает соседу снизу?",
+        "options": [
+          "Записной книжки",
+          "Балкона",
+          "Цветочных горшков"
+        ],
+        "correct": 2,
+        "why": "В конце сказано «he has no pots». Здесь pots — горшки для цветов."
+      },
+      {
+        "en": "Ada offers him a choice between a yellow flower and a small mint plant. He chooses the mint because its smell reminds him of the tea his mother used to make whenever the family had guests.",
+        "ru": "Ада предлагает ему на выбор жёлтый цветок или маленький кустик мяты. Он выбирает мяту, потому что её запах напоминает ему о чае, который мама заваривала каждый раз, когда в семье принимали гостей.",
+        "words": {
+          "choice": "выбор",
+          "mint": "мята",
+          "smell": "запах",
+          "reminds": "напоминает",
+          "guests": "гости"
+        },
+        "q": "Чем соседа привлекла мята?",
+        "options": [
+          "Она была жёлтого цвета",
+          "Её запах напоминал ему о семейном чаепитии",
+          "Ей требовалось меньше земли"
+        ],
+        "correct": 1,
+        "why": "Слова «its smell reminds him of the tea» связывают запах мяты с чаем, который заваривала его мама."
+      },
+      {
+        "en": "A month later, a visitor looking for Ada rings the wrong doorbell. She had been told to look for a balcony with a boot on it. By then, the idea had caught on throughout the building, and there were seven such balconies to choose from.",
+        "ru": "Через месяц гостья, которая ищет Аду, звонит не в ту дверь. Ей посоветовали искать балкон с сапогом. К тому времени идея прижилась во всём доме, и таких балконов на выбор было уже семь.",
+        "words": {
+          "visitor": "гостья",
+          "doorbell": "дверной звонок",
+          "throughout": "по всему",
+          "building": "дом, здание",
+          "balconies": "балконы"
+        },
+        "q": "Почему примета, которую дали гостье, перестала помогать?",
+        "options": [
+          "Балкон Ады закрыли на ремонт",
+          "Сапог унесло ветром",
+          "Идею переняли многие соседи"
+        ],
+        "correct": 2,
+        "why": "Выражение «the idea had caught on» говорит о популярности идеи. К тому времени сапоги стояли уже на семи балконах."
+      }
+    ],
+    "bonus": {
+      "q": "Что Ада использовала вместо горшка?",
+      "options": [
+        "Красный сапог",
+        "Зелёную чашку",
+        "Старую корзину"
+      ],
+      "correct": 0,
+      "why": "В первой фразе упомянут «an old red boot», а дальше Ада сажает цветок прямо в него."
+    }
+  },
+  {
+    "key": "life_pool",
+    "title": "The Slow Lane",
+    "parts": [
+      {
+        "en": "Max goes to the pool on Friday. He is a new swimmer. He gets in the water and swims to the other end. His friend waves at him. Max smiles and swims back.",
+        "ru": "В пятницу Макс идёт в бассейн. Он только учится плавать. Он заходит в воду и плывёт до другого конца бассейна. Друг машет ему рукой. Макс улыбается и плывёт обратно.",
+        "words": {
+          "pool": "бассейн",
+          "swimmer": "пловец",
+          "end": "конец",
+          "waves": "машет рукой",
+          "back": "обратно"
+        },
+        "q": "Что делает Макс, когда друг машет ему?",
+        "options": [
+          "Выходит из воды",
+          "Улыбается и плывёт обратно",
+          "Зовёт тренера"
+        ],
+        "correct": 1,
+        "why": "В предложении «Max smiles and swims back» два действия — улыбка и обратный заплыв."
+      },
+      {
+        "en": "The next Friday, Max brings a watch. He wants to swim faster than last week. He keeps looking at the time and soon gets tired, so he takes a break.",
+        "ru": "В следующую пятницу Макс приносит часы. Он хочет плыть быстрее, чем на прошлой неделе. Он то и дело смотрит на время и скоро устаёт, поэтому делает перерыв.",
+        "words": {
+          "watch": "наручные часы",
+          "faster": "быстрее",
+          "tired": "уставший",
+          "break": "перерыв"
+        },
+        "q": "Зачем Макс принёс часы?",
+        "options": [
+          "Чтобы не опоздать на автобус",
+          "Чтобы узнать время закрытия бассейна",
+          "Чтобы проверить, стал ли он плавать быстрее"
+        ],
+        "correct": 2,
+        "why": "Его цель выражена словами «swim faster than last week» — плыть быстрее, чем на прошлой неделе."
+      },
+      {
+        "en": "An older swimmer in the slow lane suggests counting strokes instead. Max tries to reach the far wall in fewer strokes, keeping each movement smooth. He loses count twice, but this time he finishes with enough energy for another length.",
+        "ru": "Пловец постарше с медленной дорожки предлагает вместо этого считать гребки. Макс старается добраться до противоположного бортика за меньшее число гребков, сохраняя плавность движений. Он дважды сбивается со счёта, зато на этот раз у него остаются силы ещё на одну длину бассейна.",
+        "words": {
+          "lane": "дорожка",
+          "strokes": "гребки",
+          "fewer": "меньше по количеству",
+          "smooth": "плавный",
+          "length": "длина бассейна"
+        },
+        "q": "Какой результат Макс заметил при новом подходе?",
+        "options": [
+          "У него остались силы на ещё один заплыв",
+          "Он точно подсчитал все гребки",
+          "Он первым дошёл до бортика"
+        ],
+        "correct": 0,
+        "why": "На результат указывают слова «enough energy for another length». Макс мог проплыть бассейн ещё раз."
+      },
+      {
+        "en": "By the end of the summer, Max rarely bothers to check his speed. When a new member asks how long it took him to feel comfortable in the water, he has to think for a moment. He remembers the conversation in the slow lane more clearly than any date.",
+        "ru": "К концу лета Макс уже редко проверяет свою скорость. Когда новичок спрашивает, сколько времени ему понадобилось, чтобы освоиться в воде, Макс на мгновение задумывается. Разговор на медленной дорожке запомнился ему гораздо лучше любой даты.",
+        "words": {
+          "rarely": "редко",
+          "speed": "скорость",
+          "member": "участник клуба",
+          "comfortable": "уверенно, свободно",
+          "conversation": "разговор"
+        },
+        "q": "Почему Максу понадобилось время, чтобы ответить новичку?",
+        "options": [
+          "Он не понял, о каком бассейне речь",
+          "Ему лучше запомнился разговор, чем точные сроки",
+          "Он ждал показаний секундомера"
+        ],
+        "correct": 1,
+        "why": "Сравнение «more clearly than any date» показывает, что в памяти остался прежде всего разговор."
+      }
+    ],
+    "bonus": {
+      "q": "Что мы знаем об уровне Макса в начале истории?",
+      "options": [
+        "Он давно участвует в соревнованиях",
+        "Он обучает своего друга плаванию",
+        "Он недавно начал плавать"
+      ],
+      "correct": 2,
+      "why": "«He is a new swimmer» означает, что Макс ещё новичок."
+    }
+  },
+  {
+    "key": "life_footsteps",
+    "title": "Footsteps in Flour",
+    "parts": [
+      {
+        "en": "Kim makes a short film with her phone. Her little toy bear walks across a white bed. The bed looks like snow. Kim shows the film to her brother. He loves the bear.",
+        "ru": "Ким снимает на телефон короткий фильм. Её маленький игрушечный медведь идёт по белой постели. Постель похожа на снег. Ким показывает фильм брату. Ему очень нравится медведь.",
+        "words": {
+          "film": "фильм",
+          "toy": "игрушечный",
+          "bear": "медведь",
+          "across": "через, по",
+          "snow": "снег"
+        },
+        "q": "Что в фильме выглядит как снег?",
+        "options": [
+          "Белый пол",
+          "Белая постель",
+          "Белое пальто"
+        ],
+        "correct": 1,
+        "why": "Ким нашла замену снегу в комнате. «The bed looks like snow» значит «Постель похожа на снег»."
+      },
+      {
+        "en": "Her brother watches the film again with his eyes closed. He can hear a car outside and a clock in the hall. He cannot hear the bear's footsteps at all.",
+        "ru": "Брат снова включает фильм, на этот раз с закрытыми глазами. Он слышит машину на улице и часы в прихожей. А вот шагов медведя совсем не слышно.",
+        "words": {
+          "closed": "закрытые",
+          "hear": "слышать",
+          "clock": "часы",
+          "hall": "прихожая",
+          "footsteps": "шаги"
+        },
+        "q": "Какого звука не хватало в записи?",
+        "options": [
+          "Шагов медведя",
+          "Шума машины",
+          "Звука часов"
+        ],
+        "correct": 0,
+        "why": "В словах «cannot hear the bear's footsteps at all» выражение at all усиливает отрицание."
+      },
+      {
+        "en": "They spend the afternoon testing different sounds. Tapping the table with their fingers makes the bear sound as if it is wearing shoes. Squeezing a small bag of flour produces a much softer noise, close to the sound they want.",
+        "ru": "Вторую половину дня они пробуют разные звуки. Когда они стучат пальцами по столу, кажется, будто медведь идёт в ботинках. Если сжимать небольшой пакет муки, получается гораздо более мягкий звук, близкий к тому, что они ищут.",
+        "words": {
+          "testing": "пробуя",
+          "tapping": "постукивание",
+          "squeezing": "сжимание",
+          "produces": "создаёт",
+          "softer": "мягче"
+        },
+        "q": "Какой способ дал более мягкий звук?",
+        "options": [
+          "Постукивание ботинками по полу",
+          "Постукивание пальцами по столу",
+          "Сжимание пакета с мукой"
+        ],
+        "correct": 2,
+        "why": "Фраза «a much softer noise» относится к опыту с пакетом муки."
+      },
+      {
+        "en": "Once the footsteps have been added, Kim notices that the bear appears to be in a hurry. She leaves the pictures exactly as they are but spaces the sounds a little further apart. Her brother now thinks the bear is taking a gentle walk through fresh snow.",
+        "ru": "Добавив шаги, Ким замечает, что медведь будто куда-то спешит. Она оставляет изображение без изменений, но немного увеличивает паузы между звуками. Теперь брату кажется, что медведь неспешно гуляет по свежему снегу.",
+        "words": {
+          "appears": "кажется",
+          "hurry": "спешка",
+          "spaces": "разносит по времени",
+          "apart": "друг от друга",
+          "gentle": "спокойный, неспешный"
+        },
+        "q": "Что изменило впечатление от походки медведя?",
+        "options": [
+          "Ким пересняла несколько кадров",
+          "Ким увеличила промежутки между звуками",
+          "Брат добавил в фильм музыку"
+        ],
+        "correct": 1,
+        "why": "Ким «spaces the sounds a little further apart», при этом кадры остаются прежними."
+      }
+    ],
+    "bonus": {
+      "q": "Кому Ким показывает свой фильм?",
+      "options": [
+        "Брату",
+        "Подруге",
+        "Дедушке"
+      ],
+      "correct": 0,
+      "why": "Получатель назван в словах «to her brother»."
+    }
+  },
+  {
+    "key": "life_puzzle",
+    "title": "A Piece of Sky",
+    "parts": [
+      {
+        "en": "It is a rainy day. Dan and his aunt do a puzzle at the kitchen table. They make a picture of the sea. The last piece is under a cup. Dan puts it in.",
+        "ru": "День дождливый. Дэн с тётей собирают пазл за кухонным столом. У них получается картинка с морем. Последняя деталь лежит под чашкой. Дэн вставляет её на место.",
+        "words": {
+          "rainy": "дождливый",
+          "aunt": "тётя",
+          "puzzle": "пазл",
+          "sea": "море",
+          "piece": "деталь"
+        },
+        "q": "Где нашлась последняя деталь?",
+        "options": [
+          "Под столом",
+          "В коробке",
+          "Под чашкой"
+        ],
+        "correct": 2,
+        "why": "В выражении «under a cup» предлог under означает «под»."
+      },
+      {
+        "en": "The next day, they take the puzzle to a club near their house. People bring old puzzles there and choose different ones to take home. Dan picks a picture of a lighthouse.",
+        "ru": "На следующий день они относят пазл в клуб неподалёку от дома. Люди приносят туда старые пазлы и выбирают другие, чтобы забрать домой. Дэн берёт картинку с маяком.",
+        "words": {
+          "club": "клуб",
+          "choose": "выбирают",
+          "different": "другие",
+          "picks": "выбирает",
+          "lighthouse": "маяк"
+        },
+        "q": "Как в клубе получают другой пазл?",
+        "options": [
+          "Покупают его у продавца",
+          "Приносят свой и выбирают другой",
+          "Собирают его на скорость"
+        ],
+        "correct": 1,
+        "why": "Действия «bring old puzzles» и «choose different ones» описывают обмен пазлами."
+      },
+      {
+        "en": "When Dan finishes the lighthouse, he has a piece of blue sky left over. It does not belong to his puzzle. On the back, someone has written a name in tiny letters, so he takes it back to the club.",
+        "ru": "Когда Дэн заканчивает собирать маяк, остаётся лишняя деталь с кусочком голубого неба. Она от другого пазла. На обороте кто-то мелкими буквами написал имя, поэтому Дэн относит деталь обратно в клуб.",
+        "words": {
+          "finishes": "заканчивает",
+          "belong": "принадлежать",
+          "back": "оборотная сторона",
+          "tiny": "крошечные",
+          "letters": "буквы"
+        },
+        "q": "Почему Дэн решил, что в клубе можно найти владельца детали?",
+        "options": [
+          "На обороте было написано имя",
+          "На детали была фотография клуба",
+          "Он узнал рисунок своего первого пазла"
+        ],
+        "correct": 0,
+        "why": "Подсказка — «someone has written a name». Кто-то заранее подписал деталь."
+      },
+      {
+        "en": "The name belongs to a former member who used to sign the final piece of every puzzle she completed. Although nobody remembers which box the sky came from, the club keeps it on display. New members have started signing their own last pieces in pencil.",
+        "ru": "Имя принадлежит бывшей участнице клуба. Раньше она подписывала последнюю деталь каждого собранного пазла. Хотя никто не помнит, из какой коробки этот фрагмент неба, его выставили в клубе на видном месте. Новые участники тоже стали подписывать свои последние детали карандашом.",
+        "words": {
+          "former": "бывший",
+          "sign": "подписывать",
+          "final": "последний",
+          "completed": "закончила собирать",
+          "display": "показ, экспозиция"
+        },
+        "q": "Какую привычку переняли новые участники?",
+        "options": [
+          "Собирать пазлы только с морем",
+          "Хранить лишние детали дома",
+          "Подписывать последнюю деталь пазла"
+        ],
+        "correct": 2,
+        "why": "Участники начали «signing their own last pieces in pencil» — ставить подпись карандашом на последних деталях."
+      }
+    ],
+    "bonus": {
+      "q": "Что изображено на первом пазле Дэна и тёти?",
+      "options": [
+        "Озеро",
+        "Море",
+        "Парк"
+      ],
+      "correct": 1,
+      "why": "В словах «a picture of the sea» речь идёт о море."
+    }
+  },
+  {
+    "key": "life_dance",
+    "title": "A Dance for Two",
+    "parts": [
+      {
+        "en": "Eva wants to dance at a party. Her dad knows a simple dance. He takes her hand and shows her the steps. They dance around the living room. Eva is ready for the party.",
+        "ru": "Ева хочет потанцевать на вечеринке. Её папа знает простой танец. Он берёт её за руку и показывает шаги. Они танцуют по гостиной. Ева готова к вечеринке.",
+        "words": {
+          "party": "вечеринка",
+          "simple": "простой",
+          "hand": "рука, кисть",
+          "steps": "шаги",
+          "ready": "готова"
+        },
+        "q": "Где Ева разучивает танец?",
+        "options": [
+          "В гостиной",
+          "В школе",
+          "На улице"
+        ],
+        "correct": 0,
+        "why": "В тексте есть указание «around the living room». Действие происходит в гостиной."
+      },
+      {
+        "en": "At the party, the music is much faster than it was at home. Eva misses a step and starts laughing. Her cousin joins her, and they try the dance at half speed.",
+        "ru": "На вечеринке музыка гораздо быстрее, чем была дома. Ева пропускает шаг и начинает смеяться. К ней присоединяется двоюродная сестра, и они пробуют танцевать вдвое медленнее.",
+        "words": {
+          "music": "музыка",
+          "misses": "пропускает",
+          "laughing": "смеяться",
+          "joins": "присоединяется",
+          "speed": "скорость"
+        },
+        "q": "Как девочки приспособили танец к быстрой музыке?",
+        "options": [
+          "Попросили сменить песню",
+          "Стали танцевать вдвое медленнее",
+          "Стали выполнять по два шага сразу"
+        ],
+        "correct": 1,
+        "why": "Выражение «at half speed» означает, что они снизили темп движений вдвое."
+      },
+      {
+        "en": "A few guests gather around to watch. They would like to join in, but they cannot see where to put their feet. Eva and her cousin turn their backs to the group so that everyone can copy their movements more easily.",
+        "ru": "Вокруг собирается несколько гостей. Они тоже хотят потанцевать, но не понимают, куда ставить ноги. Ева с сестрой поворачиваются к группе спиной, чтобы всем было легче повторять их движения.",
+        "words": {
+          "guests": "гости",
+          "gather": "собираются",
+          "feet": "ступни",
+          "copy": "повторять",
+          "movements": "движения"
+        },
+        "q": "Зачем Ева и её сестра повернулись к гостям спиной?",
+        "options": [
+          "Они хотели скрыть свои ошибки",
+          "Им нужно было увидеть музыкантов",
+          "Так гостям было проще повторять шаги"
+        ],
+        "correct": 2,
+        "why": "После «so that» названа цель — «everyone can copy their movements more easily»."
+      },
+      {
+        "en": "When Eva shows her father a video of the party, he immediately recognizes the opening steps. The ending, however, is unfamiliar. Somewhere along the way, the group has added a slow turn and a clap, and now it is his turn to ask for a lesson.",
+        "ru": "Когда Ева показывает отцу видео с вечеринки, он сразу узнаёт первые шаги. А вот концовка ему незнакома. В какой-то момент танцующие добавили медленный поворот и хлопок, и теперь уже папа просит научить его танцу.",
+        "words": {
+          "recognizes": "узнаёт",
+          "opening": "начальные",
+          "unfamiliar": "незнакомый",
+          "turn": "поворот, очередь",
+          "clap": "хлопок"
+        },
+        "q": "Почему в конце отец сам просит об уроке?",
+        "options": [
+          "У танца появилась новая концовка",
+          "Он забыл все первоначальные шаги",
+          "На видео не было слышно музыки"
+        ],
+        "correct": 0,
+        "why": "Слова «the ending, however, is unfamiliar» показывают, что новые движения в конце танца отцу незнакомы."
+      }
+    ],
+    "bonus": {
+      "q": "Кто в начале истории учит Еву шагам?",
+      "options": [
+        "Её сосед",
+        "Её брат",
+        "Её папа"
+      ],
+      "correct": 2,
+      "why": "Фраза «Her dad knows a simple dance» объясняет, кто показал Еве танец."
+    }
+  }
+]

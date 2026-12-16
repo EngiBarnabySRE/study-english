@@ -40,4 +40,29 @@
 .grammar-done{text-align:center}
 .grammar-done>svg{color:var(--ok);margin:15px 0}
 .grammar-done button{margin:14px auto 0}
+.grammar .gr-tabs{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:3px;background:var(--rule);border-radius:16px;padding:4px;margin:-9px 0 18px}
+.grammar .gr-tabs button{min-height:40px;font-size:clamp(12px,3.65vw,15px);padding:0 2px;color:var(--muted);white-space:nowrap}
+.grammar .gr-tabs [aria-pressed=true]{background:var(--paper);color:var(--accent);box-shadow:var(--lift);border-radius:12px}
+.grammar .gr-next h2,.grammar .gr-response h2{margin:7px 0 12px}
+.grammar .gr-next progress{display:block;height:6px;margin-bottom:14px}
+.grammar .gr-next small,.grammar .gr-response>small{font-size:14px;font-weight:550;color:var(--accent)}
+.grammar .gr-next .primary,.grammar .gr-schedule,.grammar .gr-entry,.grammar .gr-fixed{margin-top:14px}
+.grammar .gr-stats{display:grid;margin-top:18px;font-size:15px;padding-bottom:10px}
+.grammar .gr-stats>b{margin-bottom:8px}
+.grammar .gr-stats .line{padding:10px 0;color:var(--muted)}
+.grammar .gr-stats .line+.line{border-top:1px solid var(--rule)}
+.grammar .gr-stats b{color:var(--text);font-variant-numeric:tabular-nums;flex-shrink:0}
+.grammar .gr-entry{padding-bottom:8px}
+.grammar .gr-entry p{margin:7px 0;color:var(--text)}
+.grammar .gr-entry details b{display:block;color:var(--accent)}
+.grammar .gr-entry .link{padding-left:0}
+.grammar .gr-response form,.grammar .gr-grade{display:grid;gap:12px;margin-top:16px}
+.grammar .gr-response .paired b{color:var(--text)}
+.grammar .gr-response .paired div:last-child b{color:var(--accent)}
+.grammar .gr-response p:first-of-type{color:var(--text);margin-bottom:12px}
+.grammar .gr-response label,.grammar .gr-response textarea{font-size:16px}
+.grammar .gr-grade{grid-template-columns:1fr 1fr}
+.grammar .gr-grade button{min-height:52px;color:var(--fail);background:var(--failbg);padding:0 2px}
+.grammar .gr-grade button+button{color:var(--ok);background:var(--okbg)}
+.grammar .actions .link{width:100%;margin-top:6px}
 @media(max-width:359px){.grammar h2{font-size:21px}.task-prompt{font-size:20px}.lesson-list button{font-size:15px}}
