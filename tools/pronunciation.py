@@ -22,6 +22,8 @@ def _dictionary() -> dict[str, str]:
 # Resolve homographs by the meaning used on the cards. Read is the infinitive,
 # invalid describes a ticket, and rebound is a basketball noun.
 _BY_POS = {
+    ("duplicate", "n"): "D UW1 P L IH0 K AH0 T",
+    ("overthrow", "v"): "OW2 V ER0 TH R OW1",
     ("recess", "n"): "R IY1 S EH2 S",
     ("subordinate", "n"): "S AH0 B AO1 R D AH0 N AH0 T",
     ("oversee", "v"): "OW2 V ER0 S IY1",
@@ -50,6 +52,15 @@ _BY_POS = {
 
 # Additional headwords, stress corrections, and careful citation forms.
 _SPECIAL = {
+    "indoors": "IH2 N D AO1 R Z",
+    "nineteen": "N AY2 N T IY1 N",
+    "remembrance": "R IH0 M EH1 M B R AH0 N S",
+    "luxurious": "L AH2 G ZH UH1 R IY0 AH0 S",
+    "comprehension": "K AA2 M P R AH0 HH EH1 N SH AH0 N",
+    "librarian": "L AY0 B R EH1 R IY0 AH0 N",
+    "satisfactory": "S AE2 T IH0 S F AE1 K T ER0 IY0",
+    "columnist": "K AA1 L AH0 M N IH0 S T",
+    "lettuce": "L EH1 T IH0 S",
     "according to": "AH0 K AO1 R D IH0 NG T AH0",
     "footballer": "F UH1 T B AO2 L ER0",
     "councillor": "K AW1 N S AH0 L ER0",
@@ -249,7 +260,7 @@ def pronounce(word: str, pos: str) -> tuple[str, str, str]:
     vowels = [i for i, phone in enumerate(phones) if phone[-1].isdigit()]
     primary = next(i for i in vowels if phones[i].endswith("1"))
     starts = [0] + [_onset(phones, a, b) for a, b in zip(vowels, vowels[1:])]
-    if word in {"sidewalk", "unarmed", "unexpectedly", "unavailable", "unofficial"}:
+    if word in {"sidewalk", "unarmed", "unexpectedly", "unavailable", "unofficial", "unauthorized"}:
         starts[1] = vowels[0] + 2
     if word.startswith("dis") and phones[:3] == ["D", "IH0", "S"]:
         starts[1] = 3

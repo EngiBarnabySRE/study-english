@@ -7,18 +7,25 @@ from pathlib import Path
 import re
 import sqlite3
 
-from . import frequency
+from . import frequency, variants
 
 CATALOG = json.loads(Path(__file__).with_name("topics.json").read_text("utf8"))
 PHRASES = json.loads(Path(__file__).with_name("phrases.json").read_text("utf8"))
 LEVELS = json.loads(Path(__file__).with_name("levels.json").read_text("utf8"))
 LEVELS.update(json.loads(Path(__file__).with_name("advanced_levels.json").read_text("utf8")))
+for key, additions in json.loads(Path(__file__).with_name("context_levels.json").read_text("utf8")).items():
+    LEVELS[key].extend(additions)
+WORD_LEVEL = {term: key[-2:].upper() for key, terms in LEVELS.items() for term in terms}
 VERB_GROUPS = json.loads(Path(__file__).with_name("phrasal.json").read_text("utf8"))
 VERBS = json.loads(Path(__file__).with_name("phrasal_cards.json").read_text("utf8"))
 VERB_TERMS = frozenset(w for group in VERB_GROUPS for w in group["words"])
-for topic in CATALOG["topics"]:
+for topic in list(CATALOG["topics"]):
     if topic.get("section") == "levels":
-        topic["words"] = LEVELS[topic["key"]]
+        words = LEVELS[topic["key"]]
+        topic["words"] = [w for w in words if " " not in w and w not in VERB_TERMS]
+        suffix = topic["key"][-2:]
+        CATALOG["topics"].append(dict(key="mix_"+suffix, section="levels_all", words=words,
+                                      icon=topic["icon"], name=suffix.upper()+" · С выражениями"))
 CATALOG["topics"].extend(VERB_GROUPS)
 ALL = "all"
 PHRASAL = "phrasal_all"
@@ -88,6 +95,8 @@ class Library:
             create table if not exists sets (id integer primary key autoincrement, name text not null);
             create table if not exists items (list_id integer references sets(id) on delete cascade,
                                               cid integer not null, primary key(list_id,cid));
+            create table if not exists archived_variants(
+                cid integer primary key, keep integer not null, prior_did integer, prior_queue integer);
         """)
         with self.db:
             self.db.execute("insert or ignore into selection values(1,?,?)", (col.decks.selected(), ALL))
@@ -143,6 +152,13 @@ class Library:
             self.needs_choice = False
 
     def refresh(self):
+        self.entries.clear()
+        self.first.clear()
+        self.archived = dict(self.db.execute("select cid, keep from archived_variants"))
+        self.examples = defaultdict(list)
+        self.unique = False
+        self.raw = {}
+        pack = None
         self._index_entries()
         if frequency.add_missing(self.col, self.home, verb_notes(), self.first, normal):
             self._index_entries()
@@ -158,7 +174,22 @@ class Library:
                 if frequency.add_missing(self.col, self.home, pack["cards"], self.first, normal):
                     self._index_entries()
                     words = {cid: normal(e.word) for cid, e in self.entries.items()}
-                frequency.order_new(self.col, decks, words, dialogs, pack["ranks"])
+                if pack.get("variants"):
+                    self.unique = True
+                    self.archived, revised = variants.consolidate(
+                        self.col, self.db, decks, self.raw, pack["variants"], pack.get("edits", {}), words)
+                    if revised:
+                        self.entries.clear()
+                        self.first.clear()
+                        self._index_entries()
+        self._hide_archived()
+        self.archived_seen = len(self.archived.keys() & set(self.col.db.list(
+            "select id from cards where queue=-1 and reps>0")))
+        del self.raw
+        if pack:
+            words = {cid: normal(e.word) for cid, e in self.entries.items()}
+            frequency.order_new(self.col, decks, words, dialogs, pack["ranks"])
+        self.leveled = len(WORD_LEVEL.keys() & self.first.keys())
         self.rebuild()
         self._select(self.active if self.active in self.groups else ALL)
 
@@ -168,6 +199,7 @@ class Library:
             if cid in self.entries:
                 continue
             front, back = fields.split("\x1f", 1)
+            self.raw[cid] = front
             match = re.search(r"<b>(.+?)</b>", back, re.I)
             term = plain(match[1]) if match else plain(front)
             key = normal(term)
@@ -181,9 +213,24 @@ class Library:
             photo = picture(CATALOG["icons"].get(key)) if first else None
             self.entries[cid] = Entry(cid, term, question, meaning, normal(header+" "+question), photo)
 
+    def _hide_archived(self):
+        for cid, keep in self.archived.items():
+            if cid not in self.entries or keep not in self.entries:
+                continue
+            other = self.entries.pop(cid)
+            active = self.entries[keep]
+            key = normal(active.word)
+            self.first[key] = keep
+            active.icon = picture(CATALOG["icons"].get(key))
+            active.index += " " + other.index
+            if other.front != active.front and other.front not in COMPOUND_EXAMPLES:
+                self.examples[keep].append(other)
+
+    def answer_examples(self, cid):
+        return "".join("<br><br><b>Другой пример</b><br>" + html.escape(e.front) +
+                       "<br>" + html.escape(e.short) for e in self.examples.get(cid, ()))
+
     def rebuild(self):
-        # Exclude every copy from ordinary new cards, including both "roll back"
-        # examples. Keep one representative per heading in the vocabulary sets.
         separate = {cid for cid, e in self.entries.items()
                     if normal(e.word) in VERB_TERMS or e.front in COMPOUND_EXAMPLES}
         self.groups = {ALL: ("Основная колода", None, set(self.entries) - separate)}
@@ -260,7 +307,8 @@ class Library:
                                       query not in normal(e.short), len(e.word)))
         return {"active": self.active, "groups": self.groups_view(), "total": len(items),
                 "results": [{"id": e.id, "word": e.word, "front": e.front, "meaning": e.short,
-                             "icon": e.icon, "mine": sorted(self.mine.get(e.id, set()))}
+                             "icon": e.icon, "mine": sorted(self.mine.get(e.id, set())),
+                             "level": WORD_LEVEL.get(normal(e.word))}
                             for e in items[offset:offset+30]]}
 
     def edit(self, action, key, name, cid, enabled):

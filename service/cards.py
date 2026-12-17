@@ -8,13 +8,14 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 from anki.collection import (
+    CardIdsLimit,
     Collection,
     ExportAnkiPackageOptions,
     ImportAnkiPackageOptions,
     ImportAnkiPackageRequest,
 )
 from anki.decks import DeckId
-from .library import Library, ALL, LEVELS
+from .library import Library, ALL, normal
 from .grammar import Grammar
 from .dashboard import dashboard, report
 from .progress import progress
@@ -182,7 +183,8 @@ class Vocabulary:
         if cid not in self.library.entries:
             raise ValueError("Карточка не найдена.")
         note = self.col.get_card(cid).note()
-        return {"id": cid, "front": safe_text(note["Front"]), "back": safe_text(note["Back"]),
+        return {"id": cid, "front": safe_text(note["Front"]),
+                "back": safe_text(note["Back"]) + self.library.answer_examples(cid),
                 "icon": self.library.entries[cid].icon}
 
     def edit_set(self, version, action, key=ALL, name="", cid=None, enabled=None):
@@ -232,7 +234,7 @@ class Vocabulary:
                 "icon": self.library.entries[self.current.id].icon,
                 "mine": sorted(self.library.mine.get(self.current.id, set())),
                 "front": safe_text(note["Front"]),
-                "back": safe_text(note["Back"]),
+                "back": safe_text(note["Back"]) + self.library.answer_examples(self.current.id),
                 "intervals": list(sched.describe_next_states(first.states)),
             }
         else:
@@ -249,10 +251,10 @@ class Vocabulary:
             "needs_choice": self.library.needs_choice,
             "daily": daily,
             "pace": self.pace.describe(daily),
-            "total": col.card_count(),
+            "total": len(self.library.entries),
             "headings": len(self.library.first),
-            "leveled": sum(len(self.library.groups[key][2]) for key in LEVELS if key in self.library.groups),
-            "seen": col.db.scalar("select count(*) from cards where reps>0"),
+            "leveled": self.library.leveled,
+            "seen": col.db.scalar("select count(*) from cards where reps>0") - self.library.archived_seen,
             "counts": [queue.new_count, queue.learning_count, queue.review_count],
             "week": self._week(),
         }
@@ -296,6 +298,8 @@ class Vocabulary:
         front = html.escape(before) + "<b>" + html.escape(word) + "</b>" + html.escape(after)
         if self.col.db.scalar("select 1 from notes where sfld=? limit 1", sentence):
             raise ValueError("Это предложение уже есть в колоде.")
+        if self.library.unique and normal(word) in self.library.first:
+            raise ValueError("Такое слово или выражение уже есть. Найди карточку в поиске и добавь в свой набор.")
         mid = self.col.db.scalar("select mid from notes limit 1")
         note = self.col.new_note(self.col.models.get(mid))
         note["Front"] = front
@@ -308,10 +312,10 @@ class Vocabulary:
         self._change()
         return self.view()
 
-    def export(self):
+    def export(self, include_archive=False):
         with tempfile.TemporaryDirectory() as td:
             dest = Path(td) / "vocabulary.apkg"
             self.col.export_anki_package(out_path=str(dest), options=ExportAnkiPackageOptions(
                 with_scheduling=True, with_media=True, with_deck_configs=True, legacy=False
-            ), limit=None)
+            ), limit=None if include_archive or not self.library.archived else CardIdsLimit(list(self.library.entries)))
             return dest.read_bytes()

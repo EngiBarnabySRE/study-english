@@ -8,8 +8,8 @@ const sections = [
   ['topics','Темы'], ['phrases','Разговорные фразы'], ['phrasal','Фразовые глаголы']
 ] as const
 type Category = typeof sections[number][0]
-type SetInfo = {key:string, name:string, count:number, mine:boolean, icon:string|null, seen:number, section:'all'|'mine'|Category}
-type Result = {id:number, word:string, front:string, meaning:string, icon:string|null, mine:string[]}
+type SetInfo = {key:string, name:string, count:number, mine:boolean, icon:string|null, seen:number, section:'all'|'mine'|'levels_all'|Category}
+type Result = {id:number, word:string, front:string, meaning:string, icon:string|null, mine:string[], level:'A1'|'A2'|'B1'|'B2'|'C1'|'C2'|null}
 type Page = {active:string, groups:SetInfo[], total:number, results:Result[]}
 type Info = {id:number, front:string, back:string, icon:string|null}
 type Operation = {action:'create'|'membership'|'study'|'rename'|'delete', key?:string, name?:string, cid?:number, enabled?:boolean}
@@ -58,15 +58,20 @@ export function Library({state, initData, focus, quick, current, close, update}:
   const [name,rename]=useState('')
   const [message,notify]=useState('')
   const [category,setCategory]=useState<Category>()
+  const [withPhrases,setWithPhrases]=useState(state.active.startsWith('mix_'))
   const searchRef=useRef<HTMLInputElement>(null)
   const generation=useRef(0)
   const lock=useRef(false)
   const group = page?.groups.find(g=>g.key===key)
   const mine=page?.groups.filter(g=>g.mine)??[]
-  const available=sections.map(([id,label])=>({id,label,items:page?.groups.filter(g=>g.section===id)??[]}))
+  const levels=page?.groups.filter(g=>g.section==='levels')??[]
+  const mixedLevels=page?.groups.filter(g=>g.section==='levels_all')??[]
+  const mixed=mixedLevels.length>0&&(withPhrases||!levels.length)
+  const available=sections.map(([id,label])=>({id,label,items:id==='levels'?
+    (mixed?mixedLevels:levels):page?.groups.filter(g=>g.section===id)??[]}))
     .filter(section=>section.items.length)
   const activeSection=page?.groups.find(g=>g.key===state.active)?.section
-  const selectedCategory=available.find(s=>s.id===(category??activeSection))??available[0]
+  const selectedCategory=available.find(s=>s.id===(category??(activeSection==='levels_all'?'levels':activeSection)))??available[0]
   const ready=selectedCategory?.items??[]
   const overview=key==='all'&&!inMain&&!globalList&&!search
   const requestKey=adding||(key==='all'&&!inMain)?'catalog':key
@@ -164,7 +169,16 @@ export function Library({state, initData, focus, quick, current, close, update}:
         {s.label} <span>{s.items.length}</span>
       </button>)}
     </div>}
-    {selectedCategory?.id==='levels'&&<p className="category-note">Уровень относится к слову в примере. Само предложение может быть сложнее. Слова без метки доступны в общем поиске.</p>}
+    {selectedCategory?.id==='levels'&&<>
+      {levels.length>0&&mixedLevels.length>0&&<div className="level-mode" role="group" aria-label="Состав наборов по уровням">
+        <button aria-pressed={!mixed} onClick={()=>setWithPhrases(false)}>Только слова</button>
+        <button aria-pressed={mixed} onClick={()=>setWithPhrases(true)}>С выражениями</button>
+      </div>}
+      <p className="category-note" aria-live="polite">
+        {mixed?'Включены фразовые глаголы и мини-диалоги.':'Здесь слова без фразовых глаголов и мини-диалогов.'}
+        {' '}Уровень примерный и зависит от значения в примере.
+      </p>
+    </>}
     {selectedCategory?.id==='phrasal'&&<p className="category-note">Выбери все фразовые глаголы или одну тему. В основной колоде появятся только те, которые уже пора повторить.</p>}
     {selectedCategory?.id==='phrases'&&<p className="category-note">Прочитай диалог и вспомни смысл выделенной реплики. На обороте есть перевод и подсказка, когда так говорят.</p>}
     <div className="topic-grid">{ready.map(g=><button key={g.key} className="topic" disabled={busy} onClick={()=>openGroup(g)}>
@@ -173,7 +187,7 @@ export function Library({state, initData, focus, quick, current, close, update}:
         <small>{quick&&!g.seen?cardCount(g.count):'Пройдено '+g.seen+' из '+g.count}</small>
         {!quick&&<progress value={g.seen} max={g.count} aria-label={g.name}/>}
     </button>)}</div>
-    {selectedCategory?.id==='levels'&&<p className="credits">Ориентиры для уровней — <a href="https://github.com/openlanguageprofiles/olp-en-cefrj" target="_blank" rel="noreferrer">CEFR-J 1.5</a> (A1–B2, Yukio Tono, TUFS) и <a href="https://github.com/openlanguageprofiles/olp-en-cefrj#terms-of-use" target="_blank" rel="noreferrer">Octanove Labs</a> (C1–C2, адаптация по <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a>).</p>}
+    {selectedCategory?.id==='levels'&&<p className="credits">Уровни определены по контексту с опорой на <a href="https://github.com/openlanguageprofiles/olp-en-cefrj" target="_blank" rel="noreferrer">CEFR-J 1.5</a> (A1–B2, Yukio Tono, TUFS) и <a href="https://github.com/openlanguageprofiles/olp-en-cefrj#terms-of-use" target="_blank" rel="noreferrer">Octanove Labs</a> (C1–C2, адаптация по <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a>).</p>}
     <p className="credits">Иллюстрации <a href="https://github.com/jdecked/twemoji" target="_blank" rel="noreferrer">Twemoji</a> © Twitter и авторы Twemoji · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a></p>
   </>
   if(quick){
@@ -233,7 +247,7 @@ export function Library({state, initData, focus, quick, current, close, update}:
         {!page.total&&<p className="empty">{search?'Попробуй другое слово или часть перевода.':'Здесь пока нет слов. Нажми «Добавить слова».'}</p>}
         {page.results.map(card=><div key={card.id} className="result">
           <button className="preview" onClick={()=>detailOf(card.id)}>
-            <span><b>{card.word}</b> <span>{card.meaning}</span><small>{card.front}</small></span>
+            <span><b>{card.word}</b>{card.level&&<span className="level-mark" aria-label={'Уровень '+card.level}>{card.level}</span>} <span>{card.meaning}</span><small>{card.front}</small></span>
           </button>
           <button className={'tag '+(card.mine.length?'saved':'')} disabled={busy}
             aria-label={(adding&&card.mine.includes(key)?'Убрать ':'Сохранить ')+card.word}

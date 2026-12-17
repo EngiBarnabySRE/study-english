@@ -336,7 +336,7 @@ class DeckTest(unittest.TestCase):
         for topic in groups:
             self.assertEqual(len(topic["words"]),len(set(topic["words"])))
             self.assertTrue(topic["words"])
-            self.assertIn(topic.get("section", "topics"), {"topics", "situations", "levels", "goals", "phrasal"})
+            self.assertIn(topic.get("section", "topics"), {"topics", "situations", "levels", "levels_all", "goals", "phrasal"})
         terms = {word for topic in groups for word in topic["words"]}
         self.assertGreaterEqual(len(terms), 4800)
         self.assertEqual(len({g["key"] for g in groups+PHRASES}), len(groups)+len(PHRASES))
@@ -344,13 +344,18 @@ class DeckTest(unittest.TestCase):
         self.assertEqual({g["key"] for g in levels}, {"level_a1", "level_a2", "level_b1", "level_b2", "level_c1", "level_c2"})
         level_words = [word for g in levels for word in g["words"]]
         self.assertEqual({g["key"]: len(g["words"]) for g in levels},
-                         {"level_a1":765, "level_a2":939, "level_b1":1651, "level_b2":1374,
-                          "level_c1":322, "level_c2":108})
+                         {"level_a1":780, "level_a2":1018, "level_b1":1975, "level_b2":2077,
+                          "level_c1":1187, "level_c2":190})
+        mixed = [w for g in groups if g.get("section")=="levels_all" for w in g["words"]]
+        self.assertEqual(len(mixed),7500)
+        self.assertEqual(len(set(mixed)),7500)
+        self.assertEqual(set(level_words),{w for w in mixed if " " not in w})
         self.assertEqual(len(set(level_words)), len(level_words))
         self.assertTrue(VERB_TERMS.isdisjoint(level_words))
         self.assertEqual(sum(g.get("section") == "goals" for g in groups), 4)
         self.assertEqual(sum(g.get("section") == "phrasal" for g in groups), 7)
-        self.assertTrue(all(VERB_TERMS.isdisjoint(g["words"]) for g in groups if g.get("section") != "phrasal"))
+        self.assertTrue(all(VERB_TERMS.isdisjoint(g["words"]) for g in groups
+                            if g.get("section") not in ("phrasal","levels_all")))
         self.assertTrue(set(CATALOG["icons"]) <= terms)
         sample = Path(os.getenv("TEST_SEED", ""))
         if sample.is_file():

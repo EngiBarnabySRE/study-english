@@ -13,6 +13,33 @@ RATED = "type in (0,1,2,3) and ease between 1 and 4 and id<?"
 STUDY_DAY = "date(id/1000, 'unixepoch', 'localtime', '-4 hours')"
 
 
+def archived_variants(db):
+    """Read the profile's card aliases without creating tables in idle or older profiles."""
+    if db is None or not db.execute(
+            "select 1 from sqlite_master where type='table' and name='archived_variants'").fetchone():
+        return {}
+    return dict(db.execute("select cid, keep from archived_variants"))
+
+
+def first_ratings(rows, cutoff, variants):
+    # The two databases are separate. Fold one timestamp per card in memory
+    # instead of sending unbounded IN lists or rewriting historical revlog rows.
+    first = {}
+    for cid, stamp in rows(f"select cid, min(id) from revlog where {RATED} group by cid", cutoff):
+        keep = variants.get(cid, cid)
+        first[keep] = min(first.get(keep, stamp), stamp)
+    return first.values()
+
+
+def card_forecast(rows, elapsed, size, variants):
+    forecast = [0] * size
+    for cid, due in rows("""select id, due from cards where queue in (2,3)
+            and due between ? and ?""", elapsed + 1, elapsed + size):
+        if cid not in variants:
+            forecast[due - elapsed - 1] += 1
+    return forecast
+
+
 def _summary(day, rows=None, elapsed=0, db=None):
     days = defaultdict(lambda: dict.fromkeys(FIELDS, 0))
     grades = [0] * 4
@@ -29,19 +56,16 @@ def _summary(day, rows=None, elapsed=0, db=None):
             days[stamp].update(words=sum(counts), reviews=reviews, recalled=recalled, ms=ms)
             for i, count in enumerate(counts):
                 grades[i] += count
+        variants = archived_variants(db)
         # A first recorded rating may already be a review in an imported history.
-        for stamp, n in rows(f"""
-            select {STUDY_DAY}, count(*) from
-                (select min(id) as id from revlog where {RATED} group by cid)
-            group by 1
-        """, cutoff):
-            days[stamp]["added"] = n
+        for stamp in first_ratings(rows, cutoff, variants):
+            study_day = datetime.fromtimestamp(stamp // 1000) - timedelta(hours=4)
+            days[study_day.date().isoformat()]["added"] += 1
         # Maturity describes the interval, even for buried or suspended cards.
         # Only active, day-based queues have appointments in the forecast.
-        mature = rows("select count(*) from cards where reps>0 and type=2 and ivl>=21")[0][0]
-        for due, n in rows("""select due,count(*) from cards where queue in (2,3)
-                and due between ? and ? group by due""", elapsed + 1, elapsed + 30):
-            forecast[due - elapsed - 1] = n
+        mature = sum(cid not in variants for cid, in rows(
+            "select id from cards where reps>0 and type=2 and ivl>=21"))
+        forecast = card_forecast(rows, elapsed, 30, variants)
 
     if db is not None and db.execute(
             "select 1 from sqlite_master where type='table' and name='activity'").fetchone():

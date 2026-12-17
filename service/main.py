@@ -146,7 +146,7 @@ class Profiles:
             target = folder / f"{today}.apkg"
             if not target.exists():
                 tmp = target.with_suffix(".tmp")
-                tmp.write_bytes(profile.export())
+                tmp.write_bytes(profile.export(include_archive=True))
                 tmp.replace(target)
                 for expired in sorted(folder.glob("????-??-??.apkg"))[:-7]:
                     expired.unlink()

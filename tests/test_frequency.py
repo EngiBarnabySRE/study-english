@@ -158,6 +158,73 @@ class FrequencyTest(unittest.TestCase):
 
 
 class PackagedVocabularyTest(unittest.TestCase):
+    def test_variant_upgrade_and_export(self):
+        seed = Path(os.getenv("TEST_SEED", ""))
+        if not seed.is_file() or not frequency.ARCHIVE.is_file():
+            self.skipTest("Requires TEST_SEED and the packaged vocabulary")
+        with gzip.open(frequency.ARCHIVE, "rt", encoding="utf8") as stream:
+            pack = json.load(stream)
+        additions = pack["cards"][1736:]
+        self.assertEqual(len(additions), 123)
+        from service.drills import TRANSLATIONS
+        from service.library import plain
+        from anki.collection import Collection, ImportAnkiPackageRequest, ImportAnkiPackageOptions
+        for item in additions:
+            self.assertIn(TRANSLATIONS[plain(item["front"])], item["back"])
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            path = root / "profile"
+            legacy = root / "before.json.gz"
+            with gzip.open(legacy, "wt", encoding="utf8") as output:
+                added = {c["word"] for c in additions}
+                json.dump(dict(cards=pack["cards"][:1736],
+                               ranks={w:r for w,r in pack["ranks"].items() if w not in added}),output)
+            with patch.object(frequency, "ARCHIVE", legacy), closing(Vocabulary(path, seed)) as v:
+                self.assertEqual(v.view()["headings"],7377)
+                a,b = [i for i,e in v.library.entries.items() if normal(e.word)=="roll back"]
+                key = v.library.edit("create","","My words",a,None)
+                v.library.edit("membership",key,"",b,True)
+                state = select(v,key)
+                first = state["card"]["id"]
+                state = v.grade(state["version"],3)
+                second = state["card"]["id"]
+                self.assertNotEqual(first,second)
+                v.grade(state["version"],4)
+                # Make the second variant the most studied one.
+                card = v.col.get_card(second)
+                card.reps += 1
+                v.col.update_card(card)
+                fields = "select reps,ivl,due,data from cards where id=?"
+                before = [v.col.db.first(fields, i) for i in (first,second)]
+                history = v.col.db.all("select * from revlog order by id")
+                v.drills.daily()
+                with v.library.db as db:
+                    db.execute("insert into drill_errors values('reverse',?)",(first,))
+                    db.execute("insert into drill_session values(1,?)",
+                               (json.dumps({"questions":[{"cid":first}]}),))
+            for _ in range(2):
+                with closing(Vocabulary(path)) as v:
+                    lib = v.library
+                    state = v.view()
+                    self.assertEqual((state["total"],state["headings"],state["seen"]), (7500,7500,1))
+                    self.assertEqual(lib.archived[first],second)
+                    self.assertEqual(lib.groups[key][2],{second})
+                    self.assertEqual(lib.first["roll back"],second)
+                    self.assertIn("Другой пример",v.detail(second)["back"])
+                    self.assertEqual(v.col.get_card(first).queue,-1)
+                    self.assertEqual(v.drills._load()["questions"][0]["cid"],second)
+                    self.assertEqual(v.drills._errors(),[("reverse",second)])
+                    self.assertEqual([v.col.db.first(fields,i) for i in (first,second)],before)
+                    self.assertEqual(v.col.db.all("select * from revlog order by id"),history)
+                    with self.assertRaisesRegex(ValueError,"уже есть"):
+                        v.add(state["version"],"Please ROLL BACK now.", "ROLL BACK","откатить")
+                    target = root / "active.apkg"
+                    target.write_bytes(v.export())
+            with closing(Collection(str(root / "export.anki2"))) as check:
+                check.import_anki_package(ImportAnkiPackageRequest(
+                    package_path=str(target),options=ImportAnkiPackageOptions(with_scheduling=True)))
+                self.assertEqual(check.card_count(),7500)
+
     def test_real_seed_and_pack(self):
         seed = Path(os.getenv("TEST_SEED", ""))
         if not seed.is_file() or not frequency.ARCHIVE.is_file():
@@ -170,12 +237,25 @@ class PackagedVocabularyTest(unittest.TestCase):
                 words = {cid: normal(e.word) for cid, e in v.library.entries.items()}
                 dialogs = set(v.library.dialogs.values())
                 state = v.view()
-                self.assertEqual((state["total"],state["headings"],state["leveled"]), (7500,7377,5159))
-                self.assertEqual(len({word for cid, word in words.items() if cid not in dialogs}), 7155 + len(VERBS))
+                self.assertEqual((state["total"],state["headings"],state["leveled"]), (7500,7500,7500))
+                self.assertEqual(len({word for cid, word in words.items() if cid not in dialogs}), 7278 + len(VERBS))
+                self.assertEqual(len({normal(e.front) for e in v.library.entries.values()}),7500)
+                self.assertEqual(len(v.library.archived),123)
+                self.assertEqual(state["main_count"],7500-len(VERB_TERMS))
+                self.assertEqual(v.browse("catalog","page")["results"][0]["level"],"C1")
+                mixed = [item for key,(_,_,ids) in v.library.groups.items() if key.startswith("mix_") for item in ids]
+                self.assertCountEqual(mixed,words.keys())
+                from service.telegram import set_list
+                for tab, target in (("levels","level_c2"), ("levels_all","mix_c2")):
+                    view = set_list(state,v.library.groups_view(),tab)
+                    buttons = [b for line in view["reply_markup"].inline_keyboard for b in line]
+                    self.assertTrue(any(b.callback_data.endswith(target) for b in buttons))
+                    self.assertTrue(any("С выражениями" in b.text for b in buttons))
+                    self.assertTrue(all(len(b.callback_data.encode()) <= 64 for b in buttons))
                 self.assertEqual(len(v.library.groups[PHRASAL][2]), len(VERB_TERMS))
                 self.assertFalse({cid for cid, w in words.items() if w in VERB_TERMS} & v.library.groups["all"][2])
                 self.assertIn("two hours", v.library.entries[v.library.first["take"]].front)
-                positions = v.col.db.all("select id, due from cards order by due, id")
+                positions = v.col.db.all("select id, due from cards where queue=0 order by due, id")
                 self.assertEqual(len(positions), 7278 + len(dialogs) + len(VERBS))
                 self.assertEqual(len({pos for _, pos in positions}), len(positions))
                 self.assertEqual({cid for cid, _ in positions[-len(dialogs):]}, dialogs)
@@ -188,7 +268,7 @@ class PackagedVocabularyTest(unittest.TestCase):
                         expected = [words[cid] for cid, _ in positions if cid in ids][:8]
                         self.assertEqual(queued(v), expected)
             with closing(Vocabulary(path)) as v:
-                self.assertEqual(v.col.db.all("select id, due from cards order by due, id"), positions)
+                self.assertEqual(v.col.db.all("select id, due from cards where queue=0 order by due, id"), positions)
 
     def test_advanced_upgrade_preserves_history_and_personal_examples(self):
         seed = Path(os.getenv("TEST_SEED", ""))
@@ -198,7 +278,7 @@ class PackagedVocabularyTest(unittest.TestCase):
             pack = json.load(stream)
         extra = [c for c in pack["cards"] if "batch_62_2026-12-17" in c["tags"]]
         self.assertEqual(len(extra), 155)
-        old = [c for c in pack["cards"] if c not in extra]
+        old = pack["cards"][:1581]
         self.assertEqual(len(old), 1581)
         words = {c["word"] for c in extra}
         self.assertEqual(len(words), 155)
@@ -219,7 +299,8 @@ class PackagedVocabularyTest(unittest.TestCase):
             path = Path(tmp) / "profile"
             legacy = Path(tmp) / "legacy.json.gz"
             with gzip.open(legacy, "wt", encoding="utf8") as output:
-                json.dump(dict(cards=old, ranks={w:r for w,r in pack["ranks"].items() if w not in words}),output)
+                added = {c["word"] for c in pack["cards"][1581:]}
+                json.dump(dict(cards=old, ranks={w:r for w,r in pack["ranks"].items() if w not in added}),output)
             with patch.object(frequency, "ARCHIVE", legacy), closing(Vocabulary(path, seed, limit=6)) as v:
                 self.assertEqual(v.view()["total"],7345)
                 state = select(v, "level_b1")

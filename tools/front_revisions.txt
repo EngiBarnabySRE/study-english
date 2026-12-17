@@ -1,0 +1,23 @@
+relax|Take a deep|I listen to music to <b>relax</b> after work.
+hard|It was|The last question was surprisingly <b>hard</b>.
+picnic|We had|We packed some sandwiches for our <b>picnic</b>.
+balcony|We had|Our hotel room has a small <b>balcony</b>.
+algae|Green|Green <b>algae</b> thrive in warm water.
+bush|Sheep|Sheep grazed among the <b>bushes</b> on the hillside.
+shrub|The path|The path wound through dense <b>shrubs</b>.
+sign|Put your|Please <b>sign</b> at the bottom of the page.
+rollback|The deployment|A quick <b>rollback</b> restored the previous version.
+scalable|We need|We need a <b>scalable</b> solution for our growing team.
+figure|Let me|The final <b>figure</b> includes taxes and delivery.
+filter|grep|The app <b>filters</b> messages by date and sender.
+scale|We had|We need to <b>scale</b> the service as demand grows.
+plug|The toaster|The <b>plug</b> doesn't fit this wall socket.
+plug|Remember|Pull the <b>plug</b> gently to disconnect the lamp.
+gulp|He|He drank the water in one <b>gulp</b>.
+gulp|She|She had to <b>gulp</b> her coffee before the meeting.
+doze|I tend|I often <b>doze</b> on the train home.
+freak|Don't|My brother is a real fitness <b>freak</b>.
+sneak|He tried|He tried to <b>sneak</b> past the sleeping dog.
+zip|<b>Zip|Please <b>zip</b> your bag before we leave.
+zoom|<b>Zoom|This camera has a powerful optical <b>zoom</b>.
+take|The train|Someone has <b>taken</b> my seat on the train.

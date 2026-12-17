@@ -5,6 +5,7 @@ from datetime import date, datetime, time, timedelta
 import sqlite3
 
 from .activity import init, today
+from .progress import archived_variants, card_forecast, first_ratings
 
 
 def history(col, db, day, days=35):
@@ -67,11 +68,10 @@ def dashboard(profile, goal=None):
     dialogues = profile.dialogues.daily(day)
     reading = profile.reading.daily(day)
     seen = state["seen"]
-    tomorrow = col.sched.today + 1
-    due = dict(col.db.all("""select due,count(*) from cards where queue in (2,3)
-        and due between ? and ? group by due""", tomorrow, tomorrow+6))
+    variants = archived_variants(db)
+    forecast = card_forecast(col.db.all, col.sched.today, 7, variants)
     week_ago = (col.sched.day_cutoff - 7*86400)*1000
-    first = col.db.list("""select min(id) from revlog where ease between 1 and 4 group by cid""")
+    first = first_ratings(col.db.all, col.sched.day_cutoff * 1000, variants)
     gained = sum(ts >= week_ago for ts in first)
     trend = [max(0, seen - sum(t >= (col.sched.day_cutoff-ago*86400)*1000 for t in first))
              for ago in reversed(range(7))]
@@ -88,7 +88,7 @@ def dashboard(profile, goal=None):
             else:
                 badges[i][1] = bool(db.execute("select 1 from preferences where key=?", (f"badge_{i}",)).fetchone())
     return {"state": state, "day": day, "goal": row[0] if row else 3, **stats,
-            "forecast": [due.get(tomorrow+i,0) for i in range(7)], "gained": gained,
+            "forecast": forecast, "gained": gained,
             "trend": trend, "badges": badges, "grammar": grammar, "course": course, "drills": drills,
             "dialogues": dialogues, "reading": reading,
             "drillCompleted": bool(round_done), "writingCompleted": bool(written) or profile.grammar.deep.practiced(day)}

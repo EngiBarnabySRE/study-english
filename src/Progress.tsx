@@ -68,10 +68,12 @@ function Journey({d,data,calendar}:Panel&{calendar:()=>void}){
       <i style={{width:(total?seen/total*100:0)+'%'}}/>
     </div>
     <div className="pg-breakdown" hidden={!details} id="collection-totals">
-      <div><span>Всего карточек</span><b>{num(total)}</b></div>
+      {headings!==total&&<div><span>Всего карточек</span><b>{num(total)}</b></div>}
       <div><span>Разных слов и выражений</span><b>{num(headings)}</b></div>
-      <div><span>Из них с уровнем A1–C2</span><b>{num(leveled)}</b></div>
-      <p>У одного слова бывает несколько карточек с разными примерами. Одна карточка может входить в несколько наборов и учитывается один раз.</p>
+      <div><span>Ещё не начато</span><b>{num(total-seen)}</b></div>
+      {headings>leveled&&<div><span>Без метки уровня</span><b>{num(headings-leveled)}</b></div>}
+      <p>В стандартной колоде на каждое слово или выражение приходится одна карточка. Она считается начатой после первой оценки, даже если входит в несколько наборов.</p>
+      <p>Повторения идут по общему расписанию. Уровень A1–C2 зависит от значения в примере и служит ориентиром.</p>
     </div>
     <button className="pg-summary" aria-label="Открыть календарь активности" onClick={calendar}>
       <span><b>{num(data.days.length)}</b>Дней занятий</span>

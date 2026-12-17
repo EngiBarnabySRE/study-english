@@ -18,6 +18,7 @@ POS = dict(n="сущ.", v="гл.", a="прил.", r="нареч.", p="предл
 TAGS = dict(n="noun", v="verb", a="adj", r="adv", p="prep", c="conj",
             d="pron", m="num", i="interj", u="part")
 FORMS = {
+    "overthrow":"Формы overthrow — overthrew — overthrown.",
     "be":"Формы am, is, are — was, were — been.",
     "get":"Формы get — got — gotten (США), got (Британия).",
     "can":"О прошлом умении говорят could, о будущем — will be able to.",
@@ -72,7 +73,7 @@ EXTRA = {
 WORD = re.compile(r"[A-Za-z]+(?:['’-][A-Za-z]+)*")
 
 
-def seed_terms(path):
+def seed_terms(path, variants, fronts):
     # Only the trusted, empty legacy seed. Copy neither the notes nor their identifiers.
     db=sqlite3.connect(":memory:")
     with zipfile.ZipFile(path) as package:
@@ -81,14 +82,29 @@ def seed_terms(path):
     if len(fields)!=5542 or db.execute("select count(*) from revlog").fetchone()[0]:
         raise ValueError("Use the original 5542-card fresh seed")
     db.close()
-    values=set()
     for fields, in fields:
-        back=fields.split("\x1f",1)[1]
+        front,back=fields.split("\x1f",1)
         header=re.search(r"<b>(.*?)</b>",back,re.I)[1]
-        values.add(" ".join(html.unescape(re.sub("<[^>]*>", "",header)).casefold().split()))
-    if len(values)!=5419:
+        word=" ".join(html.unescape(re.sub("<[^>]*>", "",header)).casefold().split())
+        fronts.setdefault(word, []).append(front)
+    variants.update({word:fs for word,fs in fronts.items() if len(fs)>1})
+    if len(fronts)!=5419 or len(variants)!=119:
         raise ValueError("Unexpected seed headings")
-    return values
+    return set(fronts)
+
+
+def revisions(fronts, variants, cards):
+    edits={}
+    for card in cards:
+        fronts[card["word"]]=[card["front"]]
+    # Ship exact seed matches in the private pack. Preserve unrelated examples.
+    for line in (HERE/"front_revisions.txt").read_text("utf8").splitlines():
+        word, prefix, replacement = line.split("|")
+        original, = [f for f in fronts[word] if f.startswith(prefix)]
+        edits.setdefault(word, {})[original] = replacement
+        if word in variants:
+            variants[word].append(replacement)
+    return edits
 
 
 def authored():
@@ -177,22 +193,22 @@ def build_card(word, entry, selected, rank, batch="batch_61_2026-12-16"):
     return dict(word=word,front=front,back=back,tags=tags),card
 
 
-def advanced_cards(literal, ranks):
-    levels = json.loads((ROOT/"service"/"advanced_levels.json").read_text("utf8"))
+def annotated_cards(literal, ranks, source, labels, batch):
+    levels = json.loads((ROOT/"service"/labels).read_text("utf8"))
     translations = json.loads((ROOT/"service"/"translations.json").read_text("utf8"))
     previous = 12627
-    for line in (HERE/"lexicon_advanced.txt").read_text("utf8").splitlines():
+    for line in (HERE/source).read_text("utf8").splitlines():
         number, word, pos, gloss, sentence, ru, a, b, title, x, y = line.split("|")
         rank = int(number)
         if word in ranks or rank <= previous or literal[word] != rank:
             raise ValueError("Unexpected duplicate or frequency rank: "+word)
         if sum(word in terms for terms in levels.values()) != 1:
-            raise ValueError("Expected one advanced level: "+word)
+            raise ValueError("Expected one level: "+word)
         related = [tuple(s.split("=", 1)) for s in (x, y)]
         if len({word, *(w for w, meaning in related if w and meaning)}) != 3:
             raise ValueError("Expected two distinct related terms: "+word)
         entry = (pos, gloss, sentence, a, b, title, [(word, gloss), *related])
-        note, card = build_card(word, entry, word, rank, "batch_62_2026-12-17")
+        note, card = build_card(word, entry, word, rank, batch)
         if not ru or translations.get(card["front"]) != ru:
             raise ValueError("Check translation for "+word)
         # Keep the short meaning on top and the example translation in the explanation.
@@ -203,7 +219,9 @@ def advanced_cards(literal, ranks):
 
 
 def build():
-    seed=seed_terms(ROOT/"data"/"seed.apkg")
+    variants={}
+    fronts={}
+    seed=seed_terms(ROOT/"data"/"seed.apkg", variants, fronts)
     entries=authored()
     if len(entries)!=1581 or seed & entries.keys():
         raise ValueError("Unexpected extension or repeated headings")
@@ -217,8 +235,8 @@ def build():
             pos=entries[w][0] if w in entries else None
             upos={"v":"VERB","n":"NOUN","a":"ADJ","r":"ADV"}.get(pos)
             if upos or pos is None:
-                for variants in getAllInflections(w,upos=upos).values():
-                    forms.update(variants)
+                for inflected in getAllInflections(w,upos=upos).values():
+                    forms.update(inflected)
         ranks[w]=min(literal.get(form,1_000_000) for form in forms)
     cards=[]
     structured=[]
@@ -232,12 +250,18 @@ def build():
         structured.append(record)
     if len({x["word"] for x in cards})!=1581 or len({x["front"] for x in cards})!=1581 or len(ranks)!=7000:
         raise ValueError("Check extension identity")
-    for note, record in advanced_cards(literal, ranks):
+    for note, record in annotated_cards(literal, ranks, "lexicon_advanced.txt", "advanced_levels.json", "batch_62_2026-12-17"):
         cards.append(note)
         structured.append(record)
     if len(ranks)!=7155 or len({c["front"] for c in cards})!=1736:
         raise ValueError("Expected 155 additional advanced cards")
-    raw=json.dumps(dict(ranks=ranks,cards=cards),ensure_ascii=False,separators=(",",":")).encode()
+    for note, record in annotated_cards(literal, ranks, "lexicon_unique.txt", "context_levels.json", "batch_63_2026-12-17"):
+        cards.append(note)
+        structured.append(record)
+    if len(ranks)!=7278 or len({c["front"] for c in cards})!=1859:
+        raise ValueError("Expected 123 replacement words")
+    edits=revisions(fronts, variants, cards)
+    raw=json.dumps(dict(ranks=ranks,cards=cards,variants=variants,edits=edits),ensure_ascii=False,separators=(",",":")).encode()
     out=ROOT/"service"/"vocabulary.json.gz"
     tmp=out.with_suffix(".tmp")
     tmp.write_bytes(gzip.compress(raw,mtime=0))

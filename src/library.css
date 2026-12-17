@@ -42,6 +42,10 @@
 @media(min-width:540px){.categories{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .categories button[aria-pressed=true]{background:var(--paper);color:var(--accent);box-shadow:var(--lift)}
 .categories span{font-size:13px;font-weight:500}
+.level-mode{display:grid;grid-template-columns:1fr 1fr;border-radius:16px;padding:3px;gap:3px;background:var(--paper);box-shadow:var(--lift);margin:0 0 10px}
+.level-mode button{font-size:14px;color:var(--muted);padding:5px 4px;line-height:1.15}
+.level-mode button[aria-pressed=true]{background:var(--primary);color:white}
+.level-mark{display:inline-block;vertical-align:2px;font-size:12px;line-height:1.35;font-weight:650;color:var(--accent);background:var(--tint);padding:2px 6px;border-radius:6px;margin-right:3px}
 .group-rows+.topic-grid{margin-top:14px}
 .picker .topic{font-size:clamp(14px,4.2vw,17px)}
 .picker .topic small{font-size:13px}

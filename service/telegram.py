@@ -29,8 +29,9 @@ log = logging.getLogger(__name__)
 
 
 
-SECTIONS = {"situations": "Ситуации", "topics": "Темы", "levels": "Уровни", "goals": "Цели",
+SECTIONS = {"levels": "Уровни", "levels_all": "Уровни", "goals": "Цели", "situations": "Ситуации", "topics": "Темы",
             "phrases": "Разговорные фразы", "phrasal": "Фразовые глаголы", "mine": "Мои наборы"}
+LEVEL_CHOICES = {"levels": "Только слова", "levels_all": "С выражениями"}
 PAGE_SIZE = 7
 WEEKLY_BATCH = 4
 MAIN_APP_REFRESH = 90
@@ -166,7 +167,7 @@ def set_button(state, text, action):
 def choice(state):
     text = ("Что будем учить?\n\n"
             "Основная колода — слова на разные темы без новых фразовых глаголов.\n"
-            "В наборах можно выбрать уровень, тему или фразовые глаголы.\n"
+            "В наборах можно выбрать тему или уровень от A1 до C2. На каждом уровне можно добавить фразовые глаголы и мини-диалоги.\n"
             "В обоих случаях повторяем все знакомые слова по расписанию.\n\n"
             "Изменить выбор можно через /sets. Прогресс сохранится.")
     if not state["needs_choice"]:
@@ -189,16 +190,26 @@ def set_list(state, groups, section=None, page=0):
         return {"text": "Пока нет наборов со словами. Можно начать с основной колоды.",
                 "reply_markup": InlineKeyboardMarkup(inline_keyboard=[
                     [set_button(state, "Основная колода", "all")]])}
-    section = section or available[0]
+    # Both variants share a single category tab. The switch changes the listing,
+    # not the active set, until a learner picks a specific level.
+    both = all(sections[key] for key in LEVEL_CHOICES)
+    level_tab = "levels_all" if state["active"].startswith("mix_") else "levels"
+    if section in LEVEL_CHOICES:
+        level_tab = section
+    tabs = [k for k in available if not both or k not in LEVEL_CHOICES or k == level_tab]
+    section = section or tabs[0]
     if section not in available or page < 0 or page * PAGE_SIZE >= len(sections[section]):
         raise Conflict
     items = sections[section]
     pages = (len(items) + PAGE_SIZE - 1) // PAGE_SIZE
     rows = []
-    if len(available) > 1:
-        for i in range(0, len(available), 2):
+    if len(tabs) > 1:
+        for i in range(0, len(tabs), 2):
             rows.append([set_button(state, ("✓ " if key == section else "") + SECTIONS[key],
-                                    f"@{key}:0") for key in available[i:i+2]])
+                                    f"@{key}:0") for key in tabs[i:i+2]])
+    if both and section in LEVEL_CHOICES:
+        rows.append([set_button(state, ("✓ " if key == section else "") + label,
+                                f"@{key}:0") for key, label in LEVEL_CHOICES.items()])
     for item in items[page * PAGE_SIZE:(page + 1) * PAGE_SIZE]:
         mark = "✓ " if not state["needs_choice"] and item["key"] == state["active"] else ""
         rows.append([set_button(state, f"{mark}{item['name']} · {item['count']}", item["key"])])
@@ -208,8 +219,11 @@ def set_list(state, groups, section=None, page=0):
                      if 0 <= target < pages])
     rows.append([set_button(state, "К выбору режима", "?")])
     title = SECTIONS[section] + (f" · {page+1} из {pages}" if pages > 1 else "")
-    if section == "levels":
-        title += "\nУровень слова примерный. A1–B2 по CEFR-J Wordlist 1.5 (Yukio Tono, TUFS), C1–C2 по Octanove (CC BY-SA 4.0). У некоторых слов и выражений нет метки."
+    if section in LEVEL_CHOICES:
+        title += ("\nВключены фразовые глаголы и мини-диалоги." if section == "levels_all" else
+                  "\nЗдесь слова без фразовых глаголов и мини-диалогов.")
+        title += ("\nУровень примерный и зависит от значения в примере. "
+                  "Ориентиры — CEFR-J 1.5 (Yukio Tono, TUFS) и Octanove Labs (CC BY-SA 4.0).")
     return {"text": title + "\nНовые слова пойдут из набора, повторения — из всей колоды.",
             "reply_markup": InlineKeyboardMarkup(inline_keyboard=rows)}
 
