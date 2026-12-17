@@ -9,8 +9,15 @@
 !service/*.py
 !service/course/
 !service/course/*.txt
+!service/course/theory/
+!service/course/theory/*.txt
 !service/topics.json
 !service/phrases.json
+!service/phrasal.json
+!service/phrasal_cards.json
+!service/levels.json
+!service/advanced_levels.json
+!service/context_levels.json
 !service/grammar.json
 !service/grammar_review.json
 !service/translations.json

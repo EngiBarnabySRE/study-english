@@ -1,0 +1,20 @@
+.rl .gr-tabs.lt-tabs{grid-template-columns:1fr 1fr 1fr 1.2fr}
+.lesson-theory{overflow-wrap:anywhere}
+.rl .lt-index{margin:0 0 12px;padding:0 14px;border:0;border-radius:16px;background:var(--tint)}
+.lt-index button{color:var(--text);width:100%;text-align:left;justify-content:flex-start;font-weight:500;font-size:15px;line-height:1.35;padding:10px 0;gap:10px;border-radius:0;border-top:1px solid var(--rule)}
+.lt-index button span,.lt-index button svg{color:var(--accent);text-align:center;width:18px;flex-shrink:0}
+.rl .lt-section h2{font-size:21px;line-height:1.25;letter-spacing:-.4px;margin:6px 0 14px;scroll-margin-top:54px}
+.lt-section h2:focus{outline:none}
+.rl .lt-section p,.lt-section label{font-size:16px;line-height:1.55;color:var(--text);text-wrap:wrap}
+.lt-section>p+p,.lt-section>.lt-example+p{margin-top:12px}
+.lt-example{margin-top:16px;padding:2px 0 2px 13px;border-left:3px solid var(--rule)}
+.lt-example+.lt-example{margin-top:12px}
+.lt-example [lang=en]{display:block;line-height:1.42;font-size:18px;font-weight:600}
+.rl .lt-example p{margin:4px 0 0;font-size:15px;line-height:1.45}
+.rl .lt-example .lt-note{color:var(--muted)}
+.lt-section textarea{display:block;margin-top:14px}
+.lt-section details .lt-example{margin-top:4px}
+@media(max-width:359px){
+  .rl .lt-section{padding:16px}
+  .rl .lt-tabs button{font-size:12px}
+}

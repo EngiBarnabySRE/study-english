@@ -2,6 +2,7 @@ import {useEffect,useRef,useState} from 'react'
 import {ArrowLeft,ArrowRight,Check,ChevronDown,CircleCheck,CalendarDays,Lightbulb,RotateCcw,Undo2} from 'lucide-react'
 import {RememberGuide} from './RememberGuide'
 import {CourseGuide,type Content} from './CourseGuide'
+import {LessonTheory} from './LessonTheory'
 import './remember.css'
 
 export const deepKey='remember_forms'
@@ -24,6 +25,7 @@ type Session=LessonProgress&{
   result?:{answer:string,example:string,correct:boolean,why:string,tip?:string,uncertain?:boolean}
 }
 type Action='lesson'|'lesson_review'|'lesson_restart'|'lesson_answer'|'lesson_next'
+type Page='theory'|0|1|2
 type Props={initial:LessonProgress, api:(body:object)=>Promise<Session>,close:()=>void,guide:boolean,content?:Content}
 const stages={guided:'С опорой на пример',mixed:'Самостоятельный перевод',story:'Диалог',review:'Повторение'}
 const skills={meaning:'Эпизод или задача',time:'Время воспоминания',transfer:'Остановка или цель'}
@@ -163,14 +165,15 @@ export function RememberLesson({initial,api,close,guide,content}:Props){
   const pilot=lessonKey===deepKey
   const level=content?.code.slice(0,2)??'B2'
   const [s,update]=useState<Session>()
-  const [page,show]=useState<0|1|2>(!guide&&((initial.started&&!initial.done)||initial.ready)?2:0)
+  const theory=content?.theory
+  const [page,show]=useState<Page>(!guide&&((initial.started&&!initial.done)||initial.ready)?2:theory?'theory':0)
   const [busy,wait]=useState(false)
   const [error,fail]=useState('')
   const lock=useRef(false)
   const current=s??initial
   const practicing=page===2&&s&&!s.done
   const guided=practicing&&!s.retry&&s.task?.stage==='guided'
-  function focus(next:0|1|2){
+  function focus(next:Page){
     show(next);fail('');window.scrollTo(0,0)
   }
   async function run(action:Action,text?:string){
@@ -198,13 +201,17 @@ export function RememberLesson({initial,api,close,guide,content}:Props){
       </div>
       {practicing&&<button className="link" disabled={busy} onClick={close}>Выйти</button>}
     </header>
-    {!practicing&&<nav className="gr-tabs" aria-label="Этапы урока">
-      <button disabled={busy} aria-pressed={page===0} onClick={()=>focus(0)}>1. Смысл</button>
-      <button disabled={busy} aria-pressed={page===1} onClick={()=>focus(1)}>{pilot?'2. Время':'2. Разбор'}</button>
-      <button disabled={busy} aria-pressed={page===2} onClick={start}>{current.done&&!current.ready?'3. Итог':'3. Практика'}</button>
+    {!practicing&&<nav className={theory?'gr-tabs lt-tabs':'gr-tabs'} aria-label="Этапы урока">
+      {theory&&<button disabled={busy} aria-pressed={page==='theory'} onClick={()=>focus('theory')}>Теория</button>}
+      <button disabled={busy} aria-pressed={page===0} onClick={()=>focus(0)}>Смысл</button>
+      <button disabled={busy} aria-pressed={page===1} onClick={()=>focus(1)}>{pilot?'Время':'Разбор'}</button>
+      <button disabled={busy} aria-pressed={page===2} onClick={start}>{current.done&&!current.ready?'Итог':'Практика'}</button>
     </nav>}
     {error&&<div className="message" role="alert">{error}<button onClick={()=>run('lesson')}>Обновить</button></div>}
-    {page!==2?(content&&!pilot?<CourseGuide key={page} content={content} page={page} next={()=>focus(1)} start={start} label={label} busy={busy}/>:
+    {theory&&page!==2&&<div hidden={page!=='theory'}>
+      <LessonTheory theory={theory} next={()=>focus(0)} busy={busy}/>
+    </div>}
+    {page==='theory'?null:page!==2?(content&&!pilot?<CourseGuide key={page} content={content} page={page} next={()=>focus(1)} start={start} label={label} busy={busy}/>:
       <RememberGuide page={page} next={()=>focus(1)} start={start} label={label} busy={busy}/>):
       !s?busy&&<p role="status">Загружаем занятие…</p>:s.done?
         <Results pilot={pilot} session={s} start={()=>run(s.ready?'lesson_review':'lesson_restart')} close={close} busy={busy}/>:

@@ -45,6 +45,69 @@ def marked(s):
     return match.group(1).strip()
 
 
+def parse_theory(lines, codes):
+    """Read the learner-facing explanations, independently of the graded tasks."""
+    lessons = {}
+    lesson = section = None
+    for n, raw in enumerate(lines, 1):
+        line = raw.strip()
+        if not line:
+            continue
+        try:
+            if line.startswith('@'):
+                code = line[1:]
+                if code in lessons or code not in codes:
+                    raise ValueError(f'Unexpected lesson {code}')
+                lessons[code] = lesson = dict(sections=[])
+                section = None
+            elif lesson is None or 'check' in lesson:
+                raise ValueError('Expected a lesson code')
+            elif line.startswith('# '):
+                title = line[2:].strip()
+                if any(s['title'] == title for s in lesson['sections']):
+                    raise ValueError(f'Duplicate title {title}')
+                section = dict(title=title, blocks=[])
+                lesson['sections'].append(section)
+            elif line == '#' or section is None:
+                raise ValueError('Expected a section title')
+            elif line.startswith('?') or '|' in line:
+                first, second, note = [part.strip() for part in line.split('|')]
+                if not first.lstrip('?').strip() or not second or not note:
+                    raise ValueError('Incomplete example')
+                check = first.startswith('?')
+                if not marked(second if check else first):
+                    raise ValueError('Empty focus')
+                if check:
+                    lesson['check'] = dict(prompt=first[1:].strip(), english=second, note=note)
+                else:
+                    section['blocks'].append(dict(english=first, ru=second, note=note))
+            else:
+                section['blocks'].append(line)
+        except ValueError as exc:
+            raise ValueError(f'Theory line {n}: {exc}') from exc
+    if list(lessons) != codes:
+        raise ValueError(f'Expected lessons in order {codes}, found {list(lessons)}')
+    for code, lesson in lessons.items():
+        if not lesson['sections'] or 'check' not in lesson or any(
+                not s['blocks'] for s in lesson['sections']):
+            raise ValueError(f'Incomplete theory for {code}')
+    return lessons
+
+
+@lru_cache(maxsize=4)
+def theory_level(level):
+    codes = [entry['code'] for entry in PLAN.values() if entry['level'] == level]
+    with (ROOT / 'theory' / (level + '.txt')).open(encoding='utf-8-sig') as source:
+        return parse_theory(source, codes)
+
+
+def guide(key):
+    # The pilot still uses its original session key and interactive examples.
+    entry = PLAN[key]
+    theory = theory_level(entry['level'])[entry['code']]
+    return dict(material(key).guide, theory=theory)
+
+
 def forms(text):
     """Expand contractions, keeping ambiguous auxiliaries distinct."""
     text = unicodedata.normalize('NFKC', text).casefold()

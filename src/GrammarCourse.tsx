@@ -43,7 +43,7 @@ export function GrammarCourse({initData,close,quick,short}:{
   const [view,show]=useState<'map'|'review'|'history'>('map')
   const [search,filter]=useState('')
   const [unit,expand]=useState('')
-  const [lesson,open]=useState<{content:Content,progress:LessonProgress}>()
+  const [lesson,open]=useState<{content:Content,progress:LessonProgress,guide:boolean}>()
   const [busy,wait]=useState(false)
   const [error,fail]=useState('')
   const lock=useRef(false)
@@ -71,10 +71,10 @@ export function GrammarCourse({initData,close,quick,short}:{
       fail(e instanceof Error&&e.name==='Error'?e.message:'Проверь связь и попробуй ещё раз.')
     }finally{wait(false);lock.current=false}
   }
-  async function read(e:Entry){
+  async function read(e:Entry,guide=false){
     const data=await api({action:'course_guide',key:e.key})
     scroll.current=window.scrollY
-    open({content:{...e,...data.guide},progress:data.progress})
+    open({content:{...e,...data.guide},progress:data.progress,guide})
     window.scrollTo(0,0)
   }
   function reload(first=false){
@@ -89,7 +89,7 @@ export function GrammarCourse({initData,close,quick,short}:{
   }
   useEffect(()=>{void reload(true)},[])
   if(lesson)return <RememberLesson key={lesson.content.key} initial={lesson.progress} api={api}
-    close={()=>{open(undefined);void reload()}} guide={false} content={lesson.content}/>
+    close={()=>{open(undefined);void reload()}} guide={lesson.guide} content={lesson.content}/>
   function changeLevel(l:string){
     select(l);filter('');show('map')
     const entries=items.filter(e=>e.level===l)
@@ -97,7 +97,7 @@ export function GrammarCourse({initData,close,quick,short}:{
   }
   function row(e:Entry,full=false){
     const p=e.progress, last=p?.recent[0]
-    return <button className="gc-row" key={e.code} disabled={busy} onClick={()=>run(()=>read(e))}>
+    return <button className="gc-row" key={e.code} disabled={busy} onClick={()=>run(()=>read(e,view!=='review'))}>
       <span className={'gc-number '+(due(e)?'due':p?.passed?'passed':'')}>
         {due(e)?<CalendarDays size={18}/>:p?.passed?<Check size={18}/>:serial(e)}
       </span>

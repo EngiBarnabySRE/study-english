@@ -45,6 +45,44 @@ class CourseTest(unittest.TestCase):
                         self.assertEqual(t['scene'].count('…'),1)
         self.assertEqual(len(seen),1600)
 
+    def test_detailed_theory_in_every_lesson(self):
+        with closing(sqlite3.connect(':memory:')) as db:
+            grammar = Grammar(db)
+            for key in book.PLAN:
+                with self.subTest(key=key):
+                    response = grammar('course_guide', key)
+                    self.assertFalse(response['progress']['started'])
+                    guide = response['guide']
+                    theory = guide['theory']
+                    sections = theory['sections']
+                    self.assertGreaterEqual(len(sections), 4)
+                    examples = [block for s in sections for block in s['blocks'] if isinstance(block, dict)]
+                    self.assertGreaterEqual(len(examples), 4)
+                    self.assertTrue(all(x['ru'] and x['note'] for x in examples))
+                    check = theory['check']
+                    self.assertTrue(check['prompt'] and check['note'])
+                    material = book.material(key)
+                    tasks = material.tasks + sum(material.reviews, [])
+                    answers = {tuple(book.forms(variant)) for t in tasks
+                               for variant in t.get('variants', [t['answer']])}
+                    for row in examples + [check]:
+                        self.assertTrue(book.marked(row['english']))
+                        self.assertNotIn(tuple(book.forms(book.plain(row['english']))), answers)
+                    self.assertNotIn(check['prompt'], [t.get('prompt') for t in tasks])
+                    self.assertNotIn('theory', material.guide)
+
+    def test_invalid_theory_cannot_hide_a_lesson_or_its_answer(self):
+        rows = ['@A101', '# Место', 'Где вы?', 'We [are] here.|Мы здесь.|С we ставь are.',
+                '?Вы здесь?|[Are] you here?|Глагол перед you.']
+        self.assertEqual(book.parse_theory(rows, ['A101'])['A101']['check']['prompt'], 'Вы здесь?')
+        for invalid in (rows[:-1], rows + rows, rows + ['После ответа'], rows[:2] + rows[4:],
+                        rows[:2] + rows[1:], rows[:3] + ['No focus.|Текст|Разбор'] + rows[4:],
+                        rows[:-1] + ['?Вопрос|[Are] [you] here?|Пояснение']):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                book.parse_theory(invalid, ['A101'])
+        with self.assertRaises(ValueError):
+            book.parse_theory(rows, ['A101', 'A102'])
+
     def test_all_lessons_through_real_queue(self):
         with closing(sqlite3.connect(':memory:')) as db, patch('service.grammar.today') as day:
             g=Grammar(db)
