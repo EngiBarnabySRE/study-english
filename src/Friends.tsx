@@ -2,6 +2,7 @@ import {useEffect,useRef,useState} from 'react'
 import {ArrowLeft,Check,ChevronDown,Copy,Link2,LockKeyhole,RefreshCw,Send,UserPlus,Users} from 'lucide-react'
 import {Comparison,displayName,type Pair,type Scores} from './FriendComparison'
 import './friends.css'
+import {useLaunchReady} from './launch'
 
 type Pending=Pair&{expires:number}
 type Summary=Scores&{
@@ -71,6 +72,7 @@ export function Friends({initData,close,invite,botName,share}:Props){
   const [data,update]=useState<Summary>()
   const [busy,setBusy]=useState(false)
   const [error,fail]=useState('')
+  useLaunchReady(Boolean(data || error))
   const [alias,name]=useState(suggestion)
   const [raw,enter]=useState(invite)
   const [join,tab]=useState(!!invite)

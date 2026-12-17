@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 80" preserveAspectRatio="none" shape-rendering="crispEdges">
+  <defs>
+    <path id="pine" d="M-1 0h2v3h1v3h1v2h-2v2h2v2h1v2h1v2h-3v2h2v2h2v3h1v2h-6v5h-2v-5h-6v-2h1v-3h2v-2h2v-2h-3v-2h1v-2h1v-2h2v-2h-2V6h1V3h1Z"/>
+    <g id="grove">
+      <use href="#pine" transform="translate(0 6) scale(.64)"/>
+      <use href="#pine" transform="translate(6 0) scale(.86)"/>
+      <use href="#pine" transform="translate(13 9) scale(.56)"/>
+      <use href="#pine" transform="translate(19 5) scale(.75)"/>
+    </g>
+    <linearGradient id="lake" x2="0" y2="1">
+      <stop stop-color="#86e7ff"/>
+      <stop offset="1" stop-color="#275ba6"/>
+    </linearGradient>
+  </defs>
+  <!-- Clouds and distant ridges -->
+  <g fill="#9ce4ff" opacity=".45">
+    <path d="M0 19h7v-2h8v-2h9v2h4v2h9v1H0zM40 21h10v1H40zM230 19h10v1h-10z"/>
+    <path d="M155 26h10v-2h5v-1h8v1h8v2h4v1h-35zM147 27h5v1h-5z"/>
+  </g>
+  <path fill="#76b8ed" d="M55 59V43h17v-5h8v-4h5v-3h4v-3h5v3h4v3h4v3h5v3h8v3h5v-2h6v-3h4v-3h5v-2h3v-3h4v3h4v2h5v4h6v3h7v3h20v14z"/>
+  <path fill="#5295da" d="M45 60V41h27v-4h6v3h4v2h4v2h7v2h10v-2h10v3h6v2h9v-3h5v-3h6v-2h6v-4h9v-3h6v-4h5v3h4v2h5v5h9v5h17v15z"/>
+  <!-- Snow peaks -->
+  <path fill="#346cb8" d="M0 51V32h13v-3h6v-3h5v-3h4v-3h5v-3h4v-3h4v-3h6v3h3v3h3v3h3v3h4v4h5v4h4v3h5v4h7v4h6v3h5v3h7v3h9v3h9v3H0z"/>
+  <path fill="#27549c" d="M44 13h3v4h3v4h3v3h4v5h3v3h4v4h3v5h6v4h6v6h6v5H38V41h-4v-7h3v-6h4v-5h3z"/>
+  <path fill="#bcf1ff" d="M22 27v-2h4v-3h4v-2h3v-3h4v-3h4v-3h6v3h3v3h3v3h3v3h4v4h3v2h-6v-3h-5v-2h-3v-4h-3v5h-4v5h-3v4h-4v-7h2v-4h-5v2h-5v2z"/>
+  <path fill="#71b4f0" d="M46 14h4v3h3v3h3v3h4v4h3v2h-6v-3h-5v-2h-3v-4h-3z"/>
+  <path fill="#3778bf" d="M125 60v-6h10v-3h7v-3h8v-4h6v-3h6v-4h5v-3h5v-4h4v-4h4v-3h4v-3h3v-3h6v3h4v3h4v4h3v2h6v-3h4v-4h4v-5h4v-4h5v-3h3V7h5v4h5v49z"/>
+  <path fill="#214d92" d="M190 19h3v3h4v3h4v4h7v4h6v6h14v13h-50v-6h4v-7h3v-7h3v-5h2z"/>
+  <path fill="#c2efff" d="M168 36v-3h4v-3h4v-4h4v-3h4v-3h3v-3h6v3h4v3h4v4h3v2h3v2h-7v-3h-5v-3h-4v4h-4v6h-3v4h-3v-9h-3v3h-4v3zM210 28v-2h4v-4h4v-5h4v-4h5v-3h3V7h5v4h5v7h-4v-3h-5v5h-4v4h-4v-3h-3v4h-4v3z"/>
+  <path fill="#29568d" d="M0 55V31h14v4h10v4h10v3h12v2h12v2h9v3h12v2h10v2h17v2zM139 55v-2h9v-3h16v-3h13v-3h8v-2h16v-4h20v-3h19v20z"/>
+  <!-- Valley and water -->
+  <path fill="url(#lake)" d="M0 55h240v25H0z"/>
+  <path fill="#b2f6ff" d="M91 56h54v1H91zM114 59h19v1h-19zM100 61h17v1h-17zM120 64h25v1h-25zM96 67h12v1H96zM111 69h21v1h-21zM140 70h5v1h-5zM99 73h23v1H99zM121 76h10v1h-10z" opacity=".75"/>
+  <g fill="#173765">
+    <use href="#grove" transform="translate(34 34) scale(.85)"/>
+    <use href="#grove" transform="translate(54 42) scale(.68)"/>
+    <use href="#grove" transform="translate(70 48) scale(.43)"/>
+    <use href="#grove" transform="translate(80 51) scale(.33)"/>
+    <use href="#grove" transform="translate(152 51) scale(.35)"/>
+    <use href="#grove" transform="translate(161 47) scale(.5)"/>
+    <use href="#grove" transform="translate(174 39) scale(.74)"/>
+    <use href="#grove" transform="translate(192 32) scale(.94)"/>
+    <path d="M0 43h24v5h16v4h13v2h15v2h13v2h14v2h12v1H0zM240 41h-23v6h-22v5h-13v3h-14v2h-15v2h-8v2h-10v1h105z"/>
+  </g>
+  <g fill="#102749">
+    <use href="#grove" transform="translate(6 24) scale(1.48)"/>
+    <use href="#grove" transform="translate(41 42) scale(.94)"/>
+    <use href="#grove" transform="translate(62 52) scale(.55)"/>
+    <use href="#grove" transform="translate(165 51) scale(.65)"/>
+    <use href="#grove" transform="translate(182 40) scale(.95)"/>
+    <use href="#grove" transform="translate(205 24) scale(1.4)"/>
+    <path d="M0 56h41v3h19v3h15v2h14v2h11v1H0zM147 68v-2h11v-2h11v-2h14v-3h21v-6h36v17h-93z"/>
+  </g>
+  <g fill="#091629">
+    <use href="#pine" transform="translate(4 14) scale(2)"/>
+    <use href="#pine" transform="translate(21 29) scale(1.65)"/>
+    <use href="#grove" transform="translate(33 43) scale(1.2)"/>
+    <use href="#pine" transform="translate(68 52) scale(.9)"/>
+    <use href="#grove" transform="translate(174 48) scale(1.05)"/>
+    <use href="#pine" transform="translate(209 34) scale(1.6)"/>
+    <use href="#pine" transform="translate(227 24) scale(1.85)"/>
+    <use href="#pine" transform="translate(244 14) scale(2)"/>
+    <path d="M0 61h23v3h15v3h13v3h14v3h12v2h9v2h9v2h12v1H0zM142 80v-2h12v-2h12v-2h13v-3h10v-3h17v-3h15v-4h19v19z"/>
+  </g>
+</svg>

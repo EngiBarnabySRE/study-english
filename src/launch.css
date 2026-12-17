@@ -1,0 +1,142 @@
+/* Critical first view, independent of the app shell and Telegram SDK. */
+#launch-screen {
+  --sky: #091629;
+  --blue: #3167b3;
+  --horizon: #92e4ff;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px);
+  overflow: hidden;
+  isolation: isolate;
+  color: #f8fbff;
+  background: linear-gradient(var(--sky) 0% 49%, #102b52 65%, var(--blue) 82%, var(--horizon) 93%);
+  text-align: center;
+  font: 500 15px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  color-scheme: dark;
+}
+#launch-screen::before, #launch-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+#launch-screen::before {
+  background: radial-gradient(ellipse at 50% 95%, #87e5ff44, transparent 41%);
+}
+#launch-screen::after {
+  background: url('./horizon.svg') center bottom / clamp(390px, 100%, 920px) 100% repeat-x;
+  top: auto;
+  height: min(29vh, 44vw, 320px);
+}
+.launch-center {
+  position: relative;
+  transform: translateY(-6vh);
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+}
+.launch-center img {
+  width: min(48vw, 28vh, 202px);
+  height: auto;
+  -webkit-mask-image: radial-gradient(ellipse, black 63%, transparent 71%);
+  mask-image: radial-gradient(ellipse, black 63%, transparent 71%);
+  animation: launch-flight 3.2s ease-in-out infinite;
+}
+.launch-name {
+  margin-top: 4px;
+  font-size: clamp(33px, 8vw, 42px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -.025em;
+}
+.launch-name span { color: #66caff; margin-left: .045em }
+.launch-track {
+  margin: clamp(18px, 4vh, 32px) 0 13px;
+  width: clamp(144px, 43vw, 190px);
+  height: 5px;
+  background: #ffffff25;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.launch-track::after {
+  content: "";
+  display: block;
+  height: 100%;
+  width: 48%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #4fafff, #86ffe4);
+  animation: launch-travel 1.5s ease-in-out infinite alternate;
+}
+#launch-label { color: #d0e4ff }
+.launch-retry {
+  position: absolute;
+  top: calc(100% + 10px);
+  padding: 12px 22px;
+  border-radius: 14px;
+  color: white;
+  font-weight: 650;
+  text-decoration: none;
+  background: #193e69;
+  border: 1px solid #8fcfff80;
+  visibility: hidden;
+  animation: launch-help 0s 10s forwards;
+}
+.launch-sky {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.launch-sky::before {
+  content: "";
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  top: 0;
+  left: 0;
+  box-shadow:
+    7vw 10vh #77b9ff, 11vw 35vh #9abcef, 17vw 51vh #bcddff88,
+    19vw 7vh #ade8ffa0, 23vw 19vh #bce7ff, 4vw 60vh #d3efff66,
+    33vw 6vh #85b0fa80, 39vw 14vh #d9e9ffb0, 5vw 24vh #e7f7ff66,
+    54vw 8vh #bde8ff, 64vw 16vh #a5caff77, 77vw 4vh #c9f4ff99,
+    85vw 10vh #9aceff, 93vw 23vh #aff7ff80, 84vw 36vh #c6f4ff,
+    96vw 49vh #dfedff80, 86vw 58vh #9ae4ff, 75vw 68vh #d6eaff88,
+    94vw 73vh #f9ffff99, 10vw 73vh #adf5ff77, 26vw 67vh #9dc9ff80;
+}
+.launch-sky i {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  color: #b3e6ff;
+  background: currentColor;
+  box-shadow: -3px 0, 3px 0, 0 -3px, 0 3px;
+  animation: launch-spark 2.8s ease-in-out infinite alternate;
+}
+.launch-sky i:nth-child(1) { top: 16%; left: 14% }
+.launch-sky i:nth-child(2) { top: 23%; right: 20%; color: #ffda7c; transform: scale(1.55); animation-delay: -2s }
+.launch-sky i:nth-child(3) { top: 43%; left: 20%; color: #ffda7c; animation-delay: -1s }
+.launch-sky i:nth-child(4) { top: 44%; right: 10%; animation-delay: -1.5s }
+.launch-sky i:nth-child(5) { top: 65%; left: 7%; animation-delay: -2.5s }
+@keyframes launch-flight { 50% { transform: translateY(-7px) } }
+@keyframes launch-spark { from { opacity: .35 } to { opacity: 1 } }
+@keyframes launch-travel { to { transform: translateX(109%) } }
+@keyframes launch-help { to { visibility: visible } }
+@media (prefers-color-scheme: light) {
+  #launch-screen { --blue: #4679cd; --horizon: #ffcd97 }
+  #launch-screen::before { background: radial-gradient(ellipse 68% 21% at 50% 94%, #ffd8a7 12%, #ffa38866 56%, transparent 96%) }
+}
+@media (max-height: 475px) {
+  .launch-center { transform: translateY(-9vh) }
+  .launch-center img { width: min(35vw, 25vh) }
+  .launch-name { font-size: 28px }
+  .launch-track { margin: 12px 0 7px; height: 4px }
+  #launch-screen::after { height: 30vh }
+  .launch-retry { top: 100%; font-size: 14px; padding-block: 9px }
+}
+@media (prefers-reduced-motion: reduce) {
+  .launch-center img, .launch-sky i, .launch-track::after { animation: none }
+  .launch-track::after { width: 100% }
+}

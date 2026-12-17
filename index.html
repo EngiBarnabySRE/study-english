@@ -4,7 +4,24 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Репетитор · Английский</title>
-  <script src="https://telegram.org/js/telegram-web-app.js?65"></script>
+  <link rel="stylesheet" href="/src/launch.css">
+  <script defer src="https://telegram.org/js/telegram-web-app.js?65"></script>
+  <script defer src="/telegram-ready.js"></script>
 </head>
-<body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body>
+<body>
+  <div id="launch-screen">
+    <div class="launch-sky" aria-hidden="true">
+      <i></i><i></i><i></i><i></i><i></i>
+    </div>
+    <div class="launch-center">
+      <img src="/src/budgie.png" alt="" width="180" height="180" fetchpriority="high">
+      <div class="launch-name" lang="en">Engi<span>Tutor</span></div>
+      <div class="launch-track" aria-hidden="true"></div>
+      <div role="status" id="launch-label">Загружаем занятие…</div>
+      <a class="launch-retry" href="">Перезагрузить</a>
+    </div>
+  </div>
+  <div id="root" inert></div>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
 </html>

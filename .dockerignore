@@ -11,6 +11,11 @@
 !service/course/*.txt
 !service/topics.json
 !service/phrases.json
+!service/phrasal.json
+!service/phrasal_cards.json
+!service/levels.json
+!service/advanced_levels.json
+!service/context_levels.json
 !service/grammar.json
 !service/grammar_review.json
 !service/translations.json
@@ -29,4 +34,8 @@
 !src/
 !src/*.ts*
 !src/*.css
+!src/budgie.png
+!src/horizon.svg
+!public/
+!public/telegram-ready.js
 **/__pycache__

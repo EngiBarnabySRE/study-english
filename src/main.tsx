@@ -13,6 +13,7 @@ import { Reading } from './Reading'
 import { Friends } from './Friends'
 import { Today, type Overview, type Course, type Intent, type HubPanel } from './Today'
 import { Pace, type PaceInfo } from './Pace'
+import { useLaunchReady } from './launch'
 
 type Telegram = {
   initData: string
@@ -32,12 +33,17 @@ const friendCode = startParam?.match(/^friend_([2-9A-HJ-NP-Z]{16})$/)?.[1] || fr
 const invitation = /^[2-9A-HJ-NP-Z]{16}$/.test(friendCode) ? friendCode : ''
 const openFriends = Boolean(invitation || fragment.get('friends')==='1')
 if (openFriends) {
+  const label = document.getElementById('launch-label')
+  if (label) label.textContent = invitation ? 'Открываем приглашение…' : 'Загружаем список друзей…'
   query.delete('tgWebAppStartParam')
   const rest=query.toString()
   history.replaceState(null, '', location.pathname + (rest?'?'+rest:''))
 }
-tg?.ready()
-tg?.expand()
+// Fall back to signalling readiness here if the small bootstrap failed to load.
+if (!document.getElementById('launch-screen')?.hasAttribute('data-ready')) {
+  tg?.ready()
+  tg?.expand()
+}
 
 export type Snapshot = {
   active: string
@@ -77,6 +83,7 @@ function App(){
   const [draft, setDraft] = useState('')
   const [libraryMode, setLibrary] = useState<'browse'|'find'|'save'>('browse')
   const lock = useRef(false)
+  useLaunchReady(Boolean(state || outside || error))
   const req = async (action='', params:Record<string,unknown>={},target:Panel='cards') => {
     if (lock.current) return
     lock.current = true
@@ -106,6 +113,7 @@ function App(){
       window.scrollTo(0,0)
     } catch (err) {
       setError(err instanceof Error && err.name==='Error' ? err.message :
+        !state && action==='/today' ? 'Не удалось загрузить план. Проверь соединение и попробуй ещё раз.' :
         action==='/pace' ? 'Не удалось подтвердить сохранение. Обнови настройки или попробуй ещё раз.' :
         'Не удалось получить ответ. Обнови карточку, чтобы проверить результат.')
       if (action==='/pace') window.scrollTo(0,0)
