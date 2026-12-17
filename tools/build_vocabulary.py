@@ -126,7 +126,7 @@ def example(text):
     return [en.strip(),ru.strip()] if ru.strip() else [en.strip()]
 
 
-def build_card(word, entry, selected, rank):
+def build_card(word, entry, selected, rank, batch="batch_61_2026-12-16"):
     pos,gloss,template,a,b,title,group=entry
     display=word.capitalize() if word=="zen" else word
     if any(x.count("~")!=1 for x in [template,a,b]):
@@ -173,8 +173,33 @@ def build_card(word, entry, selected, rank):
     field="<b>"+escape(title)+":</b>"+"".join("<br>• <b>"+w+"</b> — "+escape(desc) for w,desc in chosen)
     back="<br><br>".join([heading,sound," ".join(definitions),field])
     band=((rank-1)//1000)*1000
-    tags=["batch_61_2026-12-16",f"freq_{band}-{band+1000}",card["tags"],"engitutor_core"]
+    tags=[batch,f"freq_{band}-{band+1000}",card["tags"],"engitutor_core"]
     return dict(word=word,front=front,back=back,tags=tags),card
+
+
+def advanced_cards(literal, ranks):
+    levels = json.loads((ROOT/"service"/"advanced_levels.json").read_text("utf8"))
+    translations = json.loads((ROOT/"service"/"translations.json").read_text("utf8"))
+    previous = 12627
+    for line in (HERE/"lexicon_advanced.txt").read_text("utf8").splitlines():
+        number, word, pos, gloss, sentence, ru, a, b, title, x, y = line.split("|")
+        rank = int(number)
+        if word in ranks or rank <= previous or literal[word] != rank:
+            raise ValueError("Unexpected duplicate or frequency rank: "+word)
+        if sum(word in terms for terms in levels.values()) != 1:
+            raise ValueError("Expected one advanced level: "+word)
+        related = [tuple(s.split("=", 1)) for s in (x, y)]
+        if len({word, *(w for w, meaning in related if w and meaning)}) != 3:
+            raise ValueError("Expected two distinct related terms: "+word)
+        entry = (pos, gloss, sentence, a, b, title, [(word, gloss), *related])
+        note, card = build_card(word, entry, word, rank, "batch_62_2026-12-17")
+        if not ru or translations.get(card["front"]) != ru:
+            raise ValueError("Check translation for "+word)
+        # Keep the short meaning on top and the example translation in the explanation.
+        note["back"] = note["back"].replace("<br><br>", "<br><br>"+html.escape(ru)+"<br><br>", 1)
+        card["front_translation"] = ru
+        ranks[word] = previous = rank
+        yield note, card
 
 
 def build():
@@ -207,6 +232,11 @@ def build():
         structured.append(record)
     if len({x["word"] for x in cards})!=1581 or len({x["front"] for x in cards})!=1581 or len(ranks)!=7000:
         raise ValueError("Check extension identity")
+    for note, record in advanced_cards(literal, ranks):
+        cards.append(note)
+        structured.append(record)
+    if len(ranks)!=7155 or len({c["front"] for c in cards})!=1736:
+        raise ValueError("Expected 155 additional advanced cards")
     raw=json.dumps(dict(ranks=ranks,cards=cards),ensure_ascii=False,separators=(",",":")).encode()
     out=ROOT/"service"/"vocabulary.json.gz"
     tmp=out.with_suffix(".tmp")

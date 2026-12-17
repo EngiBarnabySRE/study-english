@@ -12,7 +12,11 @@
 .pg-hero{background:radial-gradient(ellipse at 90% 16%,#258beb,transparent 70%),linear-gradient(115deg,#0c4c9f,#094da3 68%,#0f5fbd);position:relative;isolation:isolate;overflow:hidden;border-radius:23px;color:#fff;box-shadow:var(--lift);padding:18px 19px 0}
 .pg-art{position:absolute;z-index:-1;height:147px;width:auto;right:-8px;top:1px;mask-image:linear-gradient(90deg,transparent 0%,#000 38%)}
 .pg-climb{height:111px}
-.pg-climb span{display:flex;align-items:center;gap:7px;color:#eef8ff;font-size:14px;font-weight:550}
+.pg-climb .pg-count-help{display:flex;align-items:center;gap:7px;color:#eef8ff;font-size:14px;font-weight:550;background:transparent;padding:0 4px;min-height:40px;margin:-11px 0 -10px -4px}
+.pg-breakdown{background:#042961a3;border-radius:14px;padding:12px 14px;margin-bottom:13px;font-size:14px;line-height:1.4}
+.pg-breakdown div{display:flex;justify-content:space-between;gap:12px;padding:3px 0}
+.pg-breakdown b{white-space:nowrap}
+.pg-breakdown p{color:#d5eaff;font-size:13px;line-height:1.4;margin-top:7px}
 .pg-climb div{font-size:15px;color:#d1e9ff;line-height:1.22;margin:7px 0;white-space:nowrap}
 .pg-climb b{color:white;font-size:36px;letter-spacing:-1px;margin-right:3px}
 .pg-climb p{font-size:14px;font-weight:550;color:#ceffef}

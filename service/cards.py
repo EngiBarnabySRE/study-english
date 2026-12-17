@@ -14,7 +14,7 @@ from anki.collection import (
     ImportAnkiPackageRequest,
 )
 from anki.decks import DeckId
-from .library import Library, ALL
+from .library import Library, ALL, LEVELS
 from .grammar import Grammar
 from .dashboard import dashboard, report
 from .progress import progress
@@ -250,6 +250,8 @@ class Vocabulary:
             "daily": daily,
             "pace": self.pace.describe(daily),
             "total": col.card_count(),
+            "headings": len(self.library.first),
+            "leveled": sum(len(self.library.groups[key][2]) for key in LEVELS if key in self.library.groups),
             "seen": col.db.scalar("select count(*) from cards where reps>0"),
             "counts": [queue.new_count, queue.learning_count, queue.review_count],
             "week": self._week(),

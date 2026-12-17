@@ -169,12 +169,14 @@ class PackagedVocabularyTest(unittest.TestCase):
             with closing(Vocabulary(path, seed, limit=8)) as v:
                 words = {cid: normal(e.word) for cid, e in v.library.entries.items()}
                 dialogs = set(v.library.dialogs.values())
-                self.assertEqual(len({word for cid, word in words.items() if cid not in dialogs}), 7000 + len(VERBS))
+                state = v.view()
+                self.assertEqual((state["total"],state["headings"],state["leveled"]), (7500,7377,5159))
+                self.assertEqual(len({word for cid, word in words.items() if cid not in dialogs}), 7155 + len(VERBS))
                 self.assertEqual(len(v.library.groups[PHRASAL][2]), len(VERB_TERMS))
                 self.assertFalse({cid for cid, w in words.items() if w in VERB_TERMS} & v.library.groups["all"][2])
                 self.assertIn("two hours", v.library.entries[v.library.first["take"]].front)
                 positions = v.col.db.all("select id, due from cards order by due, id")
-                self.assertEqual(len(positions), 7123 + len(dialogs) + len(VERBS))
+                self.assertEqual(len(positions), 7278 + len(dialogs) + len(VERBS))
                 self.assertEqual(len({pos for _, pos in positions}), len(positions))
                 self.assertEqual({cid for cid, _ in positions[-len(dialogs):]}, dialogs)
                 order = [ranks.get(words[cid], 1_000_000) if " " not in words[cid] else 1_000_000
@@ -187,3 +189,51 @@ class PackagedVocabularyTest(unittest.TestCase):
                         self.assertEqual(queued(v), expected)
             with closing(Vocabulary(path)) as v:
                 self.assertEqual(v.col.db.all("select id, due from cards order by due, id"), positions)
+
+    def test_advanced_upgrade_preserves_history_and_personal_examples(self):
+        seed = Path(os.getenv("TEST_SEED", ""))
+        if not seed.is_file() or not frequency.ARCHIVE.is_file():
+            self.skipTest("Requires TEST_SEED and the packaged vocabulary")
+        with gzip.open(frequency.ARCHIVE, "rt", encoding="utf8") as stream:
+            pack = json.load(stream)
+        extra = [c for c in pack["cards"] if "batch_62_2026-12-17" in c["tags"]]
+        self.assertEqual(len(extra), 155)
+        old = [c for c in pack["cards"] if c not in extra]
+        self.assertEqual(len(old), 1581)
+        words = {c["word"] for c in extra}
+        self.assertEqual(len(words), 155)
+        from service.drills import TRANSLATIONS
+        from service.library import LEVELS, plain
+        self.assertTrue(words <= set(LEVELS["level_c1"] + LEVELS["level_c2"]))
+        for item in extra:
+            with self.subTest(word=item["word"]):
+                self.assertIn(TRANSLATIONS[plain(item["front"])], item["back"])
+                self.assertGreaterEqual(item["back"].count("•"), 3)
+                self.assertIn("<b>" + item["word"] + "</b>", item["back"])
+
+        def history(v, cid):
+            return (v.col.db.first("select type,queue,ivl,reps,due,data from cards where id=?",cid),
+                    v.col.db.all("select * from revlog order by id"))
+
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "profile"
+            legacy = Path(tmp) / "legacy.json.gz"
+            with gzip.open(legacy, "wt", encoding="utf8") as output:
+                json.dump(dict(cards=old, ranks={w:r for w,r in pack["ranks"].items() if w not in words}),output)
+            with patch.object(frequency, "ARCHIVE", legacy), closing(Vocabulary(path, seed, limit=6)) as v:
+                self.assertEqual(v.view()["total"],7345)
+                state = select(v, "level_b1")
+                cid = state["card"]["id"]
+                result = v.grade(state["version"],4)
+                v.add(result["version"],"I enjoy nostalgia in films.", "nostalgia", "личный пример")
+                personal = v.library.first["nostalgia"]
+                before = history(v, cid)
+            for _ in range(2):
+                with closing(Vocabulary(path)) as v:
+                    state = v.view()
+                    self.assertEqual((state["total"],state["seen"],state["daily"]), (7500,1,6))
+                    self.assertEqual(state["active"],"level_b1")
+                    self.assertEqual(history(v, cid),before)
+                    self.assertIn(personal,v.library.groups["level_c2"][2])
+                    self.assertIn("личный пример",v.detail(personal)["back"])
+                    self.assertTrue(words <= v.library.first.keys())

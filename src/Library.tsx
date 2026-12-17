@@ -164,7 +164,7 @@ export function Library({state, initData, focus, quick, current, close, update}:
         {s.label} <span>{s.items.length}</span>
       </button>)}
     </div>}
-    {selectedCategory?.id==='levels'&&<p className="category-note">Уровень слова примерный. Предложение может быть сложнее. Ориентир — <a href="https://github.com/openlanguageprofiles/olp-en-cefrj" target="_blank" rel="noreferrer">CEFR-J Wordlist 1.5</a> (Yukio Tono, TUFS).</p>}
+    {selectedCategory?.id==='levels'&&<p className="category-note">Уровень относится к слову в примере. Само предложение может быть сложнее. Слова без метки доступны в общем поиске.</p>}
     {selectedCategory?.id==='phrasal'&&<p className="category-note">Выбери все фразовые глаголы или одну тему. В основной колоде появятся только те, которые уже пора повторить.</p>}
     {selectedCategory?.id==='phrases'&&<p className="category-note">Прочитай диалог и вспомни смысл выделенной реплики. На обороте есть перевод и подсказка, когда так говорят.</p>}
     <div className="topic-grid">{ready.map(g=><button key={g.key} className="topic" disabled={busy} onClick={()=>openGroup(g)}>
@@ -173,6 +173,7 @@ export function Library({state, initData, focus, quick, current, close, update}:
         <small>{quick&&!g.seen?cardCount(g.count):'Пройдено '+g.seen+' из '+g.count}</small>
         {!quick&&<progress value={g.seen} max={g.count} aria-label={g.name}/>}
     </button>)}</div>
+    {selectedCategory?.id==='levels'&&<p className="credits">Ориентиры для уровней — <a href="https://github.com/openlanguageprofiles/olp-en-cefrj" target="_blank" rel="noreferrer">CEFR-J 1.5</a> (A1–B2, Yukio Tono, TUFS) и <a href="https://github.com/openlanguageprofiles/olp-en-cefrj#terms-of-use" target="_blank" rel="noreferrer">Octanove Labs</a> (C1–C2, адаптация по <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a>).</p>}
     <p className="credits">Иллюстрации <a href="https://github.com/jdecked/twemoji" target="_blank" rel="noreferrer">Twemoji</a> © Twitter и авторы Twemoji · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a></p>
   </>
   if(quick){

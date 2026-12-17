@@ -49,6 +49,8 @@ export type Snapshot = {
   counts: number[]
   total: number
   main_count: number
+  headings: number
+  leveled: number
   seen: number
   week: {date: string, reviews: number}[]
   card: {id:number,review:boolean,dialog:boolean,icon?:string,mine?:string[],front: string, back: string, intervals: string[]} | null

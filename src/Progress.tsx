@@ -1,5 +1,5 @@
 import {useEffect,useState} from 'react'
-import {Award,BookOpen,CalendarCheck,ChevronRight,Flame,Flag,GraduationCap,Layers,Medal,MessagesSquare,PenLine,Timer,Trophy,Users} from 'lucide-react'
+import {Award,BookOpen,CalendarCheck,ChevronRight,Flame,Flag,GraduationCap,Info,Layers,Medal,MessagesSquare,PenLine,Timer,Trophy,Users} from 'lucide-react'
 import type {Course,Overview} from './Today'
 import {ActivityCalendar} from './ActivityCalendar'
 import {Forecast,Trends} from './ProgressPlot'
@@ -50,19 +50,28 @@ function Summit(){
 }
 
 function Journey({d,data,calendar}:Panel&{calendar:()=>void}){
-  const {seen,total}=d.state
+  const {seen,total,headings,leveled}=d.state
+  const [details,showDetails]=useState(false)
   const next=milestones(total).find(n=>n>seen)??total
   const remaining=next-seen
   const timing=sum(data.days).ms
   return <section className="pg-hero">
     <Summit/>
     <div className="pg-climb">
-      <span><Layers size={17}/>Начато карточек</span>
+      <button className="pg-count-help" aria-expanded={details} aria-controls="collection-totals" onClick={()=>showDetails(!details)}>
+        <Layers size={17}/>Начато карточек<Info size={15}/>
+      </button>
       <div><b>{num(seen)}</b> из {num(total)}</div>
       <p>{!seen?'Всё впереди':remaining>0?'До '+num(next)+' ещё '+num(remaining):'Вся колода в работе'}</p>
     </div>
     <div className="pg-track" role="progressbar" aria-label="Начато карточек в колоде" aria-valuenow={seen} aria-valuemin={0} aria-valuemax={total}>
       <i style={{width:(total?seen/total*100:0)+'%'}}/>
+    </div>
+    <div className="pg-breakdown" hidden={!details} id="collection-totals">
+      <div><span>Всего карточек</span><b>{num(total)}</b></div>
+      <div><span>Разных слов и выражений</span><b>{num(headings)}</b></div>
+      <div><span>Из них с уровнем A1–C2</span><b>{num(leveled)}</b></div>
+      <p>У одного слова бывает несколько карточек с разными примерами. Одна карточка может входить в несколько наборов и учитывается один раз.</p>
     </div>
     <button className="pg-summary" aria-label="Открыть календарь активности" onClick={calendar}>
       <span><b>{num(data.days.length)}</b>Дней занятий</span>

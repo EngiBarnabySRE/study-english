@@ -12,6 +12,7 @@ from . import frequency
 CATALOG = json.loads(Path(__file__).with_name("topics.json").read_text("utf8"))
 PHRASES = json.loads(Path(__file__).with_name("phrases.json").read_text("utf8"))
 LEVELS = json.loads(Path(__file__).with_name("levels.json").read_text("utf8"))
+LEVELS.update(json.loads(Path(__file__).with_name("advanced_levels.json").read_text("utf8")))
 VERB_GROUPS = json.loads(Path(__file__).with_name("phrasal.json").read_text("utf8"))
 VERBS = json.loads(Path(__file__).with_name("phrasal_cards.json").read_text("utf8"))
 VERB_TERMS = frozenset(w for group in VERB_GROUPS for w in group["words"])

@@ -209,7 +209,7 @@ def set_list(state, groups, section=None, page=0):
     rows.append([set_button(state, "К выбору режима", "?")])
     title = SECTIONS[section] + (f" · {page+1} из {pages}" if pages > 1 else "")
     if section == "levels":
-        title += "\nУровень слова примерный, по CEFR-J Wordlist 1.5 (Yukio Tono, TUFS)."
+        title += "\nУровень слова примерный. A1–B2 по CEFR-J Wordlist 1.5 (Yukio Tono, TUFS), C1–C2 по Octanove (CC BY-SA 4.0). У некоторых слов и выражений нет метки."
     return {"text": title + "\nНовые слова пойдут из набора, повторения — из всей колоды.",
             "reply_markup": InlineKeyboardMarkup(inline_keyboard=rows)}
 

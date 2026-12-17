@@ -341,9 +341,11 @@ class DeckTest(unittest.TestCase):
         self.assertGreaterEqual(len(terms), 4800)
         self.assertEqual(len({g["key"] for g in groups+PHRASES}), len(groups)+len(PHRASES))
         levels = [g for g in groups if g.get("section") == "levels"]
-        self.assertEqual({g["key"] for g in levels}, {"level_a1", "level_a2", "level_b1", "level_b2"})
+        self.assertEqual({g["key"] for g in levels}, {"level_a1", "level_a2", "level_b1", "level_b2", "level_c1", "level_c2"})
         level_words = [word for g in levels for word in g["words"]]
-        self.assertTrue(all(len(g["words"]) >= 700 for g in levels))
+        self.assertEqual({g["key"]: len(g["words"]) for g in levels},
+                         {"level_a1":765, "level_a2":939, "level_b1":1651, "level_b2":1374,
+                          "level_c1":322, "level_c2":108})
         self.assertEqual(len(set(level_words)), len(level_words))
         self.assertTrue(VERB_TERMS.isdisjoint(level_words))
         self.assertEqual(sum(g.get("section") == "goals" for g in groups), 4)
@@ -354,7 +356,7 @@ class DeckTest(unittest.TestCase):
         if sample.is_file():
             v = Vocabulary(self.root/"all-terms",sample)
             try:
-                self.assertEqual(v.view()["total"], EXTRA_COUNT + (7123 if (Path(__file__).parents[1] / "service/vocabulary.json.gz").is_file() else 5542))
+                self.assertEqual(v.view()["total"], EXTRA_COUNT + (7278 if (Path(__file__).parents[1] / "service/vocabulary.json.gz").is_file() else 5542))
                 self.assertEqual(len(v.browse()["groups"]),2+len(groups)+len(PHRASES))
                 self.assertEqual(v.browse(PHRASAL)["total"],len(VERB_TERMS))
                 self.assertEqual(v.browse("food","пицца")["results"][0]["word"],"pizza")

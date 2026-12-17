@@ -22,6 +22,12 @@ def _dictionary() -> dict[str, str]:
 # Resolve homographs by the meaning used on the cards. Read is the infinitive,
 # invalid describes a ticket, and rebound is a basketball noun.
 _BY_POS = {
+    ("recess", "n"): "R IY1 S EH2 S",
+    ("subordinate", "n"): "S AH0 B AO1 R D AH0 N AH0 T",
+    ("oversee", "v"): "OW2 V ER0 S IY1",
+    ("recognizable", "a"): "R EH1 K AH0 G N AY2 Z AH0 B AH0 L",
+    ("heroine", "n"): "HH EH1 R OW0 IH0 N",
+    ("proliferation", "n"): "P R AH0 L IH2 F ER0 EY1 SH AH0 N",
     ("approximate", "v"): "AH0 P R AA1 K S AH0 M EY2 T",
     ("associate", "v"): "AH0 S OW1 S IY0 EY2 T",
     ("compress", "v"): "K AH0 M P R EH1 S",
