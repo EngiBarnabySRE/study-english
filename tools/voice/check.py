@@ -110,10 +110,14 @@ def listen(items, args):
 def fix(items, args):
     """Try other speeds and voices. The person who runs this reads what is left."""
     from make import Speaker, save, silence
-    recognise = Recogniser(args.recogniser, 2)
-    speaker = Speaker(args.models / "kokoro-v1.0.onnx", args.models / "voices-v1.0.bin", 2)
-    found, fixed = results(args.folder), {}
-    for text, voice, kind, entry in list(doubtful(items, found)):
+    part, parts = map(int, args.part.split("/"))
+    threads = 2 if parts == 1 else 1
+    recognise = Recogniser(args.recogniser, threads)
+    speaker = Speaker(args.models / "kokoro-v1.0.onnx", args.models / "voices-v1.0.bin", threads)
+    target = args.folder / f"check-fixed-{part}.json"
+    found = results(args.folder)
+    fixed = json.loads(target.read_text("utf8")) if target.exists() else {}
+    for text, voice, kind, entry in list(doubtful(items[part - 1::parts], found)):
         best = None
         for other in dict.fromkeys((voice, "af_heart", "af_bella", "am_michael")):
             for speed in (1.0, 0.88):
@@ -136,12 +140,10 @@ def fix(items, args):
         if better:
             save(best[2], args.folder / name(text))
             fixed[name(text)] = [best[0], best[1], round(len(best[2]) / RATE, 2)]
+            target.write_text(json.dumps(fixed, ensure_ascii=False), "utf8")
         now = best if better else entry
         if now[0] > DOUBT.get(kind, SENTENCE):
             print(f"{now[0]:.2f} {kind}: {text!r} is heard as {now[1]!r}", flush=True)
-        (args.folder / "check-fixed.json").write_text(json.dumps({**json.loads(
-            (args.folder / "check-fixed.json").read_text("utf8") if (args.folder / "check-fixed.json").exists() else "{}"),
-            **fixed}, ensure_ascii=False), "utf8")
 
 
 def index(items, args):
