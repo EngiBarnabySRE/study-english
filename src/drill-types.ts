@@ -13,7 +13,7 @@ export type Tile = Progress & {key:string, name:string, icon:string|null}
 export type ModeInfo = {
   key:Mode, name:string, level:1|2|3, note:string, attempts:number, correct:number, errors:number
 }
-export type Repeat = {source?:string, block?:number, level?:Level, mode?:Mode, size?:Size}
+export type Repeat = {action?:'recall', source?:string, block?:number, level?:Level, mode?:Mode, size?:Size}
 export type Question = {
   label:string, done:false, number:number, total:number, score:number, token:string, mode:Mode, name:string, level:1|2|3,
   prompt?:string, sentence?:string, parts?:string[], options?:string[], words?:string[], meanings?:string[],
@@ -26,6 +26,8 @@ export type Result = {
   words:(Card & {correct:boolean, step:number})[]
 }
 export type Menu = {
+  /** Words recognised well on cards and those of them already written from memory. */
+  firm:[number,number],
   active:string, seen:number, errors:number, audio:boolean, today:[number,number], words:[number,number,number],
   sections:{key:string, name:string, items:Tile[]}[], modes:ModeInfo[], session:Question|Result|null
 }

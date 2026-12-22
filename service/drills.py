@@ -4,12 +4,14 @@ import json
 from . import voice
 from .activity import init, record, today
 from .coursebook import forms, matches, moved
-from .drill_tasks import HARD, MODES, PICKED, RNG, TRANSLATIONS, Tasks
+from .drill_tasks import HARD, MEDIUM, MODES, PICKED, RNG, TRANSLATIONS, Tasks
 from .library import ALL, SECTIONS, WORD_LEVEL, normal
 from .word_check import NEAR, RIGHT, WRONG, meaning, sentence, sound, text
 
 SIZES = (5, 10, 20)
 BLOCK = 10
+FIRM = 7  # A card that returns once a week or less often is recognised well.
+BY_MEANING = ("reverse", "gap", "phrase")  # The learner sees the meaning and writes the word.
 LEVEL_ORDER = {name: i for i, name in enumerate(("A1", "A2", "B1", "B2", "C1", "C2"))}
 SHELVES = (("topics", "Темы"), ("situations", "Ситуации"), ("levels", "Уровни"),
            ("speech", "Выражения"), ("mine", "Мои"))
@@ -77,6 +79,12 @@ class Drills:
         return [cid for cid in self.library.col.db.list("select id from cards where reps>0 and queue>=0")
                 if cid in self.library.entries]
 
+    def _firm(self):
+        """Words the learner already recognises well on cards. The next skill is to produce them."""
+        return [cid for cid in self.library.col.db.list(
+                    "select id from cards where type=2 and queue>=0 and ivl>=?", FIRM)
+                if cid in self.library.entries and cid not in self.library.known]
+
     def _progress(self, cids, steps):
         """Known words count as finished. They are not asked."""
         known = self.library.known
@@ -142,8 +150,10 @@ class Drills:
             shelf = SHELF.get(SECTIONS.get(key, "mine"))
             if shelf and ids:
                 shelves[shelf].append({"key": key, "name": name, "icon": icon, **self._progress(ids, steps)})
+        firm = self._firm()
         return {
-            "active": lib.active, "seen": len(self._seen()), "errors": len(errors), "audio": voice.ready(),
+            "active": lib.active, "firm": [len(firm), sum(steps.get(cid) == HARD for cid in firm)],
+            "seen": len(self._seen()), "errors": len(errors), "audio": voice.ready(),
             "today": [sum(n for n, _ in day.values()), sum(n for _, n in day.values())],
             "words": [sum(step == n for step in steps.values()) for n in (1, 2, 3)],
             "sections": [{"key": key, "name": name, "items": shelves[key]} for key, name in SHELVES if shelves[key]],
@@ -186,8 +196,14 @@ class Drills:
             raise ValueError("Выбери сложность.")
         if action == "start" and mode is None and level is None:
             raise ValueError("Выбери режим тренировки.")
-        steps = self._steps()
-        if action == "errors":
+        steps, firm = self._steps(), self._firm()
+        if action == "recall":
+            days = dict(self.db.execute("select cid,day from drill_words"))
+            RNG.shuffle(firm)
+            # Words that are not written yet come first, then those practised long ago.
+            pool = sorted(firm, key=lambda cid: (steps.get(cid) == HARD, days.get(cid, "")))
+            items, label = [(None, cid) for cid in pool], "Напиши по памяти"
+        elif action == "errors":
             items = [(m, c) for m, c in self._errors() if mode is None or m == mode]
             RNG.shuffle(items)
             pool, label = [cid for _, cid in items], "Повтор ошибок"
@@ -203,10 +219,12 @@ class Drills:
         if p.get("block") is not None:
             size = max(size, len(items))
         questions = []
-        rotation = Rotation(level, self.tasks)
+        rotation = Rotation(HARD if action == "recall" else level, self.tasks, BY_MEANING if action == "recall" else MODES)
+        ready = set(firm)
         for current, cid in items:
             # One card may have no marked gap or too few parts to rearrange.
-            choices = [current] if current else rotation.modes(steps.get(cid, 0))
+            # A word that is recognised well on its card needs no exercises on recognition.
+            choices = [current] if current else rotation.modes(max(steps.get(cid, 0), MEDIUM if cid in ready else 0))
             for name in choices:
                 question = self.tasks.build(name, cid, pool)
                 if question:
@@ -216,11 +234,12 @@ class Drills:
             if len(questions) == size:
                 break
         if not questions:
-            raise ValueError("Ошибок для повтора нет." if action == "errors"
-                             else "Для этого режима пока нет подходящих карточек. Выбери другой набор.")
+            raise ValueError("Ошибок для повтора нет." if action == "errors" else
+                             "Пока нет слов, которые ты уверенно узнаёшь на карточках." if action == "recall" else
+                             "Для этого режима пока нет подходящих карточек. Выбери другой набор.")
         repeat = {key: p[key] for key in ("source", "block", "level", "mode", "size") if p.get(key) is not None}
         return {"label": label, "questions": questions, "index": 0, "score": 0, "results": [],
-                "repeat": repeat if action == "start" else {}}
+                "repeat": repeat if action == "start" else {"action": "recall", "size": size} if action == "recall" else {}}
 
     # Showing -----------------------------------------------------------------
 
@@ -333,7 +352,7 @@ class Drills:
         if action == "words":
             return self._words(payload)
         with self.db:
-            if action in ("start", "quick", "errors"):
+            if action in ("start", "quick", "errors", "recall"):
                 if action == "quick" and payload.get("resume") is True:
                     state = self._load()
                     if state:
@@ -376,9 +395,9 @@ class Drills:
 class Rotation:
     """Exercises of the right difficulty, the ones used least come first."""
 
-    def __init__(self, level, tasks):
+    def __init__(self, level, tasks, modes=MODES):
         self.level = level
-        self.usage = {key: 0 for key in MODES if tasks.available(key) and key != "translate"}
+        self.usage = {key: 0 for key in modes if tasks.available(key) and key != "translate"}
 
     def modes(self, step):
         wanted = self.level or min(step + 1, HARD)

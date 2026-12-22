@@ -167,18 +167,23 @@ class Tasks:
         gap = self._gap(cid, entry, pool)
         if not gap:
             return None
-        end, options = ending(gap["target"], entry.word), []
-        for other in self._others(cid, entry, pool, 40):
-            found = BOLD.search(self.fields(other)[0])
-            word = plain(found[1]) if found else ""
-            # «cooks» among «drive» and «paint» would give the answer away.
-            if (word and ending(word, self.library.entries[other].word) == end
-                    and word[0].isupper() == gap["target"][0].isupper()):
-                options.append(word)
+        end, options = ending(gap["target"], entry.word), {}
+        # Every round looks at other random cards, because few of them have the same form.
+        for _ in range(8):
+            for other in self._others(cid, entry, pool, 40):
+                found = BOLD.search(self.fields(other)[0])
+                word = plain(found[1]) if found else ""
+                # «cooks» among «drive» and «paint» would give the answer away.
+                if (word and ending(word, self.library.entries[other].word) == end
+                        and word[0].isupper() == gap["target"][0].isupper() and text(word) != text(gap["target"])):
+                    options.setdefault(text(word), word)
+                if len(options) == 3:
+                    break
             if len(options) == 3:
                 break
-        result = self._shuffled(gap["target"], options)
-        return result and {**gap, **result}
+            pool = ()
+        result = len(options) > 1 and self._shuffled(gap["target"], list(options.values()))
+        return {**gap, **result} if result else None
 
     def _nuance(self, cid, entry, pool):
         rows = [(plain(word), plain(note).strip(" —")) for word, note in RELATED.findall(self.fields(cid)[1])]

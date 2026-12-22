@@ -46,12 +46,13 @@ export function SetupForm({setup, change, block}:{setup:Setup, change:(s:Setup)=
   </div>
 }
 
-export function Home({menu, busy, setup, change, tab, pick, quick, resume, section, show}:{
+export function Home({menu, busy, setup, change, tab, pick, quick, recall, resume, section, show}:{
   menu:Menu, busy:boolean, setup:Setup, change:(s:Setup)=>void, tab:string, pick:(tab:string)=>void,
-  quick:()=>void, resume:()=>void, section:(key:string)=>void, show:(screen:'modes'|'errors')=>void
+  quick:()=>void, recall:()=>void, resume:()=>void, section:(key:string)=>void, show:(screen:'modes'|'errors')=>void
 }) {
   const shelf = menu.sections.find(s=>s.key===tab) ?? menu.sections[0]
   const [attempts, correct] = menu.today
+  const [firm, written] = menu.firm
   const learned = menu.words.reduce((a,b)=>a+b, 0)
   return <>
     {menu.session&&!menu.session.done&&<button className="dr-resume" disabled={busy} onClick={resume}>
@@ -62,6 +63,15 @@ export function Home({menu, busy, setup, change, tab, pick, quick, resume, secti
       <p>{menu.seen?'Слова, которые уже есть в твоих повторениях, вперемешку.':'Слова из текущего набора вперемешку.'}</p>
       <SetupForm setup={setup} change={change}/>
       <button className="primary" disabled={busy} onClick={quick}><Shuffle size={18}/>Начать</button>
+    </section>
+    <section className="surface dr-start dr-recall">
+      <h2>Напиши по памяти</h2>
+      {firm>0?<>
+        <p>Ты уже хорошо узнаёшь на карточках {wordCount(firm)}. Следующий шаг — увидеть перевод и написать слово без подсказок.</p>
+        <div><div className="line"><span>Получилось написать</span><b>{written} из {firm}</b></div>
+          <progress className="dr-bar" aria-label="Получилось написать" max={firm} value={written}/></div>
+        <button className="secondary" disabled={busy} onClick={recall}><PenLine size={18}/>Писать {count(Math.min(setup.size, firm),'слово','слова','слов')}</button>
+      </>:<p>Здесь появятся слова, которые ты уже уверенно узнаёшь. Их карточки возвращаются раз в неделю или реже. Пока таких нет.</p>}
     </section>
     {learned>0&&<dl className="surface dr-stats">
       {menu.words.map((n,i)=><div key={i}><dt>{stages[i+1]}</dt><dd>{n.toLocaleString('ru')}</dd></div>)}

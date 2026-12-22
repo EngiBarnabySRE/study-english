@@ -16,6 +16,9 @@
 .dr-toggle button[aria-pressed=true]{background:var(--paper);color:var(--accent);box-shadow:var(--lift)}
 .dr-sizes button{min-width:48px}
 .dr-start .secondary{width:100%;background:var(--tint);box-shadow:none;margin:4px 0 12px}
+.dr-recall{margin-top:14px}
+.dr-recall .secondary{margin:0}
+.dr-recall .line{font-size:15px;margin-bottom:6px}
 .dr-title{display:flex;align-items:center;gap:14px}
 .dr-title p{margin-top:3px}
 .dr-mixed .dr-setup{margin:4px 0 12px}

@@ -99,6 +99,6 @@ export function Drills({initData, close, initial='menu'}:Props) {
       start={mode=>begin({action:'start', mode, source, size:setup.size})}/>:
     place.at==='errors'?<ErrorsScreen menu={menu} busy={busy} home={()=>visit({at:'home'})} start={mode=>begin({action:'errors', mode, size:setup.size})}/>:
     <Home menu={menu} busy={busy} setup={setup} change={adjust} tab={tab} pick={pick} resume={()=>{open(menu.session!);window.scrollTo(0,0)}}
-      quick={()=>begin({action:'quick', ...setup})} section={key=>visit({at:'section', source:key})} show={screen=>visit({at:screen})}/>}
+      quick={()=>begin({action:'quick', ...setup})} recall={()=>begin({action:'recall', size:setup.size})} section={key=>visit({at:'section', source:key})} show={screen=>visit({at:screen})}/>}
   </div>
 }

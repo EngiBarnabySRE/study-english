@@ -147,6 +147,33 @@ class DrillTest(unittest.TestCase):
                 self.answer(self.start(mode),answer)
         self.assertEqual(self.d.daily(today())["modes"],[])
 
+    def test_words_recognised_on_cards_are_written_from_memory(self):
+        self.assertEqual(self.d()["firm"], [0, 0])
+        with self.assertRaises(ValueError):
+            self.d({"action": "recall"})
+        db = self.lib.col.db
+        cards = [cid for cid in self.lib.entries if cid != self.card][:6]
+        db.execute("update cards set type=2,queue=2,reps=4,ivl=6 where id=?", cards[0])
+        for cid in [self.card, *cards[1:]]:
+            db.execute("update cards set type=2,queue=2,reps=4,ivl=7 where id=?", cid)
+        self.assertEqual(self.d()["firm"], [6, 0])
+        q = self.d({"action": "recall", "size": 10})
+        self.assertEqual(q["total"], 6)
+        state = self.d._load()
+        self.assertLessEqual({x["mode"] for x in state["questions"]}, {"reverse", "gap", "phrase"})
+        self.assertNotIn(cards[0], {x["cid"] for x in state["questions"]})
+        # A written word goes to the end of the next round, a mistake keeps its place at the beginning.
+        self.d._step(self.card, 3, True)
+        self.d._step(cards[1], 3, False)
+        self.assertEqual(self.d()["firm"], [6, 1])
+        self.d({"action": "recall", "size": 5})
+        self.assertNotIn(self.card, {x["cid"] for x in self.d._load()["questions"]})
+        # Step by step training does not return to recognition for them either.
+        self.d({"action": "start", "source": "seen", "level": 0, "size": 10})
+        levels = {x["cid"]: MODES[x["mode"]].level for x in self.d._load()["questions"]}
+        self.assertEqual({levels[cid] for cid in cards[1:]}, {3})
+        self.assertLess(levels[cards[0]], 3)
+
     def test_steps_rise_with_difficulty_and_fall_after_a_mistake(self):
         def step():
             return self.d._steps().get(self.card, 0)
