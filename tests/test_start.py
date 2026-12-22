@@ -22,8 +22,8 @@ class StartTest(unittest.TestCase):
     def test_only_built_files_are_packed_and_kept_by_the_browser(self):
         root = Path(self.enterContext(tempfile.TemporaryDirectory()))
         (root / "dist/assets").mkdir(parents=True)
-        (root / "dist/index.html").write_text("<!doctype html>" + " " * 2000)
-        (root / "dist/assets/index-1a2b.js").write_text("export const a = 1\n" * 500)
+        (root / "dist/index.html").write_bytes(b"<!doctype html>" + b" " * 2000)
+        (root / "dist/assets/index-1a2b.js").write_bytes(b"export const a = 1\n" * 500)
         self.enterContext(patch("service.main.ROOT", root))
         client = self.enterContext(TestClient(create(Settings(root / "data", "", "", frozenset(), demo=True))))
         packed = client.get("/assets/index-1a2b.js", headers={"Accept-Encoding": "gzip"})
