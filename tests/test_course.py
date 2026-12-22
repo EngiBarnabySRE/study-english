@@ -12,14 +12,17 @@ from service.grammar_lesson import DetailedLesson
 from service.remember_tasks import public
 
 
+SIZES = dict(A1=20, A2=30, B1=25, B2=30)
+
+
 class CourseTest(unittest.TestCase):
     def test_authored_coverage_and_keys(self):
         self.assertEqual([x["code"] for x in book.PLAN.values()],
-                         [f'{level}{i:02d}' for level in book.LEVELS for i in range(1,21)])
+                         [f'{level}{i:02d}' for level,size in SIZES.items() for i in range(1,size+1)])
         seen=set()
         for level in book.LEVELS:
             groups=[v['unit'] for v in book.PLAN.values() if v['level']==level]
-            self.assertEqual([groups.count(k) for k in set(groups)], [5]*4)
+            self.assertEqual({groups.count(k) for k in groups}, {5})
         for key in book.PLAN:
             with self.subTest(key=key):
                 material=book.material(key)
@@ -30,7 +33,8 @@ class CourseTest(unittest.TestCase):
                         self.assertNotEqual(first['english'],second['english'])
                         self.assertNotEqual(first['label'],second['label'])
                         self.assertTrue(panel['rule'] and panel['detail'])
-                self.assertEqual([t['kind'] for t in material.tasks], ['choice']*3+['order']+['write']*6)
+                self.assertEqual([t['kind'] for t in material.tasks], ['choice']*3+['order']+['write']*12)
+                self.assertEqual([t['stage'] in ('circle','recall') for t in material.tasks], [False]*10+[True]*6)
                 self.assertEqual([len(r) for r in material.reviews], [2]*5)
                 for t in material.tasks+sum(material.reviews,[]):
                     self.assertNotIn(t['id'],seen)
@@ -44,7 +48,8 @@ class CourseTest(unittest.TestCase):
                         self.assertTrue(material.check(t,variant)['correct'],(key,t['id'],variant))
                     if t['stage']=='story':
                         self.assertEqual(t['scene'].count('…'),1)
-        self.assertEqual(len(seen),1600)
+                        self.assertNotIn('Сверь время, участников',t['why'])
+        self.assertEqual(len(seen),2730)
 
     def test_detailed_theory_in_every_lesson(self):
         with closing(sqlite3.connect(':memory:')) as db:
@@ -142,9 +147,9 @@ class CourseTest(unittest.TestCase):
                     self.assertIsNone(state['due'])
                     self.assertEqual(state['errors'],0)
             result=g('course_index','index')
-            self.assertEqual(result['solved'],80)
+            self.assertEqual(result['solved'],105)
             self.assertEqual(result['due'],0)
-            self.assertEqual(db.execute('select count(*) from grammar_lesson_attempts').fetchone()[0],1600)
+            self.assertEqual(db.execute('select count(*) from grammar_lesson_attempts').fetchone()[0],2730)
 
     def test_old_pilot_other_account_and_out_of_order(self):
         with closing(sqlite3.connect(':memory:')) as db, closing(sqlite3.connect(':memory:')) as other:
@@ -165,6 +170,68 @@ class CourseTest(unittest.TestCase):
             self.assertEqual(g('course_index','index')['next'],'B220')
             self.assertEqual(Grammar(db)('lesson','B220')['token'],token)
             self.assertEqual(g('lesson',book.PILOT),pilot)
+
+    def test_second_circle_brings_back_earlier_lessons(self):
+        order=[x['code'] for x in book.PLAN.values()]
+        translations=set()
+        for level in book.LEVELS:
+            for code,tasks in book.circles(level).items():
+                with self.subTest(code=code):
+                    self.assertEqual([t['stage'] for t in tasks],
+                                     ['circle']*6 if code==order[0] else ['circle']*4+['recall']*2)
+                    for t in tasks:
+                        self.assertTrue(t['id'].startswith(code+'_c'))
+                        self.assertNotIn(tuple(book.forms(t['answer'])),translations)
+                        translations.add(tuple(book.forms(t['answer'])))
+        row=['Я дома.','I [am] at home.','После I нужен am.','A101']
+        self.assertEqual(book.circle_task('A102',5,row)['stage'],'recall')
+        for invalid in (row[:2]+['','A101'],row[:3]+['A102'],row[:3]+['A999'],[row[0],'I am at home.',row[2]],row+['A101']):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                book.circle_task('A102',5,invalid)
+
+    def test_unfinished_ten_task_lesson_continues(self):
+        with closing(sqlite3.connect(':memory:')) as db:
+            g=Grammar(db)
+            token=g('lesson','A101')['token']
+            state=json.loads(db.execute('select state from grammar_lesson_session').fetchone()[0])
+            state['queue']=state['queue'][:10]
+            state['base']=10
+            with db:
+                db.execute('update grammar_lesson_session set state=?',(json.dumps(state),))
+            for i,task in enumerate(book.material('A101').tasks[:10]):
+                answer=g('lesson_answer','A101',token,text=task['answer'])
+                self.assertEqual((answer['index'],answer['total']),(i,10))
+                token=g('lesson_next','A101',answer['token'])['token']
+            self.assertTrue(g('lesson','A101')['done'])
+            self.assertEqual(g('lesson_restart','A101',token)['total'],book.LESSON)
+
+    def test_time_phrase_may_stand_first_or_last(self):
+        self.assertEqual(book.moved('I called you an hour ago.'),['an hour ago I called you'])
+        self.assertEqual(book.moved('By May I will have left.'),['I will have left By May'])
+        # The time belongs to one of two clauses, or the sentence doesn't stand without it.
+        for sentence in ('He said he was busy yesterday.','Call me if you come on Monday.','Yesterday was Monday.',
+                         "We'll meet at the end of this month.",'My birthday is in April.','Were you here yesterday?',
+                         'I went home, and she called at six.'):
+            with self.subTest(sentence=sentence):
+                self.assertEqual(book.moved(sentence),[])
+        m=book.material('A108')
+        task=next(t for t in m.tasks if t['answer']=='We start at six.')
+        for answer in ('At six we start.',"At 6, we start.","We start at six o'clock."):
+            self.assertTrue(m.check(task,answer)['correct'],answer)
+        for answer in ('We start in six.','Six we start at.','We at six start.'):
+            self.assertFalse(m.check(task,answer)['correct'],answer)
+
+    def test_interchangeable_words(self):
+        same=(('Everybody phoned at 6.','Everyone called at six.'),('No one is here.','Nobody is here.'),
+              ("I'll phone you.",'I will call you.'),('The center is grey.','The centre is gray.'),
+              ('We took a cab to the store.','We took a taxi to the shop.'),('I realised it.','I realized it.'))
+        for x,y in same:
+            with self.subTest(x=x):
+                self.assertTrue(book.matches(book.forms(x),book.forms(y)))
+        for x,y in (('My phone is here.','My call is here.'),('Anyone came.','Someone came.'),('I called.','I call.'),
+                    ('He is an artist.','He is one artist.')):
+            with self.subTest(x=x):
+                self.assertFalse(book.matches(book.forms(x),book.forms(y)))
 
     def test_translation_typography_and_uncertainty(self):
         m=book.material('A101')

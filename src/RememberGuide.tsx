@@ -130,16 +130,12 @@ function Time(){
   </>
 }
 
-export function RememberGuide({page,next,start,label,busy}:{
-  page:0|1,next:()=>void,start:()=>void,label:string,busy:boolean
-}){
+export function RememberGuide({start,label,busy}:{start:()=>void,label:string,busy:boolean}){
   return <>
-    {page===0?<Meaning/>:<Time/>}
+    <Meaning/>
+    <Time/>
     <div className="actions rl-actions">
-      <button className="primary" disabled={busy} onClick={page===0?next:start}>
-        {page===0?'Дальше · Время':label}<ArrowRight size={19}/>
-      </button>
-      {page===0&&<button className="link" disabled={busy} onClick={start}>{label}</button>}
+      <button className="primary" disabled={busy} onClick={start}>{label}<ArrowRight size={19}/></button>
     </div>
   </>
 }

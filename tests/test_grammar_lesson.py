@@ -13,11 +13,15 @@ from service.grammar import Grammar, StalePractice
 from service.grammar_chat import practice_screen
 from service.grammar_lesson import KEY
 from service.main import Settings, create
-from service import remember_tasks
+from service import coursebook
+
+LESSON = coursebook.material(KEY)
+# The lesson ends with a passive about people who left. This is the same sentence without `are`.
+SLIP = "They thought to have left the city."
 
 
 def answer_for(state):
-    source = (task for pair in remember_tasks.REVIEWS for task in pair) if state["review"] else remember_tasks.TASKS
+    source = (task for pair in LESSON.reviews for task in pair) if state["review"] else LESSON.tasks
     return next(t["answer"] for t in source if t["id"] == state["task"]["id"])
 
 
@@ -37,7 +41,7 @@ class DetailedGrammarTest(unittest.TestCase):
         return self.grammar("lesson_next", KEY, q["token"])
 
     def finish(self, q):
-        for _ in range(2 * len(remember_tasks.TASKS) + 1):
+        for _ in range(2 * len(LESSON.tasks) + 1):
             if q["done"]:
                 return q
             feedback = q if "result" in q else self.answer(q)
@@ -55,7 +59,7 @@ class DetailedGrammarTest(unittest.TestCase):
         q = g("lesson", KEY)
         self.assertFalse(q["done"])
         self.assertEqual(q["index"], 0)
-        self.assertEqual(q["total"], len(remember_tasks.TASKS))
+        self.assertEqual(q["total"], len(LESSON.tasks))
         self.assertRegex(q["token"], r"^[0-9a-f]{16}$")
         self.assertEqual(g("lesson", KEY), q)
         self.assertNotIn("result", q)
@@ -105,8 +109,7 @@ class DetailedGrammarTest(unittest.TestCase):
                     self.answer(q, "I remember")
             if i in (0, original - 1):
                 missed.append(q["task"]["id"])
-                answer = next((opt for opt in q["task"]["options"] if opt != answer_for(q)),
-                              "I didn't remember to turn off the kitchen light.")
+                answer = next((opt for opt in q["task"]["options"] if opt != answer_for(q)), SLIP)
                 saved = self.answer(q, answer)
                 self.assertFalse(saved["result"]["correct"])
             else:
@@ -118,7 +121,7 @@ class DetailedGrammarTest(unittest.TestCase):
         self.assertEqual(q["remainingErrors"], 2)
         q = self.advance(self.answer(q))
         self.assertEqual(q["task"]["id"], missed[1])
-        done = self.advance(self.answer(q, "I didn't remember to turn off the kitchen light."))
+        done = self.advance(self.answer(q, SLIP))
         self.assertTrue(done["done"] and done["passed"])
         self.assertEqual(done["index"], done["total"])
         self.assertNotIn("task", done)
@@ -127,7 +130,7 @@ class DetailedGrammarTest(unittest.TestCase):
         self.assertEqual(done["remainingErrors"], 1)
         self.assertEqual([n["id"] for n in done["recap"]["notes"]], missed)
         self.assertEqual([n["fixed"] for n in done["recap"]["notes"]], [True, False])
-        self.assertEqual(done["recap"]["kinds"]["write"], {"right": 5, "total": 6})
+        self.assertEqual(done["recap"]["kinds"]["write"], {"right": 11, "total": 12})
         self.assertEqual(sum(s["total"] for s in done["stats"].values()), original)
         self.assertEqual(sum(s["right"] for s in done["stats"].values()), original - 2)
         self.assertEqual(Grammar(self.db)("lesson", KEY), done)

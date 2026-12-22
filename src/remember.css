@@ -1,6 +1,7 @@
 .rl h3,.rl-history h3{font-size:18px;letter-spacing:-.32px;line-height:1.35;margin:0}
 .rl .title small{font-size:13px}
 .rl .gr-tabs{grid-template-columns:1fr 1fr 1.13fr;margin-bottom:14px}
+.rl .gr-tabs.rl-two{grid-template-columns:1fr 1fr}
 .rl .surface+.surface,.rl-scene+.surface,.rl-history{margin-top:14px}
 .rl-scene{display:grid;grid-template-columns:1fr 27%;gap:4px;padding:18px;align-items:center}
 .rl-scene span{color:#d3ecff;font-size:13px;font-weight:550}
@@ -63,6 +64,7 @@
 .rl-feedback div{font-size:17px;font-weight:550}
 .rl-feedback small{font-size:13px;margin:12px 0 2px}
 .rl-feedback p{color:var(--text);margin-top:9px}
+.rl-feedback .rl-topic{display:block;margin-top:10px}
 .rl-feedback .rl-tip{display:flex;gap:7px;line-height:1.4;font-size:14px;color:var(--muted)}
 .rl-feedback svg{flex-shrink:0;margin-top:1px}
 .rl-dialogue{display:grid;gap:7px;justify-items:start;margin-bottom:16px}
