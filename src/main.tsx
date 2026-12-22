@@ -15,6 +15,8 @@ import { Friends } from './Friends'
 import { Today, type Overview, type Course, type Intent, type HubPanel } from './Today'
 import { Pace, type PaceInfo } from './Pace'
 import { useLaunchReady } from './launch'
+import { StartLevel, type Level } from './StartLevel'
+import { Guide } from './Guide'
 import { AutoplayChoice, setAutoplay, Speak, SpeakPair, useAutoSpeech } from './Speak'
 
 type Telegram = {
@@ -50,6 +52,7 @@ if (!document.getElementById('launch-screen')?.hasAttribute('data-ready')) {
 export type Snapshot = {
   active: string
   needs_choice: boolean
+  start: Level|null
   version: string
   deck: string
   daily: number
@@ -72,7 +75,7 @@ export type Snapshot = {
 }
 type Panel = Course | 'add' | 'choice'
 const names = ['Снова', 'Трудно', 'Хорошо', 'Легко']
-const titles:Partial<Record<Panel,string>> = { cards:'Репетитор', stats:'Статистика', settings:'Настройки', add:'Новая карточка', feedback:'Написать автору',library:'Наборы и поиск',choice:'Репетитор',pick:'Выбери набор' }
+const titles:Partial<Record<Panel,string>> = { cards:'Репетитор', stats:'Статистика', settings:'Настройки', add:'Новая карточка', feedback:'Написать автору',library:'Наборы и поиск',choice:'Репетитор',pick:'Выбери набор',start:'Начальный уровень',guide:'Что есть в приложении' }
 const interval = (raw:string) => raw.replace(/[\u2066-\u2069]/g,'').replace(/(mo|[smhdy])$/, key =>
   ({s:' с', m:' мин',h:' ч',d:' дн',mo:' мес',y:' г'}[key] || key))
 
@@ -91,6 +94,7 @@ function App(){
   const [draft, setDraft] = useState('')
   const [libraryMode, setLibrary] = useState<'browse'|'find'|'save'|'known'>('browse')
   const lock = useRef(false)
+  const trail = useRef<Panel[]>([])
   useLaunchReady(Boolean(state || outside || error))
   const req = async (action='', params:Record<string,unknown>={},target:Panel='cards') => {
     if (lock.current) return
@@ -112,13 +116,18 @@ function App(){
         return
       }
       if (!resp.ok) throw new Error(typeof data.detail==='string' ? data.detail : 'Проверь заполнение полей.')
-      if(plan)summary(data)
+      if(plan){
+        summary(data)
+        // The very first visit begins with the level, so nobody has to skip hundreds of simple words.
+        if(!post&&target==='home'&&!overview&&data.state.needs_choice&&data.state.start===null&&!data.activeDays)target='start'
+      }
       setAutoplay((isLibrary||plan ? data.state : data).autoplay)
       snapshot(isLibrary||plan ? data.state : data)
       reveal(action==='/undo')
       setPanel(target)
       if (action==='/add') setNotice('Карточка добавлена')
       if (action==='/pace') setNotice('Настройки сохранены')
+      if (action==='/start') setNotice('Начинаем с уровня '+String(params.level))
       window.scrollTo(0,0)
     } catch (err) {
       setError(err instanceof Error && err.name==='Error' ? err.message :
@@ -172,8 +181,15 @@ function App(){
   const leave=()=>{ if(origin==='cards')void req(); else void req('/today',{},origin) }
   function go(to:Course, initial:Intent='menu'){
     if(busy)return
-    if(hub(to)){void req('/today',{},to);return}
-    source(hub(panel)?panel:'cards')
+    if(hub(to)){trail.current=[];void req('/today',{},to);return}
+    if(to==='start'||to==='guide'){
+      // These two screens open from many places and from each other.
+      if(panel!==to)trail.current.push(panel)
+      if(overview)open(to);else void req('/today',{},to)
+      return
+    }
+    source(hub(panel)?panel:panel==='guide'?'home':'cards')
+    trail.current=[]
     mode(initial)
     if(to==='library')library(initial==='known'?'known':'browse')
     else open(to)
@@ -194,6 +210,13 @@ function App(){
   const studyAll = () => req('/library',{action:'study',key:'all'})
   const back = () => {
     if(panel==='pick'&&!state?.needs_choice){open('choice');return}
+    if(panel==='start'||panel==='guide'){
+      const last=trail.current.pop()??'home'
+      if(hub(last))void req('/today',{},last)
+      else if(last==='cards')void req()
+      else open(last)
+      return
+    }
     if(reviewing)home()
     else if(panel==='choice'||panel==='add')open('cards')
     else if(origin==='cards')open('cards')
@@ -204,7 +227,7 @@ function App(){
     <button disabled={busy} onClick={home}>Обновить</button></div>
   if(overview&&hub(panel))return <main>
     {alert}
-    <Today d={overview} initData={tg?.initData||''} screen={panel} go={go} all={studyAll} busy={busy} feedback={!!tg?.initData}
+    <Today d={overview} initData={tg?.initData||''} screen={panel} go={go} busy={busy} feedback={!!tg?.initData}
       setGoal={goal=>void req('/today',{goal},'home')}/>
   </main>
   if(panel==='course')return <main>{alert}<GrammarCourse {...child} quick={intent==='next'}
@@ -251,9 +274,9 @@ function App(){
     {state && choosing && <section className="choice" aria-labelledby="start-title">
       <h2 id="start-title">С чего начнём?</h2>
       <p>Выбери, откуда брать новые слова. Знакомые слова из всей колоды будем повторять по расписанию.</p>
-      <button className="surface option" disabled={busy} onClick={studyAll}>
+      <button className="surface option" disabled={busy} onClick={state.needs_choice?()=>go('start'):studyAll}>
         <span className="option-art"><Layers size={28}/></span>
-        <span>Основная колода<small>{cardCount(state.main_count)} из разных тем. Новые фразовые глаголы учим отдельно.</small></span>
+        <span>Основная колода<small>{cardCount(state.main_count)} из разных тем. {state.needs_choice?'Дальше выберешь, с какого уровня начать.':'Новые фразовые глаголы учим отдельно.'}</small></span>
         <ChevronRight size={20}/>
       </button>
       <button className="surface option" disabled={busy} onClick={()=>go('pick')}>
@@ -312,6 +335,8 @@ function App(){
             {markKnown}
           </>}
           {undoKnown||(!show&&!card.review&&!state.known_count&&<p className="known-hint">Слово из «Уже знаю» не займёт место в дневном лимите и не придёт на повторение.</p>)}
+          {!show&&!card.review&&state.known_count>=3&&state.start===null&&
+            <button className="skip-level" disabled={busy} onClick={()=>go('start')}>Много знакомых слов? Пропусти уровень</button>}
         </div>
       </> : <div className="surface empty queue-done">
         <CircleCheck size={42}/><h2>Сейчас всё повторено</h2>
@@ -357,9 +382,12 @@ function App(){
       <p>Отправится только текст. Если хочешь получить ответ, добавь свой @username. Не указывай пароли и личные данные.</p>
       <button className="primary" type="submit" disabled={busy||!draft.trim()}><MessageCircle size={19}/>{busy?'Отправляем…':'Отправить отзыв'}</button>
     </form>}
+    {state && panel==='start' && <StartLevel initData={tg?.initData||''} busy={busy} first={state.needs_choice}
+      choose={level=>void req('/start',{level},trail.current.pop()==='settings'?'settings':'cards')} guide={()=>go('guide')}/>}
+    {overview && panel==='guide' && <Guide d={overview} go={go} level={()=>go('start')}/>}
     {state && panel==='settings' && <Pace key={state.version} initData={tg?.initData||''} state={state} busy={busy}
       save={values=>void req('/pace',values,'settings')} edit={()=>setNotice('')}
-      choose={()=>open('choice')} feedback={tg?.initData?()=>open('feedback'):undefined}/>}
+      choose={()=>open('choice')} level={()=>go('start')} guide={()=>go('guide')} feedback={tg?.initData?()=>open('feedback'):undefined}/>}
     {state && panel==='add' && <form className="surface panel" onSubmit={event=>{
       event.preventDefault()
       void req('/add',Object.fromEntries(new FormData(event.currentTarget)))

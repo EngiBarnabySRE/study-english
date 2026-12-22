@@ -10,7 +10,7 @@ import time
 
 from anki.consts import QUEUE_TYPE_NEW, QUEUE_TYPE_SUSPENDED
 
-from . import frequency, variants
+from . import frequency, starting, variants
 
 CATALOG = json.loads(Path(__file__).with_name("topics.json").read_text("utf8"))
 PHRASES = json.loads(Path(__file__).with_name("phrases.json").read_text("utf8"))
@@ -103,6 +103,7 @@ class Library:
             create table if not exists archived_variants(
                 cid integer primary key, keep integer not null, prior_did integer, prior_queue integer);
         """)
+        starting.init(self.db)
         with self.db:
             self.db.execute("insert or ignore into selection values(1,?,?)", (col.decks.selected(), ALL))
         self.home, self.active = self.db.execute("select base,active from selection").fetchone()
@@ -310,22 +311,39 @@ class Library:
                  "mine": key.startswith("p") and key[1:].isdigit(), "seen": len(seen & ids)}
                 for key, (name, icon, ids) in self.groups.items()]
 
+    def fresh(self):
+        """New cards without a single answer, not suspended, buried or in a filtered deck."""
+        return set(self.col.db.list("select id from cards where type=0 and queue=0 and reps=0 and odid=0"))
+
+    def by_level(self):
+        words = {level: [] for level in starting.LEVELS}
+        for cid, entry in self.entries.items():
+            if level := WORD_LEVEL.get(normal(entry.word)):
+                words[level].append(cid)
+        return words
+
     def set_known(self, card, known):
+        self.mark([card.id], time.time_ns() // 1_000_000 if known else None)
+
+    def mark(self, ids, stamp):
         # Save the marker and queue together in ONE Anki operation. Preserve
         # scheduling, other custom fields and membership in every set.
-        data = json.loads(card.custom_data or "{}")
-        if known:
-            data[KNOWN_STAMP] = time.time_ns() // 1_000_000
-            card.queue = QUEUE_TYPE_SUSPENDED
-        else:
-            del data[KNOWN_STAMP]
-            card.queue = QUEUE_TYPE_NEW
-        card.custom_data = json.dumps(data, ensure_ascii=False, separators=(",", ":")) if data else ""
-        self.col.update_card(card)
-        if known:
-            self.known[card.id] = data[KNOWN_STAMP]
-        else:
-            del self.known[card.id]
+        cards = [self.col.get_card(cid) for cid in ids]
+        for card in cards:
+            data = json.loads(card.custom_data or "{}")
+            if stamp:
+                data[KNOWN_STAMP] = stamp
+                card.queue = QUEUE_TYPE_SUSPENDED
+            else:
+                del data[KNOWN_STAMP]
+                card.queue = QUEUE_TYPE_NEW
+            card.custom_data = json.dumps(data, ensure_ascii=False, separators=(",", ":")) if data else ""
+        self.col.update_cards(cards)
+        for cid in ids:
+            if stamp:
+                self.known[cid] = stamp
+            else:
+                del self.known[cid]
 
     def search(self, key=ALL, q="", offset=0):
         if key not in ("catalog", KNOWN) and key not in self.groups:

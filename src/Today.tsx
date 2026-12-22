@@ -1,5 +1,5 @@
 import {Fragment,useState} from 'react'
-import {ArrowRight,BookOpen,ChartNoAxesColumn,Check,ChevronRight,ClipboardCheck,Compass,Flame,Gauge,GraduationCap,House,Layers,LibraryBig,MessagesSquare,NotebookPen,PenLine,Settings2,Target,Users} from 'lucide-react'
+import {ArrowRight,BookOpen,ChartNoAxesColumn,Check,ChevronRight,CircleHelp,ClipboardCheck,Compass,Flame,Gauge,GraduationCap,House,Layers,LibraryBig,MessagesSquare,NotebookPen,PenLine,Settings2,Target,Users} from 'lucide-react'
 import type {Snapshot} from './main'
 import {CourseBanner} from './GrammarCourse'
 import './today.css'
@@ -17,10 +17,10 @@ export type Overview={
   reading:{key:string,title:string,level:string,topic:string}
 }
 export type HubPanel='home'|'practice'|'stats'|'mistakes'
-export type Course='cards'|'settings'|'pick'|'drills'|'grammar'|'course'|'dialogues'|'reading'|'library'|'feedback'|'friends'|'diary'|HubPanel
+export type Course='cards'|'settings'|'pick'|'drills'|'grammar'|'course'|'dialogues'|'reading'|'library'|'feedback'|'friends'|'diary'|'start'|'guide'|HubPanel
 export type Intent='quick'|'review'|'errors'|'next'|'menu'|'remember'|'known'
 type Props={d:Overview, screen:HubPanel, go:(where:Course,initial?:Intent)=>void,
-  setGoal:(n:number)=>void, all:()=>void, busy:boolean, feedback:boolean, initData:string}
+  setGoal:(n:number)=>void, busy:boolean, feedback:boolean, initData:string}
 const plural=new Intl.PluralRules('ru')
 function days(n:number){const form=plural.select(n);return n+' '+(form==='one'?'день':form==='few'?'дня':'дней')}
 function activities(n:number){const form=plural.select(n);return n+' '+(form==='one'?'занятие':form==='few'?'занятия':'занятий')}
@@ -44,7 +44,7 @@ function Rows({items,go,daily}:{items:Row[],go:Props['go'],daily?:number}){
     </Fragment>
   })}</div>
 }
-export function Today({d,screen,go,setGoal,all,busy,feedback,initData}:Props){
+export function Today({d,screen,go,setGoal,busy,feedback,initData}:Props){
   const [edit,setEdit]=useState(false)
   const s=d.state
   const [fresh,learning,review]=s.counts
@@ -111,15 +111,18 @@ export function Today({d,screen,go,setGoal,all,busy,feedback,initData}:Props){
         </button>
       </section>
       {s.needs_choice&&<div className="first-words surface">
-        <b>Откуда брать новые слова?</b>
-        <p>В основной колоде слова из разных тем. Фразовые глаголы можно выбрать в наборах. Повторения общие.</p>
-        <div><button onClick={all} disabled={busy}>Основная колода</button><button disabled={busy} onClick={()=>go('pick')}>Выбрать набор</button></div>
+        <b>Какие слова учить?</b>
+        <p>Выбери уровень, и знакомые слова не придётся листать. Ещё можно начать с готового набора.</p>
+        <div><button onClick={()=>go('start')} disabled={busy}>Выбрать уровень</button><button disabled={busy} onClick={()=>go('pick')}>Выбрать набор</button></div>
       </div>}
       <div className="line day-heading"><h2>План на день</h2>
         <button onClick={()=>go('mistakes')}>Ошибки · {mistakes}<ChevronRight size={15}/></button></div>
       <Rows items={plan} go={go} daily={s.daily}/>
       <div className="friends-home"><Rows items={[friends]} go={go}/></div>
-      {feedback&&<button className="home-feedback link" onClick={()=>go('feedback')}>Написать автору</button>}
+      <div className="home-links">
+        <button className="link" onClick={()=>go('guide')}><CircleHelp size={17}/>Что есть в приложении</button>
+        {feedback&&<button className="link" onClick={()=>go('feedback')}>Написать автору</button>}
+      </div>
     </>}
     {screen==='practice'&&<>
       <CourseBanner onClick={()=>go('course')} busy={busy} solved={c.solved} total={c.total}/>

@@ -113,6 +113,9 @@ def render(state, face="front"):
                 keys[-1].append(button("Уже знаю", "known"))
                 if not state["known_count"]:
                     message += "\n\n«Уже знаю» сохранит дневной лимит и уберёт слово из повторений."
+                elif state["known_count"] >= 3 and state.get("start", "") is None:
+                    message += ("\n\nМного знакомых слов? В приложении можно пропустить сразу целый уровень: "
+                                "«Настройки» → «Начальный уровень».")
         else:
             short, _, details = card["back"].partition("<br><br>")
             message += "\n\n" + display(short)
