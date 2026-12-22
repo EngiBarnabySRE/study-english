@@ -16,6 +16,7 @@ from anki.collection import (
 )
 from anki.consts import CARD_TYPE_NEW, QUEUE_TYPE_NEW, QUEUE_TYPE_SUSPENDED
 from anki.decks import DeckId
+from . import voice
 from .library import Library, ALL, normal
 from .grammar import Grammar
 from .dashboard import dashboard, report
@@ -188,7 +189,23 @@ class Vocabulary:
         note = self.col.get_card(cid).note()
         return {"id": cid, "front": safe_text(note["Front"]),
                 "back": safe_text(note["Back"]) + self.library.answer_examples(cid),
-                "icon": self.library.entries[cid].icon, "known": cid in self.library.known}
+                "icon": self.library.entries[cid].icon, "known": cid in self.library.known,
+                **self._sound(cid)}
+
+    def _sound(self, cid):
+        """Links to the recorded example and word. A learner's own card may have none."""
+        entry = self.library.entries[cid]
+        return {"word": entry.word, "audio": voice.find(entry.front), "wordAudio": voice.find(entry.word)}
+
+    @property
+    def autoplay(self):
+        row = self.library.db.execute("select value from preferences where key='autoplay'").fetchone()
+        return bool(row and row[0])
+
+    def set_autoplay(self, enabled):
+        with self.library.db as db:
+            db.execute("insert or replace into preferences values('autoplay',?)", (int(enabled),))
+        return {"autoplay": self.autoplay}
 
     def edit_set(self, version, action, key=ALL, name="", cid=None, enabled=None):
         self._check(version)
@@ -243,6 +260,7 @@ class Vocabulary:
                 "front": safe_text(note["Front"]),
                 "back": safe_text(note["Back"]) + self.library.answer_examples(self.current.id),
                 "intervals": list(sched.describe_next_states(first.states)),
+                **self._sound(self.current.id),
             }
         else:
             self.current = None
@@ -252,6 +270,8 @@ class Vocabulary:
         return {
             "version": self.version,
             "card": current,
+            "sound": voice.ready(),
+            "autoplay": self.autoplay,
             "undo": self.can_undo,
             "known_count": len(self.library.known),
             "known_undo": self.known_undo,

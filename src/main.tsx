@@ -7,6 +7,7 @@ import { Bookmark, ChevronRight, LibraryBig, PanelsTopLeft, Search } from 'lucid
 import { cardCount, Drawing, Library } from './Library'
 import { Grammar } from './Grammar'
 import {GrammarCourse} from './GrammarCourse'
+import { CourseDiary } from './CourseDiary'
 import { Drills } from './Drills'
 import { Dialogues } from './Dialogues'
 import { Reading } from './Reading'
@@ -14,6 +15,7 @@ import { Friends } from './Friends'
 import { Today, type Overview, type Course, type Intent, type HubPanel } from './Today'
 import { Pace, type PaceInfo } from './Pace'
 import { useLaunchReady } from './launch'
+import { AutoplayChoice, setAutoplay, Speak, SpeakPair, useAutoSpeech } from './Speak'
 
 type Telegram = {
   initData: string
@@ -63,7 +65,9 @@ export type Snapshot = {
   known_count: number
   known_undo: {id:number,word:string}|null
   week: {date: string, reviews: number}[]
-  card: {id:number,review:boolean,dialog:boolean,icon?:string,mine?:string[],front: string, back: string, intervals: string[]} | null
+  sound: boolean
+  autoplay: boolean
+  card: {word:string,audio:string|null,wordAudio:string|null,id:number,review:boolean,dialog:boolean,icon?:string,mine?:string[],front: string, back: string, intervals: string[]} | null
   undo: boolean
 }
 type Panel = Course | 'add' | 'choice'
@@ -109,6 +113,7 @@ function App(){
       }
       if (!resp.ok) throw new Error(typeof data.detail==='string' ? data.detail : 'Проверь заполнение полей.')
       if(plan)summary(data)
+      setAutoplay((isLibrary||plan ? data.state : data).autoplay)
       snapshot(isLibrary||plan ? data.state : data)
       reveal(action==='/undo')
       setPanel(target)
@@ -126,6 +131,7 @@ function App(){
       setBusy(false)
     }
   }
+  useAutoSpeech(state?.card?.audio, state?.version, panel==='cards'&&!state?.needs_choice)
   useEffect(()=>{
     // Invitations and notifications open without loading or creating an Anki collection.
     if(!openFriends||!tg?.initData)void req('/today',{},openFriends?'friends':'home')
@@ -205,6 +211,7 @@ function App(){
     short={()=>{mode('menu');open('grammar')}}/></main>
   if(panel==='grammar')return <main>{alert}<Grammar {...child} course={()=>{mode('menu');open('course')}}
     initial={intent==='review'||intent==='errors'||intent==='next'||intent==='remember'?intent:'roadmap'}/></main>
+  if(panel==='diary')return <main>{alert}<CourseDiary {...child} course={()=>{mode('menu');open('course')}}/></main>
   if(panel==='drills')return <main>{alert}<Drills {...child}
     initial={intent==='quick'||intent==='errors'?intent:'menu'}/></main>
   if(panel==='dialogues')return <main>{alert}<Dialogues {...child} initial={intent==='next'?'next':'menu'}/></main>
@@ -280,10 +287,12 @@ function App(){
               <Bookmark size={19} fill={card.mine?.length?'currentColor':'none'}/></button>
           </div>
           <div className="question" lang="en" dangerouslySetInnerHTML={{__html:card.front}}/>
+          {card.audio && <div className="card-sound"><SpeakPair src={card.audio}>Фраза</SpeakPair></div>}
           {!show && <div className="hint">{card.dialog?'Вспомни смысл выделенной реплики':'Вспомни значение выделенного слова'}</div>}
           {show && <div className="answer">
             <Drawing id={card.icon} size={84}/>
             <div className="short" aria-live="polite" dangerouslySetInnerHTML={{__html:answer}}/>
+            {card.wordAudio && !card.dialog && <div className="word-sound"><Speak src={card.wordAudio}>{card.word}</Speak></div>}
             {sections.length>0 && <details open><summary>Разбор и примеры <ChevronDown size={18}/></summary>
               {sections.map((text,i)=><div key={i} className="explain" dangerouslySetInnerHTML={{__html:text}}/>)}
               <button className="link" onClick={e=>{e.currentTarget.closest('details')!.open=false;window.scrollTo(0,0)}}>
@@ -323,6 +332,7 @@ function App(){
         <button className="link" disabled={busy} onClick={()=>req()}>Проверить очередь</button>
         {state.active!=='all'&&<button className="link" disabled={busy} onClick={()=>library('browse')}>Сменить набор</button>}
       </div>}
+      {state.sound && card && <AutoplayChoice initData={tg?.initData||''}/>}
       <footer>
         <button disabled={busy} onClick={home}>К плану · {state.week[6].reviews}</button>
         {tg?.initData && <button onClick={()=>open('feedback')} disabled={busy}><MessageCircle size={16}/>Отзыв</button>}
@@ -346,7 +356,7 @@ function App(){
       <p>Отправится только текст. Если хочешь получить ответ, добавь свой @username. Не указывай пароли и личные данные.</p>
       <button className="primary" type="submit" disabled={busy||!draft.trim()}><MessageCircle size={19}/>{busy?'Отправляем…':'Отправить отзыв'}</button>
     </form>}
-    {state && panel==='settings' && <Pace key={state.version} state={state} busy={busy}
+    {state && panel==='settings' && <Pace key={state.version} initData={tg?.initData||''} state={state} busy={busy}
       save={values=>void req('/pace',values,'settings')} edit={()=>setNotice('')}
       choose={()=>open('choice')} feedback={tg?.initData?()=>open('feedback'):undefined}/>}
     {state && panel==='add' && <form className="surface panel" onSubmit={event=>{

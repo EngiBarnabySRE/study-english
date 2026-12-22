@@ -59,7 +59,7 @@ def dashboard(profile, goal=None):
     state = profile.view()
     stats = history(col, db, day)
     grammar = profile.grammar.daily(day)
-    course = profile.grammar.deep.catalog(day)
+    course = {**profile.grammar.deep.catalog(day), "errors": profile.grammar.diary.count()}
     drills = profile.drills.daily(day)
     round_done = db.execute("select 1 from preferences where key='drills_finished' and value=?",
                             (int(day.replace("-", "")),)).fetchone()

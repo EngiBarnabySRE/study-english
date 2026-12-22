@@ -1,6 +1,5 @@
 """Persistent guided lesson. Its attempts and dates stay separate from the short drills."""
 from datetime import date, timedelta
-from functools import lru_cache
 import json
 import secrets
 
@@ -16,17 +15,6 @@ ACTIONS = ("lesson", "lesson_answer", "lesson_next", "lesson_review", "lesson_re
 class StalePractice(Exception):
     pass
 
-
-
-def uses_all_parts(text, options):
-    """Check one use per block without precomputing all possible sentences."""
-    @lru_cache(None)
-    def match(rest, remaining):
-        if not remaining:
-            return rest == ""
-        return any(rest.startswith(piece+" ") and match(rest[len(piece)+1:],remaining[:i]+remaining[i+1:])
-                   for i,piece in enumerate(remaining))
-    return match(text+" ",tuple(options))
 
 
 class DetailedLesson:
@@ -133,13 +121,8 @@ class DetailedLesson:
     def _answer(self, state, text, day):
         if state["result"] is not None:
             raise StalePractice
-        if not isinstance(text, str) or not text.strip() or len(text) > 400:
-            raise ValueError("Введи ответ от 1 до 400 символов.")
         task = self._task(state)
-        if task["kind"] == "choice" and text not in task["options"]:
-            raise ValueError("Выбери один из предложенных вариантов.")
-        if task["kind"] == "order" and not uses_all_parts(text, task["options"]):
-            raise ValueError("Собери фразу из всех предложенных частей.")
+        remember_tasks.valid(task, text)
         result = self.book.check(task, text)
         state["result"] = dict(result, answer=text)
         retry = state["index"] >= state["base"]

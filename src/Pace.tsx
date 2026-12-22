@@ -1,6 +1,7 @@
 import {useState} from 'react'
-import {Check, ChevronDown, ChevronRight, Gauge, Layers, Lightbulb, MessageCircle, Minus, Pencil, Plus} from 'lucide-react'
+import {Check, ChevronDown, ChevronRight, Gauge, Layers, Lightbulb, MessageCircle, Minus, Pencil, Plus, Volume2} from 'lucide-react'
 import type {Snapshot} from './main'
+import {AutoplayChoice} from './Speak'
 import './pace.css'
 
 const presets = {
@@ -15,7 +16,7 @@ export type PaceInfo = {
   status:string, progress:number, threshold:number, last:string|null
 }
 type Props = {
-  state:Snapshot, busy:boolean, edit:()=>void, choose:()=>void, feedback?:()=>void,
+  initData:string, state:Snapshot, busy:boolean, edit:()=>void, choose:()=>void, feedback?:()=>void,
   save:(values:{mode:Mode, number:number, auto:boolean})=>void
 }
 
@@ -41,7 +42,7 @@ function Advice({pace, number, apply, busy}:{
   </div>
 }
 
-export function Pace({state, busy, edit, save, choose, feedback}:Props){
+export function Pace({initData, state, busy, edit, save, choose, feedback}:Props){
   const {pace, daily}=state
   const [mode,setMode]=useState(pace.mode)
   const [custom,setCustom]=useState(String(daily))
@@ -117,6 +118,11 @@ export function Pace({state, busy, edit, save, choose, feedback}:Props){
         </button>
       </div>}
     </form>
+    {state.sound&&<section className="surface">
+      <h2><Volume2 size={22}/>Звук</h2>
+      <p>Когда открываешь слово, фразу можно включать сразу или по нажатию.</p>
+      <AutoplayChoice initData={initData}/>
+    </section>}
     <section className="surface pace-other">
       <button type="button" disabled={busy} onClick={choose}><Layers size={19}/>
         <span>Что учить<small>{state.needs_choice?'Выбери набор или основную колоду':state.deck}</small></span>

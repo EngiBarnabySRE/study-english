@@ -1,5 +1,6 @@
 import {useEffect, useRef, useState} from 'react'
 import {ArrowLeft,BookMarked,Bookmark,Check,ChevronRight,Languages,LibraryBig,SlidersHorizontal,X,BookOpen,Newspaper,Search} from 'lucide-react'
+import {hush,learnVoices,recording,Speak,SpeakAll,useSound} from './Speak'
 import './reading.css'
 import {Catalog, CurrentLevel, defaultBrowse, lengthLabel, Matching, numberText, Rate, ReaderPlan, Recommendations,
   wordCount, type Plan, type Rating, type Suggestion} from './ReaderPlan'
@@ -80,6 +81,7 @@ export function Reading({initData,close}:{initData:string,close:()=>void}){
   const drafts=useRef(new Map<string,string>())
   const scroll=useRef(0)
   const lock=useRef(false)
+  const sound=useSound()
   const popup=useRef<HTMLDialogElement>(null)
   function jump(i:number){document.getElementById('paragraph-'+i)?.scrollIntoView({block:'start'})}
   async function load(data?:Record<string,unknown>){
@@ -90,6 +92,7 @@ export function Reading({initData,close}:{initData:string,close:()=>void}){
         headers:{'X-Telegram-Init-Data':initData,'Content-Type':'application/json'},
         body:data?JSON.stringify(data):undefined,signal:AbortSignal.timeout(25000)})
       const result=await res.json()
+      learnVoices(result.voice)
       if(!res.ok)throw new Error(typeof result.detail==='string'?result.detail:'Открой текст ещё раз.')
       if(data?.action==='mark'&&article){
         const marked=article.marked.filter(k=>k!==article.key)
@@ -116,6 +119,7 @@ export function Reading({initData,close}:{initData:string,close:()=>void}){
     finally{wait(false);lock.current=false}
   }
   useEffect(()=>{void load()},[])
+  useEffect(()=>hush,[article?.key])
   useEffect(()=>{if(word)popup.current?.showModal()},[word])
   const w=word&&article?.parts[word.part]?.words[word.word]
   function lookup(part:number,token:string){
@@ -200,16 +204,18 @@ export function Reading({initData,close}:{initData:string,close:()=>void}){
             {article.mark>=0&&<button className="link" onClick={()=>jump(article.mark)}>К закладке</button>}
             <small>Чтобы продолжить с нужного абзаца, нажми на закладку рядом с ним.{b?' Это оригинал книги. Уровень приблизительный.':''}</small>
           </div>}
-        {article.parts.map((p,i)=><div key={i} className={'passage'+(article.mark===i?' r-marked':'')} id={'paragraph-'+i}>
+        <SpeakAll texts={article.parts.map(p=>p.en)}>Слушать текст</SpeakAll>
+        {article.parts.map((p,i)=><div key={i} className={'passage'+(article.mark===i?' r-marked':'')+(sound&&sound.src===recording(p.en)?' r-heard':'')} id={'paragraph-'+i}>
           {p.chapter&&<small className="r-chapter">Глава {p.chapter}</small>}
           {article.kind!=='short'&&<button className="r-mark" disabled={busy} aria-pressed={article.mark===i}
             onClick={()=>load({action:'mark',paragraph:article.mark===i?-1:i,key:article.key,level:article.level})}
             aria-label={'Закладка у абзаца '+(i+1)}><Bookmark size={16} fill={article.mark===i?'currentColor':'none'}/></button>}
           <div lang="en">{hints?p.en.split(/([A-Za-z]+(?:['’][A-Za-z]+)*)/g).map((token,j)=>
             <span key={j}>{j%2?lookup(i,token):token}</span>):p.en}</div>
-          {p.ru&&<button className="link" aria-expanded={translations.includes(i)}
+          <div className="r-tools">{p.ru&&<button className="link" aria-expanded={translations.includes(i)}
             onClick={()=>toggle(old=>old.includes(i)?old.filter(t=>t!==i):[...old,i])}>
             <Languages size={16}/>{translations.includes(i)?'Скрыть перевод':'Перевод абзаца'}</button>}
+            <Speak text={p.en} label="Послушать абзац"/></div>
           {translations.includes(i)&&<p>{p.ru}</p>}
         </div>)}
         {source&&<p className="rp-source">

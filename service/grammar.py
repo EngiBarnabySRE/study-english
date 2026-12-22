@@ -6,6 +6,7 @@ import secrets
 
 from .activity import record, today
 from . import coursebook
+from .course_diary import ACTIONS as DIARY, CourseDiary, StaleMistake
 from .grammar_lesson import ACTIONS, INTERVALS, KEY as DEEP_KEY, DetailedLesson, StalePractice
 
 LESSONS = json.loads(Path(__file__).with_suffix(".json").read_text("utf8"))
@@ -32,6 +33,8 @@ class Grammar:
         self.db = db
         DetailedLesson.install(db)
         self.deep = DetailedLesson(db)
+        CourseDiary.install(db)
+        self.diary = CourseDiary(db)
         db.executescript("""
             create table if not exists grammar_answers(
                 task text primary key, attempts integer not null, correct integer not null);
@@ -206,6 +209,11 @@ class Grammar:
             return self.summary()
         if action == "course_index":
             return self.deep.catalog(today(), True)
+        if action in DIARY:
+            try:
+                return self.diary(action, key, token, text, picked, today())
+            except StaleMistake:
+                raise StalePractice from None
         if key in coursebook.PLAN and (action in ACTIONS or action == "course_guide"):
             lesson = DetailedLesson(self.db,key)
             if action == "course_guide":

@@ -11,7 +11,7 @@ const filenames = new Set<string>(drawings.map((s:string)=>
 ))
 const art = (name:string)=>readFileSync(resolve('node_modules/@twemoji/svg',name))
 export default defineConfig({
-  server: { proxy: { '/api': 'http://127.0.0.1:8000' } },
+  server: { proxy: { '/api': 'http://127.0.0.1:8000', '/audio': 'http://127.0.0.1:8000' } },
   plugins: [{
     name:'topic-pictures',
     apply:'build',

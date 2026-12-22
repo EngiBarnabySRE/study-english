@@ -16,10 +16,11 @@ from urllib.parse import urlparse
 
 from aiogram.utils.web_app import safe_parse_webapp_init_data
 from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request
-from fastapi.responses import JSONResponse, PlainTextResponse
+from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
+from . import voice
 from .cards import Conflict, StorageFull, Vocabulary
 from .grammar import StalePractice
 from .dashboard import stored_report
@@ -203,6 +204,10 @@ class PaceSettings(Limit):
     auto: bool = Field(strict=True)
 
 
+class Autoplay(BaseModel):
+    enabled: bool = Field(strict=True)
+
+
 class Note(BaseModel):
     text: str = Field(min_length=1, max_length=1500)
 
@@ -216,7 +221,7 @@ class Add(Version):
 class Practice(BaseModel):
     action: Literal["start", "answer", "next", "write", "review", "retry", "reveal", "rate",
                     "lesson", "lesson_answer", "lesson_next", "lesson_restart", "lesson_review",
-                    "course_index", "course_guide"]
+                    "course_index", "course_guide", "diary", "diary_task", "diary_answer", "diary_rate"]
     key: str = Field(min_length=1, max_length=48)
     token: str = Field(default="", max_length=16)
     picked: int | None = Field(default=None, strict=True, ge=0, le=2)
@@ -297,7 +302,9 @@ def create(settings=None):
         if request.method == "POST" and int(request.headers.get("content-length", "0")) > 32768:
             return JSONResponse({"detail":"Слишком большой запрос."}, status_code=413)
         res = await call_next(request)
-        res.headers["Cache-Control"] = "no-store"
+        # A recording never changes under its name. Everything else belongs to one learner.
+        recording = request.url.path.startswith("/audio/") and res.status_code in (200, 206)
+        res.headers["Cache-Control"] = "public, max-age=31536000, immutable" if recording else "no-store"
         res.headers["Referrer-Policy"] = "no-referrer"
         res.headers["X-Content-Type-Options"] = "nosniff"
         res.headers["Content-Security-Policy"] = (
@@ -308,7 +315,10 @@ def create(settings=None):
 
     async def change(uid, name, *args):
         try:
-            return await app.state.profiles.call(uid, name, *args)
+            result = await app.state.profiles.call(uid, name, *args)
+            if name in ("grammar", "dialogues", "reading"):
+                result["voice"] = voice.heard(result.get("parts", []) if name == "reading" else result)
+            return result
         except Conflict:
             raise HTTPException(409, "Карточка уже изменилась. Открой текущую.") from None
         except StalePractice:
@@ -442,6 +452,10 @@ def create(settings=None):
     async def pace(body: PaceSettings, uid: int = Depends(user)):
         return await change(uid, "set_pace", body.version, body.mode, body.number, body.auto)
 
+    @app.post("/api/vocabulary/autoplay")
+    async def autoplay(body: Autoplay, uid: int = Depends(user)):
+        return await change(uid, "set_autoplay", body.enabled)
+
     @app.post("/api/vocabulary/add")
     async def add(body: Add, uid: int = Depends(user)):
         return await change(uid, "add", body.version, body.sentence.strip(), body.word.strip(), body.answer.strip())
@@ -449,6 +463,14 @@ def create(settings=None):
     @app.get("/api/reading/license",response_class=PlainTextResponse)
     async def reading_license():
         return (ROOT/"service"/"SimpleStories-LICENSE.txt").read_text("utf8")
+
+    @app.get("/audio/{part}/{file}")
+    async def recording(part: str, file: str):
+        # Only the listed names exist, so a path can't lead anywhere else.
+        name = f"{part}/{file}"
+        if name not in voice.index or not (voice.folder / name).is_file():
+            raise HTTPException(404, "Записи нет.")
+        return FileResponse(voice.folder / name, media_type="audio/mpeg")
 
     if (ROOT / "dist").is_dir():
         app.mount("/", StaticFiles(directory=ROOT / "dist", html=True), name="frontend")

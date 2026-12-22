@@ -1,0 +1,37 @@
+.speak{flex:none;width:44px;min-height:44px;padding:0;color:var(--accent);background:var(--tint);border-radius:50%}
+.speak svg{flex:none}
+.speak-wide{width:auto;border-radius:22px;padding:0 16px 0 13px;font-size:15px}
+.speak-playing,.speak-loading{background:var(--primary);color:#fff}
+.speak-playing svg,.speak-loading svg{transform:scale(.68)}
+.speak-loading svg{opacity:.6}
+.speak-failed{color:light-dark(#ac4127,#ffb7a3)}
+.speak-pair{display:flex;flex-wrap:wrap;gap:8px}
+@media(prefers-reduced-motion:no-preference){.speak-playing{animation:speak 1.1s ease-in-out infinite}
+@keyframes speak{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--primary) 22%,transparent)}}}
+.speak-choice{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 10px;font-size:14px;color:var(--muted)}
+.speak-choice>div{display:flex;gap:3px;padding:3px;background:var(--rule);border-radius:14px}
+.speak-choice button{min-height:36px;padding:0 11px;font-size:14px;color:var(--muted);border-radius:11px}
+.speak-choice button[aria-pressed=true]{background:var(--paper);color:var(--accent);box-shadow:var(--lift)}
+.speak-choice small{flex-basis:100%}
+.card-sound{display:grid;gap:14px;justify-items:center;margin:0 0 16px}
+.revealed .card-sound{margin-bottom:20px}
+.card-sound .speak-choice{width:100%;border-top:1px solid var(--rule);padding-top:12px}
+.word-sound{display:flex;justify-content:center;margin:-8px 0 18px}
+.sheet .speak-pair{justify-content:center;margin:-8px 0 20px}
+.speak-all{margin:14px 0}
+.dg-result .speak-all{margin:12px auto 16px}
+.pace .speak-choice{margin-top:12px}
+.lt-example>.speak,.paired .speak{float:right;width:40px;min-height:40px;margin:0 0 4px 10px}
+.rl-feedback .speak{margin:10px 0 4px;background:var(--paper)}
+.rl-feedback .speak-playing,.rl-feedback .speak-loading{background:var(--primary)}
+.rl-review-item .speak{margin-bottom:8px}
+.dg-said{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dg-history .dg-said{padding:0}
+.dg-user,.dg-play .dg-host:has(.speak){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 10px}
+.dg-host:has(.speak)>small{grid-column:1/-1}
+.dg-user .speak{background:var(--paper)}
+.dg-user .speak-playing,.dg-user .speak-loading{background:var(--primary)}
+.r-tools{display:flex;align-items:center;justify-content:space-between;min-height:44px}
+.r-tools .speak{width:40px;min-height:40px;margin-left:auto}
+.r-heard{background:var(--tint);border-radius:12px;box-shadow:0 0 0 8px var(--tint)}
+.dg-result .dg-said .speak{margin:0}
