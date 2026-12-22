@@ -21,7 +21,7 @@
 .dr-mixed .dr-setup{margin:4px 0 12px}
 .dr-mixed[open] summary svg{transform:rotate(90deg)}
 .dr-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:14px 0 0;padding:14px 8px;text-align:center}
-.dr-stats div{display:flex;flex-direction:column-reverse}
+.dr-stats div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
 .dr-stats dt{font-size:12px;line-height:1.25;color:var(--muted)}
 .dr-stats dd{margin:0;font-size:20px;font-weight:650;font-variant-numeric:tabular-nums}
 .dr-list{padding:0 15px;margin:14px 0}
