@@ -114,7 +114,7 @@
       }
     }
   }
-  const files = (screen.getAttribute('data-files') || '').split(' ').filter(Boolean)
+  const files = [screen.getAttribute('data-href'), screen.getAttribute('data-src')].filter(Boolean)
   if (files.length) Promise.all(files.map(bring)).then(() => {
     for (const file of files) {
       const style = file.endsWith('.css')

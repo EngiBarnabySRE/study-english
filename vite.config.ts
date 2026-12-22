@@ -17,6 +17,7 @@ export default defineConfig({
   plugins: [{
     // A stylesheet that is still loading holds back the first picture and every script.
     // The launch screen travels inside the page, and telegram-ready.js brings the rest.
+    // data-src and data-href keep both files visible to the release check of the page.
     name:'light-start',
     transformIndexHtml:{ order:'pre', handler(html) {
       const link = '<link rel="stylesheet" href="/src/launch.css">'
@@ -31,7 +32,7 @@ export default defineConfig({
       const page = html.replace(/\s*<(?:script type="module"|link rel="stylesheet") crossorigin (?:src|href)="(\/assets\/[^"]+)">(?:<\/script>)?/g,
         (_,file:string)=>{ files.push(file); return '' })
       if (files.map(f=>f.split('.').pop()).sort().join()!=='css,js') throw new Error('Unexpected files of the app: '+files)
-      return page.replace('<div id="launch-screen"',`<div id="launch-screen" data-files="${files.join(' ')}"`)
+      return page.replace('<div id="launch-screen"',`<div id="launch-screen" ${files.map(f=>`data-${f.endsWith('.js')?'src':'href'}="${f}"`).join(' ')}`)
     } }
   },{
     name:'topic-pictures',
