@@ -12,7 +12,7 @@ type Category = typeof sections[number][0]
 type SetInfo = {key:string, name:string, count:number, mine:boolean, icon:string|null, seen:number, known:number, section:'all'|'mine'|'levels_all'|Category}
 type Result = {id:number, word:string, front:string, meaning:string, icon:string|null, mine:string[], known:boolean, level:'A1'|'A2'|'B1'|'B2'|'C1'|'C2'|null}
 type Page = {active:string, groups:SetInfo[], total:number, results:Result[]}
-type Info = {id:number, audio:string|null, front:string, back:string, icon:string|null, known:boolean}
+type Info = {id:number, audio:string|null, wordAudio:string|null, front:string, back:string, icon:string|null, known:boolean}
 type Operation = {action:'create'|'membership'|'study'|'rename'|'delete', key?:string, name?:string, cid?:number, enabled?:boolean}
 type Props = {
   state:Snapshot, initData:string, focus:boolean, quick:boolean, known?:boolean, current?:number, close:()=>void,
@@ -64,7 +64,7 @@ export function Library({state, initData, focus, quick, known, current, close, u
   const [message,notify]=useState('')
   const [category,setCategory]=useState<Category>()
   const [withPhrases,setWithPhrases]=useState(state.active.startsWith('mix_'))
-  useAutoSpeech(detail?.audio, detail?.id)
+  useAutoSpeech(detail?.audio ?? detail?.wordAudio, detail?.id)
   const searchRef=useRef<HTMLInputElement>(null)
   const generation=useRef(0)
   const lock=useRef(false)
@@ -301,7 +301,7 @@ export function Library({state, initData, focus, quick, known, current, close, u
       <div className="line"><b>{detail.known?'Уже знаю':'Карточка'}</b><button onClick={finish} aria-label="Закрыть"><X/></button></div>
       {fail}
       <div className="preview-question" lang="en" dangerouslySetInnerHTML={{__html:detail.front}}/>
-      <SpeakPair src={detail.audio}>Фраза</SpeakPair>
+      <SpeakPair src={detail.audio ?? detail.wordAudio}>{detail.audio ? 'Фраза' : 'Послушать'}</SpeakPair>
       <Drawing id={detail.icon} size={76}/>
       {detail.known&&<button className="primary restore-known" disabled={busy} onClick={()=>restore(detail.id)}>Вернуть в обучение</button>}
       <button className="secondary" disabled={busy} onClick={()=>save(detail.id)}><Bookmark size={18}/>В мой набор</button>

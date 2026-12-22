@@ -120,7 +120,7 @@ export function Pace({initData, state, busy, edit, save, choose, feedback}:Props
     </form>
     {state.sound&&<section className="surface">
       <h2><Volume2 size={22}/>Звук</h2>
-      <p>Когда открываешь слово, фразу можно включать сразу или по нажатию.</p>
+      <p>Когда открываешь слово, звук можно включать сразу или по нажатию.</p>
       <AutoplayChoice initData={initData}/>
     </section>}
     <section className="surface pace-other">

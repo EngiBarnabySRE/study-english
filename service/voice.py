@@ -61,4 +61,5 @@ def heard(payload):
     return found
 
 
-load(os.environ.get("AUDIO_DIR", "").strip())
+# On the server the folder lies beside service and dist, outside the learners' data and their backups.
+load(os.environ.get("AUDIO_DIR", "").strip() or Path(__file__).resolve().parent.parent / "audio")

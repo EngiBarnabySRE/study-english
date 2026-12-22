@@ -89,7 +89,7 @@ export function AutoplayChoice({initData}:{initData:string}) {
     }
   }
   return <div className="speak-choice">
-    <span id="autoplay">Включать фразу</span>
+    <span id="autoplay">Включать звук</span>
     <div role="group" aria-labelledby="autoplay">
       <button type="button" aria-pressed={!enabled} onClick={()=>choose(false)}>По нажатию</button>
       <button type="button" aria-pressed={enabled} onClick={()=>choose(true)}>Сразу</button>

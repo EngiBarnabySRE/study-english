@@ -131,7 +131,7 @@ function App(){
       setBusy(false)
     }
   }
-  useAutoSpeech(state?.card?.audio, state?.version, panel==='cards'&&!state?.needs_choice)
+  useAutoSpeech(state?.card?.audio ?? state?.card?.wordAudio, state?.version, panel==='cards'&&!state?.needs_choice)
   useEffect(()=>{
     // Invitations and notifications open without loading or creating an Anki collection.
     if(!openFriends||!tg?.initData)void req('/today',{},openFriends?'friends':'home')
@@ -287,12 +287,13 @@ function App(){
               <Bookmark size={19} fill={card.mine?.length?'currentColor':'none'}/></button>
           </div>
           <div className="question" lang="en" dangerouslySetInnerHTML={{__html:card.front}}/>
-          {card.audio && <div className="card-sound"><SpeakPair src={card.audio}>Фраза</SpeakPair></div>}
+          {(card.audio || card.wordAudio) && <div className="card-sound">
+            <SpeakPair src={card.audio ?? card.wordAudio}>{card.audio ? 'Фраза' : 'Послушать'}</SpeakPair></div>}
           {!show && <div className="hint">{card.dialog?'Вспомни смысл выделенной реплики':'Вспомни значение выделенного слова'}</div>}
           {show && <div className="answer">
             <Drawing id={card.icon} size={84}/>
             <div className="short" aria-live="polite" dangerouslySetInnerHTML={{__html:answer}}/>
-            {card.wordAudio && !card.dialog && <div className="word-sound"><Speak src={card.wordAudio}>{card.word}</Speak></div>}
+            {card.audio && card.wordAudio && !card.dialog && <div className="word-sound"><Speak src={card.wordAudio}>{card.word}</Speak></div>}
             {sections.length>0 && <details open><summary>Разбор и примеры <ChevronDown size={18}/></summary>
               {sections.map((text,i)=><div key={i} className="explain" dangerouslySetInnerHTML={{__html:text}}/>)}
               <button className="link" onClick={e=>{e.currentTarget.closest('details')!.open=false;window.scrollTo(0,0)}}>

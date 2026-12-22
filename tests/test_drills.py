@@ -236,6 +236,11 @@ class DrillTest(unittest.TestCase):
             self.assertFalse({"listen", "spell", "dictation"} & {m["key"] for m in menu["modes"]})
             with self.assertRaises(ValueError):
                 self.start("spell")
+        with patch.object(voice, "index", {voice.name(self.lib.entries[self.card].word): 1}):
+            menu = self.d()
+            self.assertTrue(menu["audio"])
+            self.assertEqual({"listen", "spell"}, {"listen", "spell", "dictation"} & {m["key"] for m in menu["modes"]})
+            self.assertTrue(self.start("spell")["audio"])
 
     def test_session_from_an_older_version_is_dropped(self):
         self.start("reverse")

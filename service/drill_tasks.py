@@ -1,5 +1,6 @@
 """Builds one exercise from one Anki card. Reads the collection and never changes it."""
 from dataclasses import dataclass
+from itertools import islice
 import json
 from pathlib import Path
 import re
@@ -96,13 +97,16 @@ class Tasks:
             "select n.flds from notes n join cards c on c.nid=n.id where c.id=?", cid).split("\x1f", 1)
 
     def available(self, mode):
+        if mode == "dictation":
+            # Words are recorded first, whole sentences come later.
+            return any(voice.find(entry.front) for entry in islice(self.library.entries.values(), 300))
         return not MODES[mode].audio or voice.ready()
 
     def build(self, mode, cid, pool):
         """A question with its answer, or nothing when this card does not fit the mode."""
         entry = self.library.entries[cid]
         clue = hint(entry)
-        if not clue or not re.search("[a-zA-Z]", entry.word) or not self.available(mode):
+        if not clue or not re.search("[a-zA-Z]", entry.word):
             return None
         question = {"mode": mode, "cid": cid, "token": secrets.token_urlsafe(16),
                     "prompt": clue, "target": entry.word, "example": entry.front}
