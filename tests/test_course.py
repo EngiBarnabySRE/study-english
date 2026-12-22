@@ -1,6 +1,7 @@
 """Curriculum invariants and per-user roll-forward from the original pilot."""
 from contextlib import closing
 from datetime import date, timedelta
+import json
 import sqlite3
 import unittest
 from unittest.mock import patch
@@ -56,7 +57,8 @@ class CourseTest(unittest.TestCase):
                     theory = guide['theory']
                     sections = theory['sections']
                     self.assertGreaterEqual(len(sections), 4)
-                    examples = [block for s in sections for block in s['blocks'] if isinstance(block, dict)]
+                    blocks = [block for s in sections for block in s['blocks']]
+                    examples = [b for b in blocks if isinstance(b, dict) and 'english' in b]
                     self.assertGreaterEqual(len(examples), 4)
                     self.assertTrue(all(x['ru'] and x['note'] for x in examples))
                     check = theory['check']
@@ -68,6 +70,11 @@ class CourseTest(unittest.TestCase):
                     for row in examples + [check]:
                         self.assertTrue(book.marked(row['english']))
                         self.assertNotIn(tuple(book.forms(book.plain(row['english']))), answers)
+                    # English quoted in tables, steps and prose must not give answers away either.
+                    # A single form such as `the` is the topic itself, so only whole phrases count.
+                    sentences = {a for a in answers if len(a) > 2}
+                    for phrase in book.PHRASE.findall(json.dumps(blocks, ensure_ascii=False)):
+                        self.assertNotIn(tuple(book.forms(book.plain(phrase))), sentences, phrase)
                     self.assertNotIn(check['prompt'], [t.get('prompt') for t in tasks])
                     self.assertNotIn('theory', material.guide)
 
@@ -82,6 +89,31 @@ class CourseTest(unittest.TestCase):
                 book.parse_theory(invalid, ['A101'])
         with self.assertRaises(ValueError):
             book.parse_theory(rows, ['A101', 'A102'])
+
+    def test_theory_tables_steps_and_callouts(self):
+        rows = ['@A101', '# Форма', 'После `I` стоит **одна** форма.',
+                '|Кто|Форма|', '||`[am]`|', '|она|`she [is]`|', '!Тест|Подставь `she`.',
+                '## Алгоритм', '1. Назови человека.', '2. Поставь `be`.',
+                '?Вы здесь?|[Are] you here?|Глагол перед you.']
+        step, summary = book.parse_theory(rows, ['A101'])['A101']['sections']
+        self.assertEqual(step['blocks'][1:], [
+            dict(head=['Кто', 'Форма'], rows=[['', '`[am]`'], ['она', '`she [is]`']]),
+            dict(label='Тест', text='Подставь `she`.')])
+        self.assertNotIn('summary', step)
+        self.assertTrue(summary['summary'])
+        self.assertEqual(summary['blocks'], [dict(steps=['Назови человека.', 'Поставь `be`.'])])
+        broken = {2: ['После `I стоит', 'Одна **форма', 'Форма [am]', 'Форма `[am`'],
+                  4: ['|она|', '|она|`is`|ещё|', '|она|`is`'],
+                  6: ['!Тест', '!|Текст', '!Тест|'],
+                  7: ['### Алгоритм', '##', '# Форма'],
+                  9: ['3. Поставь `be`.']}
+        for n, lines in broken.items():
+            for line in lines:
+                with self.subTest(line=line), self.assertRaises(ValueError):
+                    book.parse_theory(rows[:n] + [line] + rows[n+1:], ['A101'])
+        for invalid in (rows[:4] + rows[6:], rows[:-1] + ['# Ещё шаг', 'Текст'] + rows[-1:]):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                book.parse_theory(invalid, ['A101'])
 
     def test_all_lessons_through_real_queue(self):
         with closing(sqlite3.connect(':memory:')) as db, patch('service.grammar.today') as day:
