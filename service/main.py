@@ -18,6 +18,7 @@ from aiogram.utils.web_app import safe_parse_webapp_init_data
 from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request
 from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
+from starlette.middleware.gzip import GZipMiddleware
 from pydantic import BaseModel, Field
 
 from . import voice
@@ -67,6 +68,14 @@ class Settings:
         if not 0 <= daily <= 100:
             raise ValueError("DAILY_NEW must be between 0 and 100.")
         return cls(Path(os.getenv("DATA_DIR", ROOT / "data")).resolve(), token, url, users, demo, daily, invitations, public)
+
+
+class CompressedAssets(GZipMiddleware):
+    """The interface shrinks by two thirds, which matters on a phone. Recordings and answers go as they are."""
+
+    async def __call__(self, scope, receive, send):
+        packed = scope["type"] == "http" and scope["path"].startswith("/assets/")
+        await (super().__call__ if packed else self.app)(scope, receive, send)
 
 
 def identity(settings, raw: str, pairing=None, *, launch=False) -> int:
@@ -297,18 +306,20 @@ def create(settings=None):
     async def launch_user(request: Request, x_telegram_init_data: str = Header(default="")):
         return authenticate(request, x_telegram_init_data, launch=True)
 
+    app.add_middleware(CompressedAssets, compresslevel=6)
+
     @app.middleware("http")
     async def privacy(request, call_next):
         if request.method == "POST" and int(request.headers.get("content-length", "0")) > 32768:
             return JSONResponse({"detail":"Слишком большой запрос."}, status_code=413)
         res = await call_next(request)
-        # A recording never changes under its name. Everything else belongs to one learner.
-        recording = request.url.path.startswith("/audio/") and res.status_code in (200, 206)
-        res.headers["Cache-Control"] = "public, max-age=31536000, immutable" if recording else "no-store"
+        # A recording and a built script never change under their names. Everything else belongs to one learner.
+        lasting = request.url.path.startswith(("/audio/", "/assets/")) and res.status_code in (200, 206, 304)
+        res.headers["Cache-Control"] = "public, max-age=31536000, immutable" if lasting else "no-store"
         res.headers["Referrer-Policy"] = "no-referrer"
         res.headers["X-Content-Type-Options"] = "nosniff"
         res.headers["Content-Security-Policy"] = (
-            "default-src 'self'; script-src 'self' https://telegram.org; style-src 'self' 'unsafe-inline'; "
+            "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
             "img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'"
         )
         return res

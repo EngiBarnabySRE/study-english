@@ -170,7 +170,7 @@ def fix(items, args):
                     continue
                 if kind == "word":
                     sound = phonemes(text, other, headword=True)
-                    audio = np.concatenate([silence(0.05), speaker.line(sound, other, speed), silence(0.12)])
+                    audio = np.concatenate([silence(0.05), speaker.word(sound, other, speed), silence(0.12)])
                 else:
                     audio = speaker.say(text, other, kind)
                 # MP3 changes quiet sounds a little, so listen to what the learner will get.

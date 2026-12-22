@@ -11,6 +11,8 @@ const filenames = new Set<string>(drawings.map((s:string)=>
 ))
 const art = (name:string)=>readFileSync(resolve('node_modules/@twemoji/svg',name))
 export default defineConfig({
+  // A phone may show Mini Apps with a system browser that has not been updated for years.
+  build: { target: ['chrome87', 'safari14'] },
   server: { proxy: { '/api': 'http://127.0.0.1:8000', '/audio': 'http://127.0.0.1:8000' } },
   plugins: [{
     name:'topic-pictures',
