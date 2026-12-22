@@ -83,6 +83,15 @@ footer button{padding-inline:3px}
 footer button,.link,.message button{color:var(--accent)}
 .message{background:var(--paper);padding:10px 14px;border-radius:16px;margin:0 0 15px;font-size:14px}
 .empty{text-align:center;padding:40px 18px}.empty svg{color:var(--accent)}.empty h2{font-size:22px;margin:12px auto}.empty button{margin:14px auto 0}
+.queue-done{padding-block:22px 12px}
+.queue-done h2{margin:6px auto 4px}
+.queue-done>.link{margin:4px auto 0}
+.extra-cards{border-top:1px solid var(--rule);margin:18px 0;padding-top:16px}
+.extra-cards h3{font-size:17px;line-height:1.25;margin:0 0 4px}
+.extra-amounts{display:flex;gap:8px;max-width:346px;margin:12px auto 8px}
+.extra-amounts button{flex:1;margin:0;min-height:48px;background:var(--tint);color:var(--accent);font-size:18px;font-weight:700}
+.extra-amounts button:active{color:white;background:var(--primary)}
+.extra-cards small{font-size:13px;line-height:1.35}
 .panel{display:grid;gap:16px}
 .panel h2{font-size:36px;line-height:1}
 .rule{height:1px;background:var(--rule)}

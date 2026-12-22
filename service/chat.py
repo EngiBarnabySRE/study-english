@@ -71,12 +71,17 @@ def render(state, face="front"):
                            ("Снова", "Трудно", "Хорошо", "Легко"), card["intervals"]))]
             keys.extend([ratings[:2], ratings[2:]])
     else:
+        options = state.get("extra_options")
         if state.get("active", "all") != "all":
-            message += ("Сейчас повторений нет. В этом наборе нет доступных новых слов или исчерпан дневной лимит. "
-                        "Выбрать другой набор можно через /sets.\n")
+            message += ("Сейчас повторений нет. Дневной лимит новых карточек достигнут. " if options else
+                        "Сейчас повторений нет. В этом наборе нет доступных новых слов или исчерпан дневной лимит. ")
+            message += "Выбрать другой набор можно через /sets.\n"
         else:
             message += "Сейчас всё повторено. "
         message += "Ответов сегодня — " + str(state["week"][-1]["reviews"])
+        if options:
+            message += "\n\nВзять ещё новых карточек на сегодня? Завтра вернётся обычный лимит."
+            keys.append([button(f"+{n}", f"extra:{n}") for n in options])
         keys.append([button("Проверить очередь", "refresh")])
     if state["undo"]:
         keys.append([button("Отменить оценку", "undo")])
@@ -95,6 +100,11 @@ async def click(store, uid, data):
         return render(await store.call(uid, "grade", version, int(action)))
     if action == "undo":
         return render(await store.call(uid, "undo", version), "full")
+    if action.startswith("extra:") and not state["card"]:
+        for n in state.get("extra_options", ()):
+            if action == f"extra:{n}":
+                return render(await store.call(uid, "extra", version, n))
+        raise Conflict
     if action not in {"show", "full", "refresh"}:
         raise Conflict
     return render(state, "front" if action == "refresh" else action)

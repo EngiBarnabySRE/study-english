@@ -51,6 +51,8 @@ export type Snapshot = {
   version: string
   deck: string
   daily: number
+  extra_options: number[]
+  extra_today: boolean
   pace: PaceInfo
   counts: number[]
   total: number
@@ -285,10 +287,21 @@ function App(){
               onClick={()=>{void req('/answer',{rating:i+1});tg?.HapticFeedback?.selectionChanged()}}>
               {name}<span>{interval(card.intervals[i])}</span></button>)}</div>}
         </div>
-      </> : <div className="surface empty">
-        <CircleCheck size={42}/><h2>{state.active!=='all'?state.deck:'Сейчас всё повторено'}</h2>
-        {state.active!=='all'&&<p>Сейчас нет повторений. В наборе закончились новые слова или достигнут общий лимит на сегодня.</p>}
+      </> : <div className="surface empty queue-done">
+        <CircleCheck size={42}/><h2>Сейчас всё повторено</h2>
+        {state.active!=='all'&&!state.extra_options.length&&
+          <p>В наборе «{state.deck}» сейчас нет доступных новых карточек.</p>}
         <p>Ответов сегодня — {state.week[6].reviews}</p>
+        {state.extra_options.length>0&&<section className="extra-cards" aria-labelledby="extra-title">
+          <h3 id="extra-title">Взять ещё новых карточек?</h3>
+          <p>{state.active==='all'?'Основная колода':state.deck}</p>
+          <div className="extra-amounts">
+            {state.extra_options.map(n=><button type="button" disabled={busy} key={n}
+              aria-label={'Взять ещё на сегодня · '+cardCount(n)}
+              onClick={()=>void req('/extra',{amount:n})}>+{n}</button>)}
+          </div>
+          <small>{state.daily?'Только на сегодня. Обычный темп сохранится.':'Завтра снова только повторения.'}</small>
+        </section>}
         <button className="primary" disabled={busy} onClick={home}>К плану на сегодня</button>
         <button className="link" disabled={busy} onClick={()=>req()}>Проверить очередь</button>
         {state.active!=='all'&&<button className="link" disabled={busy} onClick={()=>library('browse')}>Сменить набор</button>}

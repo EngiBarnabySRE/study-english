@@ -56,7 +56,8 @@ export function Today({d,screen,go,setGoal,all,busy,feedback,initData}:Props){
   const titles={home:'Сегодня',practice:'Практика',stats:'Прогресс',mistakes:'Дневник ошибок'}
   const plan:Row[]=[
     {to:'cards',title:'Карточки',note:s.card?'Новые '+fresh+' · В работе '+learning+' · Повторить '+review:
-      'Сейчас нет карточек в очереди',done:answered>=5||(!s.card&&answered>0)},
+      s.extra_options.length?'Можно взять ещё новых карточек':'Сейчас нет карточек в очереди',
+      done:answered>=5||((!s.card||s.extra_today)&&answered>0)},
     {to:takeShort?'grammar':'course',title:g.due||c.due?'Повторить грамматику':'Грамматика',
       note:takeShort?g.title:c.level+' · '+c.title,
       intent:takeShort?'review':'next',done:d.writingCompleted||(d.daily.grammar||0)>=4},

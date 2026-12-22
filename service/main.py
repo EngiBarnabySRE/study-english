@@ -186,6 +186,10 @@ class Grade(Version):
     rating: int = Field(strict=True, ge=1, le=4)
 
 
+class Extra(Version):
+    amount: int = Field(strict=True, ge=1, le=20)
+
+
 class Limit(Version):
     number: int = Field(strict=True, ge=0, le=100)
 
@@ -413,6 +417,10 @@ def create(settings=None):
     @app.post("/api/vocabulary/undo")
     async def undo(body: Version, uid: int = Depends(user)):
         return await change(uid, "undo", body.version)
+
+    @app.post("/api/vocabulary/extra")
+    async def extra(body: Extra, uid: int = Depends(user)):
+        return await change(uid, "extra", body.version, body.amount)
 
     @app.post("/api/vocabulary/limit")
     async def limit(body: Limit, uid: int = Depends(user)):

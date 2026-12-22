@@ -170,6 +170,7 @@ class Vocabulary:
         self.current = None
         self.can_undo = False
         self.undo_day = None
+        self.view_day = self.col.sched.today
         self.version = secrets.token_hex(16)
 
     def close(self):
@@ -219,6 +220,9 @@ class Vocabulary:
     def view(self):
         col = self.col
         sched = col.sched
+        if self.view_day != sched.today:
+            self.view_day = sched.today
+            self._change()
         queue = sched.get_queued_cards()
         current = None
         if queue.cards:
@@ -241,6 +245,7 @@ class Vocabulary:
             self.current = None
         did = col.decks.selected()
         daily = col.decks.config_dict_for_deck_id(did)["new"]["perDay"]
+        today_limit = col.decks.get(did).get("newLimitToday") or {}
         return {
             "version": self.version,
             "card": current,
@@ -250,6 +255,8 @@ class Vocabulary:
             "active": self.library.active,
             "needs_choice": self.library.needs_choice,
             "daily": daily,
+            "extra_options": self._extra_options() if current is None else [],
+            "extra_today": today_limit.get("today") == self.view_day,
             "pace": self.pace.describe(daily),
             "total": len(self.library.entries),
             "headings": len(self.library.first),
@@ -258,6 +265,53 @@ class Vocabulary:
             "counts": [queue.new_count, queue.learning_count, queue.review_count],
             "week": self._week(),
         }
+
+    def _study_decks(self):
+        # Parent limits are enabled. The same focus subdeck follows the
+        # learner across sets, so one allowance is shared for the entire day.
+        return [self.col.decks.get(did) for did in (self.library.home, self.col.decks.selected())]
+
+    def _used_today(self, deck, field):
+        day, n = deck[field]
+        return n if day == self.view_day else 0
+
+    def _extra_options(self):
+        if self.library.needs_choice:
+            return []
+        col = self.col
+        did = col.decks.selected()
+        tree = col.sched.deck_due_tree(did)
+        if tree.review_uncapped or not tree.new_uncapped:
+            return []
+        remaining = tree.new_uncapped
+        if not col.decks.get_deck_configs_for_update(did).new_cards_ignore_review_limit:
+            # New cards also consume review capacity on these presets. Never
+            # increase that cap or unlock overdue reviews as a side effect.
+            for deck in self._study_decks():
+                override = deck.get("reviewLimitToday") or {}
+                cap = deck.get("reviewLimit")
+                if override.get("today") == self.view_day:
+                    cap = override["limit"]
+                if cap is None:
+                    cap = col.decks.config_dict_for_deck_id(deck["id"])["rev"]["perDay"]
+                left = cap - self._used_today(deck, "revToday") - self._used_today(deck, "newToday")
+                remaining = min(remaining, left)
+        return sorted({min(remaining, n) for n in (5, 10, 20)}) if remaining > 0 else []
+
+    def extra(self, version, amount):
+        self._check(version)
+        sched = self.col.sched
+        if (self.view_day != sched.today or self.current or sched.get_queued_cards().cards
+                or type(amount) is not int or amount not in self._extra_options()):
+            raise Conflict
+        # Use Anki's "today only" override. Base it on cards actually started,
+        # even if the learner changed the usual pace after finishing a batch.
+        for deck in self._study_decks():
+            deck["newLimitToday"] = {"today": self.view_day,
+                                     "limit": self._used_today(deck, "newToday") + amount}
+            self.col.decks.update_dict(deck)
+        self._change()
+        return self.view()
 
     def grade(self, version, rating):
         self._check(version)
@@ -284,7 +338,14 @@ class Vocabulary:
 
     def set_pace(self, version, mode, number, auto):
         self._check(version)
+        previous = self.pace.config()["new"]["perDay"]
         self.pace.set(mode, number, auto)
+        if previous != number:
+            # An explicit change (including pausing new cards) takes effect now.
+            for deck in self._study_decks():
+                if (deck.get("newLimitToday") or {}).get("today") == self.col.sched.today:
+                    deck["newLimitToday"] = None
+                    self.col.decks.update_dict(deck)
         self._change()
         return self.view()
 
