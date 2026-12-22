@@ -7,7 +7,7 @@ from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 
-from service.activity import init, today
+from service.activity import init, record, today
 from service.cards import Vocabulary
 from service.main import Settings, create
 from service.progress import stored_progress
@@ -37,7 +37,8 @@ class ProgressTest(unittest.TestCase):
         with TestClient(create(Settings(self.root, "", "", frozenset()))) as client:
             self.assertEqual(client.get("/api/progress").status_code, 401)
         self.assertFalse((self.root / "profiles").exists())
-        empty = dict(day=today(), days=[], longest=0, mature=0, forecast=[0] * 30, grades=[0] * 4)
+        empty = dict(day=today(), days=[], longest=0, mature=0, forecast=[0] * 30, grades=[0] * 4,
+                     training=dict(modes=[], words=[0, 0, 0], firm=[0, 0]))
         self.assertEqual(self.get(), empty)
         self.assertFalse(self.profiles.open)
         self.assertFalse((self.root / "demo").exists())
@@ -114,6 +115,34 @@ class ProgressTest(unittest.TestCase):
         self.assertEqual([row["added"] for row in result["days"]], [1, 0, 0, 0, 1, 0, 1])
         self.assertEqual(sum(row["ms"] for row in result["days"]), 2100)
         self.assertNotIn("private", str(result))
+
+    def test_word_training_open_and_closed(self):
+        folder = self.root / "trained"
+        yesterday = (date.fromisoformat(today()) - timedelta(days=1)).isoformat()
+        profile = Vocabulary(folder)
+        try:
+            db, col = profile.drills.db, profile.col
+            cards = [col.get_card(cid) for cid in col.db.list("select id from cards limit 5")]
+            for card, (kind, queue, interval) in zip(cards, [(2, 2, 7), (2, 2, 30), (2, 2, 6), (2, -1, 40), (0, 0, 0)]):
+                card.type, card.queue, card.ivl, card.reps = kind, queue, interval, int(kind == 2)
+            col.update_cards(cards)
+            with db:
+                with patch("service.activity.today", return_value=yesterday):
+                    record(db, "drills", "reverse", False)
+                for mode, correct in (("reverse", True), ("reverse", True), ("choice", True), ("choice", False),
+                                      ("removed", True)):
+                    record(db, "drills", mode, correct)
+                record(db, "grammar", "reverse", True)
+                # The recognised word was written. The one that comes back sooner was only chosen.
+                db.executemany("insert into drill_words values(?,?,?)",
+                               [(cards[0].id, 3, today()), (cards[2].id, 1, today()), (cards[4].id, 2, today())])
+            result = profile.progress()["training"]
+        finally:
+            profile.close()
+        self.assertEqual(result, dict(words=[1, 1, 1], firm=[2, 1], modes=[
+            dict(name="Выбери слово", level=1, memory=False, days=[[today(), 2, 1]]),
+            dict(name="Обратный перевод", level=3, memory=True, days=[[yesterday, 1, 0], [today(), 2, 2]])]))
+        self.assertEqual(stored_progress(folder)["training"], result)
 
     def test_forecast_open_and_closed_mature_and_existing_history(self):
         folder = self.root / "older"

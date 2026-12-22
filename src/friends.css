@@ -65,7 +65,7 @@
 .fr-summary{width:100%;display:block;text-align:left;padding:10px 5px;font-size:14px;color:var(--fr-peer);border-radius:0}
 .fr-summary:disabled{opacity:1;color:var(--fr-me);cursor:default}
 .fr-summary+.fr-summary{border-top:1px solid var(--rule)}
-.fr-summary>span{display:grid;grid-template-columns:1fr 1.5fr 1fr 1.3fr;margin-top:4px}
+.fr-summary>span{display:grid;grid-template-columns:1fr 1.5fr 1.2fr 1fr 1.2fr;margin-top:4px}
 .fr-summary>span span{text-align:center}
 .fr-summary>span span+span{border-left:1px solid var(--rule)}
 .friends .fr-invite-fold{padding-block:5px;border:0}

@@ -85,7 +85,7 @@ class FriendsTest(unittest.TestCase):
         self.assertEqual(set(peer), {"ref", "alias", "week", "mine", "theirs"})
         self.assertFalse(peer["mine"] or peer["theirs"])
         self.assertEqual(peer["alias"], "Юг")
-        self.assertEqual(set(peer["week"]), {"days", "cards", "reading", "tasks"})
+        self.assertEqual(set(peer["week"]), {"days", "cards", "written", "reading", "tasks"})
         for uid in (A, B, C):
             self.assertNotIn(str(uid), json.dumps(result))
         with self.assertRaises(ValueError):
@@ -330,17 +330,19 @@ class FriendsTest(unittest.TestCase):
             db.executemany("insert into revlog(id,ease) values(?,?)",
                            [(start-1, 4), (start, 1), (start+1, 4), (end-2, 0), (end-1, 2), (end, 4)])
         with closing(sqlite3.connect(folder / "sets.sqlite")) as db, db:
-            db.execute("create table activity(day text, area text, attempts integer, private_text text)")
-            db.executemany("insert into activity values(?,?,?,'PRIVATE')", [
-                ((first+timedelta(days=1)).isoformat(), "grammar", 2),
-                ((first+timedelta(days=1)).isoformat(), "drills", 3),
-                (today(), "reading", 2), (today(), "dialogues", 1), (today(), "other", 99),
-                ((first-timedelta(days=1)).isoformat(), "reading", 12),
+            db.execute("create table activity(day text, area text, attempts integer, item text, correct integer, private_text text)")
+            db.executemany("insert into activity values(?,?,?,?,?,'PRIVATE')", [
+                ((first+timedelta(days=1)).isoformat(), "grammar", 2, "gap", 2),
+                # Only words written from their meaning count as written. Mistakes stay private.
+                ((first+timedelta(days=1)).isoformat(), "drills", 1, "choice", 1),
+                ((first+timedelta(days=1)).isoformat(), "drills", 2, "reverse", 1),
+                (today(), "reading", 2, "x", 2), (today(), "dialogues", 1, "x", 1), (today(), "other", 99, "gap", 99),
+                ((first-timedelta(days=1)).isoformat(), "reading", 12, "x", 12),
             ])
         before = {f.name: f.read_bytes() for f in folder.iterdir()}
         self.connect()
         friend = self.api(A)["friends"][0]
-        self.assertEqual(friend["week"], {"days": 3, "cards": 3, "reading": 2, "tasks": 6})
+        self.assertEqual(friend["week"], {"days": 3, "cards": 3, "written": 1, "reading": 2, "tasks": 6})
         self.assertNotIn("PRIVATE", json.dumps(friend))
         self.assertEqual({f.name: f.read_bytes() for f in folder.iterdir()}, before)
 
@@ -359,17 +361,17 @@ class FriendsTest(unittest.TestCase):
                 (stamp(29), 3, 4), (stamp(29)-1, 1, 1), (stamp(89), 2, 2), (stamp(89)-1, 0, 3),
                 (stamp(700), 1, 4), (stamp(1), 4, 1), (stamp(1)+1, 1, 0), (stamp(1)+2, 5, 4)])
         with closing(sqlite3.connect(folder / "sets.sqlite")) as db, db:
-            db.execute("create table activity(day text, area text, attempts integer, item text)")
+            db.execute("create table activity(day text, area text, attempts integer, item text, correct integer)")
             events = [(0,"reading",2), (3,"reading",1), (7,"reading",5), (30,"reading",6),
                       (90,"reading",8), (999,"reading",7), (6,"grammar",2), (29,"grammar",3),
                       (30,"grammar",4), (6,"drills",2), (89,"dialogues",1), (2,"other",9),
                       (4,"drills",0), (-1,"reading",11)]
-            db.executemany("insert into activity values(?,?,?,'sensitive')",
-                           [((day-timedelta(days=ago)).isoformat(), area, n) for ago,area,n in events])
-        week = dict(days=3, cards=2, reading=3, tasks=4)
-        periods = {"30": dict(days=5, cards=4, reading=8, tasks=7),
-                   "90": dict(days=7, cards=6, reading=14, tasks=12),
-                   "0": dict(days=10, cards=8, reading=29, tasks=12)}
+            db.executemany("insert into activity values(?,?,?,?,?)",
+                           [((day-timedelta(days=ago)).isoformat(), area, n, "gap" if area == "drills" else "sensitive", n) for ago,area,n in events])
+        week = dict(days=3, cards=2, written=2, reading=3, tasks=4)
+        periods = {"30": dict(days=5, cards=4, written=2, reading=8, tasks=7),
+                   "90": dict(days=7, cards=6, written=2, reading=14, tasks=12),
+                   "0": dict(days=10, cards=8, written=2, reading=29, tasks=12)}
         self.assertEqual(weekly(folder, day.isoformat()), week)
         with patch("service.friends.today", return_value=day.isoformat()):
             code = self.api(A, {"action": "issue"})["code"]
@@ -414,7 +416,7 @@ class FriendsTest(unittest.TestCase):
                 record(deck.library.db, "reading", "secret_story", True)
             state = deck.grade(deck.view()["version"], 4)
             result = api(A)["friends"][0]
-            self.assertEqual(result["week"], {"days": 1, "cards": 1, "reading": 1, "tasks": 0})
+            self.assertEqual(result["week"], {"days": 1, "cards": 1, "written": 0, "reading": 1, "tasks": 0})
             self.assertEqual(result["periods"]["0"], result["week"])
             deck.undo(state["version"])
             self.assertEqual(api(A)["friends"][0]["week"]["cards"], 0)

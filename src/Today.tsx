@@ -59,7 +59,7 @@ export function Today({d,screen,go,setGoal,all,busy,feedback,initData}:Props){
       s.extra_options.length?'Можно взять ещё новых карточек':'Сейчас нет карточек в очереди',
       done:answered>=5||((!s.card||s.extra_today)&&answered>0)},
     {to:takeShort?'grammar':'course',title:g.due||c.due?'Повторить грамматику':'Грамматика',
-      note:takeShort?g.title:c.level+' · '+c.title,
+      note:takeShort?'Короткий урок · '+g.title:c.level+' · '+c.title,
       intent:takeShort?'review':'next',done:d.writingCompleted||(d.daily.grammar||0)>=4},
     {to:'drills',title:'Тренировка слов',note:d.drills.errors?'Ошибок для повтора · '+d.drills.errors:'До пяти заданий на запоминание',
       intent:d.drills.errors?'errors':'quick',done:d.drillCompleted||(d.daily.drills||0)>=5},

@@ -4,14 +4,13 @@ import json
 from . import voice
 from .activity import init, record, today
 from .coursebook import forms, matches, moved
-from .drill_tasks import HARD, MEDIUM, MODES, PICKED, RNG, TRANSLATIONS, Tasks
+from .drill_tasks import BY_MEANING, HARD, MEDIUM, MODES, PICKED, RNG, TRANSLATIONS, Tasks
 from .library import ALL, SECTIONS, WORD_LEVEL, normal
+from .progress import FIRM
 from .word_check import NEAR, RIGHT, WRONG, meaning, sentence, sound, text
 
 SIZES = (5, 10, 20)
 BLOCK = 10
-FIRM = 7  # A card that returns once a week or less often is recognised well.
-BY_MEANING = ("reverse", "gap", "phrase")  # The learner sees the meaning and writes the word.
 LEVEL_ORDER = {name: i for i, name in enumerate(("A1", "A2", "B1", "B2", "C1", "C2"))}
 SHELVES = (("topics", "Темы"), ("situations", "Ситуации"), ("levels", "Уровни"),
            ("speech", "Выражения"), ("mine", "Мои"))

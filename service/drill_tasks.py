@@ -37,6 +37,7 @@ MODES = {
     "dictation": Mode("Предложение под диктовку", HARD, "Послушай предложение и запиши его", audio=True),
     "translate": Mode("Самостоятельный перевод", HARD, "Переведи предложение целиком"),
 }
+BY_MEANING = ("reverse", "gap", "phrase")  # The learner sees the meaning and writes the word.
 PICKED = ("meaning", "choice", "listen", "insert", "nuance")
 PAIRS = 4
 TRANSLATIONS = json.loads(Path(__file__).with_name("translations.json").read_text("utf8"))

@@ -36,7 +36,11 @@ def ready():
 
 def find(text):
     key = name(text)
-    return "/audio/" + key if key in index else None
+    if key not in index:
+        return None
+    # Browsers keep a recording for a year. A new take has a new mark, so nobody hears the old one.
+    mark = index[key][1] if isinstance(index[key], list) else None
+    return f"/audio/{key}" + (f"?v={mark}" if mark else "")
 
 
 def heard(payload):

@@ -9,6 +9,7 @@ The second one records doubtful phrases again in several ways and keeps the best
 The third one writes audio/index.json. See README.md.
 """
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -150,15 +151,17 @@ def fix(items, args):
 
 
 def index(items, args):
-    lengths, missing = {}, []
+    lengths, marks, missing = {}, {}, []
     for text, _, _ in items:
         path = args.folder / name(text)
         if path.exists():
             lengths[name(text)] = round(soundfile.info(path).duration, 2)
+            # The mark goes into the address, so a new take replaces the one that a browser has kept.
+            marks[name(text)] = hashlib.sha256(path.read_bytes()).hexdigest()[:8]
         else:
             missing.append(clean(text))
     draft = args.folder / "index.part"
-    draft.write_text(json.dumps(lengths, separators=(",", ":")), "utf8")
+    draft.write_text(json.dumps({key: [lengths[key], marks[key]] for key in lengths}, separators=(",", ":")), "utf8")
     draft.replace(args.folder / "index.json")
     size = sum((args.folder / key).stat().st_size for key in lengths)
     print(f"{len(lengths)} recordings, {sum(lengths.values()) / 3600:.1f} hours, {size / 1e6:.0f} MB, {len(missing)} missing")

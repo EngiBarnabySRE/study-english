@@ -55,7 +55,7 @@ function PendingCard({item,incoming,busy,send}:{item:Pending,incoming:boolean,bu
   return <section className="surface fr-pending">
     <small>{incoming?'Запрос в друзья':'Ждём подтверждения'} · до {deadline(item.expires)}</small>
     <h2><Users size={22}/>{item.alias}</h2>
-    {incoming?<><p>Принимай запрос, только если узнаёшь друга. Вы увидите дни занятий, число ответов на карточки, текстов и заданий.</p>
+    {incoming?<><p>Принимай запрос, только если узнаёшь друга. Вы увидите дни занятий, число ответов на карточки, слов по памяти, текстов и заданий.</p>
       {item.theirs?<Scope value={full} set={choose}/>:<p>Друг выбрал сравнение за последние 7 дней.</p>}
     </>:<p>Запрос отправлен. Пока друг его не примет, результаты закрыты.</p>}
     <p className="fr-check">Для сверки в чате · <b>{item.ref.slice(0,6).toUpperCase()}</b></p>
@@ -169,7 +169,7 @@ export function Friends({initData,close,invite,botName,share}:Props){
   const send:SendCommand=body=>void request(body)
   const manage=(ref:string,consent:boolean)=>send({action:'history',ref,consent})
   const comparison=data&&<Comparison data={data} busy={busy} allow={manage}/>
-  const privacy=<div className="fr-private"><LockKeyhole size={17}/><p>Друг видит псевдоним и четыре итога. Имя из Telegram, карточки, ошибки и календарь остаются личными.</p></div>
+  const privacy=<div className="fr-private"><LockKeyhole size={17}/><p>Друг видит псевдоним и пять итогов. Имя из Telegram, карточки, ошибки и календарь остаются личными.</p></div>
   const form=data&&<section className="surface fr-add">
     {join?<>{data.preview?<div className="fr-accept">
       <div className="fr-welcome"><span><UserPlus size={26}/></span><div>
@@ -177,7 +177,7 @@ export function Friends({initData,close,invite,botName,share}:Props){
       </div></div>
       {nickname}
       <Scope value={full} set={choose}/>
-      <p>После подтверждения вы увидите дни занятий, число ответов на карточки, текстов и заданий.</p>
+      <p>После подтверждения вы увидите дни занятий, число ответов на карточки, слов по памяти, текстов и заданий.</p>
       <button type="button" className="primary" disabled={busy||!valid}
         onClick={()=>send({action:'request',code,owner:data.preview!.alias,consent:true,history:full,...optionalAlias})}>
         <Send size={18}/>Отправить запрос</button>
