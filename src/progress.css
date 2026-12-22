@@ -136,7 +136,6 @@
 .pg-skill small{font-size:12px;font-weight:400}
 .pg-skill b small{margin-left:6px;display:inline}
 .pg-skill .pg-goal-line i{background:var(--right)}
-.pg-training .pg-extra .line{font-size:14px;padding:6px 0}
 .pg-training .pg-extra p{margin-bottom:8px}
 .pg-training .secondary{width:100%;margin-top:18px;background:var(--tint);box-shadow:none}
 .pg-more>.line{font-size:14px;padding:5px 0}

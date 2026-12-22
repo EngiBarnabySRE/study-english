@@ -24,9 +24,18 @@ from pronounce import phonemes  # noqa: E402
 from service.voice import clean, name  # noqa: E402
 
 RATE = 24000
-# A share of wrong sounds. A lone word gives the recogniser no context, so it is often heard as another one.
-DOUBT = {"word": 0.34}
+# A share of wrong sounds in a sentence. For a lone word it is the share of attempts to understand it that failed:
+# out of context the recogniser hears one word as another, so the word is also put at the end of three sentences.
+DOUBT = {"word": 0.25}
 SENTENCE = 0.1
+CARRIERS = ("The next word is", "Please write down the word", "I said")
+VOICES = ("af_bella", "am_michael", "af_sarah", "am_fenrir", "af_heart", "am_puck", "af_kore")
+
+
+def low_pass(size=95, edge=7600):
+    """For 24 to 16 kHz. A simpler filter dulls f, s and th, and the recogniser mixes them up."""
+    window = np.sinc(2 * edge / (2 * RATE) * (np.arange(size) - (size - 1) / 2)) * np.kaiser(size, 8)
+    return (window / window.sum() * 2).astype(np.float32)
 
 
 def sounds(text, headword=False):
@@ -66,15 +75,48 @@ class Recogniser:
             joiner=str(folder / "joiner.int8.onnx"), tokens=str(folder / "tokens.txt"),
             model_type="nemo_transducer", num_threads=threads)
 
+        self.filter = low_pass()
+
     def __call__(self, audio):
         audio = np.concatenate([np.zeros(RATE // 4, np.float32), audio, np.zeros(RATE // 3, np.float32)])
         # The model works at 16 kHz.
-        at = np.arange(0, len(audio) - 1, 1.5)
-        audio = np.interp(at, np.arange(len(audio)), np.convolve(audio, [0.25, 0.5, 0.25], "same")).astype(np.float32)
+        dense = np.zeros(len(audio) * 2, np.float32)
+        dense[::2] = audio
+        audio = np.convolve(dense, self.filter, "same")[::3].astype(np.float32)
         stream = self.model.create_stream()
         stream.accept_waveform(16000, audio)
         self.model.decode_stream(stream)
         return stream.result.text
+
+
+class Judge:
+    """Decides how well a recording can be understood."""
+
+    def __init__(self, recognise, speaker):
+        self.recognise = recognise
+        self.carriers = [(np.concatenate([speaker.line(phonemes(text, "af_heart"), "af_heart"),
+                                          np.zeros(RATE // 8, np.float32)]), len(text.split())) for text in CARRIERS]
+
+    def __call__(self, text, audio, kind, limit=2.0):
+        """The share of errors and what was heard. Stops as soon as the result can't be better than the limit."""
+        heard = self.recognise(audio)
+        if kind != "word":
+            return score(text, heard, kind), heard
+        variants, failed = [heard], int(score(text, heard, kind) > 0)
+        total = len(self.carriers) + 1
+        for carrier, words in self.carriers:
+            if failed / total >= limit:
+                break
+            heard = " ".join(re.findall(r"[\w'-]+", self.recognise(np.concatenate([carrier, audio])))[words:])
+            variants.append(heard)
+            failed += score(text, heard, kind) > 0
+        return round(failed / total, 3), " | ".join(variants)
+
+
+def load(args, threads=1):
+    from make import Speaker
+    speaker = Speaker(args.models / "kokoro-v1.0.onnx", args.models / "voices-v1.0.bin", threads)
+    return speaker, Judge(Recogniser(args.recogniser, threads), speaker)
 
 
 def results(folder):
@@ -97,14 +139,13 @@ def listen(items, args):
     target = args.folder / f"check-{part}.json"
     if target.exists():
         known = json.loads(target.read_text("utf8"))
-    recognise, started = Recogniser(args.recogniser), time.time()
+    (_, judge), started = load(args), time.time()
     for text, _, kind in items[part - 1::parts]:
         key = name(text)
         if key in done or not (args.folder / key).exists():
             continue
         audio, _ = soundfile.read(args.folder / key, dtype="float32")
-        heard = recognise(audio)
-        known[key] = [score(text, heard, kind), heard, round(len(audio) / RATE, 2)]
+        known[key] = [*judge(text, audio, kind), round(len(audio) / RATE, 2)]
         if len(known) % 200 == 0:
             target.write_text(json.dumps(known, ensure_ascii=False), "utf8")
             print(f"{len(known)} files, {(time.time() - started) / 60:.1f} min", flush=True)
@@ -113,37 +154,36 @@ def listen(items, args):
 
 def fix(items, args):
     """Try other speeds and voices. The person who runs this reads what is left."""
-    from make import Speaker, save, silence
+    from make import save, silence
     part, parts = map(int, args.part.split("/"))
-    threads = 2 if parts == 1 else 1
-    recognise = Recogniser(args.recogniser, threads)
-    speaker = Speaker(args.models / "kokoro-v1.0.onnx", args.models / "voices-v1.0.bin", threads)
-    target = args.folder / f"check-fixed-{part}.json"
+    speaker, judge = load(args, 2 if parts == 1 else 1)
+    target, take = args.folder / f"check-fixed-{part}.json", args.folder / f"take-{part}.mp3"
     found = results(args.folder)
     fixed = json.loads(target.read_text("utf8")) if target.exists() else {}
     for text, voice, kind, entry in list(doubtful(items[part - 1::parts], found)):
-        best = None
-        for other in dict.fromkeys((voice, "af_heart", "af_bella", "am_michael")):
-            for speed in (1.0, 0.88):
-                if kind == "word" and " " not in text:
-                    sound = phonemes(text, other, headword=True)
-                    versions = [sound, sound.rstrip(".") + "!"] if speed == 1 else [sound.rstrip("."), sound]
-                    audios = [np.concatenate([silence(0.05), speaker.line(v, other, speed), silence(0.12)]) for v in versions]
-                elif speed == 1:
-                    audios = [] if other == voice else [speaker.say(text, other, kind)]
-                else:
+        best = [entry[0]]
+        for speed in (1.0, 0.88):
+            for other in dict.fromkeys((voice, *VOICES)):
+                if best[0] == 0 or speed != 1 and kind != "word":
+                    break
+                if other == voice and speed == 1:
                     continue
-                for audio in audios:
-                    heard = recognise(audio)
-                    result = score(text, heard, kind)
-                    if best is None or result < best[0]:
-                        best = result, heard, audio
-            if best and best[0] == 0:
-                break
-        better = best and best[0] < entry[0]
+                if kind == "word":
+                    sound = phonemes(text, other, headword=True)
+                    audio = np.concatenate([silence(0.05), speaker.line(sound, other, speed), silence(0.12)])
+                else:
+                    audio = speaker.say(text, other, kind)
+                # MP3 changes quiet sounds a little, so listen to what the learner will get.
+                save(audio, take)
+                audio, _ = soundfile.read(take, dtype="float32")
+                result, heard = judge(text, audio, kind, best[0])
+                if result < best[0]:
+                    best = [result, heard, round(len(audio) / RATE, 2)]
+                    (args.folder / name(text)).parent.mkdir(parents=True, exist_ok=True)
+                    take.replace(args.folder / name(text))
+        better = len(best) > 1
         if better:
-            save(best[2], args.folder / name(text))
-            fixed[name(text)] = [best[0], best[1], round(len(best[2]) / RATE, 2)]
+            fixed[name(text)] = best
             target.write_text(json.dumps(fixed, ensure_ascii=False), "utf8")
         now = best if better else entry
         if now[0] > DOUBT.get(kind, SENTENCE):
@@ -178,7 +218,7 @@ def main():
     parser.add_argument("--part", default="1/1")
     parser.add_argument("--fix", action="store_true")
     parser.add_argument("--index", action="store_true")
-    parser.add_argument("--doubt", type=float, default=DOUBT["word"], help="wrong sounds that a lone word may have")
+    parser.add_argument("--doubt", type=float, default=DOUBT["word"], help="share of failed attempts to understand a lone word")
     args = parser.parse_args()
     DOUBT["word"] = args.doubt
     items = json.loads(args.texts.read_text("utf8"))

@@ -21,7 +21,7 @@ voice-env/bin/pip install kokoro-onnx "misaki[en]" sherpa-onnx soundfile
 ```sh
 python tools/voice/texts.py texts.json
 voice-env/bin/python tools/voice/make.py texts.json audio --models models
-voice-env/bin/python tools/voice/check.py texts.json audio --recogniser parakeet
+voice-env/bin/python tools/voice/check.py texts.json audio --recogniser parakeet --models models
 voice-env/bin/python tools/voice/check.py texts.json audio --recogniser parakeet --models models --fix
 voice-env/bin/python tools/voice/check.py texts.json audio --index
 ```
@@ -30,7 +30,7 @@ voice-env/bin/python tools/voice/check.py texts.json audio --index
 
 - `texts.py` перечисляет всё, что приложение может произнести. Одна и та же фраза записывается один раз.
 - `pronounce.py` хранит произношение. Если слово звучит неверно, добавьте его в LEXICON, HEADWORDS или HOMOGRAPHS, удалите файл и запустите `make.py` снова.
-- `check.py` сравнивает услышанное с текстом по звукам, перезаписывает сомнительные фразы разными способами и выводит то, что осталось проверить на слух. С `--doubt 0` он пробует улучшить каждое слово, которое распознано не точно. С `--index` он пишет `index.json`, без которого приложение не увидит записи.
+- `check.py` сравнивает услышанное с текстом по звукам. Отдельное слово он слушает четыре раза: само по себе и в конце трёх коротких фраз. Сомнительные записи он делает заново другими голосами, оставляет самую понятную и выводит то, что осталось проверить на слух. Сомнительным считается слово, которое не поняли хотя бы два раза из четырёх. С `--doubt 0` он пробует улучшить каждое слово, которое поняли не все четыре раза. С `--index` он пишет `index.json`, без которого приложение не увидит записи.
 
 Имя файла вычисляется из текста фразы. Если изменить текст в приложении, для новой фразы понадобится новая запись, а старую можно удалить.
 
