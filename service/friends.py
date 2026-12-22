@@ -13,6 +13,7 @@ import time
 from anki.errors import BackendError
 
 from .activity import today
+from .drill_tasks import BY_MEANING
 from .progress import RATED, STUDY_DAY
 
 
@@ -32,7 +33,7 @@ def _totals(folder: Path, day: str, loaded=None, *, history=False):
     first = {str(n): (last - timedelta(days=n-1)).isoformat() if n else ""
              for n in ((7, 30, 90, 0) if history else (7,))}
     end = int(datetime.combine(last + timedelta(days=1), boundary(4)).timestamp()) * 1000
-    active = defaultdict(lambda: [0, 0, 0])
+    active = defaultdict(lambda: [0, 0, 0, 0])
     try:
         if folder.is_dir():
             query = f"select {STUDY_DAY}, count(*) from revlog where {RATED}"
@@ -52,18 +53,21 @@ def _totals(folder: Path, day: str, loaded=None, *, history=False):
                 active[stamp][0] = count
             with (nullcontext(loaded.library.db) if loaded else closing(_read(folder, "sets.sqlite"))) as db:
                 if db.execute("select 1 from sqlite_master where type='table' and name='activity'").fetchone():
-                    for stamp, area, count in db.execute("""
-                        select day,area,sum(attempts) from activity
+                    for stamp, area, count, written in db.execute(f"""
+                        select day,area,sum(attempts),
+                            sum(case when area='drills' and item in {BY_MEANING} then correct else 0 end)
+                        from activity
                         where day between ? and ?
                             and area in ('reading','grammar','drills','dialogues')
                         group by day,area having sum(attempts)>0
                     """, (min(first.values()), day)):
                         active[stamp][1 if area == "reading" else 2] += count
+                        active[stamp][3] += written
     except (sqlite3.Error, OSError, BackendError):
         # A missing or busy database must not prevent anyone from revoking access.
         return dict.fromkeys(first)
-    totals = {period: dict(days=0, cards=0, reading=0, tasks=0) for period in first}
-    for stamp, (cards, reading, tasks) in active.items():
+    totals = {period: dict(days=0, cards=0, reading=0, tasks=0, written=0) for period in first}
+    for stamp, (cards, reading, tasks, written) in active.items():
         for period, start_day in first.items():
             if stamp >= start_day:
                 result = totals[period]
@@ -71,6 +75,7 @@ def _totals(folder: Path, day: str, loaded=None, *, history=False):
                 result["cards"] += cards
                 result["reading"] += reading
                 result["tasks"] += tasks
+                result["written"] += written
     return totals
 
 

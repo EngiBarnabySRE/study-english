@@ -3,6 +3,7 @@ import {Award,BookOpen,CalendarCheck,ChevronRight,Flame,Flag,GraduationCap,Info,
 import type {Course,Intent,Overview} from './Today'
 import {ActivityCalendar} from './ActivityCalendar'
 import {Forecast,Trends} from './ProgressPlot'
+import {TrainingStats} from './ProgressTraining'
 import {type History,daysLabel,duration,label,num,quantity,sum} from './progressData'
 import './progress.css'
 
@@ -215,13 +216,11 @@ export function Progress({d,go,initData}:Props){
       </button>
       <Memory d={d} data={data}/>
       <Forecast data={data}/>
+      <TrainingStats data={data} open={()=>go('drills')}/>
       <section className="surface pg-box pg-more">
-        <h2>Грамматика и тренировки</h2>
+        <h2>Грамматика</h2>
         <button className="pg-link-row" onClick={()=>go('course')}>Курс грамматики<b>{d.course.solved} из {d.course.total}</b><ChevronRight size={16}/></button>
         <button className="pg-link-row" onClick={()=>go('grammar')}>Короткие уроки<b>{d.grammar.solved} из {d.grammar.total}</b><ChevronRight size={16}/></button>
-        <button className="pg-link-row" onClick={()=>go('drills')}>Тренировка слов сегодня<ChevronRight size={16}/></button>
-        {d.drills.modes.length?d.drills.modes.map(m=><div className="line" key={m.name}>
-          <span>{m.name}</span><b>{m.correct} из {m.attempts}</b></div>):<p>Здесь появятся результаты по каждому режиму.</p>}
       </section>
       <p className="pg-note">В чате отправь /week для отчёта за неделю. Включить отчёт по воскресеньям — /weekly on, отключить — /weekly off.</p>
     </>}

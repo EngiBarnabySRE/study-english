@@ -36,6 +36,18 @@ class VoiceTest(unittest.TestCase):
         voice.load(self.folder / "missing")
         self.assertFalse(voice.ready())
 
+    def test_a_new_take_has_a_new_address(self):
+        self.record("Fast.")
+        plain = voice.find("Fast.")
+        key = voice.name("Fast.")
+        for mark in ("1a2b3c4d", "5e6f7a8b"):
+            (self.folder / "index.json").write_text(json.dumps({key: [.8, mark]}))
+            voice.load(self.folder)
+            self.assertEqual(voice.find("Fast."), f"{plain}?v={mark}")
+        with tempfile.TemporaryDirectory() as data:
+            with TestClient(create(Settings(Path(data), "", "", frozenset(), demo=True))) as client:
+                self.assertEqual(client.get(voice.find("Fast.")).status_code, 200)
+
     def test_options_of_a_task_are_not_announced(self):
         self.record("He is here.", "They are here.")
         found = voice.heard({"example": "He is here.", "note": "Он здесь.", "nested": [{"line": "They are here."}],

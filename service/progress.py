@@ -5,18 +5,24 @@ from datetime import date, datetime, time, timedelta
 import sqlite3
 
 from .activity import today
+from .drill_tasks import BY_MEANING, HARD, MODES
 
 
 FIELDS = ("words", "added", "reviews", "recalled", "ms", "grammar", "drills", "reading", "dialogues")
+FIRM = 7  # A card that returns once a week or less often is recognised well.
 # Manual rescheduling and other administrative events are not answers.
 RATED = "type in (0,1,2,3) and ease between 1 and 4 and id<?"
 STUDY_DAY = "date(id/1000, 'unixepoch', 'localtime', '-4 hours')"
 
 
+def _has(db, table):
+    return db is not None and bool(db.execute(
+        "select 1 from sqlite_master where type='table' and name=?", (table,)).fetchone())
+
+
 def archived_variants(db):
     """Read the profile's card aliases without creating tables in idle or older profiles."""
-    if db is None or not db.execute(
-            "select 1 from sqlite_master where type='table' and name='archived_variants'").fetchone():
+    if not _has(db, "archived_variants"):
         return {}
     return dict(db.execute("select cid, keep from archived_variants"))
 
@@ -40,11 +46,26 @@ def card_forecast(rows, elapsed, size, variants):
     return forecast
 
 
+def training(day, firm, db, variants):
+    """Word training by kind of exercise and day, and how far the words have got."""
+    modes, steps = defaultdict(list), {}
+    if _has(db, "activity"):
+        for mode, *counts in db.execute("""select item, day, attempts, correct from activity
+                where area='drills' and attempts>0 and day<=? order by day""", (day,)):
+            modes[mode].append(counts)
+    if _has(db, "drill_words"):
+        steps = {cid: step for cid, step in db.execute("select cid, step from drill_words") if cid not in variants}
+    return dict(modes=[dict(name=mode.name, level=mode.level, memory=key in BY_MEANING, days=modes[key])
+                       for key, mode in MODES.items() if key in modes],
+                words=[sum(step == n for step in steps.values()) for n in (1, 2, 3)],
+                firm=[len(firm), sum(steps.get(cid) == HARD for cid in firm)])
+
+
 def _summary(day, rows=None, elapsed=0, db=None):
     days = defaultdict(lambda: dict.fromkeys(FIELDS, 0))
     grades = [0] * 4
     forecast = [0] * 30
-    mature = 0
+    mature, firm, variants = 0, [], {}
     if rows is not None:
         tomorrow = date.fromisoformat(day) + timedelta(days=1)
         cutoff = int(datetime.combine(tomorrow, time(4)).timestamp()) * 1000
@@ -66,9 +87,10 @@ def _summary(day, rows=None, elapsed=0, db=None):
         mature = sum(cid not in variants for cid, in rows(
             "select id from cards where reps>0 and type=2 and ivl>=21"))
         forecast = card_forecast(rows, elapsed, 30, variants)
+        firm = [cid for cid, in rows("select id from cards where type=2 and queue>=0 and ivl>=?", FIRM)
+                if cid not in variants]
 
-    if db is not None and db.execute(
-            "select 1 from sqlite_master where type='table' and name='activity'").fetchone():
+    if _has(db, "activity"):
         for stamp, area, n in db.execute("""
             select day, area, sum(attempts) from activity
             where day<=? and area in ('grammar','drills','reading','dialogues')
@@ -85,7 +107,8 @@ def _summary(day, rows=None, elapsed=0, db=None):
         longest = max(longest, run)
         previous = current
         history.append(dict(day=stamp, **days[stamp]))
-    return dict(day=day, days=history, longest=longest, mature=mature, forecast=forecast, grades=grades)
+    return dict(day=day, days=history, longest=longest, mature=mature, forecast=forecast, grades=grades,
+                training=training(day, firm, db, variants))
 
 
 def progress(profile):

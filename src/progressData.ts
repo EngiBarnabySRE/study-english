@@ -3,8 +3,12 @@ export type ActivityDay = {
   day:string, words:number, added:number, reviews:number, recalled:number, ms:number,
   grammar:number, drills:number, reading:number, dialogues:number
 }
+export type Training = {
+  modes:{name:string, level:1|2|3, memory:boolean, days:[day:string,attempts:number,correct:number][]}[],
+  words:[number,number,number], firm:[known:number,written:number]
+}
 export type History = {
-  day:string, days:ActivityDay[], longest:number, mature:number, forecast:number[], grades:number[]
+  day:string, days:ActivityDay[], longest:number, mature:number, forecast:number[], grades:number[], training:Training
 }
 export type Size = 7|30|90|0
 export type Metric = 'added'|'words'|'recall'|'time'
@@ -69,7 +73,7 @@ export function show(n:number|null,m:Metric,short=false){
   return m==='recall'?percentage(n)+'%':m==='time'?duration(n,short):num(n)
 }
 export type Bucket={start:string,end:string,record:ActivityDay}
-export function series(history:History,span:Size){
+export function series(history:Pick<History,'day'|'days'>,span:Size){
   const {day,days}=history
   const oldest=days[0]?.day||day
   const first=span?shift(day,1-span):oldest

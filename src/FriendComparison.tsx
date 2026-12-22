@@ -1,8 +1,8 @@
 import {useState} from 'react'
-import {BookOpen,CalendarDays,CheckCircle2,ChevronDown,Layers,LockKeyhole,PenLine} from 'lucide-react'
+import {BookOpen,CalendarDays,CheckCircle2,ChevronDown,Keyboard,Layers,LockKeyhole,PenLine} from 'lucide-react'
 import {daysLabel,label,num,shift} from './progressData'
 
-type Totals={days:number,cards:number,reading:number,tasks:number}
+type Totals={days:number,cards:number,written:number,reading:number,tasks:number}
 type Periods=Record<0|30|90,Totals|null>
 export type Pair={ref:string,alias:string,mine:boolean,theirs:boolean}
 type Peer=Pair&{week:Totals|null,periods?:Periods}
@@ -13,7 +13,7 @@ export function displayName(item:Pair,friends:Pair[]){
 }
 const metrics=[
   ['days','Дни занятий',CalendarDays],['cards','Ответы на карточки',Layers],
-  ['reading','Прочитано текстов',BookOpen],['tasks','Задания',PenLine]
+  ['written','Написано по памяти',Keyboard],['reading','Прочитано текстов',BookOpen],['tasks','Задания',PenLine]
 ] as const
 
 export function Comparison({data,busy,allow}:{
@@ -48,7 +48,7 @@ export function Comparison({data,busy,allow}:{
       <p>{friend.mine?'Ждём, когда друг тоже откроет остальные периоды.':
         friend.theirs?'Друг уже разрешил сравнивать все периоды. Выбери, хочешь ли ты делиться своими итогами.':
         'Для сравнения за 30, 90 дней и всё время нужно согласие обоих.'}</p>
-      <p>Будут видны только четыре итога за каждый период. Данные по дням останутся личными.</p>
+      <p>Будут видны только пять итогов за каждый период. Данные по дням останутся личными.</p>
       <button className={friend.mine?'link':'primary'} disabled={busy} onClick={()=>allow(friend.ref,!friend.mine)}>
         {friend.mine?'Отозвать согласие':'Разрешить все периоды'}</button>
     </div>:!left||(friend&&!right)?<p>Часть данных пока недоступна. Обнови список чуть позже.</p>:
@@ -70,7 +70,7 @@ export function Comparison({data,busy,allow}:{
     {friend?.periods&&<span className="fr-shared"><CheckCircle2 size={15}/>Открыты все периоды</span>}
     {data.friends.length>1&&<details className="fr-group">
       <summary>Все друзья · {data.friends.length}<ChevronDown size={16}/></summary>
-      <p>Дни · ответы на карточки · тексты · задания</p>
+      <p>Дни&nbsp;· карточки&nbsp;· по&nbsp;памяти&nbsp;· тексты&nbsp;· задания</p>
       {[{ref:'self',name:'Ты',totals:left},...data.friends.map(peer=>({
         ref:peer.ref,name:displayName(peer,data.friends),totals:size===7?peer.week:peer.periods?.[size]
       }))].map(row=><button className="fr-summary" key={row.ref} disabled={row.ref==='self'}
@@ -83,7 +83,8 @@ export function Comparison({data,busy,allow}:{
     <details className="fr-explain">
       <summary>Как считаем результаты<ChevronDown size={16}/></summary>
       <p>День с любым занятием считается один раз. В ответах на карточки учитываем и новые, и повторные показы, если ты поставил оценку.</p>
-      <p>В задания входят ответы по грамматике, тренировки слов и завершённые диалоги. Тексты считаем отдельно.</p>
+      <p>«Написано по памяти» — верные ответы в тренировке слов, где видишь перевод и пишешь слово без вариантов на выбор. Ошибки друг не видит.</p>
+      <p>В задания входят ответы по грамматике, вся тренировка слов и завершённые диалоги. Тексты считаем отдельно.</p>
       <p>Период заканчивается сегодня. Учебный день начинается в 04:00 по Москве. В итогах за всё время у каждого своя дата старта.</p>
     </details>
   </section>
