@@ -97,7 +97,6 @@ export function Friends({initData,close,invite,botName,share}:Props){
     lock.current?.controller.abort()
     const controller=new AbortController()
     lock.current={quiet,controller}
-    const timer=window.setTimeout(()=>controller.abort(),16000)
     if(!quiet){setBusy(true);fail('');tell('')}
     try{
       const response=await fetchAgain('/api/friends',{
@@ -130,7 +129,6 @@ export function Friends({initData,close,invite,botName,share}:Props){
       if(body?.action==='preview'||body?.action==='request')update(prev=>prev?{...prev,preview:undefined}:prev)
       window.scrollTo(0,0)
     }finally{
-      window.clearTimeout(timer)
       if(lock.current?.controller===controller){lock.current=null;setBusy(false)}
     }
   }

@@ -43,7 +43,7 @@ export function Drills({initData, close, initial='menu'}:Props) {
     const reading = !body || body.action==='section' || body.action==='words'
     const res = await fetchAgain('/api/drills', {
       headers:{'X-Telegram-Init-Data':initData, 'Content-Type':'application/json'},
-      method:body?'POST':'GET', body:body?JSON.stringify(body):undefined, signal:AbortSignal.timeout(20000)
+      method:body?'POST':'GET', body:body?JSON.stringify(body):undefined
     }, reading)
     const data = await res.json()
     if (!res.ok) throw new Error(typeof data.detail==='string'?data.detail:'Не удалось получить задание.')

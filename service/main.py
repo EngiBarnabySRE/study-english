@@ -1,15 +1,18 @@
 import asyncio
 import logging
 import os
+import re
 import shutil
 import sqlite3
 import time
+from base64 import b64encode
 from collections import OrderedDict
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import asynccontextmanager
 from dataclasses import dataclass
 from datetime import date
 from functools import partial
+from hashlib import sha256
 from pathlib import Path
 from typing import Literal
 from urllib.parse import urlparse
@@ -74,8 +77,18 @@ class CompressedAssets(GZipMiddleware):
     """The interface shrinks by two thirds, which matters on a phone. Recordings and answers go as they are."""
 
     async def __call__(self, scope, receive, send):
-        packed = scope["type"] == "http" and scope["path"].startswith("/assets/")
+        packed = scope["type"] == "http" and (scope["path"] == "/" or scope["path"].startswith("/assets/"))
         await (super().__call__ if packed else self.app)(scope, receive, send)
+
+
+def page_scripts(page: Path) -> str:
+    """The page carries its first script inside, so one answer is enough to start. The policy allows it by hash."""
+    if not page.is_file():
+        return ""
+    # Browsers read every line end as \n before they count the hash.
+    text = page.read_bytes().replace(b"\r\n", b"\n")
+    return "".join(f" 'sha256-{b64encode(sha256(code).digest()).decode()}'"
+                   for code in re.findall(rb"<script>(.*?)</script>", text, re.S))
 
 
 def identity(settings, raw: str, pairing=None, *, launch=False) -> int:
@@ -311,6 +324,7 @@ def create(settings=None):
         return authenticate(request, x_telegram_init_data, launch=True)
 
     app.add_middleware(CompressedAssets, compresslevel=6)
+    scripts = page_scripts(ROOT / "dist/index.html")
 
     @app.middleware("http")
     async def privacy(request, call_next):
@@ -323,7 +337,7 @@ def create(settings=None):
         res.headers["Referrer-Policy"] = "no-referrer"
         res.headers["X-Content-Type-Options"] = "nosniff"
         res.headers["Content-Security-Policy"] = (
-            "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
+            f"default-src 'self'; script-src 'self'{scripts}; style-src 'self' 'unsafe-inline'; "
             "img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'"
         )
         return res

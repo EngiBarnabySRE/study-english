@@ -182,7 +182,6 @@ export function Progress({d,go,initData}:Props){
   const [error,fail]=useState('')
   useEffect(()=>{
     const controller=new AbortController()
-    const timer=window.setTimeout(()=>controller.abort(),20000)
     let active=true
     async function load(){
       try{
@@ -192,11 +191,11 @@ export function Progress({d,go,initData}:Props){
         if(active)set(data)
       }catch(e){
         if(active)fail(e instanceof Error&&e.message==='401'?'Открой приложение заново в Telegram.':'Не удалось загрузить прогресс.')
-      }finally{window.clearTimeout(timer)}
+      }
     }
     fail('')
     void load()
-    return ()=>{active=false;window.clearTimeout(timer);controller.abort()}
+    return ()=>{active=false;controller.abort()}
   },[initData,request,d])
   function show(index:number){
     open(index)

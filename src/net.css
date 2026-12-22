@@ -1,0 +1,17 @@
+.net-notice {
+  position: fixed;
+  z-index: 1001;
+  left: 50%;
+  bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  padding: 9px 16px;
+  border-radius: 14px;
+  color: white;
+  background: #1d3a5f;
+  box-shadow: 0 4px 18px #0004;
+  font-size: 14px;
+  text-align: center;
+  pointer-events: none;
+}

@@ -106,15 +106,15 @@
         while (!(await reader.read()).done) alive()
         return
       } catch (error) {
-        if (turn === 6) throw error
-        if (waiting()) label.textContent = `Связь прерывается, попытка ${turn + 1} из 6…`
+        if (turn === 10) throw error
+        if (waiting()) label.textContent = 'Связь прерывается, пробую ещё раз…'
         await new Promise(next => setTimeout(next, 500))
       } finally {
         clearTimeout(timer)
       }
     }
   }
-  const files = (screen.getAttribute('data-files') || '').split(' ').filter(Boolean)
+  const files = [screen.getAttribute('data-href'), screen.getAttribute('data-src')].filter(Boolean)
   if (files.length) Promise.all(files.map(bring)).then(() => {
     for (const file of files) {
       const style = file.endsWith('.css')

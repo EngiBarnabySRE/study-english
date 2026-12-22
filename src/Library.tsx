@@ -89,8 +89,7 @@ export function Library({state, initData, focus, quick, known, current, close, u
 
   async function request(path:string,body?:unknown){
     const res=await fetchAgain('/api/'+path,{
-      method:body?'POST':'GET', headers, body:body?JSON.stringify(body):undefined,
-      signal:AbortSignal.timeout(30000)
+      method:body?'POST':'GET', headers, body:body?JSON.stringify(body):undefined
     })
     const json=await res.json()
     if(!res.ok) throw new Error(typeof json.detail==='string'?json.detail:'Проверь данные и попробуй снова.')

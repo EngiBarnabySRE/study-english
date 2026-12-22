@@ -1,10 +1,9 @@
 [
   {
-    "key": "hotel",
+    "key": "hotel", "level": "A2", "icon": "hotel",
     "title": "В отеле",
     "goal": "Заселись по брони или найди номер на месте.",
     "role": "Администратор",
-    "total": 3,
     "nodes": {
       "start": {
         "line": "Welcome to the Harbor Hotel. How can I help?",
@@ -12,7 +11,7 @@
         "hint": "При заезде говорят check in. Для брони пригодится under и фамилия.",
         "choices": [
           {"say": "I have a reservation under Lee.", "why": "Under Lee означает «на фамилию Ли».", "next": "booked"},
-          {"say": "I'd like to check out, please.", "why": "Check out говорят при выезде. Ты только приехал."},
+          {"say": "I'd like to check out, please.", "why": "Check out говорят при выезде. А здесь заезд."},
           {"say": "Do you have any rooms available tonight?", "why": "Available здесь значит «свободные для заселения».", "next": "walkin"}
         ]
       },
@@ -21,7 +20,7 @@
         "task": "Подтверди, что остаёшься на две ночи.",
         "hint": "Продолжительность можно указать через for.",
         "choices": [
-          {"say": "I'm leaving in two hours.", "why": "Ты сказал, что уедешь через два часа."},
+          {"say": "I'm leaving in two hours.", "why": "In two hours — «через два часа», это время отъезда, а не число ночей."},
           {"say": "I'm staying for two nights.", "why": "For two nights указывает срок проживания.", "next": "breakfast"}
         ]
       },
@@ -31,7 +30,7 @@
         "hint": "Чтобы спросить, что входит в цену, используй include.",
         "choices": [
           {"say": "Does that include tax?", "why": "That отсылает к только что названной цене.", "next": "accept"},
-          {"say": "Can I pay by card?", "why": "Ты уточнил способ оплаты. Итоговая цена пока неизвестна."}
+          {"say": "Can I pay by card?", "why": "Это вопрос о способе оплаты. Итоговая цена пока неизвестна."}
         ]
       },
       "breakfast": {
@@ -49,24 +48,23 @@
         "hint": "Возьми предложение через I'll take it и добавь срок.",
         "choices": [
           {"say": "Yes, I'll take it for one night.", "why": "Так подтверждают выбор номера и срок.", "end": "You're all set for tonight. Here's your key."},
-          {"say": "Could you hold it until next week?", "why": "Ты попросил придержать номер до следующей недели."}
+          {"say": "Could you hold it until next week?", "why": "Hold it until — просьба придержать номер, а он нужен сегодня."}
         ]
       }
     }
   },
   {
-    "key": "restaurant",
+    "key": "restaurant", "level": "A2", "icon": "utensils",
     "title": "В ресторане",
     "goal": "Закажи блюдо и уточни важную для тебя деталь.",
     "role": "Официант",
-    "total": 3,
     "nodes": {
       "start": {
         "line": "Are you ready to order?",
         "task": "Закажи пасту или попроси подсказать блюдо без мяса.",
         "hint": "I'll have удобно для заказа. Recommend пригодится, когда нужен совет.",
         "choices": [
-          {"say": "Could we have the check?", "why": "Ты попросил счёт, хотя ещё ничего не заказал."},
+          {"say": "Could we have the check?", "why": "The check — «счёт». Его просят в конце, а заказа ещё не было."},
           {"say": "I'll have the mushroom pasta, please.", "why": "I'll have в ресторане означает «я возьму».", "next": "pasta"},
           {"say": "Could you recommend a vegetarian dish?", "why": "A vegetarian dish — блюдо без мяса и рыбы.", "next": "veggie"}
         ]
@@ -77,7 +75,7 @@
         "hint": "Extra означает «дополнительный». Достаточно короткого ответа.",
         "choices": [
           {"say": "No, thank you. Just the pasta.", "why": "Just the pasta уточняет, что никаких добавок не нужно.", "next": "water"},
-          {"say": "Yes, please. Just a little.", "why": "Ты согласился на небольшое количество сыра."}
+          {"say": "Yes, please. Just a little.", "why": "Just a little — «совсем немного», то есть сыр всё-таки принесут."}
         ]
       },
       "veggie": {
@@ -85,7 +83,7 @@
         "task": "Узнай, насколько карри острое.",
         "hint": "Для степени остроты подойдёт how spicy.",
         "choices": [
-          {"say": "How much rice does it come with?", "why": "Ты спросил о количестве риса."},
+          {"say": "How much rice does it come with?", "why": "How much rice — вопрос о количестве риса."},
           {"say": "How spicy is it?", "why": "How с прилагательным помогает узнать степень признака.", "next": "mild"}
         ]
       },
@@ -94,7 +92,7 @@
         "task": "Закажи воду без газа.",
         "hint": "Sparkling означает, что в воде есть пузырьки.",
         "choices": [
-          {"say": "Sparkling, please.", "why": "Ты заказал газированную воду."},
+          {"say": "Sparkling, please.", "why": "Sparkling — «газированная»."},
           {"say": "Still water, please.", "why": "Still water — вода без газа.", "end": "One mushroom pasta and a still water. Thank you!"}
         ]
       },
@@ -110,11 +108,10 @@
     }
   },
   {
-    "key": "appointment",
+    "key": "appointment", "level": "A2", "icon": "calendar",
     "title": "Запись к врачу",
     "goal": "Запишись на приём или перенеси существующую запись.",
     "role": "Регистратор",
-    "total": 3,
     "nodes": {
       "start": {
         "line": "Good morning, Green Street Clinic. How can I help you?",
@@ -123,12 +120,12 @@
         "choices": [
           {"say": "I'd like to book an appointment.", "why": "В клинике назначенную встречу называют appointment.", "next": "new"},
           {"say": "I need to reschedule my appointment.", "why": "Reschedule уместно, когда приём уже назначен.", "next": "move"},
-          {"say": "I'd like to cancel my appointment without rebooking.", "why": "Ты полностью отменил запись и отказался от новой даты."}
+          {"say": "I'd like to cancel my appointment without rebooking.", "why": "Without rebooking — «без новой записи», то есть приёма не будет совсем."}
         ]
       },
       "new": {
         "line": "We have an opening on Tuesday at ten. Does that work for you?",
-        "task": "Ты свободен только после обеда. Попроси более позднее время во вторник.",
+        "task": "Тебе удобно только после обеда. Попроси более позднее время во вторник.",
         "hint": "An opening здесь означает «свободное время».",
         "choices": [
           {"say": "Do you have anything on Tuesday afternoon?", "why": "Anything позволяет спросить о любом свободном времени.", "next": "later"},
@@ -140,7 +137,7 @@
         "task": "Назови исходную дату записи — 14 мая.",
         "hint": "Current относится к уже назначенному приёму.",
         "choices": [
-          {"say": "Could we move it to May fourteenth?", "why": "Ты предложил новую дату. Регистратор ищет исходную запись."},
+          {"say": "Could we move it to May fourteenth?", "why": "Это новая дата, а регистратор ищет исходную запись."},
           {"say": "It's on May fourteenth.", "why": "С конкретной датой нужен on. Число произносят как порядковое.", "next": "friday"}
         ]
       },
@@ -165,11 +162,10 @@
     }
   },
   {
-    "key": "meet",
+    "key": "meet", "level": "A2", "icon": "users",
     "title": "Знакомство",
     "goal": "Поддержи разговор на встрече и договорись о следующем шаге.",
     "role": "Сэм",
-    "total": 3,
     "nodes": {
       "start": {
         "line": "Hi, I'm Sam. Is this your first time here?",
@@ -186,7 +182,7 @@
         "task": "Расскажи, что хочешь познакомиться с людьми из своего района.",
         "hint": "What brought you here? обычно спрашивает о причине визита.",
         "choices": [
-          {"say": "I took the bus.", "why": "Ты рассказал о транспорте. Сэм интересуется твоей целью."},
+          {"say": "I took the bus.", "why": "Это ответ о транспорте, а Сэма интересует твоя цель."},
           {"say": "I'm hoping to meet people from the neighborhood.", "why": "I'm hoping to мягко выражает надежду или намерение.", "next": "intro"}
         ]
       },
@@ -196,7 +192,7 @@
         "hint": "How did it go? значит «Как всё прошло?».",
         "choices": [
           {"say": "It went really well. How was your vacation?", "why": "It went well — естественный ответ о результате события.", "next": "photos"},
-          {"say": "I'm going next month. Are you coming?", "why": "Ты говоришь о предстоящей поездке. В этой истории ты уже вернулся."}
+          {"say": "I'm going next month. Are you coming?", "why": "Going next month — предстоящая поездка, а по заданию она уже позади."}
         ]
       },
       "intro": {
@@ -205,7 +201,7 @@
         "hint": "I'd love that относится ко всему предложению собеседника.",
         "choices": [
           {"say": "I'd love that, thanks!", "why": "Так можно с теплотой принять предложение о помощи.", "end": "Jo, this is Alex. You two live on the same street!"},
-          {"say": "Maybe another time, thanks.", "why": "Ты вежливо отложил знакомство."}
+          {"say": "Maybe another time, thanks.", "why": "Maybe another time вежливо откладывает знакомство."}
         ]
       },
       "photos": {
@@ -213,18 +209,17 @@
         "task": "Вырази интерес и попроси показать пару фотографий.",
         "hint": "A couple of значит «пара» или «несколько».",
         "choices": [
-          {"say": "Can I take a photo of you?", "why": "Ты попросил разрешения сфотографировать Сэма."},
+          {"say": "Can I take a photo of you?", "why": "A photo of you — это просьба сфотографировать Сэма."},
           {"say": "I'd love to see a couple of them. Can you show me?", "why": "Them отсылает к фотографиям, о которых только что упомянули.", "end": "Sure! Here's the view from our cabin."}
         ]
       }
     }
   },
   {
-    "key": "rent",
+    "key": "rent", "level": "B1", "icon": "key",
     "title": "Аренда квартиры",
     "goal": "Уточни условия аренды и договорись о просмотре.",
     "role": "Агент",
-    "total": 3,
     "nodes": {
       "start": {
         "line": "Hi! Are you calling about the apartment on Park Street?",
@@ -259,7 +254,7 @@
         "task": "Договорись о просмотре в субботу утром.",
         "hint": "В США для просмотра квартиры часто используют слово tour.",
         "choices": [
-          {"say": "Could I sign the lease on Saturday?", "why": "Sign the lease значит «подписать договор». Сначала ты хотел посмотреть квартиру."},
+          {"say": "Could I sign the lease on Saturday?", "why": "Sign the lease значит «подписать договор». А по заданию сначала нужен просмотр квартиры."},
           {"say": "Yes, could I take a tour on Saturday morning?", "why": "Take a tour здесь значит «осмотреть квартиру».", "end": "Saturday at ten works. I'll meet you outside the building."}
         ]
       },
@@ -275,18 +270,17 @@
     }
   },
   {
-    "key": "call",
+    "key": "call", "level": "B1", "icon": "video",
     "title": "Рабочий созвон",
     "goal": "Устрани проблему со связью и уточни договорённость.",
     "role": "Коллега",
-    "total": 3,
     "nodes": {
       "start": {
         "line": "Can everyone hear me and see my screen?",
         "task": "Сообщи об одной проблеме. Либо пропадает звук, либо экран не виден.",
         "hint": "Break up о голосе означает, что слышны только обрывки речи.",
         "choices": [
-          {"say": "Everything looks and sounds fine.", "why": "Ты подтвердил, что и со звуком, и с изображением всё в порядке."},
+          {"say": "Everything looks and sounds fine.", "why": "Так подтверждают, что и звук, и изображение в порядке."},
           {"say": "I can see your screen, but you're breaking up.", "why": "You're breaking up означает, что голос собеседника прерывается.", "next": "audio"},
           {"say": "I can hear you, but I can't see your screen.", "why": "Так понятно, что со звуком проблем нет.", "next": "screen"}
         ]
@@ -324,17 +318,16 @@
         "hint": "Для отправки ссылки в чат подойдёт post.",
         "choices": [
           {"say": "That's clear now. Could you post the link in the chat?", "why": "In the chat указывает, где ты хочешь получить ссылку.", "end": "Sure, it's in the chat now. You can open the chart there."},
-          {"say": "That's clear now. I'll post the link in the chat.", "why": "I'll post означает, что ссылку отправишь ты сам."}
+          {"say": "That's clear now. I'll post the link in the chat.", "why": "I'll post означает, что ссылка будет от тебя, а нужна она тебе."}
         ]
       }
     }
   },
   {
-    "key": "interview",
+    "key": "interview", "level": "B1", "icon": "briefcase",
     "title": "Собеседование",
     "goal": "Расскажи о своём опыте и приведи конкретный пример.",
     "role": "Интервьюер",
-    "total": 3,
     "nodes": {
       "start": {
         "line": "Could you tell me a little about your current role?",
@@ -378,25 +371,24 @@
         "task": "Подтверди эффект цифрами. Время реакции сократилось с десяти минут до трёх.",
         "hint": "В конструкции from … to … первым идёт исходное значение.",
         "choices": [
-          {"say": "Our response time went up from three minutes to ten.", "why": "Went up означает рост. Ты описал более медленную реакцию."},
+          {"say": "Our response time went up from three minutes to ten.", "why": "Went up означает рост. Выходит, что реакция стала медленнее."},
           {"say": "Our response time dropped from ten minutes to three.", "why": "Dropped показывает снижение. Единицу измерения во второй части можно опустить.", "end": "That's a useful measure of the improvement. Thank you."}
         ]
       }
     }
   },
   {
-    "key": "salary",
+    "key": "salary", "level": "B2", "icon": "coins",
     "title": "Обсуждение зарплаты",
     "goal": "Уточни условия предложения и обсуди следующий шаг.",
     "role": "Рекрутер",
-    "total": 3,
     "nodes": {
       "start": {
         "line": "We're ready to offer you the position. Do you have any questions?",
         "task": "Узнай вилку оклада или уточни, что ещё входит в предложение.",
         "hint": "Base salary — основной оклад. Benefits — дополнительные условия и льготы.",
         "choices": [
-          {"say": "When would you like me to start?", "why": "Ты спросил о дате выхода. Условия оплаты пока неизвестны."},
+          {"say": "When would you like me to start?", "why": "Это вопрос о дате выхода, а условия оплаты пока неизвестны."},
           {"say": "What's the base salary range for this role?", "why": "Range означает диапазон от нижней границы до верхней.", "next": "range"},
           {"say": "What benefits come with the position?", "why": "Come with здесь значит «прилагаться к должности».", "next": "benefits"}
         ]
@@ -434,7 +426,7 @@
         "hint": "In writing означает «письменно».",
         "choices": [
           {"say": "Could you send me the full offer in writing?", "why": "The full offer охватывает все условия, которые вы обсудили.", "end": "Absolutely. I'll email you the full offer this afternoon."},
-          {"say": "Could you go over that again on the phone?", "why": "Go over означает «ещё раз разобрать». Ты попросил устное объяснение."}
+          {"say": "Could you go over that again on the phone?", "why": "Go over означает «ещё раз разобрать». On the phone — «по телефону», то есть снова устно."}
         ]
       }
     }

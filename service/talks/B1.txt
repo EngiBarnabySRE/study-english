@@ -1,0 +1,453 @@
+# b1_firstday | Первый день на работе | Руководитель | briefcase | Познакомься с командой и разберись, с чего начать.
+@start Welcome to the team! How was your trip to the office?
+? Скажи, что всё прошло гладко, или что пришлось постоять в пробке.
+! «Прошло гладко» — it went smoothly. «Застрять в пробке» — get stuck in traffic.
++ It went smoothly, thanks. I'm excited to be here. | Excited to be here — «не терпится начать», обычная фраза первого дня. > smooth
++ I got stuck in traffic, but I made it on time. | Get stuck — «застрять». Make it on time — «успеть вовремя». > traffic
+- I usually take trips in summer. | Take trips — «ездить в поездки», а речь о сегодняшней дороге.
+@smooth So are we! Did you have any trouble finding the entrance?
+? Скажи, что нет: охранник показал дорогу.
+! «Показал дорогу» — showed me the way.
++ Not at all. The security guard showed me the way. | Not at all — вежливое «совсем нет». Show the way — «показать дорогу». > team
+- Yes, I'm always in trouble. | In trouble — «в беде», а trouble finding — «трудности с поиском».
+- No, I don't have any security. | Security — «охрана», а ответить нужно, легко ли нашёлся вход.
+@traffic Oh, that's normal here. Most of us start at ten to avoid it.
+? Спроси, можно ли тебе тоже начинать в десять.
+! Разрешение — would it be OK if, дальше Past Simple.
++ Would it be OK if I started at ten too? | После would it be OK if глагол ставят в прошедшую форму: started. > team
+- Why did you start so late today? | Это звучит как упрёк, а нужно попросить.
+- I'd rather start at eight. | По заданию хочется начинать позже.
+@team All good, then. Let me introduce you to Priya. She'll be your buddy for the first month.
+? Поздоровайся с Прией и скажи, что тебе не терпится поработать вместе.
+! «С нетерпением жду» — I'm looking forward to, дальше форма -ing.
++ Hi, Priya! I'm looking forward to working with you. | После looking forward to нужен глагол с -ing. > laptop
+- Hi, Priya! I'm looking for you. | Looking for — «ищу».
+- Hi, Priya! I look like you. | Look like — «быть похожим».
+@laptop Great. Your laptop is on the desk. Did you get the email with your password?
+? Письмо не пришло. Скажи об этом и спроси, к кому обратиться.
+! «К кому мне обратиться» — who should I talk to.
++ I haven't received it yet. Who should I talk to? | Haven't received yet — «ещё не пришло», результат важен сейчас. > it
+- I received it, but I deleted it. | По заданию письмо не пришло.
+- I haven't written it yet. | Written — от write, «писать», а письмо должны прислать тебе.
+@it That happens. Ask Leo from IT, he's just down the hall.
+? Уточни, как найти Лео, или скажи, что сходишь к нему прямо сейчас.
+! «Как он выглядит?» — what does he look like?
++ Thanks, I'll go and see him right away. | Right away — «прямо сейчас». > first
++ What does he look like, so I can recognize him? | What does he look like — о внешности. What is he like — о характере. > leo
+- Does Leo like working here? | Это вопрос о вкусах Лео.
+@leo Tall, with a red beard. You can't miss him.
+? Поблагодари и уточни, вернуться ли потом сюда.
+! «Потом» — afterwards.
++ Got it. Should I come back here afterwards? | Got it — «понятно». Afterwards — «после этого». > first
+- Got it. Should I grow a beard too? | Шутка хорошая, но вопрос о том, куда идти дальше.
+- I won't miss him, I hardly know him. | Can't miss him здесь — «мимо не пройдёшь», а не «скучать».
+@first Then join us at noon for the team meeting. You don't need to prepare anything.
+? Спроси, стоит ли коротко рассказать о себе.
+! «Рассказать о себе» — introduce myself.
++ Should I say a few words about myself? | Say a few words — «сказать пару слов». > last
+- Should I say goodbye to everyone? | Goodbye говорят, когда уходят.
+- Could you say it a few more times? | Так просят повторить.
+@last Yes, please, a minute or two is enough. Any other questions?
+? Спроси об обеде или узнай, чего ждут от тебя на первой неделе.
+! «Ожидать от меня» — expect me to.
+= What do you expect me to do this week? | Expect somebody to do — «ждать от кого-то действия». | Just settle in, meet people and read the docs. No pressure!
+= Where do people usually have lunch? | Have lunch — без артикля. | There's a great noodle place next door. We'll take you there today.
+- What do you expect for lunch? | Expect здесь — «ждать на обед», вопрос не о работе и не о месте.
+
+# b1_standup | Короткий созвон по задаче | Тимлид | video | Расскажи о ходе работы и попроси о том, что нужно.
+@start Morning, everyone. How is the migration going?
+? Скажи, что почти закончено, или что есть задержка.
+! «Почти закончено» — almost done. «Отстаём от графика» — behind schedule.
++ It's almost done. Two services are left. | Are left — «осталось». > left
++ We're a bit behind schedule, I'm afraid. | Behind schedule — «с отставанием». I'm afraid смягчает плохую новость. > behind
+- I moved to a new city last year. | Moved — о переезде, а здесь речь о переносе сервисов.
+@behind OK, thanks for being honest. What's slowing us down?
+? Объясни: тесты падают, и ты пока не знаешь почему.
+! «Выяснить» — figure out.
++ The tests keep failing, and I'm still figuring out why. | Keep failing — «снова и снова падают». > since
+- The tests are too easy for us. | Easy — «лёгкие», а проблема в падениях.
+- I keep forgetting about the tests. | Keep forgetting — «всё время забываю».
+@since Hmm. How long have they been failing?
+? Скажи, что с обновления в понедельник.
+! «С какого-то момента» — since.
++ Since Monday's update. | Since — «с такого-то момента». > help
+- For Monday. | For — с отрезком: for two days. С точкой во времени нужно since.
+- Until next Monday. | Until — «до», о том, когда закончится.
+@left Nice work! When do you think you'll finish?
+? Назови срок: к концу дня, если тесты пройдут.
+! После if о будущем нужен Present Simple.
++ By the end of the day, if the tests pass. | После if — pass, а не will pass. > risk
+- Until the end of the day. | Until — «вплоть до», а срок называют через by.
+- At the end of the day, tests are boring. | At the end of the day в начале — «в конечном счёте».
+@risk Is there anything that could go wrong?
+? Предупреди: базе данных может не хватить места.
+! «Закончиться» — run out of.
++ The database might run out of space. | Run out of — «закончиться». Might — «может быть». > help
+- The database is far away. | Space здесь — место на диске, а не расстояние.
+- Nothing ever goes wrong with me. | Вопрос о рисках в работе.
+@help I see. Do you need any help?
+? Попроси Марка посмотреть вместе с тобой или скажи, что нужен ещё один день.
+! «Взглянуть на» — take a look at.
++ Could Mark take a look at it with me? | Take a look at — «взглянуть на». > mark
++ I just need one more day, if that's OK. | One more day — «ещё один день». > day
+- Mark looks great today. | Looks great — «отлично выглядит».
+@mark Mark's off today. He'll be back tomorrow.
+? Скажи, что тогда сначала попробуешь сделать всё без помощи.
+! «Самостоятельно» — on my own.
++ Then I'll try to sort it out on my own first. | Sort it out — «разобраться», on my own — «без помощи». > client
+- Then I'll wait for my own Mark. | On my own — «без помощи», а my own — «мой собственный».
+- Then he should have come today. | Should have — упрёк о прошлом.
+@day Fine, but tomorrow is the latest. The client is waiting.
+? Пообещай держать всех в курсе.
+! «Держать в курсе» — keep … posted.
++ Got it. I'll keep you posted. | Keep posted — «держать в курсе». > client
+- Got it. I'll post you a letter. | Post a letter — «отправить письмо почтой».
+- Got it. I'll be late tomorrow. | Be late — «опоздать», это звучит как срыв срока.
+@client The client also asked for a short demo on Thursday. Can you do it?
+? Согласись, но попроси уточнить, что показать.
+! «О чём именно» — what exactly.
++ Sure. What exactly do they want to see? | What exactly — «что именно». > demo
+- Sure. Who exactly are they? | Здесь вопрос о том, кто эти люди.
+- Actually, I can't stand demos. | Can't stand — «терпеть не могу», а нужно согласиться.
+@demo Mostly the new dashboard. Ten minutes will do.
+? Подтверди или попроси кого-нибудь проверить твои слайды заранее.
+! «Заранее» — in advance.
+= No problem. I'll prepare something short. | Something short: прилагательное стоит после something. | Perfect. Thanks, everyone. Let's get back to work.
+= OK. Could someone check my slides in advance? | In advance — «заранее». | I'll do that. Send them to me on Wednesday.
+- Ten minutes ago I was ready. | Ten minutes ago — «десять минут назад».
+
+# b1_noise | Шумный сосед | Сосед | volume | Вежливо попроси соседа вести себя тише и договорись.
+@start Oh, hi. Is something wrong?
+? Начни мягко: извинись за беспокойство или скажи, что живёшь снизу.
+! «Извините за беспокойство» — sorry to bother you.
++ Sorry to bother you, but the music is quite loud. | Sorry to bother you смягчает просьбу. > loud
++ Hi, I live downstairs. Could we talk for a minute? | Downstairs — «этажом ниже». Просьба поговорить звучит спокойнее жалобы. > talk
+- Yes, everything is wrong with you! | Так начинается ссора, а нужна договорённость.
+@loud Is it? We thought nobody could hear it.
+? Скажи, что внизу слышно каждое слово.
+! «Каждое слово» — every word.
++ I can hear every word downstairs. | Can hear — «слышно». Hear после can, без -ing. > party
+- I don't know the words of this song. | Слова песни здесь ни при чём: речь о громкости.
+- I haven't heard from you for ages. | Hear from — «получать вести от кого-то».
+@talk Sure. What's going on?
+? Скажи, что из-за музыки не можешь уснуть.
+! «Уснуть» — fall asleep.
++ I can't fall asleep because of your music. | Because of — перед существительным, because — перед фразой с глаголом. > party
+- I fell asleep during your concert. | Fell asleep — прошлое от fall asleep, смысл обратный.
+- I can't sleep on this sofa. | Причина здесь не диван.
+@party Oh, sorry! It's my birthday, and we got carried away.
+? Поздравь и попроси сделать тише после одиннадцати.
+! «Сделать тише» — turn down.
++ Happy birthday! Could you turn it down after eleven? | Turn down — «убавить», it ставят в середину. > eleven
+- Happy birthday! Could you turn it up a bit? | Turn up — «сделать громче».
+- Happy birthday! When were you born? | Вопрос дружелюбный, но музыка останется громкой.
+@eleven After eleven? Our friends came from far away. How about midnight?
+? Предложи компромисс: половина двенадцатого.
+! «Встретиться посередине» — meet in the middle.
++ Let's meet in the middle: half past eleven? | Meet in the middle — «найти компромисс». > deal
++ I have to get up at six, so eleven would really help. | Would really help — мягкая, но настойчивая просьба. > six
+- Midnight is fine, but not today. | Договориться нужно именно о сегодняшнем вечере.
+@six At six on a Sunday? Wow. OK, eleven it is.
+? Поблагодари за понимание.
+! «Понимание» — understanding.
++ Thanks for being so understanding. | Understanding здесь — «чуткий, понимающий». > future
+- Thanks, I understand English. | Understand — «понимать язык».
+- Thanks for nothing. | Thanks for nothing — саркастичное «спасибо, не помогло».
+@deal Deal. Half past eleven, I promise.
+? Поблагодари и пожелай хорошо провести вечер.
+! «Хорошо провести время» — have a good time.
++ I appreciate it. Have a good time! | I appreciate it — тёплое «спасибо, я это ценю». > future
+- I appreciate it. What time is it? | Вопрос о времени здесь ни к чему.
+- Have a good trip! | Trip — «поездка», а сосед дома.
+@future And next time, just text me. Here's my number.
+? Поблагодари и предложи тоже предупреждать друг друга.
+! «Дать знать» — let … know.
++ Good idea. Let me know before the next party, OK? | Let me know — «дай мне знать». > bye
+- Good idea. I know the next party. | Know — «знать», а просьба звучит как let me know.
+- I'd rather call the police. | После мирного разговора это угроза.
+@bye Of course. Hey, would you like some cake?
+? Согласись или вежливо откажись: утром рано вставать.
+! «Мне пора» — I'd better go.
+= I'd love some! Just a small piece, please. | A piece of cake — «кусок торта». | Here you go. Welcome to the building, neighbor!
+= Thanks, but I'd better go. I have an early start. | I'd better — «мне лучше», early start — «рано вставать». | No worries. Good night, and sorry again!
+- No, I hate birthdays. | Вежливый отказ начинается с thanks, but.
+
+# b1_support | Пропал интернет | Оператор поддержки | wifi | Объясни проблему поддержке и добейся решения.
+@start Thank you for calling. How can I help you today?
+? Скажи, что интернета нет с утра, или что он постоянно обрывается.
+! «С утра» — since this morning. «Обрывается» — keeps dropping.
++ My internet has been down since this morning. | Has been down since — началось в прошлом и продолжается. > signal
++ My connection keeps dropping every few minutes. | Keep dropping — «то и дело обрывается». > drop
+- I'd like to buy a new phone. | По заданию проблема с интернетом.
+@signal I'm sorry about that. Did it stop suddenly, or was it slow before?
+? Скажи, что вчера он уже работал медленно, а утром пропал.
+! «Пропал», об интернете, — went down.
++ It was slow yesterday, and then it went down this morning. | Go down — «перестать работать». Past Simple: названы вчера и утро. > restart
+- I was slow this morning. I overslept. | Overslept — «проспать», а вопрос об интернете.
+- It will be slow tomorrow. | Это прогноз, а спрашивают, как было раньше.
+@drop I'm sorry to hear that. Does it happen on all your devices?
+? Скажи, что да, и на телефоне, и на ноутбуке.
+! «И …, и …» — both … and.
++ Yes, on both my phone and my laptop. | Both … and — «и …, и …». > restart
+- Yes, either on my phone or on my laptop. | Either … or — «или …, или …».
+- No, on neither of them. | Neither — «ни на одном».
+@restart I understand. Have you tried restarting the router?
+? Скажи, что уже дважды, и это не помогло.
+! «Дважды» — twice. Результат — it didn't help.
++ Yes, I've already done that twice. It didn't help. | Already ставят между have и глаголом. > lights
+- Yes, I'll do it twice tomorrow. | По заданию это уже сделано.
+- Yes, I tried to restart, but I was tired. | Tired — «без сил», а tried — прошлое от try, «попробовать».
+@lights OK. What color is the light on the router now?
+? Скажи, что мигает красным.
+! «Мигать» — blink.
++ It's blinking red. | Blink red — «мигать красным», без предлога. > check
+- It's a black router. | Спрашивают о лампочке, а не о корпусе.
+- The light in my room is off. | Речь о лампочке на роутере.
+@check Thanks. I can see a problem on our side. A technician can come on Friday.
+? Это поздно. Объясни, что работаешь из дома, и спроси о более раннем времени.
+! «Нет ли чего-то раньше» — is there anything earlier.
++ I work from home. Is there anything earlier? | Anything earlier — «что-нибудь пораньше». > tomorrow
++ Friday is too late for me. Could I speak to your manager? | Speak to your manager — просьба подключить старшего. > manager
+- Friday sounds great, thank you. | По заданию пятница не подходит.
+@manager I'm afraid she's on another call. But let me see what I can do... Tomorrow after six?
+? Согласись и попроси прислать подтверждение.
+! «Подтверждение сообщением» — a confirmation by text.
++ That works. Could you confirm it by text? | That works — «подходит». By text — «сообщением». > pay
+- That works. I work after six too. | Work здесь о работе, и встреча под вопросом.
+- Could you repeat my name? | Имя здесь ни при чём.
+@tomorrow Let me check... We have a slot tomorrow after six. Does that suit you?
+? Подтверди, что время подходит.
+! «Мне подходит» — that suits me.
++ Yes, that suits me perfectly. | Suit — «подходить» о времени и удобстве, fit — о размере. > pay
+- Yes, I'll wear a suit. | A suit — «костюм».
+- No, I need it after six. | После шести — это и есть предложение.
+@pay Great, it's booked. Is there anything else?
+? Попроси скидку за дни без интернета или спроси, сколько стоит визит.
+! «Скидка» — a discount. «Взимать плату» — charge.
+= Could I get a discount for the days without internet? | Get a discount — «получить скидку». | That's fair. I'll take ten dollars off your next bill.
+= Will I be charged for the visit? | Be charged — «с меня возьмут деньги», пассив. | No, it's free because the problem is on our side.
+- No, I'm in charge here. | Be in charge — «быть за главного».
+
+# b1_trip | Планируем поездку | Подруга | luggage | Обсуди с подругой, куда поехать, и найдите общий вариант.
+@start So, we finally have a week off! Where should we go?
+? Предложи горы или море.
+! Предложить можно через how about + -ing.
++ How about going to the mountains? | How about + going — «как насчёт поехать». > mountains
++ I'd love to spend a week by the sea. | Spend a week — «провести неделю», by the sea — «у моря». > sea
+- We went to the mountains last year. | Это о прошлогодней поездке, а не предложение.
+@mountains Hmm, it can be cold there in October, can't it?
+? Согласись частично: ночами холодно, зато меньше туристов.
+! «Меньше туристов» — fewer tourists.
++ At night, yes. But there are fewer tourists. | Fewer — «меньше» о людях и предметах, less — о том, что не считают. > money
+- No, October is after September. | Вопрос о погоде, а не о порядке месяцев.
+- Yes, let's stay at home. | По заданию нужно отстоять свою идею.
+@sea Me too, but flights are so expensive now.
+? Предложи поехать на поезде: дольше, но вдвое дешевле.
+! «Вдвое дешевле» — half the price.
++ We could take the train. It's slower, but half the price. | Half the price — «вдвое дешевле», буквально «половина цены». > money
+- We could fly twice. | Это только дороже.
+- The train is twice the price. | Twice the price — «вдвое дороже».
+@money OK, that makes sense. How much do you want to spend?
+? Скажи, что не больше пятисот, если делить жильё.
+! «Делить» — share, «не больше» — no more than.
++ No more than five hundred, if we share a room. | No more than — «не больше». > stay
+- More than anything, I want to spend. | More than anything — «больше всего на свете».
+- I spent five hundred yesterday. | Spent — прошлое.
+@stay Fine with me. A hotel or an apartment?
+? Выбери квартиру, чтобы готовить без ресторанов, или гостиницу, чтобы отдыхать от готовки.
+! Причина и цель — so (that) we can, so we don't have to.
++ An apartment, so we can cook for ourselves. | So we can — «чтобы мы могли». For ourselves — «себе сами». > cook
++ A hotel, so we don't have to cook at all. | Don't have to — «не нужно», а mustn't — «нельзя». > hotel
+- An apartment, because I'm selling mine. | Причина не связана с поездкой.
+@cook Deal, but you're cooking! I burn everything.
+? Согласись, если она будет мыть посуду.
+! «При условии, что» — as long as.
++ All right, as long as you do the dishes. | As long as — «при условии, что». Do the dishes — «мыть посуду». > plan
+- All right, as long as the trip. | As long as здесь — «такой же длинный, как».
+- All right, I like burnt food. | Так условия не поставить.
+@hotel Good point. With breakfast included?
+? Согласись и добавь, что без завтрака ты ни на что не годишься.
+! «Без» — without.
++ Definitely. I'm useless without breakfast. | Useless — «толку от меня нет», шутливо о себе. > plan
+- Definitely not. Breakfast is my favorite. | Начало и причина противоречат друг другу.
+- Yes, the breakfast is under the bed. | Included — «включён в цену», вопрос не о месте.
+@plan Ha, deal! Who's booking everything?
+? Предложи разделить: ты берёшь билеты, она — жильё.
+! «Я займусь» — I'll take care of.
++ I'll take care of the tickets if you find the place. | Take care of — «взять на себя». > last
+- I'll take care of your cat. | Здесь take care of — «присмотреть за».
+- I booked everything last week. | По заданию работу вы делите сейчас.
+@last Perfect. Should we ask anyone else to join us?
+? Предложи позвать Дэна или скажи, что лучше вдвоём.
+! «Только мы вдвоём» — just the two of us.
+= Let's invite Dan. He's always up for a trip. | Be up for — «охотно соглашаться на». | Good idea! I'll call him tonight.
+= I'd rather it was just the two of us. | После I'd rather о другом человеке или ситуации — Past Simple: was. | Aw, me too. It's going to be great!
+- Let's ask Dan to join two sentences. | Join здесь — «соединить».
+
+# b1_bank | Заблокированная карта | Сотрудник банка | card | Разберись, почему не работает карта, и верни деньги.
+@start Good evening, you're through to card services. What's happened?
+? Скажи, что карту заблокировали, или что видишь чужой платёж.
+! «Была заблокирована» — has been blocked. «Не узнаю» — don't recognize.
++ My card has been blocked, and I don't know why. | Has been blocked — пассив: важно, что случилось с картой. > why
++ There's a payment I don't recognize. | Recognize — «узнавать», здесь: «не помню такого платежа». > payment
+- I've blocked my neighbor. | Block здесь о контакте в телефоне.
+@payment I'm sorry to hear that. How much was it, and when?
+? Скажи: 90 долларов, вчера около полуночи.
+! «Около полуночи» — around midnight.
++ Ninety dollars, yesterday around midnight. | Around — «около». Midnight — без артикля. > why
+- Nineteen dollars at midday. | Nineteen — 19, ninety — 90. Midday — «полдень».
+- I was asleep at midnight. | Сумма и время платежа остались неизвестны.
+@why Let me check your account. Could you confirm your date of birth?
+? Назови дату: 5 марта 1995 года.
+! Порядок в США: месяц, число, год. Число порядковое.
++ March fifth, nineteen ninety-five. | Год делят пополам: nineteen ninety-five. > shop
+- In spring, a long time ago. | Для проверки нужна точная дата.
+- My birthday party was great. | Date of birth — дата рождения, а не праздник.
+@shop Thank you. Did you use your card in an online shop called TopDeals?
+? Скажи, что никаких покупок там не было.
+! «Ни разу в жизни» — I've never и третья форма глагола.
++ No, I've never bought anything from them. | I've never bought — опыт за всю жизнь до сегодня. > fraud
+- Yes, I buy everything there. | По заданию этот магазин тебе незнаком.
+- No, I never sleep online. | Спрашивают о покупке.
+@fraud Then it looks like fraud. We blocked the card to protect your money.
+? Спроси, вернут ли деньги, или что делать теперь.
+! «Вернуть» — get back. «Дальше» — next.
++ I see. Will I get my money back? | Get back — «получить обратно». > refund
++ What should I do next? | Should — просьба о совете. > next
+- I'll be right back. | Be right back — «скоро вернусь».
+@refund Yes, usually within ten days. We'll need a short form from you.
+? Спроси, можно ли заполнить форму онлайн.
+! «Заполнить» — fill in.
++ Can I fill it in online? | Fill in — «заполнить», it стоит в середине. > new
+- Can I feel it online? | Feel — «чувствовать», fill — «заполнять». На слух похожи.
+- Can I fill the bottle? | Fill здесь — «наполнить».
+@next Change your password, and don't click any links from TopDeals.
+? Скажи, что сделаешь это, как только повесишь трубку.
+! «Как только» — as soon as, дальше Present Simple.
++ I'll do it as soon as we hang up. | После as soon as — hang up, а не will hang up. > new
+- I'll do it if I have nothing to do in summer. | Менять пароль нужно срочно.
+- I clicked all of them. | По заданию ты следуешь совету.
+@new Good. We'll send you a new card. It takes about five days.
+? Скажи, что едешь в отпуск послезавтра, и спроси, нельзя ли быстрее.
+! «Есть ли способ» — is there any way to.
++ I'm leaving on vacation in two days. Is there any way to speed it up? | Speed up — «ускорить». > fast
+- I left on vacation two days ago. | Two days ago — «два дня назад».
+- Is there any way to the beach? | Way to здесь — «дорога к».
+@fast We can prepare one at a branch by tomorrow noon. Would that help?
+? Согласись и спроси, что взять с собой, или попроси виртуальную карту.
+! «Взять с собой» — bring with me. Виртуальная карта — a virtual card.
+= That would be great. What do I need to bring? | Bring — «принести туда, куда идёшь». | Just your passport. The branch opens at nine.
+= Could I also get a virtual card right now? | Right now — «прямо сейчас». | Sure, it's already in your app. Have a nice vacation!
+- That would help you, not me. | Новая карта нужна тебе.
+
+# b1_gym | Абонемент в спортзал | Менеджер зала | dumbbell | Узнай условия, откажись от лишнего и выбери абонемент.
+@start Hey there! Thinking about joining?
+? Скажи, что хочешь сначала осмотреться, или спроси про цены.
+! «Осмотреться» — look around.
++ Maybe. Could I look around first? | Look around — «осмотреться». > around
++ Yes. What are your prices like? | What are … like? — «какие они?». > price
+- I'm thinking about my dinner. | Think about — «думать о», а join — «вступить».
+@around Of course! We've got a pool, a sauna and lots of classes. What are you into?
+? Скажи, что любишь плавать, а раньше была ещё и йога.
+! «Раньше» — used to.
++ I like swimming, and I used to do yoga. | Used to — «раньше, но не теперь». > price
+- I'm into the building already. | Be into — «увлекаться».
+- I'm used to getting up early. | Be used to + -ing — «привыкнуть».
+@price It's forty dollars a month if you sign up for a year.
+? Год — это долго. Спроси о более коротком варианте.
+! «Покороче» — shorter.
++ A year is a long time. Do you have anything shorter? | Anything shorter — «что-нибудь короче». > month
+- Do you have anything longer? | Longer — «длиннее».
+- A year is twelve months. | Это правда, но вариант короче не появится.
+@month There's a monthly one for sixty. But the yearly one saves you a lot!
+? Скажи, что много ездишь, поэтому помесячный лучше, или спроси о заморозке.
+! «Приостановить» — freeze или pause.
++ I travel a lot, so monthly suits me better. | Suit — «подходить по условиям». > begin
++ Can I freeze the yearly one when I travel? | Freeze — «заморозить», и об абонементе тоже. > freeze
+- It saves a lot of people. | Save здесь — «спасать».
+@begin Makes sense. Have you been a member of a gym before?
+? Скажи, что да, но это вышло из привычки.
+! «Выйти из привычки» — get out of the habit.
++ Yes, but I got out of the habit. | Get out of the habit — «отвыкнуть». > trial
+- Yes, I remember the gym well. | Remember — «помнить», а member — «участник, член клуба».
+- Yes, I'm in the habit of asking. | Be in the habit of — «иметь привычку», а нужно «отвыкнуть».
+@freeze You can, for up to four weeks a year.
+? Скажи, что это удобно, но сначала хочется попробовать, а потом решать.
+! «Прежде чем решить» — before I decide.
++ That helps, but I'd like to try it before I decide. | После before о будущем — Present Simple: decide. > trial
+- That helps, but I'd like to try it on. | Try on — «примерить», например куртку.
+- That helps, but it's freezing in here. | Freezing — «очень холодно», а речь об абонементе.
+@trial Fair enough. We could start with a free trial class.
+? Согласись и скажи, что подойдёт четверг после работы.
+! «Попробую» — I'll give it a try.
++ Sounds good. I'll give it a try on Thursday after work. | Give it a try — «попробовать». > trainer
+- Sounds good. I'll try on this T-shirt. | Try on — «примерять».
+- Sounds loud. Turn it down, please. | Sounds good — «отлично», речь не о громкости.
+@trainer Great! Would you also like a personal trainer? It's only fifty dollars per session.
+? Вежливо откажись: пока хочешь заниматься без тренера.
+! «Пока» — for now. «Обойдусь» — I'm fine without.
++ I'm fine without one for now, thanks. | For now — «пока», отказ не навсегда. > last
+- I'm fine, and you? | Это ответ на How are you?
+- Yes, I'd like two of them. | По заданию нужно отказаться.
+@last No problem. Any injuries I should know about?
+? Скажи, что с коленом бывают проблемы, или что всё в порядке.
+! «Беспокоит» — bother.
+= My knee bothers me sometimes. | Bother — «беспокоить», здесь о лёгкой боли. | Thanks for telling me. We'll keep it gentle. See you on Thursday!
+= No, I'm in good health. | In good health — «со здоровьем всё хорошо». | Great! Bring water and a towel. See you on Thursday!
+- Yes, the knee is part of the leg. | Спрашивают о травмах, а не об анатомии.
+
+# b1_sorry | Извиниться за сорванную встречу | Коллега | handshake | Признай ошибку, объясни причину и предложи решение.
+@start Hi. We waited for you for half an hour this morning.
+? Извинись за то, что встреча прошла без тебя, или скажи, что это полностью твоя вина.
+! Sorry for + -ing или I'm sorry I + прошлое. Вина — fault.
++ I'm so sorry I missed the meeting. | Miss a meeting — «пропустить встречу». > what
++ It's completely my fault. I should have called you. | Should have called — «надо было позвонить», сожаление о прошлом. > called
+- I'm sorry, but you came too early. | Так вина переходит на коллегу.
+@called Yes, a message would have been nice. What happened?
+? Объясни: телефон разрядился, а будильник был на нём.
+! «Разрядился» — my battery died.
++ My battery died, and my alarm was on that phone. | The battery died — «телефон разрядился». > client
+- My phone called me at night. | Телефон не звонил, он разрядился.
+- I was alarmed by your message. | Alarmed — «в тревоге», alarm — «будильник».
+@what What happened? Is everything all right?
+? Объясни: поезд отменили, а в метро не было связи.
+! «Отменили» — was canceled. Связь — signal.
++ My train was canceled, and I had no signal in the subway. | Was canceled — пассив: кто отменил, неважно. > client
+- I canceled the train myself. | Myself — «лично», а поезд отменили без тебя.
+- I didn't like the train. | Это не объясняет отсутствие звонка.
+@client I see. Well, the client wasn't happy. She wanted to hear about your part.
+? Предложи сегодня же написать клиентке и всё объяснить.
+! Предложить свою помощь можно через I could. «Лично» — personally.
++ I could write to her today and explain everything. | I could — предложение, а не прошлое. > write
++ Would it help if I called her personally? | Would it help if + Past Simple — осторожное предложение помощи. > call
+- She could have waited. | Could have waited — упрёк клиентке.
+@write Good idea. But keep it short. She doesn't like long emails.
+? Согласись и предложи сначала показать письмо коллеге.
+! «Прежде чем» — before + -ing.
++ I'll show you the draft before sending it. | После before — глагол с -ing. > again
+- I'll send it before writing. | Порядок перепутан: сначала пишут.
+- I don't like short people. | Short здесь — о длине письма.
+@call Yes, I think she'd appreciate that. She's free after three.
+? Скажи, что позвонишь ровно в три и потом сообщишь результат.
+! «Ровно в три» — at three sharp.
++ I'll call at three sharp and tell you how it goes. | How it goes — «как всё пройдёт», настоящее время. > again
+- I'll call at three or four, or maybe tomorrow. | После сорванной встречи нужна точность.
+- She called me sharp. | Sharp здесь — «сообразительный».
+@again Thanks. I just don't want this to happen again.
+? Пообещай, что это не повторится, и скажи, что изменишь.
+! «С этого момента» — from now on.
++ It won't. From now on, I'll set two alarms. | From now on — «отныне». It won't — короткое обещание. > notes
+- It happens to everyone all the time. | Так ошибка кажется неважной.
+- It will happen next week. | Это обещание повторить ошибку.
+@notes OK, let's move on. I'll send you the notes from the meeting.
+? Поблагодари и спроси о задачах для тебя.
+! Задача по итогам встречи — action item.
++ Thank you. Are there any action items for me? | Action item — «задача по итогам встречи». > last
+- Thank you. I've already lost my notes. | Notes пришлёт коллега.
+- Thank you. What are you wearing? | Вопрос не о работе.
+@last Two, both small. And don't worry too much, we've all been there.
+? Поблагодари за поддержку или предложи угостить кофе.
+! «С меня» — on me.
+= Thanks, that means a lot to me. | That means a lot — «это много для меня значит». | Sure. Now go and make that client happy!
+= Thanks. Coffee is on me tomorrow. | It's on me — «я угощаю». | Deal. And make it a large one!
+- Thanks. I've been there on vacation. | We've all been there — «с каждым бывало», а не о поездке.

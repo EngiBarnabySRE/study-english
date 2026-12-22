@@ -18,7 +18,9 @@ WORD = "af_heart"
 CARDS = ("af_heart", "am_michael")
 COURSE = ("af_bella", "am_michael", "bf_emma", "bm_george")
 STORIES = ("af_bella", "bm_george", "af_heart", "am_michael", "bf_emma")
-STAFF, LEARNER = "af_bella", "am_michael"
+WOMAN, MAN, LEARNER = "af_bella", "bm_george", "am_michael"
+MEN = {"Том", "Сэм", "Крис", "Сосед", "Продавец", "Врач", "Сотрудник бюро находок", "Сотрудник банка", "Менеджер зала",
+       "Руководитель смены", "Дежурный администратор", "Владелец квартиры"}
 
 
 def pick(voices, text):
@@ -40,13 +42,14 @@ def cards(seed):
 
 def dialogues():
     for scene in SCENARIOS.values():
+        partner = MAN if scene["role"] in MEN else WOMAN
         for node in scene["nodes"].values():
-            yield node["line"], STAFF, "dialogue"
+            yield node["line"], partner, "dialogue"
             for choice in node["choices"]:
                 if "next" in choice or "end" in choice:
                     yield choice["say"], LEARNER, "dialogue"
                 if "end" in choice:
-                    yield choice["end"], STAFF, "dialogue"
+                    yield choice["end"], partner, "dialogue"
 
 
 def course():

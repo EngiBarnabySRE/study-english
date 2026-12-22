@@ -1,4 +1,6 @@
 """The first screen must open where telegram.org and other sites are not available."""
+from base64 import b64encode
+from hashlib import sha256
 from pathlib import Path
 import re
 import tempfile
@@ -22,7 +24,7 @@ class StartTest(unittest.TestCase):
     def test_only_built_files_are_packed_and_kept_by_the_browser(self):
         root = Path(self.enterContext(tempfile.TemporaryDirectory()))
         (root / "dist/assets").mkdir(parents=True)
-        (root / "dist/index.html").write_bytes(b"<!doctype html>" + b" " * 2000)
+        (root / "dist/index.html").write_bytes(b"<!doctype html>\r\n<script>\r\nstart()\r\n</script>" + b" " * 2000)
         (root / "dist/assets/index-1a2b.js").write_bytes(b"export const a = 1\n" * 500)
         self.enterContext(patch("service.main.ROOT", root))
         client = self.enterContext(TestClient(create(Settings(root / "data", "", "", frozenset(), demo=True))))
@@ -37,7 +39,11 @@ class StartTest(unittest.TestCase):
                 res = client.get(path, headers={"Accept-Encoding": "gzip"})
                 self.assertEqual(res.headers["cache-control"], "no-store")
         self.assertNotIn("telegram.org", client.get("/").headers["content-security-policy"])
-        self.assertNotIn("content-encoding", client.get("/").headers)
+        # The first script travels inside the page. The policy names it by the hash that a browser counts.
+        code = "sha256-" + b64encode(sha256(b"\nstart()\n").digest()).decode()
+        self.assertIn(f"script-src 'self' '{code}';", client.get("/").headers["content-security-policy"])
+        self.assertEqual(client.get("/", headers={"Accept-Encoding": "gzip"}).headers["content-encoding"], "gzip")
+        self.assertNotIn("content-encoding", client.get("/api/health", headers={"Accept-Encoding": "gzip"}).headers)
 
 
 if __name__ == "__main__":

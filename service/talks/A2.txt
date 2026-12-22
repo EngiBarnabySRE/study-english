@@ -1,0 +1,375 @@
+# a2_shower | Сломался душ | Хозяйка квартиры | wrench | Объясни проблему и договорись о ремонте.
+@start Hello, this is Mrs. Brown. Is everything OK with the apartment?
+? Скажи, что душ не работает, или что течёт кран.
+! «Не работает» — isn't working. «Течёт» — is leaking.
++ Not really. The shower isn't working. | Isn't working — «сейчас не работает», про технику. > shower
++ Actually, the kitchen tap is leaking. | Leak — «протекать». Actually мягко вводит плохую новость. > tap
+- Yes, I take a shower every morning. | Take a shower — «принимать душ». О поломке здесь ни слова.
+@shower Oh no. What's wrong with it?
+? Объясни: горячей воды нет, есть только холодная.
+! Нет воды — there is no water. Горячая — hot.
++ There is no hot water, only cold. | There is no — «нет», когда чего-то не хватает. > since
+- The water is too hot. | Too hot — «слишком горячая», это другая проблема.
+- I don't like cold water. | Это о вкусах, а не о поломке.
+@tap I see. Is there a lot of water?
+? Скажи, что немного, но она капает всю ночь.
+! «Всю ночь» — all night.
++ Not much, but it drips all night. | Not much — «не много», о воде. Drip — «капать». > since
+- Not many people come here. | Not many — о том, что можно посчитать.
+- Yes, the kitchen is full of water. | Full of water — «полна воды», а по заданию её немного.
+@since When did it start?
+? Скажи, что это началось позавчера.
+! «Позавчера» — the day before yesterday.
++ It started the day before yesterday. | О начале в прошлом говорят в Past Simple: started. > come
+- It starts the day after tomorrow. | The day after tomorrow — «послезавтра».
+- It takes two days. | Takes two days — «занимает два дня».
+@come I can send a plumber tomorrow morning. Will you be at home?
+? Скажи, что утром работаешь, и предложи время после пяти.
+! «После пяти» — after five.
++ I work in the morning. Can he come after five? | После can глагол стоит без to. > key
+- Yes, I'll be at home all morning. | По заданию утро занято работой.
+- I came home after five. | Came — прошлое, а нужно предложить время на завтра.
+@key After five is difficult. Can I give him a key?
+? Согласись или попроси прийти в субботу.
+! «Я не против» — that's fine with me.
++ That's fine with me. | That's fine with me — спокойное согласие. > last
++ I'd prefer Saturday, if possible. | I'd prefer — вежливое «лучше бы». > last
+- I can't find my key. | Здесь ты говоришь, что ключ потерялся.
+@last OK, I'll call him now. Anything else?
+? Поблагодари или спроси, кто платит за ремонт.
+! «Платить за» — pay for.
+= No, that's all. Thank you for your help. | Thank you for — «спасибо за», дальше существительное. | You're welcome. I'll text you when he is on his way.
+= Yes. Who pays for the repair? | Когда who — подлежащее, вопрос строят без does. | I do, of course. It's my apartment. Have a good evening!
+- Yes, I paid for the shower gel. | Shower gel — «гель для душа», а речь о ремонте.
+
+# a2_doctor | На приёме у врача | Врач | stethoscope | Опиши самочувствие и пойми совет врача.
+@start Good afternoon. What seems to be the problem?
+? Скажи, что болит горло, или что болит живот.
+! О боли — I have a sore throat, I have a stomachache.
++ I have a sore throat and a cough. | Sore throat — «больное горло». О симптомах говорят I have. > throat
++ I have a terrible stomachache. | Stomachache — «боль в животе», одно слово. > stomach
+- I have an appointment on Friday. | Appointment — «запись на приём», а врач спрашивает о самочувствии.
+@throat I see. How long have you had it?
+? Скажи, что уже три дня.
+! Срок с have had вводит for.
++ For three days. | For — сколько длится, since — с какого момента. > fever
+- Three days ago I was at home. | Three days ago — «три дня назад», а врач спрашивает, сколько это длится.
+- In three days. | In three days — «через три дня».
+@stomach Did you eat anything unusual?
+? Скажи, что вчера были морепродукты.
+! Морепродукты — seafood. Время прошлое.
++ Yes, I had some seafood yesterday. | Have seafood — «есть морепродукты», в прошлом had. > fever
+- Yes, I usually eat at home. | Usually — о привычке, а врач спрашивает о вчерашнем.
+- No, I'm not hungry now. | Это о голоде сейчас.
+@fever Do you have a temperature?
+? Скажи, что вчера вечером температура была, а сейчас нормальная.
+! Have a temperature — «у меня жар».
++ I had one last night, but it's normal now. | One заменяет a temperature. > allergy
+- It's cold outside today. | Это о погоде.
+- I have one now, but not last night. | Здесь всё наоборот: сейчас жар есть, а вчера не было.
+@allergy OK. Are you allergic to any medicine?
+? Скажи, что насколько тебе известно, нет.
+! «Насколько я знаю» — as far as I know. Отрицание — not.
++ Not as far as I know. | Not as far as I know — осторожное «насколько мне известно, нет». > pills
+- Yes, I take medicine every day. | Take medicine — «принимать лекарство». Врач спрашивает об аллергии.
+- No, I don't know this doctor. | Здесь ты говоришь, что не знаешь врача.
+@pills Good. Take one of these pills twice a day after meals.
+? Уточни, на сколько дней назначены таблетки.
+! О длительности — how long.
++ How long should I take them? | Should — «следует». How long — «как долго». > work
+- How many pills are in the box? | Так узнают, сколько таблеток в упаковке.
+- How much do they cost? | Это вопрос о цене.
+@work For five days. And stay in bed until Friday.
+? Спроси, можно ли работать из дома, или попроси справку.
+! Справка для работы — a doctor's note.
+= Can I work from home? | Work from home — «работать из дома». | A little, yes. But sleep is more important. Get well soon!
+= Could I have a doctor's note for work? | Could звучит вежливее, чем can. | Of course. I'll print it now. Get well soon!
+- Can I stay in bed until Friday? | Врач уже это посоветовал.
+
+# a2_train | Билет на поезд | Кассир | train | Купи подходящий билет и узнай детали поездки.
+@start Next, please! Where would you like to go?
+? Попроси билет до Бостона: в один конец или туда и обратно.
+! В один конец — one-way, туда и обратно — round-trip.
++ A one-way ticket to Boston, please. | One-way — «в один конец». > day
++ A round-trip ticket to Boston, please. | Round-trip — «туда и обратно» в американском английском. > back
+- I live in Boston. | Так говорят, где живут, а кассиру нужен заказ.
+@day One-way to Boston. What day are you traveling?
+? Скажи, что в эту пятницу.
+! «В эту пятницу» — this Friday, без предлога on.
++ This Friday. | This Friday — «в эту пятницу», предлог on не нужен. > when
+- On the first floor. | First floor — «первый этаж», а спрашивают о дне.
+- I work on Fridays. | On Fridays — «по пятницам», это рассказ о привычке.
+@back Sure. When are you coming back?
+? Скажи, что в воскресенье вечером.
+! С днём недели — on, с частью дня после дня предлога нет.
++ On Sunday evening. | On Sunday evening — один предлог на всё сочетание. > when
+- Last Sunday. | Last Sunday — «в прошлое воскресенье».
+- Every Sunday. | Every Sunday — «каждое воскресенье».
+@when And what time do you want to leave?
+? Скажи, что хочешь уехать как можно раньше.
+! «Как можно …» — as … as possible.
++ As early as possible. | As early as possible — «как можно раньше». > next
+- As late as possible. | Late — «поздно».
+- I got up early today. | Это рассказ о сегодняшнем утре.
+@next There is a train at 9:15, but it's not direct. The next direct one is at 10.
+? Спроси, где пересадка, или выбери прямой поезд.
+! Пересадка — change trains.
++ Where do I have to change trains? | Change trains — «пересесть». Поездов два, поэтому множественное число. > nine
++ I'd rather take the direct one. | I'd rather — «я бы лучше», дальше глагол без to. > ten
+- Where can I change money? | Change money — «обменять деньги».
+@nine In Providence. You'll have twenty minutes there.
+? Скажи, что это подходит, и спроси про место у окна.
+! «Место у окна» — a window seat.
++ That's fine. Can I have a window seat? | Window seat — «место у окна». > pay
+- That's fine. Can you close the window? | Так просят закрыть окно.
+- That's too long. I'll walk. | По заданию вариант подходит.
+@ten Good choice. Window or aisle?
+? Выбери место у прохода.
+! Проход — aisle, буква s не читается.
++ Aisle, please. | Aisle — «проход между рядами». > pay
+- Window, please. | Window — место у окна.
+- Outside, please. | Outside — «снаружи».
+@pay Here you are. That's $48.
+? Спроси, с какой платформы отправление, или можно ли вернуть билет.
+! Вернуть деньги за билет — get a refund.
+= Thanks. Which platform does it leave from? | Предлог from остаётся в конце вопроса. | Platform six. Have a good trip!
+= Can I get a refund if I miss it? | Miss a train — «опоздать на поезд». | No, but you can use the ticket on a later train.
+- Thanks. I miss my family. | Miss здесь — «скучать», а поезд остаётся без вопроса.
+
+# a2_airport | Регистрация на рейс | Сотрудница аэропорта | plane | Сдай багаж и реши вопрос с местом.
+@start Good morning. May I see your passport, please?
+? Дай паспорт или скажи, что сейчас его достанешь.
+! Подавая вещь, говорят here you are.
++ Here you are. I'm flying to Rome. | Here you are — «вот, пожалуйста». > bags
++ Just a second, it's in my bag. | Just a second — «секундочку». > wait
+- Yes, I have a new passport. | Паспорт нужно дать, а не рассказать о нём.
+@wait No problem, take your time.
+? Дай паспорт и назови направление.
+! «Лечу в» — I'm flying to.
++ Here it is. I'm flying to Rome. | Here it is говорят, когда нашли нужную вещь. > bags
+- Here it is. I'm flying from Rome. | From — «из Рима».
+- I took my time yesterday. | Take your time — «не торопись», это не вопрос о времени.
+@bags Thank you. How many bags are you checking in?
+? Скажи, что сдаёшь один чемодан, а рюкзак берёшь с собой.
+! Багаж в салон — carry-on.
++ One suitcase. The backpack is my carry-on. | Carry-on — ручная кладь. > heavy
+- Two suitcases and a backpack. | По заданию сдаётся один чемодан.
+- I packed my suitcase yesterday. | Здесь говорится, когда собран чемодан.
+@heavy I'm afraid your suitcase is two kilos over the limit.
+? Предложи переложить вещи или спроси о доплате.
+! «Переложить» — move … to. Доплата — extra.
++ Can I move some things to my backpack? | Move to — «переложить в». > move
++ How much is the extra charge? | Extra charge — «доплата». > charge
+- Can I lose two kilos? | Lose two kilos — «похудеть на два килограмма».
+@move Sure, you can do it right here. Do you need a minute?
+? Попроси две минуты и поблагодари за терпение.
+! «Мне понадобится …» — I'll need. «Терпение» — patience.
++ Yes, I'll need two minutes. Thanks for your patience. | I'll need — «мне понадобится». Thanks for — «спасибо за». > seat
+- Yes, I need two tickets. | Two tickets — «два билета», а нужны две минуты.
+- No, the plane is a minute late. | Здесь minute — опоздание самолёта, а спрашивают, нужно ли время тебе.
+@charge It's thirty dollars.
+? Это дорого. Скажи, что лучше достанешь пару вещей.
+! «Достать, вынуть» — take out.
++ That's a lot. I'll take a few things out. | Take out — «вынуть». A few — «несколько». > seat
+- That's cheap. I'll pay now. | По заданию это дорого.
+- That's a lot of people. | A lot относится к людям, а не к цене.
+@seat All right, it's fine now. Would you like an aisle seat?
+? Попроси место рядом с другом.
+! «Рядом с» — next to.
++ I'd like to sit next to my friend, please. | I'd like to — вежливое «мне бы хотелось». Next to — «рядом с». > gate
+- My friend is a pilot. | Это о профессии друга.
+- I'd like to sit far from my friend. | Far from — «далеко от».
+@gate Of course, 14A and 14B. Boarding starts at 10:40.
+? Спроси номер выхода или где досмотр.
+! Выход на посадку — gate, досмотр — security.
+= Which gate is it? | Gate — «выход на посадку». | Gate 22. It's a ten-minute walk, so don't be late!
+= Where do I go through security? | Go through security — «пройти досмотр». | Upstairs, on the left. Have a good flight!
+- When does the plane land? | Land — «приземляться». Нужен выход или досмотр.
+
+# a2_return | Возврат покупки | Продавец | bag | Верни вещь или обменяй её на другую.
+@start Hi there. How can I help?
+? Скажи, что хочешь вернуть наушники, или что они сломаны.
+! «Вернуть в магазин» — return. «Не работают» — don't work.
++ I'd like to return these headphones. | Return — «вернуть». Headphones всегда во множественном числе. > why
++ I bought these headphones here, but they don't work. | Bought — прошлое от buy. > broken
+- I'd like to buy these headphones. | Buy — «купить», а не «вернуть».
+@why Sure. Is there anything wrong with them?
+? Скажи, что они работают, но уши болят.
+! «Болят» — hurt.
++ They work, but they hurt my ears. | Hurt my ears — «от них болят уши». > receipt
+- They don't work at all. | По заданию они работают.
+- My ears are cold. | Cold — «замёрзли».
+@broken I'm sorry. What exactly is the problem?
+? Объясни: звук есть только слева.
+! «Только в левом» — only on the left side.
++ There is sound only on the left side. | On the left side — «с левой стороны». > receipt
+- There is no sound at all. | At all — «совсем», а слева звук есть.
+- I left them at home. | Left здесь — прошлое от leave, «оставить».
+@receipt OK. Do you have the receipt?
+? Скажи, что чека нет, но есть письмо с заказом.
+! Чек — receipt, p не читается. Подтверждение — confirmation email.
++ No, but I have the confirmation email. | Confirmation email — письмо с подтверждением покупки. > when
+- Yes, here is the recipe. | Recipe — «кулинарный рецепт». Слова похожи, но значат разное.
+- No, I paid by card. | Способ оплаты не заменяет подтверждение.
+@when That's fine. When did you buy them?
+? Скажи, что неделю назад.
+! «Назад» — ago, стоит после срока.
++ A week ago. | Ago ставят после срока: a week ago. > money
+- In a week. | In a week — «через неделю».
+- For a week. | For a week — «в течение недели».
+@money Good. Would you like your money back or a different pair?
+? Попроси вернуть деньги или предложи обмен.
+! Вернуть деньги — a refund. Обменять — exchange … for.
++ I'd like a refund, please. | Refund — «возврат денег». > refund
++ Could I exchange them for another pair? | Exchange … for — «обменять на». > other
+- I don't have any money. | Здесь говорится, что денег нет.
+@refund No problem. It takes three to five days.
+? Уточни, вернутся ли деньги на ту же карту.
+! «Та же» — the same.
+= Will the money go to the same card? | The same — «та же самая», всегда с the. | Yes, it will. You'll get an email too.
+- Will it take the same time? | Здесь вопрос о сроке, а он уже назван.
+- Did I use the same card? | Это вопрос о прошлой оплате.
+@other Of course. These are softer, but ten dollars more.
+? Согласись доплатить.
+! «Разница» — the difference.
+= That's OK. I'll pay the difference. | Pay the difference — «доплатить разницу». | Great. I think your ears will like these.
+- What's the difference between them? | Difference between — «чем отличаются».
+- That's OK. I'll pay you tomorrow. | Доплатить нужно сейчас.
+
+# a2_hair | В парикмахерской | Парикмахер | scissors | Объясни, какую стрижку хочешь, и реши, что делать дальше.
+@start Hi, have a seat. What are we doing today?
+? Попроси просто подровнять концы или сделать короткую стрижку.
+! Подровнять — a trim. Коротко — short.
++ Just a trim, please. | Trim — «подровнять», длина почти не меняется. > trim
++ I'd like it short this time. | I'd like it short — «хочу коротко». > short
+- I cut my hair at home. | Так говорят, что стригутся дома.
+@trim Sure. How much should I take off?
+? Скажи: примерно два сантиметра.
+! «Примерно» — about.
++ About two centimeters. | About перед числом — «примерно». > wash
+- About two hours. | Two hours — «два часа», а спрашивают о длине.
+- Take off your coat, please. | Take off your coat — «сними пальто».
+@short How short? Do you have a picture?
+? Скажи, что да, покажешь на телефоне.
+! «Показать» — show.
++ Yes, let me show you on my phone. | Let me show you — «давай покажу». > wash
+- Yes, I took a picture of you. | Take a picture of — «сфотографировать кого-то».
+- No, my phone is short. | Short описывает длину, а не телефон.
+@wash Got it. Shall I wash your hair first?
+? Откажись: голова вымыта сегодня утром.
+! О том, что было утром, — Past Simple.
++ No, thanks. I washed it this morning. | Hair в английском — it, а не they. > front
+- Yes, please. It's dirty. | По заданию волосы чистые.
+- No, thanks. I'll wash the dishes later. | Wash the dishes — «мыть посуду».
+@front OK. And what about the front?
+? Попроси оставить чёлку подлиннее.
+! «Оставить» — leave. Чёлка — bangs.
++ Please leave the bangs a bit longer. | Bangs — «чёлка» в американском английском. > hot
+- Please cut the bangs very short. | По заданию чёлка нужна длиннее.
+- Please leave the bag here. | Bag — «сумка».
+@hot Done! What do you think?
+? Скажи, что нравится, или попроси снять ещё немного сбоку.
+! «По бокам» — on the sides.
++ I love it! It looks great. | It looks great — «выглядит отлично». > pay
++ It's nice, but could you take a bit more off the sides? | A bit more — «ещё немного». > sides
+- I think about my hair every day. | Think about — «думать о», а спрашивают мнение.
+@pay I'm glad you like it! It's thirty-five dollars.
+? Оплати и оставь сдачу как чаевые.
+! «Сдачи не надо» — keep the change.
+= Here's forty. Keep the change. | Keep the change — «сдачи не надо». | Thank you so much! See you next time!
+- Here's forty. I need some change. | Need change — «нужна сдача» или мелочь.
+- Can I change my hair color? | Change здесь — «поменять».
+@sides Sure, no problem. Is this better?
+? Скажи, что теперь идеально.
+! «Теперь» — now.
+= Yes, now it's perfect. Thank you! | Now в начале подчёркивает перемену. | You're welcome! You can pay at the front desk.
+- No, it was better yesterday. | По заданию результат нравится.
+- Yes, he is better now. | Better о человеке — «поправился».
+
+# a2_dinner | Приглашение на ужин | Джейн | utensils | Ответь на приглашение и договорись о деталях.
+@start Hi! We're having some friends over for dinner on Friday. Can you come?
+? Согласись или скажи, что сможешь прийти позже.
+! Have friends over — «звать друзей в гости».
++ I'd love to! What time? | I'd love to — тёплое согласие. > time
++ Yes, but I finish work at eight. Is that OK? | Is that OK? проверяет, удобно ли это другому. > late
+- I had dinner with friends last Friday. | Речь о прошлой пятнице.
+@time About seven. Do you remember our address?
+? Скажи, что нет, и попроси прислать его.
+! «Прислать мне» — send me.
++ No, sorry. Could you send it to me? | Send it to me: сначала вещь, потом кому. > eat
+- Yes, I sent it to you. | Sent — прошлое от send, «отправить». Адрес же нужен тебе.
+- No, I don't live there. | Вопрос о том, помнишь ли ты адрес.
+@late Of course! We'll keep some food for you.
+? Поблагодари и попроси адрес.
+! «Это мило с твоей стороны» — that's kind of you.
++ That's kind of you! What's your address? | Kind of you — «мило с твоей стороны». > eat
+- What kind of address is it? | What kind of — «какого вида».
+- Keep it, please. | Keep it — «оставь себе».
+@eat I'll text you. Is there anything you don't eat?
+? Скажи, что не ешь мясо, но рыбу ешь.
+! Противопоставление — but, глагол во второй части — do.
++ I don't eat meat, but I do eat fish. | Do перед глаголом усиливает: «а вот рыбу ем». > bring
+- I don't eat fish, but I do eat meat. | Здесь всё наоборот.
+- I'm not eating now. | Not eating now — «сейчас не ем».
+@bring Good to know! I'll make fish then.
+? Спроси, что принести.
+! «Принести» — bring.
++ Great! What can I bring? | Bring — «принести туда, где собеседник». > dessert
+- Great! What can I take from you? | Take from — «забрать у».
+- Great! What did you bring? | Did — вопрос о прошлом.
+@dessert Oh, you don't have to bring anything!
+? Настаивай: принесёшь десерт или бутылку вина.
+! Решение в момент речи — I'll.
++ I'll bring a dessert, then. | Then в конце — «тогда». > dog
++ How about a bottle of wine? | How about — «как насчёт». > dog
+- I have to go now. | Have to go — «пора идти», так прощаются.
+@dog Perfect, thank you! By the way, we have a big dog. Is that a problem?
+? Скажи, что любишь собак, или что у тебя лёгкая аллергия.
+! «Аллергия на» — allergic to.
+= Not at all! I love dogs. | Not at all — «совсем нет». | Wonderful! He'll be so happy to meet you. See you on Friday!
+= I'm a little allergic to dogs, but it's OK. | Allergic to — «аллергия на». | Oh! He'll stay in the bedroom, then. See you on Friday!
+- Yes, it's a big problem for the dog. | По заданию собака не мешает.
+
+# a2_lost | Потерянная сумка | Сотрудник бюро находок | search | Опиши потерянную вещь и забери её.
+@start Lost and found, good morning. What have you lost?
+? Скажи, что сумка осталась в автобусе или что пропал кошелёк.
+! «Оставить где-то» — leave, прошлое left. Кошелёк — wallet.
++ I left my bag on the bus. | Left — прошлое от leave. On the bus — «в автобусе». > bag
++ I can't find my wallet. | Can't find — «не могу найти». > wallet
+- I missed the bus this morning. | Miss the bus — «опоздать на автобус».
+@bag OK. What does it look like?
+? Опиши: маленькая, чёрная, с белой молнией.
+! Порядок: размер, цвет, предмет, потом with.
++ It's a small black bag with a white zipper. | Размер ставят перед цветом: small black. > inside
+- It looks at me. | Look at — «смотреть на».
+- I like small black bags. | Это о вкусах.
+@wallet I'm sorry. Where did you see it last?
+? Скажи, что в кафе на вокзале.
+! «На вокзале» — at the station.
++ In the café at the station. | In — внутри кафе, at — место в целом. > inside
+- I'm going to the station now. | Это о том, куда ты идёшь.
+- I'll see it tomorrow. | Will — будущее, а вопрос о прошлом.
+@inside What was in it?
+? Перечисли: немного денег, фотография и карта.
+! Was — вопрос о прошлом. «Немного» — some.
++ Some money, a photo and a bank card. | Some подходит и к деньгам, хотя их не считают штуками. > when
+- It was expensive. | Expensive — «дорогой», а спрашивают о содержимом.
+- I have some money here. | Здесь говорится о деньгах, которые с тобой.
+@when And when did you lose it?
+? Скажи, что около девяти часов утра.
+! «Около девяти» — around nine.
++ Around nine o'clock this morning. | Around — «около», this morning — «сегодня утром». > check
+- At nine o'clock tomorrow. | Tomorrow — «завтра».
+- For nine hours. | For nine hours — «девять часов подряд».
+@check Let me check... Yes, I think we have it! Can you tell me your full name?
+? Назови имя и скажи, что оно есть на карте.
+! «На карте» — on the card.
++ Alex Lee. It's on the bank card. | On the card — «на карте» написано. > sign
+- Can I have your name? | Имя спрашивают у тебя.
+- My name is very long. | Имя нужно назвать.
+@sign Great, that matches. Please sign here.
+? Поблагодари или спроси, нужно ли платить.
+! «Нужно ли мне» — do I have to.
+= Thank you so much! You saved my day. | You saved my day — «вы меня очень выручили». | You're welcome! Please check that everything is there.
+= Sure. Do I have to pay anything? | Do I have to — «нужно ли мне». | No, it's free. But we love chocolate!
+- Sorry, I can't sing. | Sing — «петь», sign — «подписать». Буквы те же, слова разные.
