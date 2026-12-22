@@ -48,11 +48,13 @@
 .rl-scene.cg-context{display:block}
 .cg-context span{display:flex;align-items:center;gap:6px}
 .rl .cg-context h2{margin:10px 0}
-.cg-model h3+p{margin-top:8px}
-.cg-model .rl-switch button{padding:6px;min-height:44px;overflow-wrap:anywhere}
-.cg-model .paired{line-height:1.4;margin:12px 0}
-.cg-model .paired [lang=en]{font-size:17px;font-weight:550}
-.cg-model .paired em{background:var(--paper)}
+.cg-compare .paired{line-height:1.4;margin:14px 0 6px}
+.cg-compare .paired small{font-weight:600;color:var(--accent)}
+.cg-compare .paired [lang=en]{font-size:17px;font-weight:550}
+.cg-compare .paired em{background:var(--paper)}
+.cg-compare .paired .cg-note{color:var(--text);margin-top:6px}
+.cg-why{border-top:1px solid var(--rule);margin-top:16px;padding-top:14px}
+.cg-why .rl-copy{color:var(--text)}
 .rl .rl-check .options button{height:auto;white-space:normal}
 .rl-check .options button svg{flex-shrink:0}
 @media(max-width:359px){

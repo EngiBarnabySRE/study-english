@@ -6,9 +6,9 @@ import {LessonTheory} from './LessonTheory'
 import './remember.css'
 
 export const deepKey='remember_forms'
-type Skill='meaning'|'time'|'transfer'
+type Skill='meaning'|'time'|'transfer'|'circle'
 type Task={
-  id:string, kind:'choice'|'order'|'write', skill:Skill, stage:'guided'|'mixed'|'story'|'review',
+  id:string, kind:'choice'|'order'|'write', skill:Skill, stage:'guided'|'mixed'|'story'|'circle'|'recall'|'review',
   context:string, prompt:string, options:string[], scene?:string, hint?:string
 }
 export type LessonProgress={
@@ -22,13 +22,13 @@ type Session=LessonProgress&{
     kinds:Partial<Record<Task['kind'],{right:number,total:number}>>,
     notes:{id:string,context:string,answer:string,example:string,why:string,uncertain:boolean,fixed:boolean}[]
   },
-  result?:{answer:string,example:string,correct:boolean,why:string,tip?:string,uncertain?:boolean}
+  result?:{answer:string,example:string,correct:boolean,why:string,tip?:string,topic?:string,uncertain?:boolean}
 }
 type Action='lesson'|'lesson_review'|'lesson_restart'|'lesson_answer'|'lesson_next'
-type Page='theory'|0|1|2
+type Page='theory'|'compare'|'practice'
 type Props={initial:LessonProgress, api:(body:object)=>Promise<Session>,close:()=>void,guide:boolean,content?:Content}
-const stages={guided:'С опорой на пример',mixed:'Самостоятельный перевод',story:'Диалог',review:'Повторение'}
-const skills={meaning:'Эпизод или задача',time:'Время воспоминания',transfer:'Остановка или цель'}
+const stages={guided:'С опорой на пример',mixed:'Самостоятельный перевод',story:'Диалог',circle:'Второй круг',recall:'Из прошлых уроков',review:'Повторение'}
+const skills={meaning:'Эпизод или задача',time:'Время воспоминания',transfer:'Остановка или цель',circle:'Второй круг'}
 const kinds={choice:'Выбор формы',order:'Сборка фразы',write:'Свой перевод'}
 const dateLabel=(s:string)=>new Date(s+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long'})
 
@@ -93,6 +93,7 @@ function Problem({session:s,send,busy}:{session:Session,send:(text:string)=>void
           <small>{r.correct?'Ещё один вариант':'Пример ответа'}</small><div lang="en">{r.example}</div></>}
         <p>{r.why}</p>
         {r.tip&&<p className="rl-tip"><Lightbulb size={17}/>{r.tip}</p>}
+        {r.topic&&<small className="rl-topic">{r.topic}</small>}
       </div>}
     </section>
   </>
@@ -166,12 +167,12 @@ export function RememberLesson({initial,api,close,guide,content}:Props){
   const level=content?.code.slice(0,2)??'B2'
   const [s,update]=useState<Session>()
   const theory=content?.theory
-  const [page,show]=useState<Page>(!guide&&((initial.started&&!initial.done)||initial.ready)?2:theory?'theory':0)
+  const [page,show]=useState<Page>(!guide&&((initial.started&&!initial.done)||initial.ready)?'practice':theory?'theory':'compare')
   const [busy,wait]=useState(false)
   const [error,fail]=useState('')
   const lock=useRef(false)
   const current=s??initial
-  const practicing=page===2&&s&&!s.done
+  const practicing=page==='practice'&&s&&!s.done
   const guided=practicing&&!s.retry&&s.task?.stage==='guided'
   function focus(next:Page){
     show(next);fail('');window.scrollTo(0,0)
@@ -181,16 +182,16 @@ export function RememberLesson({initial,api,close,guide,content}:Props){
     lock.current=true;wait(true);fail('')
     try{
       const data=await api({action,key:lessonKey,token:s?.token,text})
-      update(data);focus(2)
+      update(data);focus('practice')
     }catch(e){
       fail(e instanceof Error&&e.name==='Error'?e.message:'Нет связи. Можно вернуться к последнему сохранённому заданию.')
     }finally{lock.current=false;wait(false)}
   }
   function start(){
-    if(s&&!s.ready){focus(2);return}
+    if(s&&!s.ready){focus('practice');return}
     void run(current.ready?'lesson_review':'lesson')
   }
-  useEffect(()=>{if(page===2)start()},[])
+  useEffect(()=>{if(page==='practice')start()},[])
   const label=lessonAction(current)
   return <div className="grammar rl">
     <header>
@@ -201,18 +202,18 @@ export function RememberLesson({initial,api,close,guide,content}:Props){
       </div>
       {practicing&&<button className="link" disabled={busy} onClick={close}>Выйти</button>}
     </header>
-    {!practicing&&<nav className={theory?'gr-tabs lt-tabs':'gr-tabs'} aria-label="Этапы урока">
+    {!practicing&&<nav className={theory?'gr-tabs':'gr-tabs rl-two'} aria-label="Этапы урока">
       {theory&&<button disabled={busy} aria-pressed={page==='theory'} onClick={()=>focus('theory')}>Теория</button>}
-      <button disabled={busy} aria-pressed={page===0} onClick={()=>focus(0)}>Смысл</button>
-      <button disabled={busy} aria-pressed={page===1} onClick={()=>focus(1)}>{pilot?'Время':'Разбор'}</button>
-      <button disabled={busy} aria-pressed={page===2} onClick={start}>{current.done&&!current.ready?'Итог':'Практика'}</button>
+      <button disabled={busy} aria-pressed={page==='compare'} onClick={()=>focus('compare')}>Сравни</button>
+      <button disabled={busy} aria-pressed={page==='practice'} onClick={start}>{current.done&&!current.ready?'Итог':'Практика'}</button>
     </nav>}
     {error&&<div className="message" role="alert">{error}<button onClick={()=>run('lesson')}>Обновить</button></div>}
-    {theory&&page!==2&&<div hidden={page!=='theory'}>
-      <LessonTheory theory={theory} next={()=>focus(0)} busy={busy}/>
+    {theory&&page!=='practice'&&<div hidden={page!=='theory'}>
+      <LessonTheory theory={theory} next={()=>focus('compare')} busy={busy}/>
     </div>}
-    {page==='theory'?null:page!==2?(content&&!pilot?<CourseGuide key={page} content={content} page={page} next={()=>focus(1)} start={start} label={label} busy={busy}/>:
-      <RememberGuide page={page} next={()=>focus(1)} start={start} label={label} busy={busy}/>):
+    {page==='theory'?null:page==='compare'?(content&&!pilot?
+      <CourseGuide content={content} start={start} label={label} busy={busy} revealed={current.started}/>:
+      <RememberGuide start={start} label={label} busy={busy}/>):
       !s?busy&&<p role="status">Загружаем занятие…</p>:s.done?
         <Results pilot={pilot} session={s} start={()=>run(s.ready?'lesson_review':'lesson_restart')} close={close} busy={busy}/>:
         <>
@@ -223,7 +224,7 @@ export function RememberLesson({initial,api,close,guide,content}:Props){
             </button>
           </div>}
           {(guided||s.result)&&<button className="link rl-read" disabled={busy}
-            onClick={()=>focus(s.task?.skill==='time'?1:0)}>Вернуться к разбору</button>}
+            onClick={()=>focus('compare')}>Вернуться к сравнению</button>}
           {!s.result&&<p className="rl-save">После проверки ответ сохранится. Можно выйти и продолжить позже.</p>}
         </>}
   </div>
