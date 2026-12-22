@@ -18,6 +18,7 @@ import { useLaunchReady } from './launch'
 import { StartLevel, type Level } from './StartLevel'
 import { Guide } from './Guide'
 import { AutoplayChoice, setAutoplay, Speak, SpeakPair, useAutoSpeech } from './Speak'
+import { fetchAgain } from './net'
 
 type Telegram = {
   initData: string
@@ -104,7 +105,7 @@ function App(){
       const isLibrary = action==='/library'
       const plan = action==='/today'
       const post = plan ? params.goal!=null : !!action
-      const resp = await fetch(plan?'/api/today':isLibrary ? '/api/library' : '/api/vocabulary'+action, {
+      const resp = await fetchAgain(plan?'/api/today':isLibrary ? '/api/library' : '/api/vocabulary'+action, {
         headers: {'X-Telegram-Init-Data':tg?.initData || '', 'Content-Type':'application/json'},
         method: post ? 'POST':'GET',
         body: post ? JSON.stringify(plan?params:{version:state?.version,...params}):undefined,

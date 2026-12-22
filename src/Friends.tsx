@@ -3,6 +3,7 @@ import {ArrowLeft,Check,ChevronDown,Copy,Link2,LockKeyhole,RefreshCw,Send,UserPl
 import {Comparison,displayName,type Pair,type Scores} from './FriendComparison'
 import './friends.css'
 import {useLaunchReady} from './launch'
+import { fetchAgain } from './net'
 
 type Pending=Pair&{expires:number}
 type Summary=Scores&{
@@ -99,7 +100,7 @@ export function Friends({initData,close,invite,botName,share}:Props){
     const timer=window.setTimeout(()=>controller.abort(),16000)
     if(!quiet){setBusy(true);fail('');tell('')}
     try{
-      const response=await fetch('/api/friends',{
+      const response=await fetchAgain('/api/friends',{
         headers:{'X-Telegram-Init-Data':initData,'Content-Type':'application/json'},
         method:body?'POST':'GET',body:body?JSON.stringify(body):undefined,
         signal:controller.signal

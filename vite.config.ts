@@ -15,6 +15,25 @@ export default defineConfig({
   build: { target: ['chrome87', 'safari14'] },
   server: { proxy: { '/api': 'http://127.0.0.1:8000', '/audio': 'http://127.0.0.1:8000' } },
   plugins: [{
+    // A stylesheet that is still loading holds back the first picture and every script.
+    // The launch screen travels inside the page, and telegram-ready.js brings the rest.
+    name:'light-start',
+    transformIndexHtml:{ order:'pre', handler(html) {
+      const link = '<link rel="stylesheet" href="/src/launch.css">'
+      if (!html.includes(link)) throw new Error('The page has lost its launch screen')
+      return html.replace(link,()=>`<style>${readFileSync('src/launch.css','utf8')}</style>`)
+    } }
+  },{
+    name:'light-start-files',
+    apply:'build',
+    transformIndexHtml:{ order:'post', handler(html) {
+      const files:string[] = []
+      const page = html.replace(/\s*<(?:script type="module"|link rel="stylesheet") crossorigin (?:src|href)="(\/assets\/[^"]+)">(?:<\/script>)?/g,
+        (_,file:string)=>{ files.push(file); return '' })
+      if (files.map(f=>f.split('.').pop()).sort().join()!=='css,js') throw new Error('Unexpected files of the app: '+files)
+      return page.replace('<div id="launch-screen"',`<div id="launch-screen" data-files="${files.join(' ')}"`)
+    } }
+  },{
     name:'topic-pictures',
     apply:'build',
     generateBundle() {

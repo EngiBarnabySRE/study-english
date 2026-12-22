@@ -1,4 +1,4 @@
-/* Critical first view, independent of the app shell and Telegram SDK. */
+/* Critical first view, independent of the app shell. The build puts it inside the page. */
 #launch-screen {
   --sky: #091629;
   --blue: #3167b3;
@@ -27,7 +27,7 @@
   background: radial-gradient(ellipse at 50% 95%, #87e5ff44, transparent 41%);
 }
 #launch-screen::after {
-  background: url('./horizon.svg') center bottom / clamp(390px, 100%, 920px) 100% repeat-x;
+  background: url('/src/horizon.svg') center bottom / clamp(390px, 100%, 920px) 100% repeat-x;
   top: auto;
   height: min(29vh, 44vw, 320px);
 }

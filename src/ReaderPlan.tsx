@@ -2,6 +2,7 @@ import {useEffect, useState} from 'react'
 import {Bookmark, Check, ChevronDown, ChevronLeft, ChevronRight, Clock3, Layers, Search, X} from 'lucide-react'
 import type {TextDay} from './Reading'
 import './reader-plan.css'
+import { fetchAgain } from './net'
 
 export type Level = 'A1'|'A2'|'B1'|'B2'
 type Length = 'any'|'quick'|'normal'|'deep'|'long'|'3'|'5'|'10'|'20'
@@ -249,10 +250,10 @@ export function Catalog({a,busy,load,initData,filters,update}:Base&{
     async function fetchPage(){
       const timeout=setTimeout(()=>abort.abort(),20000)
       try{
-        const res=await fetch('/api/reading',{
+        const res=await fetchAgain('/api/reading',{
           method:'POST',headers:{'Content-Type':'application/json','X-Telegram-Init-Data':initData},
           body:JSON.stringify({action:'browse',...filters,query:filters.query.trim()}),signal:abort.signal
-        })
+        },true)
         const data=await res.json()
         if(!res.ok)throw new Error(typeof data.detail==='string'?data.detail:'Не удалось открыть каталог.')
         if(!active)return

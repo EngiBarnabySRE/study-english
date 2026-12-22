@@ -6,6 +6,7 @@ import {Forecast,Trends} from './ProgressPlot'
 import {TrainingStats} from './ProgressTraining'
 import {type History,daysLabel,duration,label,num,quantity,sum} from './progressData'
 import './progress.css'
+import { fetchAgain } from './net'
 
 type Props={d:Overview,go:(where:Course,initial?:Intent)=>void,initData:string}
 type Panel={d:Overview,data:History}
@@ -185,7 +186,7 @@ export function Progress({d,go,initData}:Props){
     let active=true
     async function load(){
       try{
-        const res=await fetch('/api/progress',{headers:{'X-Telegram-Init-Data':initData},signal:controller.signal})
+        const res=await fetchAgain('/api/progress',{headers:{'X-Telegram-Init-Data':initData},signal:controller.signal})
         if(!res.ok)throw new Error(String(res.status))
         const data=await res.json()
         if(active)set(data)

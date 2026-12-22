@@ -4,6 +4,7 @@ import {ArrowLeft, ArrowRight, BriefcaseBusiness, CalendarDays, Check, ChevronRi
   Users, Utensils, Video, X} from 'lucide-react'
 import {hush, learnVoices, Speak, SpeakAll} from './Speak'
 import './dialogues.css'
+import { fetchAgain } from './net'
 
 type Scenario = {key:string, title:string, goal:string, total:number}
 type Entry = Scenario & {active:boolean, completed:boolean, today:boolean}
@@ -44,7 +45,7 @@ export function Dialogues({initData, close, initial='menu'}:{
     setBusy(true)
     setError('')
     try {
-      const res = await fetch('/api/dialogues', {
+      const res = await fetchAgain('/api/dialogues', {
         headers:{'X-Telegram-Init-Data':initData, 'Content-Type':'application/json'},
         method:body?'POST':'GET', body:body?JSON.stringify(body):undefined,
         signal:AbortSignal.timeout(20000)

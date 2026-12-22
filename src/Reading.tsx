@@ -2,6 +2,7 @@ import {useEffect, useRef, useState} from 'react'
 import {ArrowLeft,BookMarked,Bookmark,Check,ChevronRight,Languages,LibraryBig,SlidersHorizontal,X,BookOpen,Newspaper,Search} from 'lucide-react'
 import {hush,learnVoices,recording,Speak,SpeakAll,useSound} from './Speak'
 import './reading.css'
+import { fetchAgain } from './net'
 import {Catalog, CurrentLevel, defaultBrowse, lengthLabel, Matching, numberText, Rate, ReaderPlan, Recommendations,
   wordCount, type Plan, type Rating, type Suggestion} from './ReaderPlan'
 
@@ -88,7 +89,7 @@ export function Reading({initData,close}:{initData:string,close:()=>void}){
     if(lock.current)return
     lock.current=true;wait(true);fail('')
     try{
-      const res=await fetch('/api/reading',{method:data?'POST':'GET',
+      const res=await fetchAgain('/api/reading',{method:data?'POST':'GET',
         headers:{'X-Telegram-Init-Data':initData,'Content-Type':'application/json'},
         body:data?JSON.stringify(data):undefined,signal:AbortSignal.timeout(25000)})
       const result=await res.json()
