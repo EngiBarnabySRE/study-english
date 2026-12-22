@@ -85,6 +85,18 @@ class StartingLevelTest(unittest.TestCase):
             for word in words:
                 self.assertEqual(WORD_LEVEL[word], level, word)
 
+    def test_chat_points_to_the_level_after_a_few_known_words(self):
+        from service.chat import render
+        v = self.profile()
+        state = v.edit_set(v.view()["version"], "study", "all")["state"]
+        for _ in range(2):
+            state = v.mark_known(state["version"])
+        self.assertNotIn("Начальный уровень", render(state)["text"])
+        state = v.mark_known(state["version"])
+        self.assertIn("Начальный уровень", render(state)["text"])
+        state = v.set_start(state["version"], "A1")
+        self.assertNotIn("Начальный уровень", render(state)["text"])
+
     def test_api(self):
         client = self.enterContext(TestClient(create(Settings(self.root, "", "", frozenset(), demo=True))))
         page = client.get("/api/vocabulary/start").json()

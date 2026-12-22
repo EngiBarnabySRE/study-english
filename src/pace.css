@@ -50,9 +50,9 @@
 .pace-save{margin-top:-12px;margin-bottom:10px}
 .pace-save p{text-align:center;font-size:13px;padding:0 0 7px;font-variant-numeric:tabular-nums}
 .pace .pace-other{padding-block:4px}
-.pace-other>button{width:100%;padding:10px 0;min-height:52px;justify-content:flex-start;text-align:left;gap:9px;color:var(--accent)}
+.pace-other>button{border-radius:0;width:100%;padding:10px 0;min-height:52px;justify-content:flex-start;text-align:left;gap:9px;color:var(--accent)}
 .pace-other>button svg:last-child{margin-left:auto}
-.pace-other>button+details,.pace-other details+button{border-top:1px solid var(--rule)}
+.pace-other>button+button,.pace-other>button+details,.pace-other details+button{border-top:1px solid var(--rule)}
 .pace-other small{font-size:13px;font-weight:400}
 @media(max-width:359px){
   .pace-home{margin-left:45px;font-size:12px;gap:5px}

@@ -1,5 +1,5 @@
 import {useState} from 'react'
-import {Check, ChevronDown, ChevronRight, Gauge, Layers, Lightbulb, MessageCircle, Minus, Pencil, Plus, Volume2} from 'lucide-react'
+import {Check, ChevronDown, ChevronRight, CircleHelp, Gauge, Layers, Lightbulb, MessageCircle, Minus, Pencil, Plus, Signal, Volume2} from 'lucide-react'
 import type {Snapshot} from './main'
 import {AutoplayChoice} from './Speak'
 import './pace.css'
@@ -16,7 +16,7 @@ export type PaceInfo = {
   status:string, progress:number, threshold:number, last:string|null
 }
 type Props = {
-  initData:string, state:Snapshot, busy:boolean, edit:()=>void, choose:()=>void, feedback?:()=>void,
+  initData:string, state:Snapshot, busy:boolean, edit:()=>void, choose:()=>void, level:()=>void, guide:()=>void, feedback?:()=>void,
   save:(values:{mode:Mode, number:number, auto:boolean})=>void
 }
 
@@ -42,7 +42,7 @@ function Advice({pace, number, apply, busy}:{
   </div>
 }
 
-export function Pace({initData, state, busy, edit, save, choose, feedback}:Props){
+export function Pace({initData, state, busy, edit, save, choose, level, guide, feedback}:Props){
   const {pace, daily}=state
   const [mode,setMode]=useState(pace.mode)
   const [custom,setCustom]=useState(String(daily))
@@ -128,6 +128,11 @@ export function Pace({initData, state, busy, edit, save, choose, feedback}:Props
         <span>Что учить<small>{state.needs_choice?'Выбери набор или основную колоду':state.deck}</small></span>
         <ChevronRight size={18}/>
       </button>
+      <button type="button" disabled={busy} onClick={level}><Signal size={19}/>
+        <span>Начальный уровень<small>{!state.start||state.start==='A1'?'Слова идут с самого начала':'Слова ниже '+state.start+' пропущены'}</small></span>
+        <ChevronRight size={18}/>
+      </button>
+      <button type="button" disabled={busy} onClick={guide}><CircleHelp size={19}/>Что есть в приложении<ChevronRight size={18}/></button>
       <details>
         <summary>Как оценивать ответы<ChevronDown size={18}/></summary>
         <p>Вспомни значение слова во фразе. Если не вспомнил, выбери «Снова». Правильный ответ с усилием — «Трудно».
