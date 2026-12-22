@@ -1,4 +1,4 @@
-import { defineConfig } from 'vite'
+import { defineConfig, transformWithEsbuild } from 'vite'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 
@@ -16,7 +16,8 @@ export default defineConfig({
   server: { proxy: { '/api': 'http://127.0.0.1:8000', '/audio': 'http://127.0.0.1:8000' } },
   plugins: [{
     // A stylesheet that is still loading holds back the first picture and every script.
-    // The launch screen travels inside the page, and telegram-ready.js brings the rest.
+    // The launch screen and telegram-ready.js travel inside the page, and that script brings the rest.
+    // The server names the script by its hash in the security policy.
     // data-src and data-href keep both files visible to the release check of the page.
     name:'light-start',
     transformIndexHtml:{ order:'pre', handler(html) {
@@ -27,12 +28,15 @@ export default defineConfig({
   },{
     name:'light-start-files',
     apply:'build',
-    transformIndexHtml:{ order:'post', handler(html) {
+    transformIndexHtml:{ order:'post', async handler(html) {
       const files:string[] = []
       const page = html.replace(/\s*<(?:script type="module"|link rel="stylesheet") crossorigin (?:src|href)="(\/assets\/[^"]+)">(?:<\/script>)?/g,
         (_,file:string)=>{ files.push(file); return '' })
       if (files.map(f=>f.split('.').pop()).sort().join()!=='css,js') throw new Error('Unexpected files of the app: '+files)
-      return page.replace('<div id="launch-screen"',`<div id="launch-screen" ${files.map(f=>`data-${f.endsWith('.js')?'src':'href'}="${f}"`).join(' ')}`)
+      const bridge = '<script defer src="/telegram-ready.js"></script>'
+      if (!page.includes(bridge)) throw new Error('The page has lost its bridge to Telegram')
+      const {code} = await transformWithEsbuild(readFileSync('public/telegram-ready.js','utf8'),'telegram-ready.js',{minify:true,target:'chrome87'})
+      return page.replace(bridge,'').replace('</body>',()=>`<script>${code.trim()}</script>\n</body>`).replace('<div id="launch-screen"',`<div id="launch-screen" ${files.map(f=>`data-${f.endsWith('.js')?'src':'href'}="${f}"`).join(' ')}`)
     } }
   },{
     name:'topic-pictures',

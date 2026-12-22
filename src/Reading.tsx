@@ -91,7 +91,7 @@ export function Reading({initData,close}:{initData:string,close:()=>void}){
     try{
       const res=await fetchAgain('/api/reading',{method:data?'POST':'GET',
         headers:{'X-Telegram-Init-Data':initData,'Content-Type':'application/json'},
-        body:data?JSON.stringify(data):undefined,signal:AbortSignal.timeout(25000)})
+        body:data?JSON.stringify(data):undefined})
       const result=await res.json()
       learnVoices(result.voice)
       if(!res.ok)throw new Error(typeof result.detail==='string'?result.detail:'Открой текст ещё раз.')

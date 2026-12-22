@@ -106,8 +106,8 @@
         while (!(await reader.read()).done) alive()
         return
       } catch (error) {
-        if (turn === 6) throw error
-        if (waiting()) label.textContent = `Связь прерывается, попытка ${turn + 1} из 6…`
+        if (turn === 10) throw error
+        if (waiting()) label.textContent = 'Связь прерывается, пробую ещё раз…'
         await new Promise(next => setTimeout(next, 500))
       } finally {
         clearTimeout(timer)

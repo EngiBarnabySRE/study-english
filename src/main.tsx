@@ -108,8 +108,7 @@ function App(){
       const resp = await fetchAgain(plan?'/api/today':isLibrary ? '/api/library' : '/api/vocabulary'+action, {
         headers: {'X-Telegram-Init-Data':tg?.initData || '', 'Content-Type':'application/json'},
         method: post ? 'POST':'GET',
-        body: post ? JSON.stringify(plan?params:{version:state?.version,...params}):undefined,
-        signal: AbortSignal.timeout(30000)
+        body: post ? JSON.stringify(plan?params:{version:state?.version,...params}):undefined
       })
       const data = await resp.json()
       if (resp.status === 401 && !tg?.initData && !state && /^[a-z0-9_]+bot$/i.test(botName)) {

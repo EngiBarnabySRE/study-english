@@ -248,7 +248,6 @@ export function Catalog({a,busy,load,initData,filters,update}:Base&{
     show(undefined)
     fail('')
     async function fetchPage(){
-      const timeout=setTimeout(()=>abort.abort(),20000)
       try{
         const res=await fetchAgain('/api/reading',{
           method:'POST',headers:{'Content-Type':'application/json','X-Telegram-Init-Data':initData},
@@ -262,7 +261,7 @@ export function Catalog({a,busy,load,initData,filters,update}:Base&{
         }else show(data)
       }catch(e){
         if(active)fail(e instanceof Error&&e.name==='Error'?e.message:'Нет связи. Попробуй ещё раз.')
-      }finally{clearTimeout(timeout)}
+      }
     }
     const delay=setTimeout(fetchPage,filters.query?250:0)
     return ()=>{active=false;clearTimeout(delay);abort.abort()}
