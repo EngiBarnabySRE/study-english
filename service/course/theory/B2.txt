@@ -282,7 +282,7 @@ He didn't answer. He [must have been driving].|Он не ответил. Нав�
 |Может быть, они сели не на тот поезд.|версия, `they took`|`They [might have taken] the wrong train.`|
 |Не могла она это сказать, её там не было.|исключено|`She [can't have said] that. She wasn't there.`|
 |Возможно, он не слышал звонка.|версия с «не»|`He [might not have heard] the bell.`|
-|По плану мы должны были встретиться в шесть.|договорённость, не вывод|`We [were supposed to meet] at six.`|
+|По плану мы должны были встретиться в шесть.|так решили, это не вывод|`We [were supposed to meet] at six.`|
 ?Возможно, мы перепутали чемоданы, но это точно не могло случиться в отеле. Там был только один чемодан.|We [may have mixed up] the suitcases, but it can’t have happened at the hotel. There was only one suitcase there.|Первая версия остаётся открытой, поэтому возможно и might have mixed up. Во второй части исключаешь конкретное место ошибки. Для happen третья форма совпадает с прошедшей, happened.
 
 @B205
@@ -631,7 +631,7 @@ He [had his passport stolen] at the airport.|У него украли паспо
 5. Назван мастер? `have him do` или `get him to do`.
 ## Прогон по алгоритму
 |Русский|Ход мысли|Английский|
-|Я постригся вчера.|в парикмахерской|`I [had my hair cut] yesterday.`|
+|Я постригся вчера.|стриг мастер|`I [had my hair cut] yesterday.`|
 |Нам доставляют продукты по средам.|регулярно, привозит курьер|`We [have our groceries delivered] on Wednesdays.`|
 |Тебе надо проверить зрение.|проверит врач|`You need to [have your eyes tested].`|
 |Я сам покрасил забор.|сам|`I [painted the fence] myself.`|
@@ -705,8 +705,8 @@ The studio is believed [to have been sold].|Считается, что студ�
 ## Прогон по алгоритму
 |Русский|Полная фраза|Английский|
 |Говорят, этот замок построили за год.|`it was built`, раньше, пассив|`The castle [is said to have been built] in a year.`|
-|Считается, что кофе помогает сосредоточиться.|`coffee helps`, одновременно|`Coffee [is thought to help] concentration.`|
-|Говорят, они сейчас ведут переговоры.|`they are negotiating`, идёт|`They [are said to be negotiating].`|
+|Считается, что кофе помогает думать.|`coffee helps`, тогда же|`Coffee [is thought to help] you think.`|
+|Говорят, они сейчас снимают кино.|`they are filming`, идёт|`They [are said to be filming].`|
 |Ожидается, что цены вырастут.|будущее|`Prices [are expected to rise].`|
 |По словам соседей, дом пустует.|источник назван|`[According to the neighbours], the house is empty.`|
 ?Считается, что оба чертежа создали в одной мастерской. Начни с чертежей.|Both drawings [are thought to have been produced] in the same workshop.|Чертежей два, поэтому are. Считают так сейчас, создали их раньше. Предметы созданы кем-то, отсюда to have been produced. Можно также сказать are believed to have been made.
@@ -1120,7 +1120,7 @@ I need the courier [who collected the parcel] yesterday.|Мне нужен ку�
 |которого я видел|`I saw`, можно с `who`|
 |делающий|`doing`|
 |сделанный|`done`|
-|лишнее сведение, а кто — понятно|`, who … ,` с запятыми|
+|кто — и так понятно, добавляю сведение|`Nina, who works here,` с запятыми|
 ## Алгоритм
 1. Читатель узнает предмет без описания? Да → запятые, `who` или `which` остаются.
 2. Нет → без запятых. Спроси, кто действует внутри.

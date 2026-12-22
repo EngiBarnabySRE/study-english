@@ -580,7 +580,7 @@ We [managed to catch] the last train.|Мы успели на последний 
 4. В отрицании проверь: запрет или просто не нужно?
 ## Прогон по алгоритму
 |Русский|Ход мысли|Английский|
-|Врачу пришлось уехать.|обстоятельства, прошлое|`The doctor [had to go].`|
+|Врачу пришлось уехать.|так вышло, прошлое|`The doctor [had to go].`|
 |Завтра тебе не придётся готовить.|не нужно, будущее|`You [won't have to cook] tomorrow.`|
 |Детям разрешили остаться до десяти.|разрешение, прошлое, детей несколько|`The children [were allowed to stay] until ten.`|
 |Мы успели купить билеты.|один успех|`We [managed to buy] tickets.`|
@@ -780,8 +780,8 @@ I spoke to the neighbour [whose bike was stolen].|Я говорил с сосе�
 ## Прогон по алгоритму
 |Русский|Отдельная фраза|Английский|
 |Женщина, которая живёт напротив, — врач.|`She lives opposite.`|`The woman [who lives] opposite is a doctor.`|
-|Фильм, который ты посоветовал, отличный.|`You recommended it.`|`The film [you recommended] is great.`|
-|Это друг, с которым я путешествовал.|`I travelled with him.`|`This is the friend [I travelled with].`|
+|Фильм, который ты выбрал, отличный.|`You chose it.`|`The film [you chose] is great.`|
+|Это друг, с которым я ездил в Рим.|`I went to Rome with him.`|`This is the friend [I went to Rome with].`|
 |Мальчик, чья собака потерялась, плакал.|`His dog got lost.`|`The boy [whose dog] got lost was crying.`|
 |Кафе, где мы познакомились, закрылось.|`We met there.`|`The café [where we met] has closed.`|
 ?Это тот врач, с которым ты вчера разговаривал?|Is that the doctor [you spoke to yesterday]?|Восстанови you spoke to the doctor. Уточнение уже содержит подлежащее you, поэтому who можно опустить. В the doctor who spoke to you yesterday исходная мысль уже «врач, который вчера говорил с тобой».
@@ -899,8 +899,8 @@ She said she'd left [her phone on my desk].|Она сказала, что ост
 # Ловушка: сказала, что ждёт
 She said she [was waiting] outside.|Она сказала, что ждёт на улице.|Русское «ждёт» стоит в настоящем. В английском `is waiting` значило бы, что она ждёт прямо сейчас.
 |Русский после «сказал, что»|Что это значит|Английский|
-|ждёт|одновременно с разговором|прошедшее: `was waiting`|
-|ждала, забронировала|раньше разговора|`had` + третья форма|
+|ждёт|в тот же момент|прошлое: `was waiting`|
+|ждала, уехала|раньше разговора|`had` + третья форма|
 |позвонит|позже разговора|`would` + первая форма|
 !Тест|Спроси: это было в момент разговора, до него или после? По ответу выбери строку.
 # Когда время не меняют
@@ -932,10 +932,10 @@ He said he [works] from home on Fridays.|Он сказал, что по пятн
 4. Проверь «здесь», «завтра», «сегодня».
 ## Прогон по алгоритму
 |Сказали|Ход мысли|Пересказали|
-|`I'm looking for my glasses.`|одновременно|`He said he [was looking] for his glasses.`|
+|`I'm looking for my glasses.`|тогда же|`He said he [was looking] for his glasses.`|
 |`We've sold our car.`|раньше|`They told me they [had sold] their car.`|
 |`I'll pay you back.`|позже, «тебе» → «мне»|`He said he [would pay me back].`|
-|`I can't find your address.`|одновременно, «твой» → «мой»|`She said she [couldn't find my] address.`|
+|`I can't find your address.`|тогда же, «твой» → «мой»|`She said she [couldn't find my] address.`|
 |`I saw him here yesterday.`|раньше, другой день и место|`She said she [had seen] him [there the day before].`|
 ?«Я пришлю тебе свой ответ завтра», — сказал он мне вчера. Перескажи это сегодня со слов «Вчера он сказал мне…».|Yesterday he [told me he'd send me] his answer today.|Вчерашнее tomorrow теперь означает today. Отправитель he, ответ его, получатель me. Вторая часть передаёт будущее с точки зрения вчерашнего разговора, поэтому he would send.
 
