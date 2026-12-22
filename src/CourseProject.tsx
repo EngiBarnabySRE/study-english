@@ -50,6 +50,18 @@ const projects:Record<string,Project>={
     example:'If it rains, we’ll meet at my place. Could you send everyone the address? Please look it up before you leave. I’ll text you as soon as I know the time.',
     check:'После if, before и as soon as посмотри на форму глагола. В look it up местоимение стоит в середине. Кому именно нужно разослать адрес?'
   },
+  A225:{
+    title:'Как прошёл твой день',
+    task:'Расскажи другу про вчерашний день. Скажи, что тебе показалось скучным, чего ты ждал, что успел сделать дома и в чём вы с другом похожи.',
+    example:'Yesterday was a bit boring. I waited for a parcel all day. I did the cleaning, and then I made dinner. It got dark early, and I got tired. I’m not good at cooking. My friend isn’t good at it, and neither am I, so we usually order pizza.',
+    check:'Boring говорит о дне, а tired о тебе. Проверь предлог после waited и good. Уборку «делают» через do, ужин через make. После отрицания нужен neither.'
+  },
+  A230:{
+    title:'Как меня найти',
+    task:'Пригласи гостя. Назови дату и время, объясни, где стоит дом, и подскажи, что делать, если первый подъезд закрыт. Скажи, что начнёте вовремя.',
+    example:'The party is on the fifth of May at seven. My house is between the bank and a small park. There are two doors. One is next to the bank, and the other is behind the house. How far is it from the station? It’s five minutes on foot. We’ll start on time, but at the end of the evening there’s a surprise.',
+    check:'Число месяца порядковое, поэтому fifth. Дверей всего две, поэтому вторая the other. On time значит «по расписанию», а at the end ждёт после себя of.'
+  },
   B105:{
     title:'Задержка первого рейса',
     task:'Расскажи, как раньше добирался до работы. Опиши одно необычное утро. Дай фон, событие, его более раннюю причину и последствие, которое ощущается сейчас.',
@@ -74,6 +86,12 @@ const projects:Record<string,Project>={
     example:'We were trying to find the platform. We stopped to ask for directions, but the train had already left. We should have checked the departure board. If we’d checked it earlier, we might have caught the train.',
     check:'Укажи цель остановки. Отдели оценку прошлого от предположения о другом исходе. Что изменится, если вместо might have caught сказать would have caught?'
   },
+  B125:{
+    title:'Что посоветовать гостю города',
+    task:'Гость впервые в твоей стране. Сравни два места, опиши, как там всё выглядит, посоветуй, чего лучше не делать, и скажи, что предпочитаешь ты.',
+    example:'The Alps are so beautiful that you’ll want to stay. The lakes look like mirrors. Driving there in winter is dangerous, so you’d better take the train. I prefer small villages to big cities. If you only have a day, I’d rather you visited the old town.',
+    check:'После so стоит признак, а за ним that. Горы берут the, а большинство городов нет. После you’d better глагол без to. Driving как подлежащее требует is.'
+  },
   B205:{
     title:'Короткий отчёт об инциденте',
     task:'Опиши проблему, сколько времени она нарастала, как её обнаружили и в чём возможная причина. Назови, что будет закончено к завтрашнему утру.',
@@ -97,6 +115,18 @@ const projects:Record<string,Project>={
     task:'Сравни два способа работы. Передай чужую позицию, выдели группу, к которой относится наблюдение, укажи ограничение данных и предложи осторожный вывод.',
     example:'The team tested two schedules. People working from home finished slightly more tasks, whereas new colleagues needed extra support. The manager suggested keeping both options. However, the trial lasted only a month. The results suggest that a longer trial would be useful.',
     check:'Восстанови полное придаточное вместо working from home. Объясни, что сравнивает whereas и зачем нужен however. Проверь, не звучит ли итог увереннее, чем позволяют данные.'
+  },
+  B225:{
+    title:'Почему мы не уехали',
+    task:'Расскажи историю сорванной поездки. Что вы собирались сделать, что вот-вот должно было случиться, что вы взяли на всякий случай и кто на самом деле всех выручил.',
+    example:'We were going to leave at six. We had packed warm clothes in case it snowed. We were just about to lock the door when the phone rang. Only then did we find out that the road was closed. It was our neighbour who had called. What we needed was a new plan, and he had one.',
+    check:'Was going to говорит о плане, was about to о последней минуте. После in case нет would. Only then меняет порядок слов. В It was … who выделен тот, кто помог.'
+  },
+  B230:{
+    title:'Отзыв о гостинице',
+    task:'Напиши отзыв о гостинице. Опиши комнату двумя или тремя признаками, скажи, как далеко море, что тебе предложили и сколько гостей остались довольны.',
+    example:'We were given a lovely big white room with a sea view. The beach is ten minutes’ walk away. Most of the staff speak English, and none of them were rude. We were offered a three-day boat trip. Is it worth the money? I think so.',
+    check:'Мнение и размер стоят раньше цвета. Проверь апостроф в minutes’ и дефис в three-day. Перед the staff нужен of. Were given говорит о том, что получили вы.'
   }
 }
 

@@ -12,6 +12,8 @@ from . import remember_tasks
 ROOT = Path(__file__).with_name("course")
 PILOT = 'remember_forms'
 LEVELS = ('A1', 'A2', 'B1', 'B2')
+CIRCLE = 6
+LESSON = 10 + CIRCLE
 
 
 def plan():
@@ -166,6 +168,27 @@ def guide(key):
     return dict(material(key).guide, theory=theory)
 
 
+# Interchangeable words. A learner may pick either, so both sides of a comparison get one of them.
+SAME = {other: word for word, others in {
+    'someone': 'somebody', 'anyone': 'anybody', 'everyone': 'everybody', 'nobody': 'noone',
+    'called': 'phoned', 'calling': 'phoning', 'taxi': 'cab', 'taxis': 'cabs', 'until': 'till', 'perhaps': 'maybe',
+    'shop': 'store', 'shops': 'stores', 'flat': 'apartment', 'flats': 'apartments', 'film': 'movie', 'films': 'movies',
+    'holiday': 'vacation', 'holidays': 'vacations', 'fridge': 'refrigerator', 'sofa': 'couch', 'tv': 'television',
+    'bike': 'bicycle', 'bikes': 'bicycles', 'children': 'kids', 'mother': 'mum mom', 'father': 'dad',
+    'grandmother': 'grandma', 'grandfather': 'grandpa', 'big': 'large', 'bigger': 'larger', 'biggest': 'largest',
+    'learned': 'learnt', 'got': 'gotten', 'toward': 'towards', 'ok': 'okay', 'grey': 'gray', 'program': 'programme',
+    'centre': 'center', 'theatre': 'theater', 'metre': 'meter', 'metres': 'meters', 'litre': 'liter', 'litres': 'liters',
+    'kilometres': 'kilometers', 'cancelled': 'canceled',
+}.items() for other in others.split()}
+NUMBERS = ('one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen '
+           'seventeen eighteen nineteen twenty').split()
+SAME.update({str(i): word for i, word in enumerate(NUMBERS, 1)})
+SAME.update(zip(('30', '40', '50', '60', '70', '80', '90'),
+                'thirty forty fifty sixty seventy eighty ninety'.split()))
+# `phone` is a verb only after one of these words. Elsewhere it is the thing in a pocket.
+PHONE = re.compile(r"(^|\b(?:to|will|not|can|could|should|must|may|might|did|do|please|i|you|we|they) )phone\b")
+
+
 def forms(text):
     """Expand contractions, keeping ambiguous auxiliaries distinct."""
     text = unicodedata.normalize('NFKC', text).casefold()
@@ -180,7 +203,42 @@ def forms(text):
     text = re.sub(r"\b(he|she|it|what|who|there|where|how|when|that|here|why)'s\b", r'\1 #s', text)
     text = re.sub(r"\b(neighb|fav|col|lab)our", r"\1or", text)
     text = re.sub(r'\btravell(ed|ing)\b', r'travel\1', text)
-    return re.findall(r"#[ds]|\w+(?:'\w+)*'?", text.replace('café','cafe'))
+    text = re.sub(r'\b(real|apolog|organ|recogn|memor)is(e|es|ed|ing)\b', r'\1iz\2', text)
+    text = re.sub(r"\bno one\b", 'nobody', re.sub(r" o'clock\b", '', text))
+    words = re.findall(r"#[ds]|\w+(?:'\w+)*'?", PHONE.sub(r'\1call', text.strip().replace('café','cafe')))
+    return [SAME.get(word, word) for word in words]
+
+
+DAY = '(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)'
+MONTH = '(?:january|february|march|april|may|june|july|august|september|october|november|december)'
+PART = '(?:morning|afternoon|evening|night)'
+SEASON = '(?:spring|summer|autumn|winter)'
+HOUR = '(?:noon|midnight|' + '|'.join(NUMBERS[:12]) + ')'
+WHEN = '|'.join((
+    f'this time (?:tomorrow|on {DAY})', f'(?:yesterday|tomorrow)(?: {PART})?', 'today', 'tonight', '(?:right )?now', 'at the moment',
+    f'(?:last|next|this|every) (?:{DAY}|{MONTH}|{PART}|{SEASON}|day|week|weekend|month|year)',
+    f'on {DAY}s?(?: {PART}s?)?', f'in (?:the )?(?:{PART}|{SEASON})s?', f'in {MONTH}',
+    f"at (?:{HOUR}(?: o'clock)?|night)", f'by (?:{DAY}|{MONTH}|{HOUR}|{SEASON}|then)',
+    '(?:an?|a few|' + '|'.join(NUMBERS) + ') (?:minute|hour|day|week|month|year)s? ago'))
+LAST = re.compile(rf'(?P<rest>[^,.?!]+?) (?P<when>{WHEN})[.!]?', re.I)
+FIRST = re.compile(rf'(?P<when>{WHEN}),? (?P<rest>[^,.?!]+)[.!]?', re.I)
+# With a second clause the same words may belong to either one, and moving them would change the meaning.
+CLAUSE = re.compile(r"\b(?:that|if|when|while|because|who|whose|which|where|what|why|how|whether|before|after|until|unless|"
+                    r"although|though|despite|spite|so|and|but|or|than|as|since|it was|sa(?:y|ys|id)|t(?:ell|ells|old)|ask(?:s|ed)?|"
+                    r"think|thinks|thought|hope|hoped|kn(?:ow|ows|ew)|believed?|wish|rather|remember(?:s|ed)?|regret(?:s|ted)?|"
+                    r"seems?|seemed|suggest(?:s|ed)?|promised?|den(?:y|ies|ied)|admit(?:s|ted)?|not only|hardly|rarely|"
+                    r"never have|only|provided|long|condition)\b"
+                    # The time phrase completes these, as in `Yesterday was Monday` or `the end of this month`.
+                    r"|^(?:am|is|are|was|were)\b|\b(?:am|is|are|was|were|of|at|in|on|for|to|by|this time)$", re.I)
+
+
+def moved(sentence):
+    """The same statement with its time phrase at the other end, or nothing."""
+    match = LAST.fullmatch(sentence.strip()) or FIRST.fullmatch(sentence.strip())
+    if not match or CLAUSE.search(match['rest']):
+        return []
+    rest, when = match['rest'], match['when']
+    return [rest + ' ' + when if match.re is FIRST else when + ' ' + rest]
 
 
 def equivalent(x, y):
@@ -222,16 +280,19 @@ def diagnose(actual, expected):
 
 def evaluate(task,text):
     actual=forms(text)
-    targets=[forms(a) for a in task['variants']]
+    accepted=[v for a in task['variants'] for v in (a, *(moved(a) if task['kind']=='write' else ()))]
+    targets=[forms(a) for a in accepted]
     ok = (text == task['answer'] if task['kind']=='choice' else any(matches(actual,t) for t in targets))
     result=dict(correct=ok,example=task['example'],why=task['why'])
-    if ok and task['id'].startswith('B216_') and task['kind']=='write':
+    if 'topic' in task:
+        result['topic']=task['topic']
+    if ok and task['id'].startswith('B216_') and task['kind']=='write' and task['stage']!='recall':
         # In this lesson commas determine which people or things are meant.
         # Locations count by token, after expanding ordinary contractions.
         def commas(sentence):
             return [len(forms(sentence[:m.start()])) for m in re.finditer(',',sentence)]
         if not any(matches(actual,t) and commas(text)==commas(v)
-                   for v,t in zip(task['variants'],targets)):
+                   for v,t in zip(accepted,targets)):
             result.update(correct=False,why='Слова подходят. Проверь запятые вокруг описания. Если оно поясняет, кто это, отдели его. Если без него нельзя понять, о ком речь, оставь без запятых.',tip=task['why'])
             return result
     if ok:
@@ -291,12 +352,9 @@ def make_task(code,i,row,panels,scene):
         why='Сравни порядок частей. '+' → '.join(parts)
     else:
         answer=example=targets[0]
-        if (stage=='story' and len(extra)!=2) or (stage!='story' and len(extra)>1):
-            raise ValueError('Unexpected fields in translation')
-        focus=MARK.findall(source.split('~')[0])
-        why=extra[0] if extra else ''
-        if not why:
-            why=('В образце обрати внимание на «'+' … '.join(focus)+'». ' if focus else '')+'Сверь время, участников и смысл всей фразы.'
+        if len(extra)!=(2 if stage=='story' else 1) or not all(extra):
+            raise ValueError('A translation needs its own explanation')
+        why=extra[0]
     task=dict(id=key,kind=kind,stage=stage,context=context,prompt=prompt,options=options,
               skill='transfer' if i in (6,7,8,9) else 'meaning' if i<3 else 'time',
               answer=answer,example=example,why=why,variants=targets)
@@ -305,6 +363,55 @@ def make_task(code,i,row,panels,scene):
     if stage=='story':
         task['scene']=scene+'\n— '+extra[1]+'\n— …'
     return task
+
+
+def circle_task(code, i, row):
+    """A translation of the second circle. A fourth field names the earlier lesson it brings back."""
+    context, source, why, *earlier = row
+    if not context or not why or len(earlier) > 1:
+        raise ValueError('Incomplete translation in the second circle')
+    order = [item['code'] for item in PLAN.values()]
+    if earlier and (earlier[0] not in order or order.index(earlier[0]) >= order.index(code)):
+        raise ValueError(f'{earlier[0]} is not an earlier lesson')
+    variants = [plain(v) for v in source.split('~')]
+    if not all(variants) or not MARK.search(source.split('~')[0]):
+        raise ValueError('Expected a marked translation')
+    task = dict(id=f'{code}_c{i}', kind='write', stage='recall' if earlier else 'circle', context=context,
+                prompt='', options=[], skill='circle', answer=variants[0], example=variants[0], why=why,
+                variants=variants)
+    if earlier:
+        # Shown with the answer, because before it the name would give the form away.
+        task['topic'] = '{} · Урок {} · {}'.format(earlier[0][:2], int(earlier[0][2:]), next(
+            item['title'] for item in PLAN.values() if item['code'] == earlier[0]))
+    return task
+
+
+@lru_cache(maxsize=4)
+def circles(level):
+    """Six more translations for every lesson, kept apart from the original exercises."""
+    result = {}
+    code = None
+    for line in (ROOT / 'circle' / (level + '.txt')).read_text('utf-8-sig').splitlines():
+        if not line.strip():
+            continue
+        if line.startswith('@'):
+            code = line[1:].strip()
+            if code in result or code[:2] != level:
+                raise ValueError('Invalid lesson ID ' + code)
+            result[code] = []
+            continue
+        try:
+            result[code].append(circle_task(code, len(result[code]) + 1, [x.strip() for x in line.split('|')]))
+        except (KeyError, ValueError) as exc:
+            raise ValueError(f'Second circle of {code}, {line!r}: {exc}') from exc
+    codes = [item['code'] for item in PLAN.values() if item['level'] == level]
+    if list(result) != codes or any(len(tasks) != CIRCLE for tasks in result.values()):
+        raise ValueError(f'Expected {CIRCLE} translations for each of {codes}')
+    return result
+
+
+def pilot_check(task, text):
+    return evaluate(task, text) if task['skill'] == 'circle' else remember_tasks.check(task, text)
 
 
 def content(rows):
@@ -350,10 +457,11 @@ def load_level(level):
     result={}
     for key in (k for k,v in PLAN.items() if v['level']==level):
         if key==PILOT:
-            result[key]=Material({},remember_tasks.TASKS,remember_tasks.REVIEWS,remember_tasks.check)
+            result[key]=Material({},remember_tasks.TASKS+circles(level)[PLAN[key]['code']],remember_tasks.REVIEWS,pilot_check)
             continue
         try:
             result[key]=content(rows[key])
+            result[key].tasks.extend(circles(level)[key])
         except (KeyError,ValueError) as exc:
             raise ValueError(f'Invalid lesson {key} — {exc}') from exc
     return result

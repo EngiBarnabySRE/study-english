@@ -1,0 +1,159 @@
+@A101
+Мы на работе.|[We are] at work.|По-русски глагола нет, а по-английски после we нужен are.
+Моя подруга юрист.|My friend [is a] lawyer.|Подруга это she, поэтому is. Перед профессией стоит a.
+Сегодня холодно.|[It is] cold today.|О погоде говорят через it, хотя в русском подлежащего нет.
+Ты голоден.|[You are] hungry.|Голод это состояние, поэтому are и признак.
+Мои родители врачи.|My parents [are] doctors.|Родителей двое, поэтому are, а перед doctors нет a.
+Я в машине, а они в поезде.|I [am] in the car, and they [are] on the train.~I am in the car and they are on a train.~I'm in the car, but they are on the train.|В каждой половине свой человек и своя форма be.
+
+@A102
+Где твой телефон?|Where [is your phone]?|Вопросительное слово первым, за ним is, потом предмет.
+Твоя сестра дома? Нет.|Is your sister at home? [No, she isn't].~Is your sister at home? No, she's not.|В коротком ответе сестра становится she. В конце можно сократить not, а одно is нельзя.
+Кто эти люди?|Who [are] these people?|People это много людей, поэтому are.
+Мы не в офисе, мы в кафе.|We [are not] in the office, we are in the cafe.~We're not in the office, we're in a cafe.~We are not at the office, we are at the cafe.|Обе половины про место, и в каждой нужен are.
+Мой брат не повар, он инженер.|My brother [is not] a cook, he [is an] engineer.~My brother is not a chef, he is an engineer.|Перед engineer гласный звук, поэтому an.|A101
+Она устала и голодна.|She [is] tired and hungry.|Один is работает на оба признака.|A101
+
+@A103
+Эти яблоки зелёные.|[These apples] are green.|Яблок много, поэтому these, s и are.
+Вон те люди мои соседи.|[Those people] are my neighbours.|People уже множественное, s не добавляют. Далеко, поэтому those.
+Это час, а не минута.|It is [an hour], not a minute.~This is an hour, not a minute.|H в hour не звучит, поэтому an.
+Где эти дети?|Where [are these children]?~Where are these kids?|У child особое множественное children, глагол are.
+Это не мои ключи.|These [are not] my keys.~They are not my keys.~Those are not my keys.|Ключей несколько, поэтому these и are not.|A102
+Эта женщина твоя учительница?|Is [this woman] your teacher?~Is that woman your teacher?|В вопросе is выходит вперёд, порядок остальных слов прежний.|A102
+
+@A104
+Это машина моих родителей.|This is [my parents'] car.~It is my parents' car.|У parents уже есть s, поэтому только апостроф.
+Собака Анны очень старая.|[Anna's dog] is very old.|Хозяйка стоит первой, артикль перед собакой не нужен.
+У них маленькая кухня.|[They have] a small kitchen.|С they форма have, перед кухней артикль a.
+Чьё это пальто? Это её пальто.|Whose coat is this? It's [her] coat.~Whose coat is it? It is her coat.~Whose is this coat? It's her coat.|Перед предметом стоит her, а не she или hers.
+Эти зонты наши? Нет.|Are these [our] umbrellas? No, they [aren't].~Are these umbrellas ours? No, they aren't.~Are these our umbrellas? No, they're not.|Зонтов несколько, поэтому these и are. В ответе they.|A102
+Это старый телефон моего отца.|It is my father's [old] phone.~This is my father's old phone.~This is my dad's old phone.~It is my dad's old phone.|Хозяин стоит первым и заменяет артикль перед old.|A103
+
+@A105
+Под стулом сумка.|[There is a] bag under the chair.|О сумке говорим впервые, поэтому there is и a.
+Сумка под стулом.|[The bag is] under the chair.|Сумка уже известна, поэтому она подлежащее и берёт the.
+В холодильнике есть молоко?|[Is there] any milk in the fridge?~Is there milk in the fridge?|В вопросе is выходит перед there.
+Рядом с домом нет магазина.|[There is no] shop near the house.~There isn't a shop near the house.~There is not a shop near the house.~There isn't a shop next to the house.|Отрицание через no или через not a.
+Мои книги на столе Анны.|My books are on [Anna's] table.~My books are on Anna's desk.|Книги известны, поэтому начинаем с них. Хозяйка стоит перед table.|A104
+У неё есть брат. Он не студент.|[She has] a brother. He is not a student.~She has got a brother. He is not a student.|Сначала has для «у неё есть», потом is для «он кто».|A104
+
+@A106
+Мой брат учит немецкий.|My brother [studies] German.~My brother learns German.|Брат это he. В study буква y меняется на ies.
+Она начинает работать в девять.|She [starts] work at nine.~She starts working at nine.~She begins work at nine.|С she добавь s.
+Мой сын ходит в школу.|My son [goes] to school.|У go окончание es. Перед school в этом смысле нет the.
+Этот магазин закрывается в шесть.|This shop [closes] at six.~The shop closes at six.|Магазин это it, поэтому нужна s.
+На кухне две девочки, они готовят обед каждый день.|[There are] two girls in the kitchen, they cook lunch every day.~There are two girls in the kitchen. They cook lunch every day.~There are two girls in the kitchen, and they cook lunch every day.~There are two girls in the kitchen, they make lunch every day.|Сначала сообщаем, кто есть в кухне. Потом they и глагол без s.|A105
+Его жена работает в больнице.|[His] wife works in a hospital.~His wife works at a hospital.~His wife works in the hospital.~His wife works at the hospital.|Его жена это his wife. Дальше she, поэтому works.|A104
+
+@A107
+Твой муж говорит по-английски?|[Does] your husband speak English?|Муж это he, поэтому does, а speak без s.
+Я не знаю её имени.|I [don't know] her name.|Перед знаменательным глаголом отрицание строит don't.
+Во сколько открывается банк?|What time [does the bank open]?~When does the bank open?|Does забрал окончание, поэтому open без s.
+Ты женат? У тебя есть дети?|[Are] you married? [Do] you have children?~Are you married? Do you have kids?~Are you married? Do you have any children?|Married это признак, ему нужен are. Have это действие, ему нужен do.
+Она моет окна по утрам.|She [washes] the windows in the morning.~She washes windows in the morning.~She washes the windows in the mornings.|В утверждении с she окончание es остаётся на глаголе.|A106
+На этой улице есть парк?|[Is there] a park on this street?~Is there a park in this street?|Спрашиваем, что имеется, поэтому there. Do здесь не нужен.|A105
+
+@A108
+Я обычно встаю в семь.|I [usually get up] at seven.|Usually стоит перед глаголом. Перед часами at.
+Мой день рождения в апреле.|My birthday is [in April].|С месяцами предлог in.
+Мы никогда не работаем по воскресеньям.|We [never work] on Sundays.|Never уже отрицание, don't не нужен.
+Ты часто опаздываешь?|Are you [often late]?~Do you often come late?|Late это признак, поэтому вопрос с are, а often после you.
+Он не всегда понимает меня. Используй always.|He [doesn't always] understand me.~He does not always understand me.|Always стоит между doesn't и глаголом.|A107
+Где работают твои родители?|Where [do your parents work]?|Родителей двое, поэтому do. Порядок where, do, кто, глагол.|A107
+
+@A109
+Ты любишь танцевать?|Do you [like dancing]?~Do you like to dance?~Do you love dancing?|После like занятие с -ing.
+Она нас не слышит.|She [doesn't hear us].~She can't hear us.|После глагола нужна форма us, а не we.
+Мой брат ненавидит рано вставать.|My brother [hates getting up] early.~My brother hates to get up early.~My brother hates waking up early.|У hate с he есть s, занятие берёт -ing.
+Это мои соседи. Я люблю их.|These are my neighbours. I [like them].~These are my neighbours. I love them.~They are my neighbours. I like them.|О людях после глагола говорят them.
+Она никогда не помогает ему.|She [never helps] him.|Never перед глаголом, s остаётся. Ему это him.|A108
+Во сколько ты обычно завтракаешь?|What time [do you usually] have breakfast?~When do you usually have breakfast?|Usually стоит между you и глаголом.|A108
+
+@A110
+Почему ты смеёшься?|Why [are you laughing]?|Порядок why, are, you и форма на -ing.
+Я не слушаю тебя.|I [am not listening] to you.|Not стоит после am. Listen берёт to.
+Сегодня она работает дома.|She [is working] at home today.~She is working from home today.|Только сегодня, а не всегда, поэтому is working.
+Смотри, автобус едет!|Look, the bus [is coming]!~Look, the bus is coming.~Look! The bus is coming!|Look показывает, что всё происходит на глазах.
+Мы редко смотрим телевизор.|We [rarely watch] TV.~We seldom watch TV.~We don't often watch TV.|Привычка, поэтому простая форма, а rarely перед глаголом.|A108
+Она любит петь с ними.|She likes [singing with them].~She loves singing with them.~She likes to sing with them.|После with форма them, занятие с -ing.|A109
+
+@A111
+Сколько у тебя денег?|[How much] money do you have?~How much money have you got?|Money по-английски не считают поштучно, поэтому much.
+У нас нет сахара.|We [don't have any] sugar.~We have no sugar.|В отрицании some меняется на any.
+Мне нужна информация.|I need [some information].~I need information.|Information без a и без s, хотя по-русски бывает «одна».
+Купи две бутылки молока и немного сыра.|Buy two [bottles of] milk and [some] cheese.~Buy two bottles of milk and a little cheese.|Молоко считают бутылками, а сыр берут через some.
+Она сейчас пьёт чай.|She [is drinking] tea now.~She is drinking tea right now.|Действие идёт сейчас, поэтому is и -ing.|A110
+Он не ест мясо.|He [doesn't eat] meat.|Привычка, поэтому doesn't, а eat без s.|A107
+
+@A112
+Ты хочешь поехать с нами?|Do you [want to go] with us?~Do you want to come with us?~Would you like to go with us?~Would you like to come with us?|Перед действием нужен to.
+Мой сын хочет собаку.|My son [wants] a dog.|Сын это he, поэтому wants. Перед предметом to не нужен.
+Что бы вы хотели съесть?|What [would you like to eat]?~What would you like to have?|В вопросе would выходит перед you.
+Я не хочу ждать.|I [don't want to] wait.|Отрицание строит don't, а перед wait остаётся to.
+Мне нужно немного воды и два яблока.|I need [some water] and two apples.~I need a little water and two apples.|Воду не считают, яблоки считают.|A111
+Сколько кофе ты пьёшь?|[How much] coffee do you drink?|Кофе не считают, поэтому much.|A111
+
+@A113
+Ты можешь подождать пять минут?|Can you [wait] five minutes?~Can you wait for five minutes?~Could you wait five minutes?~Could you wait for five minutes?|После can глагол без to.
+Не открывай окно, мне холодно.|[Don't open] the window, I'm cold.|Запрет начинается с don't, дальше начальная форма.
+Моя бабушка не умеет пользоваться компьютером.|My grandmother [can't use] a computer.~My grandma can't use a computer.~My grandmother can't use the computer.|У can нет s даже с she.
+Не могли бы вы закрыть дверь?|[Could you] close the door?~Could you close the door, please?~Could you shut the door?|Could делает просьбу мягче.
+Я хотел бы заплатить картой.|I'd like [to pay] by card.~I would like to pay with a card.~I would like to pay by credit card.|После would like нужен to, а после can его нет.|A112
+У нас много времени.|We have [a lot of time].~We have lots of time.~We have got a lot of time.|Время не считают, поэтому time без s.|A111
+
+@A114
+Мой чемодан тяжелее твоего.|My suitcase is [heavier than] yours.|Y меняется на i. Твоего без предмета это yours.
+Сегодня теплее, чем вчера.|It is [warmer] today than yesterday.~Today is warmer than yesterday.~It is warmer today than it was yesterday.|О погоде говорим через it, короткое слово берёт er.
+У неё длинные чёрные волосы.|She has [long black] hair.~She has got long black hair.|Признаки стоят перед словом, hair без s и без a.
+Эта комната больше, но она темнее.|This room is [bigger], but it is [darker].~This room is larger, but it is darker.|У big удваивается g. Комнату дальше заменяет it.
+Ты умеешь ездить на велосипеде?|[Can you] ride a bike?~Can you ride a bicycle?|Can выходит вперёд, после него ride без to.|A113
+Не могли бы вы дать мне сумку побольше?|[Could you] give me a bigger bag?~Could you give me a bigger bag, please?|После could глагол без to. Сумка одна, поэтому a.|A113
+
+@A115
+Это самая длинная улица в городе.|This is [the longest] street in the city.~It is the longest street in the city.~This is the longest street in the town.~This is the longest street in town.|Одна из всех, поэтому the и est.
+Кто твой лучший друг?|Who is your [best] friend?|Good меняется на best. Your заменяет the.
+Какой самый дешёвый билет?|Which is [the cheapest] ticket?~What is the cheapest ticket?~Which ticket is the cheapest?|Выбор из всех билетов, поэтому the cheapest.
+Эта задача самая трудная.|This task is [the most difficult].~This exercise is the most difficult.~This problem is the most difficult.~This task is the hardest.|Difficult длинное, поэтому the most.
+Мой новый стол уже старого. Узкий это narrow.|My new desk is [narrower than] the old one.~My new table is narrower than the old one.~My new desk is narrower than my old one.|Сравниваем два предмета, поэтому er и than.|A114
+Покажите мне, пожалуйста, самое маленькое кольцо.|[Show me] the smallest ring, please.~Please show me the smallest ring.~Could you show me the smallest ring, please?|Просьба начинается с глагола, мне это me.|A113
+
+@A116
+Вчера был понедельник.|Yesterday [was] Monday.~It was Monday yesterday.|День один, поэтому was.
+Почему ты был грустным?|Why [were you] sad?|С you всегда were, и оно стоит перед you.
+В комнате было темно.|[It was] dark in the room.~The room was dark.|По-русски подлежащего нет, по-английски нужен it.
+Билеты не были дорогими.|The tickets [weren't] expensive.|Билетов несколько, поэтому were not.
+Это был самый скучный урок.|It was [the most boring] lesson.~This was the most boring lesson.~That was the most boring lesson.|Boring длинное, поэтому the most.|A115
+Вчера было холоднее, чем сегодня.|It was [colder] yesterday than today.~Yesterday was colder than today.~It was colder yesterday than it is today.|Погода через it, а cold берёт er.|A114
+
+@A117
+Мы потеряли ключи.|We [lost] the keys.~We lost our keys.|Lose меняется на lost, ed не нужно.
+Она написала письмо два дня назад.|She [wrote] a letter two days [ago].~She wrote the letter two days ago.|Ago стоит после срока. Write меняется на wrote.
+Мой брат сломал мой телефон.|My brother [broke] my phone.|Break меняется на broke, с he окончания нет.
+В субботу мы встали поздно и пошли в кино.|On Saturday we [got up] late and [went] to the cinema.~We got up late on Saturday and went to the cinema.~On Saturday we got up late and went to the movies.|Два действия, и каждое в прошедшей форме.
+Мы были дома, и нам было скучно. Нужное слово bored.|We [were] at home, and we [were] bored.~We were at home and bored.~We were at home and we were bored.|Место и состояние строятся с be, а не с прошедшим глаголом.|A116
+Это лучшая пицца в городе? Да, но она дорогая.|Is this [the best] pizza in town? Yes, but it's expensive.~Is this the best pizza in the city? Yes, but it is expensive.~Is it the best pizza in town? Yes, but it is expensive.|Одна из всех, поэтому the best. Пиццу дальше заменяет it.|A115
+
+@A118
+Кого ты видел?|Who [did you see]?~Whom did you see?|Did забрал прошедшее, поэтому see в начальной форме.
+Я не понял вопрос.|I [didn't understand] the question.|После didn't начальная форма, а не understood.
+Почему она плакала?|Why [did she cry]?~Why was she crying?|После did глагол без ed.
+Сколько ты заплатил?|How much [did you pay]?|How much первым, потом did, you и начальная форма.
+Она продала машину месяц назад.|She [sold] her car a month ago.~She sold the car a month ago.|Sell меняется на sold, ago в конце.|A117
+Фильм был длинным, но хорошим.|The film [was] long but good.~The film was long, but it was good.~The film was long, but good.|Признаки требуют was, а не did.|A116
+
+@A119
+Они собираются пожениться летом.|They're [going to get] married in the summer.~They are going to get married in summer.~They are going to get married this summer.|Намерение на лето. Пожениться это get married.
+Давай не будем спорить.|[Let's not] argue.|В отрицании not стоит после let's.
+Он не собирается продавать дом.|He [isn't going to] sell the house.~He is not going to sell his house.|Not стоит после is, дальше going to.
+Как долго ты собираешься оставаться здесь?|How long [are you going to] stay here?~How long are you going to be here?|Are выходит перед you, going to остаётся после.
+Что они сказали вчера?|What [did they say] yesterday?|О прошлом спрашивает did, а say без изменений.|A118
+Она потеряла билет и купила новый.|She lost her ticket and [bought] a new one.~She lost the ticket and bought a new one.~She lost her ticket and bought another one.|Оба действия в прошлом. Второй билет заменяет one.|A117
+
+@A120
+Я люблю чай, но не люблю кофе.|I like tea, [but] I don't like coffee.~I like tea but not coffee.~I love tea, but I don't like coffee.|Противоположность вводит but.
+Мы взяли такси, потому что шёл дождь.|We took a taxi [because] it was raining.|Because вводит причину. О дожде говорим через it.
+Было поздно, поэтому я лёг спать.|It was late, [so] I went to bed.|So вводит следствие, перед ним запятая.
+Сначала мы поели, а потом посмотрели фильм.|First we ate, and [then] we watched a film.~First we ate and then watched a film.~We ate first and then watched a film.|Then показывает, что было дальше.
+Сегодня вечером я собираюсь остаться дома и почитать.|I'm [going to stay] at home tonight and read.~I am going to stay home tonight and read.~I'm going to stay at home this evening and read.~I'm going to stay at home and read tonight.|Один going to работает на оба глагола.|A119
+Почему ты не пришёл?|Why [didn't you come]?|После didn't форма come, а не came.|A118

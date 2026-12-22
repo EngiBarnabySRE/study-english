@@ -73,7 +73,7 @@ class DetailedLesson:
     @staticmethod
     def _summary(state, day):
         started = state["run"] > 0
-        total = len(state["queue"]) if started else 10
+        total = len(state["queue"]) if started else coursebook.LESSON
         return dict(started=started, done=started and state["index"] == total, total=total,
                     index=state["index"], review=state["review"], passed=state["passed"],
                     step=state["step"], due=state["due"], ready=bool(state["due"] and state["due"] <= day),

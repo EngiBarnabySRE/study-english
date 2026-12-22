@@ -1,0 +1,239 @@
+@A201
+Я купил машину. Машина старая, но дешёвая.|I bought [a] car. [The] car is old but cheap.~I bought a car. The car is old, but cheap.~I bought a car. The car is old, but it's cheap.|Сначала машина новая для собеседника, поэтому a. Потом она уже известна, поэтому the.
+Моя бабушка любит цветы.|My grandmother loves [flowers].~My grandmother likes flowers.|Цветы вообще, поэтому множественное без артикля.
+Солнце сегодня очень яркое.|[The sun] is very bright today.|Солнце у нас одно, поэтому the.
+Вода в этой реке холодная.|[The water] in this river is cold.|Не вода вообще, а вода этой реки, поэтому the.
+Мы открыли окна, потому что было жарко.|We opened the windows [because] it was hot.|Причину вводит because, о погоде говорит it.|A120
+Мой брат не нашёл работу.|My brother [didn't find] a job.|После didn't начальная форма find. Работа впервые, поэтому a.|A118
+
+@A202
+Это не моё пальто. Моё чёрное.|This is not my coat. [Mine] is black.~It's not my coat. Mine is black.~That's not my coat. Mine is black.|Во второй фразе предмета нет, поэтому mine.
+Чей это велосипед? Наш.|[Whose] bike is this? It's [ours].~Whose bike is it? It's ours.~Whose is this bike? It's ours.|Whose спрашивает о хозяине. В ответе без предмета ours.
+У моей бабушки есть сад.|My grandmother [has got] a garden.~My grandma has got a garden.~My grandmother has a garden.|С she нужно has got или просто has.
+Эти игрушки моих детей.|These toys are [my children's].~These toys are my kids'.~These are my children's toys.~These are my kids' toys.|Children без s, поэтому апостроф и s.
+Вчера мы были в кафе с друзьями. Кафе было полным.|Yesterday we were in a cafe with friends. [The cafe] was full.~We were in a cafe with friends yesterday. The cafe was full.~Yesterday we were at a cafe with friends. The cafe was full.~We were at a cafe with friends yesterday. The cafe was full.|Кафе впервые с a, потом с the.|A201
+Когда ты собираешься заплатить?|When [are you going to] pay?|Намерение это going to, а are стоит перед you.|A119
+
+@A203
+В холодильнике ничего нет.|There is [nothing] in the fridge.~There isn't anything in the fridge.~There's nothing in the fridge.|Отрицание одно. Либо nothing, либо isn't anything.
+Кто-нибудь видел мои очки? Начни с Did.|Did [anyone] see my glasses?|В вопросе anyone. Did забрал прошедшее, поэтому see.
+Я хочу рассказать тебе кое-что важное.|I want to tell you [something important].|Признак стоит после something.
+Он никому не звонит.|He [doesn't call anyone].~He calls no one.|Отрицание уже в doesn't, поэтому anyone.
+Этот чемодан мой, а тот твой.|This suitcase is [mine], and that one is [yours].~This suitcase is mine and that one is yours.~This suitcase is mine, but that one is yours.|Предмет не повторяем, поэтому mine и yours.|A202
+Мама купила хлеб и сыр. Сыр на столе.|Mum bought bread and cheese. [The cheese] is on the table.~Mum bought some bread and cheese. The cheese is on the table.~My mum bought bread and cheese. The cheese is on the table.|Сначала сыр без артикля, потом он известен и берёт the.|A201
+
+@A204
+У нас есть немного времени. Давай выпьем кофе.|We have [a little] time. Let's have a coffee.~We have a little time. Let's have coffee.~We have a little time. Let's have some coffee.~We have some time. Let's have some coffee.|Время не считают, но его хватает, поэтому a little.
+В комнате было много людей.|There were [a lot of] people in the room.~There were many people in the room.|People множественное, поэтому were.
+Он задаёт слишком много вопросов.|He asks [too many] questions.|Вопросы считают, поэтому too many.
+Ты потратил много денег?|Did you spend [much] money?~Did you spend a lot of money?|Деньги не считают, поэтому much.
+Я никого не знаю на этой вечеринке.|I [don't know anyone] at this party.~I know no one at this party.|Отрицание уже есть в don't, поэтому anyone.|A203
+Чьи это перчатки? Они её.|[Whose] gloves are these? They're [hers].~Whose gloves are they? They're hers.|В ответе предмета нет, поэтому hers.|A202
+
+@A205
+Она очень хорошо говорит по-японски.|She speaks Japanese [very well].|Сначала глагол и предмет, а «как» стоит в конце.
+Говори тише, пожалуйста. Используй quietly.|Please [speak more quietly].~Speak more quietly, please.~Talk more quietly, please.|Как говорить, отвечает наречие на ly.
+Она слишком молода, чтобы водить машину.|She is [too young to] drive.~She is too young to drive a car.|Too стоит перед признаком, дальше to и глагол.
+Они хорошо играют, но мы играем лучше.|They play [well], but we play [better].|О действии говорит well, а не good. Сравнение better.
+Осталось очень мало места.|There is very [little] space left.~There's very little room left.~There is very little space.~There's very little space left.|Место не считают, и его почти нет, поэтому very little.|A204
+Кто-то забыл свой зонт.|[Someone] forgot their umbrella.~Someone has forgotten their umbrella.~Someone left their umbrella.|В утверждении someone. Чей неизвестно, поэтому their.|A203
+
+@A206
+Обычно он пьёт чай, но сегодня пьёт кофе.|He usually [drinks] tea, but today he [is drinking] coffee.~He usually drinks tea, but he is drinking coffee today.|Привычка и исключение на один день требуют разных форм.
+Что ты готовишь? Вкусно пахнет.|What [are you cooking]? It [smells] good.~What are you cooking? It smells delicious.~What are you making? It smells good.|Готовят сейчас, а smell в этом смысле состояние.
+Моя тётя живёт у нас этим летом.|My aunt [is staying] with us this summer.~My aunt is living with us this summer.|Временно, поэтому is staying.
+Он не верит мне.|He [doesn't believe] me.|Believe это состояние, поэтому простая форма.
+Мой новый телефон такой же быстрый, как твой.|My new phone is [as fast as] yours.~My new phone is as quick as yours.|Признак между двумя as не меняется.|A205
+У меня есть несколько идей.|I have [a few] ideas.~I have some ideas.~I have got a few ideas.|Идеи считают, их хватает, поэтому a few.|A204
+
+@A207
+Дети бегут через дорогу.|The children are running [across] the road.~The kids are running across the road.~The children are running across the street.|По поверхности на другую сторону это across.
+Мой паспорт в сумке, а сумка на стуле.|My passport is [in] my bag, and my bag is [on] the chair.~My passport is in the bag, and the bag is on the chair.~My passport is in my bag, and the bag is on the chair.|Внутри это in, на поверхности это on.
+Мы живём на третьем этаже.|We live [on] the third floor.|С этажом нужен on.
+Когда они приехали домой?|When did they [arrive home]?~When did they get home?~When did they come home?|Перед home предлога нет.
+Она сейчас думает о своей семье.|She [is thinking] about her family now.~She is thinking about her family.|Процесс прямо сейчас, поэтому is thinking.|A206
+Почта слишком далеко, чтобы идти пешком. Нужное слово post office.|The post office is [too far] to walk.~The post office is too far to walk to.|Too перед признаком, дальше to и глагол.|A205
+
+@A208
+Моя дочь умела читать в четыре года.|My daughter [could read] when she was four.~My daughter could read at four.~My daughter could read at the age of four.|Умение в прошлом это could без to.
+Не могли бы вы повторить вопрос?|Could you [repeat] the question?~Could you repeat the question, please?~Could you say the question again?|Просьба к собеседнику, поэтому could you.
+Хочешь поужинать с нами?|[Would you like to] have dinner with us?|Приглашение это would you like, дальше to.
+Я не мог заснуть.|I [couldn't] sleep.~I couldn't fall asleep.|Не получилось в прошлом, поэтому couldn't.
+Мы пришли в школу в восемь. Используй arrive.|We [arrived at] school at eight.|Со школой arrive at, со временем тоже at.|A207
+Почему ты носишь солнечные очки сегодня?|Why [are you wearing] sunglasses today?|Только сегодня, поэтому are wearing.|A206
+
+@A209
+Тебе не надо меня ждать.|You [don't have to] wait for me.~You don't need to wait for me.|Необязательно, но можно, поэтому don't have to.
+Пассажиры должны показать билеты.|Passengers [must show] their tickets.~Passengers have to show their tickets.~The passengers must show their tickets.|Это правило, поэтому must без to.
+Во сколько ему нужно вставать?|What time does he [have to] get up?~When does he have to get up?|Have to спрашивает через does, has меняется на have.
+Нельзя ставить машину перед воротами. Начни с You, используй park.|You [mustn't park] in front of the gate.~You can't park in front of the gate.~You mustn't park in front of the gates.~You must not park your car in front of the gate.|Запрет это mustn't, а не don't have to.
+Можно мне войти?|[May I] come in?~Can I come in?~Could I come in?|Разрешение спрашивают через may или can.|A208
+Он вошёл в комнату и сел. Используй enter.|He [entered] the room and sat down.|Enter не берёт предлога.|A207
+
+@A210
+Заказать тебе такси?|[Shall I] order you a taxi?~Shall I call you a taxi?~Shall I get you a taxi?~Should I call you a taxi?~Shall I order a taxi for you?~Shall I call a taxi for you?~Should I order you a taxi?|Предлагаешь и ждёшь согласия, поэтому shall I.
+Что ты делаешь в субботу? Речь о планах.|What [are you doing] on Saturday?~What are you going to do on Saturday?|О договорённостях спрашивают через are you doing.
+Осторожно, ты упадёшь! Используй going to.|Be careful! You're [going to fall]!~Be careful, you're going to fall!~Careful! You're going to fall!|Признаки видны уже сейчас, поэтому going to.
+В следующем месяце мы переезжаем. Договор подписан.|We [are moving] next month.~Next month we are moving.|Всё уже устроено, поэтому are moving.
+Нам надо купить подарок до пятницы?|[Do we have to] buy a present before Friday?~Do we need to buy a present before Friday?~Do we have to buy a gift before Friday?~Do we have to buy a present by Friday?|Необходимость спрашивают через do и have to.|A209
+Не могли бы вы позвонить мне позже?|[Could you] call me later?~Could you call me later, please?|Вежливая просьба это could you.|A208
+
+@A211
+Я шёл домой, когда встретил Кейт.|I [was walking] home when I [met] Kate.~When I met Kate, I was walking home.|Длинное действие шло, короткое случилось на его фоне.
+Что вы делали вчера в десять?|What [were you doing] at ten yesterday?~What were you doing yesterday at ten?|Спрашиваем о процессе в этот момент.
+Она упала, пока каталась на лыжах.|She fell while she [was skiing].~While she was skiing, she fell.~She fell while skiing.|Fell короткое, а skiing фон.
+Когда зазвонил телефон, я ответил.|When the phone [rang], I [answered] it.~When the phone rang, I answered.|События идут одно за другим, поэтому обе формы простые.
+Телефон звонит. Я отвечу.|The phone is ringing. I['ll answer] it.~The phone is ringing. I'll get it.~The phone is ringing. I'll answer.~My phone is ringing. I'll answer it.|Решение возникло сейчас, поэтому will.|A210
+Вчера ей пришлось работать допоздна. Используй had to.|Yesterday she [had to work] late.~She had to work late yesterday.|Have to в прошлом меняется на had to.|A209
+
+@A212
+Кто живёт в этом доме?|Who [lives] in this house?|Спрашиваем о том, кто действует, поэтому без does. Глагол с s.
+Что ты нашёл под диваном?|What [did you find] under the sofa?~What did you find under the couch?|Нашёл ты, поэтому нужен did.
+С кем она разговаривала вчера вечером?|Who [did she talk to] last night?~Who was she talking to last night?~Who did she talk to yesterday evening?|Предлог уходит в конец вопроса.
+Сколько людей пришло?|[How many people came]?|О подлежащем спрашивают без did.
+Пока я искал ключи, автобус уехал.|While I [was looking] for my keys, the bus [left].~While I was looking for the keys, the bus left.|Поиск шёл, а отъезд случился на его фоне.|A211
+Во сколько мы встречаемся завтра?|What time [are we meeting] tomorrow?~When are we meeting tomorrow?|Договорённость, поэтому are meeting.|A210
+
+@A213
+Ты когда-нибудь ел устриц? Нужное слово oysters.|Have you [ever eaten] oysters?~Have you ever tried oysters?|Опыт в жизни, поэтому have, ever и третья форма.
+Мы никогда не жили за границей.|We [have never lived] abroad.|Опыта не было, поэтому have never.
+Мама ушла к соседям, она скоро вернётся.|Mum [has gone] to the neighbours, she'll be back soon.~Mum has gone to the neighbours. She'll be back soon.~Mum has gone to the neighbours', she'll be back soon.~Mum has gone to see the neighbours. She'll be back soon.|Её сейчас нет, поэтому gone, а не been.
+Это самый красивый город, который я видел. Начни с This is.|This is the most beautiful city I [have ever seen].~This is the most beautiful city that I have ever seen.~This is the most beautiful town I have ever seen.|После превосходной степени часто идёт опыт с ever.
+Кто построил этот мост?|Who [built] this bridge?|Who сам действует, поэтому без did.|A212
+Она смотрела телевизор, когда погас свет. Свет это the lights.|She [was watching] TV when the lights went out.~When the lights went out, she was watching TV.|Просмотр шёл, а свет погас внезапно.|A211
+
+@A214
+Я потерял паспорт. Он нужен мне сейчас.|I [have lost] my passport. I need it now.~I've lost my passport. I need it now.|Результат важен сейчас, поэтому have lost.
+Я потерял паспорт вчера.|I [lost] my passport yesterday.|Есть вчера, поэтому простое прошедшее.
+Ты уже позвонил маме? Используй yet.|Have you called your mum [yet]?~Have you called mum yet?~Have you called your mother yet?|В вопросе yet стоит в конце.
+Когда ты купил эту куртку?|When [did you buy] this jacket?|When спрашивает о моменте, поэтому did.
+Они бывали в Китае три раза.|They [have been to] China three times.|Побывали и вернулись, поэтому been to.|A213
+Кого ты пригласил на свадьбу?|Who [did you invite] to the wedding?~Who have you invited to the wedding?|Приглашал ты, поэтому нужен did.|A212
+
+@A215
+Она работает здесь пять лет.|She [has worked] here [for] five years.~She has been working here for five years.|Началось давно и продолжается, поэтому has worked. Срок берёт for.
+Я не видел его с понедельника.|I [haven't seen] him [since] Monday.|Точка начала берёт since.
+Заплати за билеты до среды. Среда крайний срок.|Pay for the tickets [by] Wednesday.|Крайний срок это by, а не until.
+Во время урока никто не разговаривал.|[During] the lesson no one talked.~No one talked during the lesson.~No one was talking during the lesson.~Nobody talked during the class.|Перед предметом during, а while ждёт фразу.
+Я ещё не решил.|I [haven't decided] yet.~I still haven't decided.|Результата пока нет, поэтому haven't и yet.|A214
+Мой отец никогда не был в Лондоне.|My father [has never been] to London.~My dad has never been to London.~My father has never been in London.|Опыт в жизни, поэтому has never been to.|A213
+
+@A216
+Музыка слишком громкая. Выключи её.|The music is too loud. [Turn it off].|It стоит между turn и off.
+Кто присматривал за детьми вчера?|Who [looked after] the children yesterday?~Who was looking after the children yesterday?~Who looked after the kids yesterday?|Look after не разделяют. Who подлежащее, поэтому без did.
+Я подниму их. Они на полу. Нужное сочетание pick up.|I'll [pick them up]. They're on the floor.|Them стоит в середине.
+Он встаёт в шесть, но не включает свет.|He gets up at six but [doesn't turn on] the light.~He gets up at six, but he doesn't turn on the light.~He gets up at six but doesn't turn the light on.~He gets up at six, but he doesn't turn the light on.|С предметом on может стоять до или после него.
+Мы ждём с девяти утра. Используй waiting.|We [have been waiting] since nine in the morning.~We've been waiting since nine.~We have been waiting since nine a.m.~We've been waiting since nine this morning.|Точка начала берёт since. Ждут до сих пор.|A215
+Анна только что ушла. Ты можешь ей позвонить.|Anna [has just left]. You can call her.~Anna just left. You can call her.|Just стоит между has и left.|A214
+
+@A217
+Он сказал нам правду?|Did he [tell us] the truth?|Кому названо, поэтому tell.
+Она ничего не сказала.|She [said nothing].~She didn't say anything.|Кому не названо, поэтому say.
+Можешь одолжить мне немного денег? Используй lend.|Can you [lend me] some money?~Could you lend me some money?~Can you lend me a little money?|Lend как give, сначала me, потом деньги.
+Мой дедушка купил мне велосипед.|My grandfather [bought me] a bike.~My grandfather bought a bike for me.~My grandpa bought me a bike.|С buy человек стоит сразу после глагола или в конце с for.
+Твой телефон звонит. Возьми его, пожалуйста. Нужное сочетание pick up.|Your phone is ringing. Please [pick it up].~Your phone is ringing. Pick it up, please.|It стоит в середине.|A216
+Я ждал тебя до девяти.|I waited for you [until] nine.~I was waiting for you until nine.|Ждал всё время до этой точки, поэтому until.|A215
+
+@A218
+Она решила сменить работу.|She [decided to] change jobs.~She has decided to change jobs.~She decided to change her job.|После decide нужен to.
+Перестань кричать!|[Stop shouting]!~Stop shouting.~Stop yelling!|Прекратить занятие это stop и -ing.
+Они закончили красить стены.|They [finished painting] the walls.~They have finished painting the walls.|После finish форма с -ing.
+Я учу английский, чтобы путешествовать.|I'm learning English [to travel].~I am learning English in order to travel.~I learn English to travel.|Цель вводит to, а не for.
+Принеси мне стакан, пожалуйста.|[Bring me] a glass, please.~Please bring me a glass.~Bring a glass to me, please.|Сначала кому, потом что.|A217
+Кто выключил компьютер?|Who [turned off] the computer?~Who turned the computer off?~Who has turned off the computer?|Who подлежащее, поэтому без did.|A216
+
+@A219
+Если пойдёт снег, мы останемся в гостинице.|If it [snows], we [will stay] at the hotel.~If it snows, we'll stay in the hotel.~We'll stay at the hotel if it snows.~We'll stay in the hotel if it snows.|После if настоящее, а will во второй части.
+Мы не пойдём в поход, если будет холодно. Используй go hiking.|We won't go hiking if [it's cold].~If it's cold, we won't go hiking.~We won't go hiking if the weather is cold.|После if настоящее, хотя по-русски будущее.
+Если смешать синий и жёлтый, получится зелёный. Подлежащее you.|If you [mix] blue and yellow, you [get] green.~You get green if you mix blue and yellow.|Так бывает всегда, поэтому настоящее в обеих частях.
+Что она скажет, если узнает?|What [will she say] if she [finds] out?~What will she say if she finds out about it?~What will she say if she knows?|Will в главной части, finds с s после if.
+Мы пришли, чтобы помочь тебе.|We came [to help] you.~We have come to help you.|Цель вводит to.|A218
+Он рассказал нам смешную историю.|He [told us] a funny story.|Кому названо, поэтому told без to.|A217
+
+@A220
+Я напишу тебе, когда приеду в Рим.|I'll write to you when I [get to] Rome.~I'll write to you when I arrive in Rome.~When I get to Rome, I'll write to you.~When I arrive in Rome, I'll write to you.~I'll text you when I arrive in Rome.|После when о будущем настоящее время.
+Проверь билеты, прежде чем выйдешь из дома.|Check the tickets [before you leave] home.~Check your tickets before you leave home.~Check the tickets before you leave the house.~Before you leave home, check the tickets.|После before настоящее, а не will.
+Как только она приедет, мы поедим.|[As soon as] she [arrives], we'll eat.~As soon as she comes, we'll eat.~We'll eat as soon as she arrives.~We will eat as soon as she comes.|После as soon as настоящее с s.
+Она станет врачом, когда вырастет.|She'll be a doctor when she [grows up].~She will become a doctor when she grows up.~When she grows up, she'll be a doctor.~When she grows up, she will become a doctor.|После when grows, а не will grow.
+Если он позвонит, скажи ему, что я занят.|If he [calls], tell him I'm busy.~If he calls, tell him that I'm busy.|После if настоящее с s, tell берёт him.|A219
+Мне нравится читать перед сном.|I [enjoy reading] before bed.~I like reading before bed.~I enjoy reading before going to bed.~I like to read before bed.|После enjoy занятие с -ing.|A218
+
+@A221
+Мои ученики были усталыми, но счастливыми.|My students were [tired] but happy.~My students were tired, but happy.|Люди чувствуют, поэтому tired.
+Это была захватывающая поездка.|It was an [exciting] trip.~It was an exciting journey.|Поездка вызывает чувство, поэтому exciting. Перед гласным an.
+Ребёнок испугался собаки. Используй frightened.|The child was [frightened of] the dog.~The child was frightened by the dog.|Чувствует ребёнок, поэтому окончание ed.
+Почему он всегда такой скучный?|Why is he always so [boring]?|Скучно с ним другим, поэтому boring.
+Если тебе скучно, позвони мне.|If you're [bored], call me.~Call me if you're bored.~If you are bored, give me a call.|Чувствуешь ты, поэтому bored. После if настоящее.|A219
+Мы поедем домой, когда погода улучшится. Нужное сочетание gets better.|We'll go home when the weather [gets better].~When the weather gets better, we'll go home.|После when о будущем настоящее время.|A220
+
+@A222
+Я плохо запоминаю имена.|I'm [bad at remembering] names.~I am not good at remembering names.|У bad тот же предлог, что у good. Дальше занятие с -ing.
+Кто отвечает за билеты?|Who is [responsible for] the tickets?|Отвечать это be responsible, предлог for.
+Она устала ждать.|She is [tired of waiting].|Надоело это tired of, дальше -ing.
+Этот город похож на Прагу. Используй similar.|This city is [similar to] Prague.~This town is similar to Prague.|Similar берёт to.
+Лекция была интересной, но мы очень устали.|The lecture was [interesting], but we were very [tired].~The lecture was interesting, but we got very tired.|Лекция вызывает интерес, а устали мы.|A221
+Как только я закончу, я помогу тебе.|[As soon as] I finish, I'll help you.~I'll help you as soon as I finish.~As soon as I'm done, I'll help you.|После as soon as настоящее время.|A220
+
+@A223
+На что ты смотришь?|What are you [looking at]?|Предлог остаётся в конце вопроса.
+Этот рюкзак принадлежит моей сестре. Используй belong.|This backpack [belongs to] my sister.~The backpack belongs to my sister.~This rucksack belongs to my sister.|Belong берёт to, а в русском предлога нет.
+Мы обсудили этот план вчера.|We [discussed this plan] yesterday.|Discuss обходится без предлога.
+Он не слушает своих родителей.|He doesn't [listen to] his parents.|Listen берёт to.
+Я интересуюсь историей этого города.|I'm [interested in] the history of this city.~I am interested in the history of this town.~I'm interested in this city's history.|Interested берёт in.|A222
+Её последняя книга была разочаровывающей.|Her last book was [disappointing].~Her latest book was disappointing.|Книга вызывает чувство, поэтому ing.|A221
+
+@A224
+«I was at the party.» Скажи, что Том тоже.|[So was Tom].~Tom was too.~Tom was there too.|В утверждении есть was, его и повторяешь. Том встаёт в конец.
+Мой брат не ест мясо, и моя сестра тоже.|My brother doesn't eat meat, and [neither does] my sister.~My brother doesn't eat meat, and my sister doesn't either.~My brother doesn't eat meat and nor does my sister.|Первая часть отрицательная, поэтому neither. С сестрой does.
+Вчера я остался дома, и мои соседи тоже.|Yesterday I stayed at home, and [so did] my neighbours.~I stayed at home yesterday, and so did my neighbours.~Yesterday I stayed at home, and my neighbours did too.~I stayed at home yesterday, and my neighbours did too.|Stayed прячет did.
+Анна была права, и ты тоже.|Anna was right, and [so were you].~Anna was right, and you were too.~Anna was right, and you were right too.|С you форма was меняется на were.
+О чём они говорят?|What are they [talking about]?~What do they talk about?|Предлог about остаётся в конце.|A223
+Он боится летать.|He is [afraid of flying].~He's scared of flying.~He is afraid to fly.|Afraid берёт of, дальше -ing.|A222
+
+@A225
+Ты сделал три ошибки.|You [made] three mistakes.~You've made three mistakes.|Ошибки появились, поэтому make.
+Кто делает уборку в вашей семье?|Who [does the cleaning] in your family?|Уборку выполняют, поэтому do. Who подлежащее, глагол с es.
+Становится холодно. Закрой окно.|It's [getting cold]. Close the window.~It's getting cold. Shut the window.~It is getting cold. Close the window, please.|Погода меняется, поэтому get.
+Мы хорошо провели время на пляже. Нужное сочетание have fun.|We [had fun] at the beach.~We had fun on the beach.|Веселье «имеют», поэтому had fun.
+Я не люблю готовить, и мой муж тоже.|I don't like cooking, and [neither does] my husband.~I don't like cooking, and my husband doesn't either.~I don't like to cook, and neither does my husband.|Первая часть отрицательная, поэтому neither. С мужем does.|A224
+Кто заплатил за ужин?|Who [paid for] dinner?~Who paid for the dinner?|За что платят, вводит for. Who подлежащее, поэтому без did.|A223
+
+@A226
+Аптека напротив школы.|The pharmacy is [opposite] the school.~The chemist's is opposite the school.~The pharmacy is across from the school.|Opposite обходится без of и to.
+Я сидел между двумя незнакомцами.|I was sitting [between] two strangers.~I sat between two strangers.|Их двое, поэтому between.
+За домом есть старый сад.|There is an old garden [behind] the house.~There's an old garden behind the house.~Behind the house there is an old garden.|Behind это позади.
+Не стой перед телевизором!|Don't stand [in front of] the TV!~Don't stand in front of the TV.|Перед чем-то это in front of, все три слова.
+Мы сделали перерыв и выпили кофе.|We [took a break] and had some coffee.~We had a break and drank coffee.~We took a break and had coffee.~We took a break and drank some coffee.~We had a break and had some coffee.|Перерыв берут через take или have.|A225
+«I didn't like the film.» Скажи, что ты тоже. Начни с neither.|[Neither did I].|Фраза отрицательная и о прошлом, поэтому neither и did.|A224
+
+@A227
+Почему этот магазин закрыт? Потому что сегодня праздник.|[Why is] this shop closed? [Because] it's a holiday today.~Why is this shop closed? Because today is a holiday.~Why is this shop closed? Because it's a holiday.|Why спрашивает, because отвечает. Is стоит перед подлежащим.
+Какого роста твой брат?|[How tall] is your brother?|О росте спрашивают через how tall, дальше is.
+Какой автобус идёт в центр?|[Which bus] goes to the centre?~Which bus goes to the city centre?|Выбор из известных автобусов. Which bus подлежащее, поэтому без does.
+Как часто ходит этот поезд?|[How often] does this train run?~How often does this train go?|О частоте спрашивают через how often и does.
+Банк между аптекой и кафе.|The bank is [between] the pharmacy and the cafe.~The bank is between the chemist's and the cafe.|С двух сторон это between и and.|A226
+Мне нужно постирать. Нужное сочетание do the laundry.|I need to [do the laundry].~I have to do the laundry.~I must do the laundry.|Стирку выполняют, поэтому do.|A225
+
+@A228
+Её день рождения двадцатого марта.|Her birthday is on the [twentieth] of March.~Her birthday is on March the twentieth.~Her birthday is on the 20th of March.~Her birthday is on March twentieth.~Her birthday is on 20 March.|Число месяца порядковое, предлог on.
+Этот стадион вмещает двадцать тысяч человек. Используй hold.|This stadium holds [twenty thousand] people.~This stadium holds 20,000 people.~The stadium holds twenty thousand people.|После точного числа thousand без s.
+На площади были тысячи людей.|There were [thousands of] people in the square.~There were thousands of people on the square.|Точного числа нет, поэтому thousands of.
+Наш номер на пятом этаже.|Our room is on the [fifth] floor.|Этаж по порядку, поэтому fifth.
+Сколько лет этой церкви?|[How old] is this church?|О возрасте спрашивают через how old и is.|A227
+Кошка спит под столом, а собака рядом с дверью.|The cat is sleeping under the table, and the dog is [next to] the door.~The cat is sleeping under the table and the dog is by the door.~The cat is asleep under the table, and the dog is next to the door.~The cat is sleeping under the table, and the dog is near the door.|Совсем рядом это next to.|A226
+
+@A229
+Можно мне ещё один стакан воды?|Can I have [another] glass of water?~Could I have another glass of water?~May I have another glass of water?|Ещё один это another одним словом.
+Одни люди любят жару, другие любят холод.|Some people like heat, and [others] like cold.~Some people like the heat, others like the cold.~Some people love heat, others love cold.~Some people like hot weather, others like cold weather.|Без существительного после слова нужно others.
+Где другой носок?|Where is [the other] sock?|Носков два, второй известен, поэтому the other.
+Давай попробуем другой ресторан.|Let's try [another] restaurant.~Let's try a different restaurant.|Любой другой один, поэтому another.
+Второго января магазины закрыты.|The shops are closed on the [second] of January.~On the second of January the shops are closed.~The shops are closed on January the second.~The shops are closed on the 2nd of January.~The shops are closed on January second.|Число порядковое, предлог on.|A228
+Какая из этих сумок твоя?|[Which] of these bags is yours?~Which bag is yours?~Which one of these bags is yours?|Выбор из известных, поэтому which.|A227
+
+@A230
+В конце концов мы нашли дорогу.|[In the end] we found the way.~In the end, we found our way.~In the end, we found the road.|Итог после долгих поисков это in the end.
+Поезд прибыл точно вовремя.|The train arrived exactly [on time].~The train came exactly on time.~The train was exactly on time.|По расписанию это on time.
+В конце урока учитель дал нам тест.|[At the end of] the lesson the teacher gave us a test.~The teacher gave us a test at the end of the lesson.~At the end of the class the teacher gave us a test.|Часть урока, поэтому at the end of.
+Сначала она мне не понравилась.|[At first] I didn't like her.~I didn't like her at first.|Потом мнение изменилось, поэтому at first.
+Одна сестра живёт в Осло, а другая в Риме. Их две.|One sister lives in Oslo, and [the other] lives in Rome.~One sister lives in Oslo, and the other in Rome.~One sister lives in Oslo and the other one lives in Rome.|Сестёр две, вторая известна, поэтому the other.|A229
+Этот телефон стоил триста фунтов.|This phone cost [three hundred] pounds.~This phone cost £300.~The phone cost three hundred pounds.|После точного числа hundred без s.|A228

@@ -15,16 +15,16 @@
 Где ключи от моей машины?|Where are [the keys] to my car?~Where are my car keys?~Where are the keys for my car?|Ключи можно определить по машине. В коротком варианте my car keys слово my уже указывает, чьи они.
 Я купил фонарь для велосипеда.|I bought [a light] for my bike.~I bought a bike light.~I bought a light for my bicycle.|Собеседник впервые узнаёт про покупку. Назови один предмет.|What did you buy at the shop?
 Фонарь у меня в сумке.|[The light] is in my bag.|Теперь фонарь уже знаком собеседнику по твоей первой реплике.|Where's the light now?
-Мы нашли зонт.|We found [an umbrella].
-Зонт был мокрым.|[The umbrella] was wet.
-Я люблю сыр.|I love [cheese].~I like cheese.
-Сыр в холодильнике свежий.|[The cheese] in the fridge is fresh.~The cheese in the refrigerator is fresh.
-Книги тяжёлые. Ты говоришь о книгах вообще.|[Books] are heavy.
-Книги на полке старые.|[The books] on the shelf are old.
+Мы нашли зонт.|We found [an umbrella].|Зонт впервые, перед гласным звуком an.
+Зонт был мокрым.|[The umbrella] was wet.|Зонт уже известен, поэтому the.
+Я люблю сыр.|I love [cheese].~I like cheese.|Сыр вообще, поэтому без артикля.
+Сыр в холодильнике свежий.|[The cheese] in the fridge is fresh.~The cheese in the refrigerator is fresh.|Сыр именно в этом холодильнике, поэтому the.
+Книги тяжёлые. Ты говоришь о книгах вообще.|[Books] are heavy.|Книги вообще, поэтому множественное без артикля.
+Книги на полке старые.|[The books] on the shelf are old.|Книги именно на этой полке, поэтому the.
 Она архитектор.|She is [an architect].|У architect в начале гласный звук, поэтому перед профессией нужен an.
-Она врач из нашей школы. У нас один врач.|She is [the doctor] at our school.~She is the doctor from our school.~She is our school doctor.
-Нам нужен час.|We need [an hour].
-Нам нужен день.|We need [a day].
+Она врач из нашей школы. У нас один врач.|She is [the doctor] at our school.~She is the doctor from our school.~She is our school doctor.|Врач в школе один, поэтому the.
+Нам нужен час.|We need [an hour].|H в hour не звучит, поэтому an.
+Нам нужен день.|We need [a day].|Day начинается с согласного звука, поэтому a.
 
 @A202|Чья сумка осталась в поезде|На полке две похожие сумки. Спроси, кому они принадлежат, и объясни, у кого лежат билеты.
 Можно убрать название вещи?|С названием вещи скажи my bag или your bag. Если вещь уже названа, всю группу заменяют mine, yours, his, hers, ours или theirs.|Подставь слово «сумка». Если дальше идёт bag, получится her bag, а если сумка уже понятна, достаточно hers. У his обе формы совпадают. В словах yours и theirs апострофа нет.
@@ -43,16 +43,16 @@
 У нас нет карты.|We [haven't got] a map.~We don't have a map.~We've got no map.|В have got отрицание ставь после have. В варианте с одним have понадобится don't.
 Нет, это сумка моего отца.|No, it's my [father's] bag.~No, it's my dad's bag.~No, this is my father's bag.~No, that's my dad's bag.|Назови владельца перед bag. У одного человека апостроф стоит перед s.|Is that your bag on the seat?
 У него есть синяя сумка.|He [has got] a blue bag.~He has a blue bag.|Проверь владельца. С he получаем has got, в разговоре часто слышно he's got.|How can I tell which bag is his?
-Чьи это очки?|[Whose] glasses are these?~Whose are these glasses?
-Эти очки его.|These glasses are [his].~These are his glasses.
-У них есть машина?|[Have they got] a car?~Do they have a car?
-У неё нет машины.|She [hasn't got] a car.~She doesn't have a car.~She's got no car.
-Это комната моих родителей.|This is my [parents'] room.~It's my parents' room.
-Это комната моего сына.|This is my [son's] room.~It's my son's room.
-Эта чашка твоя?|Is this cup [yours]?~Is this your cup?
-Моя чашка белая.|[My cup] is white.
-Их стол у окна.|[Their table] is by the window.~Their table is next to the window.
-Стол у окна наш.|The table by the window is [ours].~The table next to the window is ours.
+Чьи это очки?|[Whose] glasses are these?~Whose are these glasses?|Whose стоит прямо перед предметом. Очков «пара», поэтому are и these.
+Эти очки его.|These glasses are [his].~These are his glasses.|His одинаково с предметом и без него.
+У них есть машина?|[Have they got] a car?~Do they have a car?|В вопросе have выходит вперёд, got остаётся.
+У неё нет машины.|She [hasn't got] a car.~She doesn't have a car.~She's got no car.|С she нужно hasn't got.
+Это комната моих родителей.|This is my [parents'] room.~It's my parents' room.|Родителей двое, поэтому апостроф после s.
+Это комната моего сына.|This is my [son's] room.~It's my son's room.|Сын один, поэтому апостроф перед s.
+Эта чашка твоя?|Is this cup [yours]?~Is this your cup?|Предмета после слова нет, поэтому yours.
+Моя чашка белая.|[My cup] is white.|Предмет назван, поэтому my.
+Их стол у окна.|[Their table] is by the window.~Their table is next to the window.|Перед table нужен their.
+Стол у окна наш.|The table by the window is [ours].~The table next to the window is ours.|После is предмета нет, поэтому ours.
 
 @A203|В пустом офисе|Ты зашёл в офис вечером. Уточни, остался ли там кто-нибудь и куда делась зарядка.
 Ищешь человека, вещь или место?|Окончания -one, -thing и -where помогают назвать человека, вещь и место. С some- ты предполагаешь, что кто-то или что-то есть, а с any- часто оставляешь вопрос открытым.|Сравни Someone called и Did anyone call? Если слышишь голос и ждёшь подтверждения, можно спросить Is someone there? В предложении угощения тоже естественно Would you like something to eat? В утверждении anyone бывает и в смысле «кто угодно».
@@ -71,21 +71,21 @@
 Мы ничего не купили.|We [didn't buy anything].~We bought nothing.|После didn't возвращается начальная форма buy. Без didn't понадобится bought и отрицательное nothing.
 Я оставил её где-то здесь.|I left it [somewhere] here.~I left it somewhere around here.~I left it here somewhere.|Ты знаешь примерное место, но точку назвать не можешь.|Where did you leave your charger?
 Я уже везде посмотрел.|I already looked [everywhere].~I've already looked everywhere.~I looked everywhere already.~I've looked everywhere already.|Everywhere охватывает все места, которые ты проверил.|Did you look under the desks?
-Тебе кто-нибудь помог?|Did [anyone] help you?~Did anybody help you?~Did someone help you?
-Мне никто не помог.|[No one] helped me.~Nobody helped me.
-Всё готово.|[Everything is] ready.
-Ничего не готово.|[Nothing is] ready.
-Я хочу поехать куда-нибудь в тепло.|I want to go [somewhere warm].~I want to travel somewhere warm.
-Я никуда не ездил.|I [didn't go anywhere].~I went nowhere.~I didn't travel anywhere.
-У двери кто-то стоит.|[Someone] is standing by the door.~Somebody is standing by the door.~Someone is standing at the door.
-У двери никто не стоит.|[No one] is standing by the door.~Nobody is standing by the door.~Nobody is standing at the door.~No one is standing at the door.
-Все знают мой адрес.|[Everyone knows] my address.~Everybody knows my address.
-Никто не знает мой адрес.|[Nobody knows] my address.~No one knows my address.
+Тебе кто-нибудь помог?|Did [anyone] help you?~Did anybody help you?~Did someone help you?|В вопросе обычно anyone, help без окончания.
+Мне никто не помог.|[No one] helped me.~Nobody helped me.|No one уже отрицает, поэтому helped без didn't.
+Всё готово.|[Everything is] ready.|Everything единственное, поэтому is.
+Ничего не готово.|[Nothing is] ready.|Nothing отрицает само, поэтому is без not.
+Я хочу поехать куда-нибудь в тепло.|I want to go [somewhere warm].~I want to travel somewhere warm.|В утверждении somewhere, признак после него.
+Я никуда не ездил.|I [didn't go anywhere].~I went nowhere.~I didn't travel anywhere.|В didn't уже есть «не», поэтому anywhere.
+У двери кто-то стоит.|[Someone] is standing by the door.~Somebody is standing by the door.~Someone is standing at the door.|Someone единственное, поэтому is standing.
+У двери никто не стоит.|[No one] is standing by the door.~Nobody is standing by the door.~Nobody is standing at the door.~No one is standing at the door.|No one отрицает само, поэтому is без not.
+Все знают мой адрес.|[Everyone knows] my address.~Everybody knows my address.|С everyone глагол как с he, поэтому knows.
+Никто не знает мой адрес.|[Nobody knows] my address.~No one knows my address.|Nobody отрицает само, поэтому knows без doesn't.
 
 @A204|Что осталось для пикника|Перед выездом ты проверяешь запасы. Как показать, что еды немного, но перекусить всё-таки можно?
 Можно посчитать по одному?|С предметами во множественном числе используй many, с веществом или общим количеством бери much. В разговорном утверждении с обоими типами часто звучит a lot of.|Посмотри на слово сразу после количества. В How much juice речь о количестве сока, в How many bottles of juice считаются бутылки. Much и many особенно удобны в вопросах и отрицаниях. В утверждении We have a lot of juice звучит обычно для разговора.
-Считаем порции|We don't have [many] sandwiches.|У нас немного бутербродов.|У каждого бутерброда свои границы. Sandwiches уже во множественном числе.
-Мерим объём|We don't have [much] juice.|У нас немного сока.|Говоришь об общем количестве напитка. Выбирать единицу измерения пока не нужно.
+Считаем порции|We don't have [many] sandwiches.|У нас не очень много бутербродов.|У каждого бутерброда свои границы. Sandwiches уже во множественном числе.
+Мерим объём|We don't have [much] juice.|У нас не очень много сока.|Говоришь об общем количестве напитка. Выбирать единицу измерения пока не нужно.
 Осталось немного или почти ничего?|A few и a little подчёркивают, что кое-что есть. Few и little без a обращают внимание на нехватку.|С вещами поштучно сравни a few apples и few apples. С общим запасом сравни a little bread и little bread. По одной форме нельзя узнать, хватит ли на всех. Это зависит от планов и количества людей.
 Что-то есть|We have [a little] water left.|У нас осталось немного воды.|Можно сделать несколько глотков. Говорящий выделяет то, что осталось.
 Почти нет|We have [little] water left.|У нас почти не осталось воды.|Теперь в центре внимания нехватка воды. В разговоре можно сказать very little.
@@ -99,16 +99,16 @@
 Вчера в магазине было очень мало людей.|There were very [few people] in the shop yesterday.~There were very few people in the store yesterday.~Yesterday there were very few people in the shop.~Yesterday there were very few people in the store.|People уже множественное число, поэтому were и few.
 Да, у нас много риса.|Yes, we have [a lot of] rice.~Yes, we've got a lot of rice.~Yes, we have lots of rice.|Речь о запасе риса без уточнения, поэтому a lot of rice. A lot of the rice означало бы большую часть уже известного запаса.|Have we got enough rice for dinner?
 А вот овощей у нас мало.|But we have [few vegetables].~But we don't have many vegetables.~But we've got very few vegetables.~But we haven't got many vegetables.|Овощи можно считать. В разговоре для нехватки удобно отрицание с many.|Great. What about vegetables?
-Сколько сахара осталось?|How [much sugar] is left?~How much sugar do we have left?
-Сколько пакетиков сахара осталось?|How [many sugar packets] are left?~How many packets of sugar are left?~How many packets of sugar do we have left?
-У нас ещё есть немного молока.|We still have [a little milk].~We've still got a little milk.~We still have some milk.
-Молока осталось очень мало.|There's very [little milk] left.~We have very little milk left.
-У неё несколько друзей в Риме.|She has [a few friends] in Rome.~She's got a few friends in Rome.~She has several friends in Rome.
-У неё очень мало друзей в Риме.|She has very [few friends] in Rome.~She's got very few friends in Rome.
-В парке много деревьев.|There are [a lot of trees] in the park.~There are lots of trees in the park.~There are many trees in the park.
-Здесь много снега.|There's [a lot of snow] here.~There's lots of snow here.
-Мы не взяли много еды.|We didn't take [much food].~We didn't bring much food.~We didn't take a lot of food.~We didn't bring a lot of food.
-Мы не взяли много тарелок.|We didn't take [many plates].~We didn't bring many plates.~We didn't take a lot of plates.~We didn't bring a lot of plates.
+Сколько сахара осталось?|How [much sugar] is left?~How much sugar do we have left?|Сахар не считают, поэтому much и is.
+Сколько пакетиков сахара осталось?|How [many sugar packets] are left?~How many packets of sugar are left?~How many packets of sugar do we have left?|Считаем пакетики, поэтому many и are.
+У нас ещё есть немного молока.|We still have [a little milk].~We've still got a little milk.~We still have some milk.|Немного есть, поэтому a little.
+Молока осталось очень мало.|There's very [little milk] left.~We have very little milk left.|Почти не осталось, поэтому very little без a.
+У неё несколько друзей в Риме.|She has [a few friends] in Rome.~She's got a few friends in Rome.~She has several friends in Rome.|Несколько есть, поэтому a few.
+У неё очень мало друзей в Риме.|She has very [few friends] in Rome.~She's got very few friends in Rome.|Почти нет, поэтому very few без a.
+В парке много деревьев.|There are [a lot of trees] in the park.~There are lots of trees in the park.~There are many trees in the park.|Деревья считают, поэтому there are.
+Здесь много снега.|There's [a lot of snow] here.~There's lots of snow here.|Снег не считают, поэтому there is.
+Мы не взяли много еды.|We didn't take [much food].~We didn't bring much food.~We didn't take a lot of food.~We didn't bring a lot of food.|В отрицании с едой much.
+Мы не взяли много тарелок.|We didn't take [many plates].~We didn't bring many plates.~We didn't take a lot of plates.~We didn't bring a lot of plates.|Тарелки считают, поэтому many.
 
 @A205|Выбираем место для встречи|Два кафе похожи по цене, зато в одном быстрее обслуживают. Объясни команде, где хватит места для всех.
 Как сказать, что разницы нет?|Равенство передаёт as + признак + as. Если признак выражен слабее, помогут less или not as … as.|В as quiet as бери обычное quiet. Форму quieter оставь для сравнения с than. В less expensive than цена ниже, а в as expensive as она такая же. С коротким словом часто удобнее сказать not as big as.
@@ -127,16 +127,16 @@
 У нас мало времени, и все говорят слишком быстро.|We have little time, and everyone speaks [too fast].~We don't have much time, and everyone speaks too quickly.~We have little time and everybody speaks too quickly.~We don't have much time and everyone speaks too fast.|Time сочетается с little. После everyone глагол получает -s, а too относится к скорости.
 Нет, он слишком маленький для восьми человек.|No, it's [too small] for eight people.~No, it is too small for eight.~No, the table is too small for eight people.|Too показывает, что за столом все не поместятся.|Can we use this table?
 Да, там достаточно места для всех.|Yes, there's [enough room] for everyone.~Yes, there is enough space for everyone.~Yes, there's enough room for everybody.|Room здесь означает свободное место. Enough стоит перед ним.|What about the big table by the window?
-Эта комната такая же светлая, как моя.|This room is [as bright as] mine.~This room is as light as mine.
-Эта комната не такая светлая, как моя.|This room isn't [as bright as] mine.~This room isn't as light as mine.
-Он хороший водитель.|He is [a good driver].
-Он хорошо водит машину.|He drives [well].~He drives a car well.
-Суп слишком горячий.|The soup is [too hot].
-Суп уже достаточно горячий.|The soup is already [hot enough].~The soup is hot enough already.
-Она говорит так же медленно, как я.|She speaks [as slowly as] I do.~She speaks as slowly as me.~She talks as slowly as I do.
-Она говорит слишком медленно.|She speaks [too slowly].~She talks too slowly.
-У нас достаточно чашек?|Do we have [enough cups]?~Have we got enough cups?
-Эти чашки достаточно большие?|Are these cups [big enough]?~Are these cups large enough?
+Эта комната такая же светлая, как моя.|This room is [as bright as] mine.~This room is as light as mine.|As стоит с двух сторон, признак без er.
+Эта комната не такая светлая, как моя.|This room isn't [as bright as] mine.~This room isn't as light as mine.|Not as … as значит «меньше, чем».
+Он хороший водитель.|He is [a good driver].|Водитель какой? Good стоит перед существительным.
+Он хорошо водит машину.|He drives [well].~He drives a car well.|Водит как? Нужно наречие well.
+Суп слишком горячий.|The soup is [too hot].|Too стоит перед признаком.
+Суп уже достаточно горячий.|The soup is already [hot enough].~The soup is hot enough already.|Enough стоит после признака.
+Она говорит так же медленно, как я.|She speaks [as slowly as] I do.~She speaks as slowly as me.~She talks as slowly as I do.|Говорит как? Нужно slowly между двумя as.
+Она говорит слишком медленно.|She speaks [too slowly].~She talks too slowly.|Too стоит и перед наречием.
+У нас достаточно чашек?|Do we have [enough cups]?~Have we got enough cups?|Перед предметом enough стоит впереди.
+Эти чашки достаточно большие?|Are these cups [big enough]?~Are these cups large enough?|После признака enough стоит сзади.
 
 @A206|Работа на время ремонта|Ты обычно работаешь в офисе, но там меняют окна. Объясни коллеге, где тебя искать на этой неделе.
 Какой период ты описываешь?|Для обычного порядка дел бери Present Simple. Для временной ситуации вокруг настоящего момента подойдёт am, is или are с формой на -ing.|Спроси себя, рассказываешь ли ты о привычном устройстве жизни. I take the bus звучит как обычный маршрут. В I’m taking the bus this month виден временный выбор, даже если ты сейчас сидишь дома. В нейтральном порядке место часто ставят перед временем, например at home this week.
@@ -155,16 +155,16 @@
 Почему он сегодня едет на автобусе?|Why [is he taking] the bus today?~Why is he going by bus today?~Why is he riding the bus today?|Ты спрашиваешь о сегодняшнем выборе. Поставь is перед he, а действие оставь в форме на -ing.
 Обычно она обедает внизу.|She usually [has lunch] downstairs.~She usually eats lunch downstairs.|После she в Simple глагол меняется. Usually стоит перед смысловым глаголом.|Where does Nina usually have lunch?
 Сегодня она обедает с клиентом.|She [is having lunch] with a client today.~Today she's having lunch with a client.~She is eating lunch with a client today.|В этом ответе have означает занятие. Речь о сегодняшнем обеде.|Can I join her today?
-Он каждый день носит очки.|He [wears] glasses every day.
-Сегодня он носит линзы.|He [is wearing] contact lenses today.~Today he's wearing contact lenses.~He's wearing contacts today.
+Он каждый день носит очки.|He [wears] glasses every day.|Каждый день это привычка, поэтому wears.
+Сегодня он носит линзы.|He [is wearing] contact lenses today.~Today he's wearing contact lenses.~He's wearing contacts today.|Только сегодня, поэтому is wearing.
 У них есть два кота.|They [have] two cats.~They've got two cats.~They have 2 cats.|Have здесь обозначает владение. Укажи количество перед cats.
-Они сейчас завтракают.|They [are having] breakfast now.~They're eating breakfast now.~They're having breakfast right now.
-Я не понимаю этот вопрос.|I [don't understand] this question.
-Я сейчас читаю твой вопрос.|I [am reading] your question now.~I'm reading your question right now.
-Она часто ездит в Берлин?|[Does she often go] to Berlin?~Does she often travel to Berlin?
-Она сейчас едет в Берлин?|[Is she going] to Berlin now?~Is she traveling to Berlin now?~Is she travelling to Berlin now?
-Я думаю, что ты прав.|I [think] you're right.~I think that you are right.
-Я обдумываю твою идею.|I [am thinking about] your idea.~I'm considering your idea.
+Они сейчас завтракают.|They [are having] breakfast now.~They're eating breakfast now.~They're having breakfast right now.|Завтракают сейчас, поэтому are having.
+Я не понимаю этот вопрос.|I [don't understand] this question.|Understand это состояние, поэтому без -ing.
+Я сейчас читаю твой вопрос.|I [am reading] your question now.~I'm reading your question right now.|Читают сейчас, поэтому am reading.
+Она часто ездит в Берлин?|[Does she often go] to Berlin?~Does she often travel to Berlin?|Often говорит о привычке, поэтому does.
+Она сейчас едет в Берлин?|[Is she going] to Berlin now?~Is she traveling to Berlin now?~Is she travelling to Berlin now?|Now говорит о пути сейчас, поэтому is going.
+Я думаю, что ты прав.|I [think] you're right.~I think that you are right.|Think как мнение это состояние, поэтому без -ing.
+Я обдумываю твою идею.|I [am thinking about] your idea.~I'm considering your idea.|Обдумывать это процесс, поэтому am thinking about.
 
 @A207|Гость заблудился на станции|Ты встречаешь друга после поездки. Объясни, где ты стоишь, куда ему идти и через что пройти.
 Где ты и куда идёшь?|At обозначает место как точку встречи, in выделяет внутреннее пространство, on показывает поверхность. Для пути к цели бери to, для перехода внутрь или на поверхность подойдут into и onto.|Встретиться at the station можно и у входа. В in the station важно, что ты внутри. Сравни The cat is on the sofa и The cat jumped onto the sofa. С обычным глаголом enter место идёт сразу, например enter the building.
@@ -183,16 +183,16 @@
 Она сейчас переходит улицу.|She is walking [across] the street now.~She's crossing the street now.~She's crossing the road now.~She's walking across the road right now.|Тебе важны движение с одной стороны на другую и то, что оно ещё идёт.
 Пройди через сад.|Walk [through] the garden.~Go through the garden.|Собеседник будет идти по дорожке внутри сада. В просьбе начинай с глагола.|I'm at the hotel gate. Where do I go?
 Да, я уже в отеле.|Yes, I'm already [in] the hotel.~Yes, I'm in the hotel already.~Yes, I'm already inside the hotel.|На вопрос о том, внутри ли ты, отвечай через in или inside.|Are you inside the hotel yet?
-Ключи на полке.|The keys are [on] the shelf.
-Я положил ключи на полку.|I put the keys [on] the shelf.~I put the keys onto the shelf.
-Зайди в комнату.|Walk [into] the room.~Go into the room.~Enter the room.~Go in the room.
-Подойди к двери.|Walk [to] the door.~Go to the door.~Walk up to the door.
-Когда вы приехали в Италию?|When did you arrive [in] Italy?~When did you get to Italy?
-Когда вы приехали в аэропорт?|When did you arrive [at] the airport?~When did you get to the airport?
-Мы перешли мост пешком.|We walked [across] the bridge.~We crossed the bridge on foot.~We walked over the bridge.
-Мы прошли через лес.|We walked [through] the forest.~We went through the forest.~We walked through the woods.
-Вчера он вошёл в банк.|He [entered] the bank yesterday.~Yesterday he entered the bank.~He went into the bank yesterday.
-Сейчас он в банке.|He is [in] the bank now.~He is at the bank now.~He's in the bank right now.
+Ключи на полке.|The keys are [on] the shelf.|Предмет лежит на поверхности, поэтому on.
+Я положил ключи на полку.|I put the keys [on] the shelf.~I put the keys onto the shelf.|Put сразу говорит о движении, хватает on.
+Зайди в комнату.|Walk [into] the room.~Go into the room.~Enter the room.~Go in the room.|Внутрь движутся через into.
+Подойди к двери.|Walk [to] the door.~Go to the door.~Walk up to the door.|К двери это to, без входа.
+Когда вы приехали в Италию?|When did you arrive [in] Italy?~When did you get to Italy?|Со страной arrive in.
+Когда вы приехали в аэропорт?|When did you arrive [at] the airport?~When did you get to the airport?|С аэропортом arrive at.
+Мы перешли мост пешком.|We walked [across] the bridge.~We crossed the bridge on foot.~We walked over the bridge.|С одного края моста на другой это across.
+Мы прошли через лес.|We walked [through] the forest.~We went through the forest.~We walked through the woods.|Лес вокруг тебя, поэтому through.
+Вчера он вошёл в банк.|He [entered] the bank yesterday.~Yesterday he entered the bank.~He went into the bank yesterday.|Enter обходится без предлога.
+Сейчас он в банке.|He is [in] the bank now.~He is at the bank now.~He's in the bank right now.|Он внутри, поэтому in.
 
 @A208|Помощь на стойке регистрации|Ты приехал раньше времени. Попроси оставить багаж, спроси разрешения воспользоваться телефоном и предложи помощь.
 Кто будет действовать?|Can you и Could you просят собеседника что-то сделать. С Can I, Could I или более официальным May I ты спрашиваешь, можно ли тебе самому это сделать.|После модального глагола ставь основу без to, например Could you wait? Здесь could делает просьбу мягче. Если разрешаешь, естественно ответить Yes, you can или более официально Yes, you may. Для простой просьбы к другому человеку начни с Can you, а не May you.
@@ -211,16 +211,16 @@
 Хочешь пойти с нами в музей?|[Would you like to go] to the museum with us?~Would you like to come to the museum with us?~Do you want to go to the museum with us?|Первое to перед go открывает действие, второе перед the museum указывает цель движения.
 Можно мне оставить здесь багаж?|[Can I leave] my luggage here?~Could I leave my luggage here?~May I leave my luggage here?~Can I leave my bags here?~Could I leave my bags here?|Ты спрашиваешь, разрешат ли тебе оставить вещи. Luggage обозначает багаж целиком.|Your room isn't ready yet. How can I help?
 Спасибо. Не могли бы вы также вызвать мне такси?|Thanks. [Could you also call] me a taxi?~Thank you. Could you also call a taxi for me?~Thanks. Could you call me a taxi too?~Thank you. Could you also call me a taxi?|Теперь ты просишь сотрудника сделать ещё одно дело. Also можно поставить перед call.|Of course. We'll keep it behind the desk.
-Ты умеешь водить машину?|[Can you drive]?~Can you drive a car?
-Раньше я умел водить грузовик.|I [could drive] a truck before.~I could drive a truck in the past.~I used to be able to drive a truck.
-Можно мне взять эту ручку?|[May I take] this pen?~Can I take this pen?~Could I take this pen?
-Можешь принести мне ручку?|[Can you bring] me a pen?~Could you bring me a pen?~Could you bring a pen to me?
-Хотите воды?|[Would you like] some water?~Would you like water?
-Хотите подождать снаружи?|[Would you like to wait] outside?~Do you want to wait outside?
-Моя сестра умеет петь.|My sister [can sing].
-В детстве моя сестра умела танцевать.|My sister [could dance] as a child.~As a child my sister could dance.~My sister could dance when she was a child.
-Не мог бы ты говорить медленнее?|[Could you speak] more slowly?~Could you speak slower?~Can you speak more slowly?
-Можно мне задать вопрос?|[May I ask] a question?~Could I ask a question?~Can I ask a question?~Can I ask you a question?
+Ты умеешь водить машину?|[Can you drive]?~Can you drive a car?|Умение сейчас это can.
+Раньше я умел водить грузовик.|I [could drive] a truck before.~I could drive a truck in the past.~I used to be able to drive a truck.|Умение раньше это could.
+Можно мне взять эту ручку?|[May I take] this pen?~Can I take this pen?~Could I take this pen?|Просьба разрешить это may I.
+Можешь принести мне ручку?|[Can you bring] me a pen?~Could you bring me a pen?~Could you bring a pen to me?|Просьба к другому это can you.
+Хотите воды?|[Would you like] some water?~Would you like water?|Предложение вещи это would you like, а some остаётся.
+Хотите подождать снаружи?|[Would you like to wait] outside?~Do you want to wait outside?|Предложение действия берёт to.
+Моя сестра умеет петь.|My sister [can sing].|Can одинаков для всех, sing без to.
+В детстве моя сестра умела танцевать.|My sister [could dance] as a child.~As a child my sister could dance.~My sister could dance when she was a child.|Умение в детстве это could.
+Не мог бы ты говорить медленнее?|[Could you speak] more slowly?~Could you speak slower?~Can you speak more slowly?|Could звучит мягче, slowly отвечает «как».
+Можно мне задать вопрос?|[May I ask] a question?~Could I ask a question?~Can I ask a question?~Can I ask you a question?|Разрешение это may I, вопрос «задают» через ask.
 
 @A209|Первый день на новом месте|Коллега объясняет правила общего офиса. Как понять, что обязательно, что запрещено, а что просто советуют?
 Это совет или требование?|Should показывает, что ты считаешь действие хорошей идеей. Must и have to могут передавать необходимость, в том числе правила.|Сравни You should bring a jacket и You must bring your ID. Куртку советуют, а без документа могут не пустить. О внешнем требовании удобно сказать I have to wear a badge. С he получится has to, вопрос начинается с Does he have to …?
@@ -239,16 +239,16 @@
 Сегодня ей не нужно ехать в офис.|She [doesn't have to go] to the office today.~Today she doesn't have to go to the office.~She doesn't need to go to the office today.|После doesn't используй have, даже если речь об одном человеке. Поездка остаётся возможной.
 Нет, тебе необязательно брать свой ноутбук.|No, you [don't have to bring] your laptop.~No, you don't need to bring your laptop.~No, you don't have to bring your own laptop.~No, you don't need to bring your own laptop.|Отменяешь необходимость. С mustn't ты бы запретил приносить ноутбук.|Do I have to bring my own laptop tomorrow?
 Тебе нужно показать пропуск у входа.|You [have to show] your pass at the entrance.~You must show your pass at the entrance.~You need to show your badge at the entrance.~You have to show your badge at the entrance.|Это требование при входе. После have to стоит show, место обозначь через at.|Good. What do I have to do when I arrive?
-Ему стоит позвонить врачу.|He [should call] a doctor.~He should call the doctor.~He should phone the doctor.
-Ему не стоит звонить так поздно.|He [shouldn't call] so late.~He shouldn't phone so late.~He shouldn't call this late.
-Ты обязан носить каску.|You [must wear] a helmet.~You have to wear a helmet.~You must wear a hard hat.~You have to wear a hard hat.
-Тебе необязательно носить галстук.|You [don't have to wear] a tie.~You don't need to wear a tie.
-Нам нельзя трогать картины.|We [mustn't touch] the paintings.~We can't touch the paintings.~We aren't allowed to touch the paintings.
-Нам не нужно трогать эту коробку.|We [don't have to touch] this box.~We don't need to touch this box.
-Ей приходится вставать рано.|She [has to get up] early.
-Ей обязательно вставать рано?|[Does she have to get up] early?~Must she get up early?
-Мне стоит взять зонт?|[Should I take] an umbrella?~Should I bring an umbrella?
-Тебе стоит взять его с собой.|You [should take] it with you.~You should bring it with you.
+Ему стоит позвонить врачу.|He [should call] a doctor.~He should call the doctor.~He should phone the doctor.|Совет это should, глагол без to.
+Ему не стоит звонить так поздно.|He [shouldn't call] so late.~He shouldn't phone so late.~He shouldn't call this late.|Совет не делать это shouldn't.
+Ты обязан носить каску.|You [must wear] a helmet.~You have to wear a helmet.~You must wear a hard hat.~You have to wear a hard hat.|Правило это must.
+Тебе необязательно носить галстук.|You [don't have to wear] a tie.~You don't need to wear a tie.|Необязательно, но можно, поэтому don't have to.
+Нам нельзя трогать картины.|We [mustn't touch] the paintings.~We can't touch the paintings.~We aren't allowed to touch the paintings.|Запрещено, поэтому mustn't.
+Нам не нужно трогать эту коробку.|We [don't have to touch] this box.~We don't need to touch this box.|Нужды нет, но и запрета нет, поэтому don't have to.
+Ей приходится вставать рано.|She [has to get up] early.|С she форма has to.
+Ей обязательно вставать рано?|[Does she have to get up] early?~Must she get up early?|Вопрос строит does, поэтому have to.
+Мне стоит взять зонт?|[Should I take] an umbrella?~Should I bring an umbrella?|Просим совета, поэтому should стоит впереди.
+Тебе стоит взять его с собой.|You [should take] it with you.~You should bring it with you.|Совет, take берёт предмет, а «с собой» это with you.
 
 @A210|Планы на свободную пятницу|В пятницу приезжает друг. Ты решаешь, кто встретит его на вокзале, и сверяешь планы с расписанием.
 Когда появилось решение?|Когда решаешь что-то в самом разговоре, часто звучит will с основой глагола. Для намерения, которое уже было у тебя до разговора, удобно be going to.|Услышал звонок и берёшь дело на себя? Скажи I’ll answer it. В I’m going to call Dad tonight ты делишься готовым планом. Оба способа могут говорить о будущем, и одно слово tomorrow выбор за тебя не делает.
@@ -267,16 +267,16 @@
 Сегодня я работаю дома, а завтра встречаюсь с Ниной.|I'm working from home today, and [I'm meeting] Nina tomorrow.~I'm working at home today and I'm meeting Nina tomorrow.~Today I'm working from home and tomorrow I'm meeting Nina.~Today I'm working at home and tomorrow I'm meeting Nina.|Одна и та же форма может передать временную ситуацию сегодня и договорённость на завтра.
 Я могу встретить тебя у входа.|I [can meet] you at the entrance.~I can meet you by the entrance.|Ты предлагаешь возможность. После can не добавляй to, а точку встречи отметь через at или by.|My train arrives at four. Can you meet me?
 Да, но нам придётся уйти в пять.|Yes, but we [will have to leave] at five.~Yes, but we'll have to leave at 5.~Yes, but we have to leave at five.|Нужно выразить обязанность в будущем. После will подходит have to, сочетание will must не используется.|Great. Do we have time for coffee?
-Уже поздно. Я вызову такси.|It's late. [I'll call] a taxi.~It's late. I'll call a cab.~It's late. I'll get a taxi.
-Я собираюсь купить велосипед.|I [am going to buy] a bike.~I'm going to buy a bicycle.~I plan to buy a bike.
-Наш самолёт вылетает в полдень.|Our plane [leaves] at noon.~Our plane takes off at noon.~Our flight leaves at noon.
-Мы улетаем в Рим в понедельник.|We [are flying] to Rome on Monday.~We're leaving for Rome on Monday.~We're going to fly to Rome on Monday.
-Когда заканчивается урок?|When [does the lesson end]?~What time does the lesson end?~When does the class finish?~When does the lesson finish?
-Когда ты встречаешься с Сэмом?|When [are you meeting] Sam?~What time are you meeting Sam?~When are you going to meet Sam?
-Не волнуйся, я помогу тебе.|Don't worry. [I'll help] you.~Don't worry, I will help you out.
-Она собирается искать работу.|She [is going to look] for a job.~She's going to look for work.~She plans to look for a job.
-В воскресенье я обедаю с родителями.|I [am having lunch] with my parents on Sunday.~On Sunday I'm having lunch with my parents.~I'm going to have lunch with my parents on Sunday.
-Магазин закрывается в семь вечера.|The shop [closes] at seven in the evening.~The store closes at seven in the evening.~The shop closes at 7 pm.~The store closes at 7 pm.
+Уже поздно. Я вызову такси.|It's late. [I'll call] a taxi.~It's late. I'll call a cab.~It's late. I'll get a taxi.|Решение возникло сейчас, поэтому I'll.
+Я собираюсь купить велосипед.|I [am going to buy] a bike.~I'm going to buy a bicycle.~I plan to buy a bike.|Намерение уже есть, поэтому going to.
+Наш самолёт вылетает в полдень.|Our plane [leaves] at noon.~Our plane takes off at noon.~Our flight leaves at noon.|Рейс по расписанию, поэтому leaves.
+Мы улетаем в Рим в понедельник.|We [are flying] to Rome on Monday.~We're leaving for Rome on Monday.~We're going to fly to Rome on Monday.|Билеты куплены, поэтому are flying.
+Когда заканчивается урок?|When [does the lesson end]?~What time does the lesson end?~When does the class finish?~When does the lesson finish?|Урок по расписанию, вопрос строит does.
+Когда ты встречаешься с Сэмом?|When [are you meeting] Sam?~What time are you meeting Sam?~When are you going to meet Sam?|Договорённость, поэтому are you meeting.
+Не волнуйся, я помогу тебе.|Don't worry. [I'll help] you.~Don't worry, I will help you out.|Предлагаешь помощь сейчас, поэтому I'll.
+Она собирается искать работу.|She [is going to look] for a job.~She's going to look for work.~She plans to look for a job.|Она решила раньше, поэтому is going to.
+В воскресенье я обедаю с родителями.|I [am having lunch] with my parents on Sunday.~On Sunday I'm having lunch with my parents.~I'm going to have lunch with my parents on Sunday.|Договорились, поэтому am having.
+Магазин закрывается в семь вечера.|The shop [closes] at seven in the evening.~The store closes at seven in the evening.~The shop closes at 7 pm.~The store closes at 7 pm.|Часы работы это расписание, поэтому closes.
 
 @A211|Почему я не ответил на звонок|Ты пропустил важный звонок. Расскажи, чем ты занимался в этот момент и что случилось потом.
 Ты видишь процесс или целое событие?|Чтобы заглянуть в середину прошлого действия, возьми was или were и глагол с -ing. Для целого события в прошлом подойдёт Past Simple.|Представь, что остановил запись в восемь. В At eight I was cooking в этот момент ты уже у плиты. В I cooked dinner at eight ужин попадает в рассказ как отдельное событие. По одной форме was cooking нельзя сказать, закончил ли ты готовить позже.
@@ -295,16 +295,16 @@
 Почему они не работали в тот момент?|Why [weren't they working] at that moment?~Why were they not working at that moment?~Why weren't they working then?~Why weren't they working at the time?|С they нужна форма were. В отрицательном вопросе можно вынести вперёд всё weren't.
 Я принимал душ, когда ты позвонил.|I [was taking a shower] when you called.~I was having a shower when you called.~When you called I was taking a shower.~I was in the shower when you called.|Душ уже был в процессе, когда раздался звонок.|Why didn't you answer your phone?
 Потом я перезвонил тебе.|Then I [called] you back.~I called you back later.~Then I rang you back.|Здесь началось следующее событие рассказа. Для него используй Past Simple.|What did you do after that?
-В шесть я уже ехал в офис.|At six I [was already driving] to the office.~I was already on my way to the office at six.~At six I was already going to the office.
-В шесть я вышел из дома.|I [left] home at six.~At six I left home.~I left the house at six.
-Дети играли, когда я пришёл.|The children [were playing] when I arrived.~When I arrived the children were playing.~The kids were playing when I came.
-Когда я пришёл, дети начали играть.|When I arrived, the children [started playing].~The kids started playing when I arrived.~When I came the children started to play.
-В тот момент шёл снег.|It [was snowing] then.~It was snowing at that moment.~It was snowing at the time.
-Вчера выпал снег.|It [snowed] yesterday.~Yesterday it snowed.
-Ты спал, когда я ушёл?|[Were you sleeping] when I left?~Were you asleep when I left?
-Когда ты заснул?|When [did you fall] asleep?~What time did you fall asleep?
-Пока я писал, он читал.|While I [was writing], he was reading.~He was reading while I was writing.~While I wrote he read.
-Я закончил писать и ушёл.|I [finished] writing and left.~I finished writing and went away.
+В шесть я уже ехал в офис.|At six I [was already driving] to the office.~I was already on my way to the office at six.~At six I was already going to the office.|В шесть путь уже шёл, поэтому was driving.
+В шесть я вышел из дома.|I [left] home at six.~At six I left home.~I left the house at six.|Выход это одна точка, поэтому left.
+Дети играли, когда я пришёл.|The children [were playing] when I arrived.~When I arrived the children were playing.~The kids were playing when I came.|Игра шла, приход её прервал.
+Когда я пришёл, дети начали играть.|When I arrived, the children [started playing].~The kids started playing when I arrived.~When I came the children started to play.|Игра началась после прихода, поэтому started.
+В тот момент шёл снег.|It [was snowing] then.~It was snowing at that moment.~It was snowing at the time.|Снег шёл в тот момент, поэтому was snowing.
+Вчера выпал снег.|It [snowed] yesterday.~Yesterday it snowed.|Просто факт вчерашнего дня, поэтому snowed.
+Ты спал, когда я ушёл?|[Were you sleeping] when I left?~Were you asleep when I left?|Сон шёл, поэтому were you sleeping.
+Когда ты заснул?|When [did you fall] asleep?~What time did you fall asleep?|Засыпают в одну точку, поэтому did.
+Пока я писал, он читал.|While I [was writing], he was reading.~He was reading while I was writing.~While I wrote he read.|Два процесса рядом, оба с was.
+Я закончил писать и ушёл.|I [finished] writing and left.~I finished writing and went away.|Два законченных действия, обе формы простые.
 
 @A212|Кто связался с клиентом|После встречи коллеги помнят разные детали. Выясни, кто позвонил первым, а кому пришлось перезвонить.
 Кого заменяет who?|Если пропущен тот, кто выполнил действие, поставь who на его место и оставь глагол в прошедшем времени. Если исполнитель известен, для вопроса о другом участнике бери did и основу глагола.|Начни с Nina called Tom. Замени Nina и получишь Who called Tom? Если убрать Tom, в предложении остаётся Nina и вопрос меняется на Who did Nina call? Эта проверка работает для обычного вопроса в Past Simple со смысловым глаголом.
@@ -323,16 +323,16 @@
 Что он делал, когда ты вошёл?|What [was he doing] when you came in?~What was he doing when you entered?~When you came in what was he doing?|Вопрос касается процесса. Перед he выходит was, а came in отмечает момент.
 Лена позвонила клиенту.|Lena [called] the client.~Lena phoned the client.~Lena called the customer.|В ответе верни настоящее имя на место who. Глагол остаётся в прошлом.|Who called the client?
 А кому позвонил ты?|And who [did you call]?~Who did you call?~And who did you phone?~Who did you call then?|Теперь исполнитель известен, это собеседник. Спроси о втором участнике через did.|I called someone else.
-Кто выбрал этот цвет?|Who [chose] this color?~Who chose this colour?
-Какой цвет ты выбрал?|What color [did you choose]?~Which color did you choose?~What colour did you choose?~Which colour did you choose?
-Кто тебе помог вчера?|Who [helped] you yesterday?~Who gave you a hand yesterday?
-Кому ты помог вчера?|Who [did you help] yesterday?~Whom did you help yesterday?
-Что остановило автобус?|What [stopped] the bus?
-Что остановил полицейский?|What [did the police officer stop]?~What did the policeman stop?
-Кто пригласил Мию?|Who [invited] Mia?
-Кого пригласила Мия?|Who [did Mia invite]?~Whom did Mia invite?
-Кто не заплатил за билеты?|Who [didn't pay] for the tickets?
-За что ты заплатил?|What [did you pay] for?
+Кто выбрал этот цвет?|Who [chose] this color?~Who chose this colour?|Who сам действует, поэтому chose без did.
+Какой цвет ты выбрал?|What color [did you choose]?~Which color did you choose?~What colour did you choose?~Which colour did you choose?|Выбирал ты, поэтому did и choose.
+Кто тебе помог вчера?|Who [helped] you yesterday?~Who gave you a hand yesterday?|Помогал who, поэтому helped.
+Кому ты помог вчера?|Who [did you help] yesterday?~Whom did you help yesterday?|Помогал ты, поэтому did и help.
+Что остановило автобус?|What [stopped] the bus?|What остановило, поэтому stopped без did.
+Что остановил полицейский?|What [did the police officer stop]?~What did the policeman stop?|Остановил полицейский, поэтому did stop.
+Кто пригласил Мию?|Who [invited] Mia?|Who приглашал сам, поэтому invited.
+Кого пригласила Мия?|Who [did Mia invite]?~Whom did Mia invite?|Приглашала Мия, поэтому did invite.
+Кто не заплатил за билеты?|Who [didn't pay] for the tickets?|Отрицание к подлежащему всё равно требует didn't.
+За что ты заплатил?|What [did you pay] for?|Платил ты, поэтому did, а for остаётся в конце.
 
 @A213|Перед первой поездкой|Вы обсуждаете поездку на море. Узнай, где друг уже бывал, и уточни, кто из группы сейчас в отъезде.
 Был ли такой опыт к сегодняшнему дню?|В Present Perfect соединяются have или has и третья форма глагола. Ever в вопросе часто значит «когда-нибудь», а never в ответе означает «ни разу».|Ты рассматриваешь весь доступный опыт до настоящего момента. У правильного глагола третья форма совпадает с прошлой, например visited. У неправильного сравни see, saw, seen. В Have you ever seen snow? перед you выходит have, а seen остаётся на месте.
@@ -351,16 +351,16 @@
 Мой брат ещё не дома. Он ушёл в спортзал.|My brother isn't home yet. He [has gone to] the gym.~My brother isn't at home yet. He's gone to the gym.|В первой фразе описано отсутствие сейчас. Во второй gone объясняет, куда он ушёл.
 Нет, я никогда не был в Греции.|No, I [have never been to] Greece.~No, I've never visited Greece.~No, I've never been there.|Если ты ни разу не бывал в стране, скажи never been to и назови её.|Have you ever been to Greece?
 Да, я был там один раз.|Yes, I [have been] there once.~Yes, I've visited it once.~Yes, I've been to Italy once.|Перед there обычно не требуется to. Одну поездку можно обозначить через once.|What about Italy? Have you been there?
-Ты когда-нибудь видел океан?|[Have you ever seen] the ocean?
-Я никогда не видел океан.|I [have never seen] the ocean.
-Она когда-нибудь пела на сцене?|[Has she ever sung] on stage?~Has she ever sung on a stage?
-Она пела на сцене дважды.|She [has sung] on stage twice.~She's sung twice on stage.
-Они уже сходили в магазин и вернулись.|They [have already been to] the shop.~They've already been to the store.~They've already been to the shop and come back.~They've already been to the store and come back.
-Их здесь нет. Они ушли в магазин.|They're not here. They [have gone to] the shop.~They're not here. They've gone to the store.~They aren't here. They've gone to the shop.~They aren't here. They've gone to the store.
-Мы ни разу не встречали его сестру.|We [have never met] his sister.
-Ты когда-нибудь встречал её брата?|[Have you ever met] her brother?
-Я уже бывал здесь раньше.|I [have been] here before.~I've already been here before.
-Он никогда здесь не был.|He [has never been] here.~He's never been here before.
+Ты когда-нибудь видел океан?|[Have you ever seen] the ocean?|Опыт в жизни, поэтому have you ever.
+Я никогда не видел океан.|I [have never seen] the ocean.|Never стоит между have и третьей формой.
+Она когда-нибудь пела на сцене?|[Has she ever sung] on stage?~Has she ever sung on a stage?|С she форма has, третья форма sung.
+Она пела на сцене дважды.|She [has sung] on stage twice.~She's sung twice on stage.|Раз за жизнь, поэтому has sung.
+Они уже сходили в магазин и вернулись.|They [have already been to] the shop.~They've already been to the store.~They've already been to the shop and come back.~They've already been to the store and come back.|Уже вернулись, поэтому been.
+Их здесь нет. Они ушли в магазин.|They're not here. They [have gone to] the shop.~They're not here. They've gone to the store.~They aren't here. They've gone to the shop.~They aren't here. They've gone to the store.|Ещё не вернулись, поэтому gone.
+Мы ни разу не встречали его сестру.|We [have never met] his sister.|Опыта не было, поэтому have never met.
+Ты когда-нибудь встречал её брата?|[Have you ever met] her brother?|Опыт в жизни, поэтому have you ever met.
+Я уже бывал здесь раньше.|I [have been] here before.~I've already been here before.|Был и вернулся, поэтому been.
+Он никогда здесь не был.|He [has never been] here.~He's never been here before.|С he форма has, опыта нет, поэтому never.
 
 @A214|Посылка уже пришла?|Ты ждёшь посылку и проверяешь почту. Сначала узнай, есть ли результат сейчас, потом спроси о времени доставки.
 Важен результат сейчас или время в прошлом?|В Present Perfect можно сообщить новость, которая меняет ситуацию сейчас. Когда называешь законченный отрезок прошлого, например yesterday или last week, обычно нужен Past Simple.|В I’ve lost my card собеседник слышит, что у тебя сейчас нет карты. В I lost it on Monday ты указываешь, когда это случилось. Из второй фразы самой по себе неясно, вернулась ли карта. На вопрос When did it happen? уместно назвать время.
@@ -379,16 +379,16 @@
 Когда ты в последний раз видел Анну?|When [did you last see] Anna?~When did you see Anna last?~When was the last time you saw Anna?|Ты спрашиваешь про конкретную встречу в прошлом. Did берёт на себя время, после него ставь see.
 Нет, курьер ещё не приехал.|No, the courier [hasn't arrived] yet.~No, the courier isn't here yet.~No, the delivery driver hasn't arrived yet.|Ты всё ещё ждёшь, поэтому подходит отрицательная форма с yet.|Has the courier arrived?
 Он только что позвонил мне.|He [has just called] me.~He just called me.~He's just phoned me.~He just rang me.|Звонок произошёл совсем недавно. Just стоит перед смысловым глаголом.|Have you heard from him?
-Поезд только что ушёл.|The train [has just left].~The train just left.
-Поезд ушёл десять минут назад.|The train [left] ten minutes ago.~The train left 10 minutes ago.
-Вы уже поели?|[Have you eaten] yet?~Have you already eaten?~Did you eat yet?
-Вы ели в этом кафе вчера?|[Did you eat] at this cafe yesterday?~Did you eat in this cafe yesterday?
-Она ещё не купила билеты.|She [hasn't bought] the tickets yet.~She hasn't bought tickets yet.~She didn't buy the tickets yet.
-Она купила билеты в понедельник.|She [bought] the tickets on Monday.~She bought tickets on Monday.~On Monday she bought the tickets.
-Я уже вымыл посуду.|I [have already washed] the dishes.~I've already done the dishes.~I already washed the dishes.~I already did the dishes.
-Я вымыл посуду после ужина.|I [washed] the dishes after dinner.~I did the dishes after dinner.
-Кто открыл это окно вчера?|Who [opened] this window yesterday?
-Кто уже открыл свою коробку?|Who [has already opened] their box?~Who has opened their box already?~Who already opened their box?
+Поезд только что ушёл.|The train [has just left].~The train just left.|Только что, результат свежий, поэтому has just left.
+Поезд ушёл десять минут назад.|The train [left] ten minutes ago.~The train left 10 minutes ago.|Есть ago, поэтому left.
+Вы уже поели?|[Have you eaten] yet?~Have you already eaten?~Did you eat yet?|Момент не важен, поэтому have you eaten.
+Вы ели в этом кафе вчера?|[Did you eat] at this cafe yesterday?~Did you eat in this cafe yesterday?|Вчера закончилось, поэтому did.
+Она ещё не купила билеты.|She [hasn't bought] the tickets yet.~She hasn't bought tickets yet.~She didn't buy the tickets yet.|Yet стоит в конце отрицания.
+Она купила билеты в понедельник.|She [bought] the tickets on Monday.~She bought tickets on Monday.~On Monday she bought the tickets.|Понедельник прошёл, поэтому bought.
+Я уже вымыл посуду.|I [have already washed] the dishes.~I've already done the dishes.~I already washed the dishes.~I already did the dishes.|Важен результат, already стоит после have.
+Я вымыл посуду после ужина.|I [washed] the dishes after dinner.~I did the dishes after dinner.|Назван момент, поэтому washed.
+Кто открыл это окно вчера?|Who [opened] this window yesterday?|Вчера и who подлежащее, поэтому opened без did.
+Кто уже открыл свою коробку?|Who [has already opened] their box?~Who has opened their box already?~Who already opened their box?|Результат есть сейчас, поэтому has opened.
 
 @A215|Сроки в рабочем календаре|Стажёр спрашивает, давно ли ты в компании. Заодно нужно договориться, к какому дню подготовить отчёт и до скольких открыт офис.
 Называешь длину периода или точку отсчёта?|For отвечает на вопрос «как долго», since указывает начало периода, который здесь продолжается до настоящего. During помещает событие внутрь названного периода.|Сравни for two hours и since nine. Если ты всё ещё здесь, скажи I've been here since nine. Завершённый период тоже может иметь длину, например I worked there for a year. В during lunch названо событие, внутри которого что-то случилось.
@@ -407,16 +407,16 @@
 Кто отправил письмо в понедельник?|Who [sent] the email on Monday?~Who sent the letter on Monday?|Who заменяет отправителя. Дата относится к прошлому, поэтому sent и предлог on перед днём недели.
 Я уже отправил отчёт.|I [have already sent] the report.~I already sent the report.~I've sent the report already.|Важен готовый результат к этому моменту. У send третья форма sent.|Can you send the report by noon?
 Вчера во время встречи.|Yesterday [during the meeting].~During the meeting yesterday.|В коротком ответе достаточно назвать время. During показывает, что отправка произошла в ходе встречи.|When did you send it?
-Я живу здесь с марта.|I've lived here [since March].~I've been living here since March.
-Я жил там три месяца.|I lived there [for three months].~I lived there for 3 months.
-Подожди здесь до полудня.|Wait here [until noon].~Wait here till noon.~Wait here until midday.
-Вернись к полудню.|Come back [by noon].~Be back by noon.~Get back by noon.~Return by midday.
-Библиотека открыта с двух до шести.|The library is open [from two to six].~The library is open from 2 to 6.~The library is open from two until six.
-Библиотека открыта до шести.|The library is open [until six].~The library is open till six.~The library is open until 6.
-Он спал два часа.|He slept [for two hours].~He slept for 2 hours.~He slept two hours.
-Он заснул во время фильма.|He fell asleep [during the film].~He fell asleep during the movie.
-Мы познакомились в июле.|We met [in July].
-Мы познакомились пятого июля.|We met [on July fifth].~We met on July 5.~We met on July 5th.~We met on the fifth of July.~We met on 5 July.
+Я живу здесь с марта.|I've lived here [since March].~I've been living here since March.|Март это точка начала, поэтому since.
+Я жил там три месяца.|I lived there [for three months].~I lived there for 3 months.|Срок закончился, поэтому lived и for.
+Подожди здесь до полудня.|Wait here [until noon].~Wait here till noon.~Wait here until midday.|Ждать всё время до полудня это until.
+Вернись к полудню.|Come back [by noon].~Be back by noon.~Get back by noon.~Return by midday.|Вернуться можно и раньше, поэтому by.
+Библиотека открыта с двух до шести.|The library is open [from two to six].~The library is open from 2 to 6.~The library is open from two until six.|Начало и конец берут from и to.
+Библиотека открыта до шести.|The library is open [until six].~The library is open till six.~The library is open until 6.|Открыта всё время до шести, поэтому until.
+Он спал два часа.|He slept [for two hours].~He slept for 2 hours.~He slept two hours.|Сон длился, поэтому for.
+Он заснул во время фильма.|He fell asleep [during the film].~He fell asleep during the movie.|Перед предметом during, а не while.
+Мы познакомились в июле.|We met [in July].|С месяцем in.
+Мы познакомились пятого июля.|We met [on July fifth].~We met on July 5.~We met on July 5th.~We met on the fifth of July.~We met on 5 July.|С числом on.
 
 @A216|Пульт и потерянные ключи|Ты объясняешь соседу, как включить экран, а потом просишь помочь с поиском ключей. Разберись, где поставить it и them.
 Куда поставить короткое название вещи?|У многих фразовых глаголов, например turn on и pick up, предмет можно назвать после всей пары или между её частями. Если заменяешь его коротким личным местоимением, ставь местоимение в середину.|Сравни Pick up the box и Pick the box up. В обоих случаях ты просишь поднять коробку. С местоимением получится Pick it up. Так же работает turn off с them, например Turn them off.
@@ -435,16 +435,16 @@
 Ты уже забрал посылку?|Have you [picked up the parcel] yet?~Have you picked the parcel up yet?~Have you picked up the package yet?~Did you pick up the package yet?~Have you already picked up the parcel?|С parcel порядок гибкий. В вопросе о результате к этому моменту можно поставить yet в конце.
 Я ищу свои ключи.|I'm [looking for my keys].|Поиск продолжается сейчас. За парой looking for сразу идут ключи.|What are you doing by the door?
 Да, я только что их поднял.|Yes, I've just [picked them up].~Yes, I just picked them up.|Здесь them заменяет несколько ключей. Для pick up оно должно стоять внутри пары.|They were on the floor a moment ago. Have you got them now?
-Запиши мой адрес.|[Write down my address].~Write my address down.
-Запиши его.|[Write it down].
-Она включила свет.|She [turned on the light].~She turned the light on.~She switched on the light.~She switched the light on.
-Она включила его.|She [turned it on].~She switched it on.
-Мы ищем собаку.|We are [looking for the dog].~We're looking for a dog.~We're looking for our dog.
-Мы ищем её.|We are [looking for her].~We're looking for it.
-Кто присматривает за твоим котом?|Who [is looking after your cat]?~Who looks after your cat?~Who is taking care of your cat?
-Я присматриваю за ним.|I [am looking after him].~I'm looking after it.~I'm taking care of him.
-Сними ботинки.|[Take off your shoes].~Take your shoes off.~Take off your boots.~Take your boots off.
-Сними их.|[Take them off].
+Запиши мой адрес.|[Write down my address].~Write my address down.|С предметом down может стоять рядом с write.
+Запиши его.|[Write it down].|It стоит в середине.
+Она включила свет.|She [turned on the light].~She turned the light on.~She switched on the light.~She switched the light on.|С предметом on может стоять рядом с turn.
+Она включила его.|She [turned it on].~She switched it on.|It стоит только в середине.
+Мы ищем собаку.|We are [looking for the dog].~We're looking for a dog.~We're looking for our dog.|Look for не разделяют.
+Мы ищем её.|We are [looking for her].~We're looking for it.|Look for не разделяют даже с her.
+Кто присматривает за твоим котом?|Who [is looking after your cat]?~Who looks after your cat?~Who is taking care of your cat?|Look after не разделяют.
+Я присматриваю за ним.|I [am looking after him].~I'm looking after it.~I'm taking care of him.|Him идёт после after.
+Сними ботинки.|[Take off your shoes].~Take your shoes off.~Take off your boots.~Take your boots off.|С предметом off может стоять рядом с take.
+Сними их.|[Take them off].|Them стоит в середине.
 
 @A217|У стойки регистрации|Тебе дали карту города. Попроси сотрудника выслать схему маршрута и объяснить дорогу твоим друзьям.
 Кого назвать первым?|После give и send можно назвать сначала получателя, потом предмет. Если начинаешь с предмета, вводи получателя через to.|В Give me the key ты сразу называешь получателя. В Give the key to me он стоит в конце, на него удобно сделать ударение. Если предмет заменён на it, простой и естественный вариант — Give it to me.
@@ -463,16 +463,16 @@
 Кто сказал тебе об этом вчера?|Who [told you] about it yesterday?~Who told you about this yesterday?~Who told you about that yesterday?|Who обозначает того, кто сообщил новость. После told ставь адресата you.
 Можете отправить мне карту?|Can you [send me a map]?~Could you send me a map?~Can you send me the map?~Could you send me the map?~Could you send a map to me?|После can или could ставь send, а затем без предлога назови получателя.|How can I help you?
 Нет, отправьте её нам обоим.|No, [send it to both of us].~No, please send it to both of us.~No, send it to us both.|It заменяет карту. В конце уточни, кому отправить, через to both of us.|Just to you?
-Она дала нам два ключа.|She [gave us two keys].~She gave two keys to us.
-Она дала их мне.|She [gave them to me].
-Расскажи мне историю.|[Tell me a story].~Tell me the story.
-Что он тебе сказал?|What [did he tell you]?~What did he say to you?
-Они объяснили мне правила.|They [explained the rules to me].
-Ты можешь объяснить это нам?|Can you [explain it to us]?~Can you explain this to us?~Could you explain it to us?~Could you explain this to us?
-Я отправлю ей адрес.|I'll [send her the address].~I'll send the address to her.
-Я отправлю его ей.|I'll [send it to her].
-Что она сказала?|What [did she say]?
-Кому она это сказала?|Who [did she say it to]?~Who did she say that to?~Who did she tell?~Who did she tell about it?
+Она дала нам два ключа.|She [gave us two keys].~She gave two keys to us.|Сначала кому, потом что.
+Она дала их мне.|She [gave them to me].|Them впереди, поэтому перед me нужен to.
+Расскажи мне историю.|[Tell me a story].~Tell me the story.|Кому названо, поэтому tell без to.
+Что он тебе сказал?|What [did he tell you]?~What did he say to you?|Tell берёт человека сразу.
+Они объяснили мне правила.|They [explained the rules to me].|Explain ставит вещь первой, человека через to.
+Ты можешь объяснить это нам?|Can you [explain it to us]?~Can you explain this to us?~Could you explain it to us?~Could you explain this to us?|Explain it, а нам только через to.
+Я отправлю ей адрес.|I'll [send her the address].~I'll send the address to her.|Сначала her, потом адрес.
+Я отправлю его ей.|I'll [send it to her].|It впереди, поэтому дальше to her.
+Что она сказала?|What [did she say]?|Кому не названо, поэтому say.
+Кому она это сказала?|Who [did she say it to]?~Who did she say that to?~Who did she tell?~Who did she tell about it?|Say берёт человека через to, to остаётся в конце.
 
 @A218|Первый вечер в студии|Ты выбираешь занятие на вечер. Расскажи, что тебе уже нравится делать и чему ты хочешь научиться.
 Что определяет форму второго глагола?|После enjoy и finish действие получает окончание -ing. После want, need и would like, когда говоришь о своём намерении или потребности, ставь to и начальную форму.|Сначала найди глагол, который стоит перед действием. В I finished reading время показывает finished, а reading называет завершённое занятие. В I need to read this ты говоришь о необходимости прочитать текст. Учи всю пару, ведь русский инфинитив возможен в обоих случаях.
@@ -491,16 +491,16 @@
 Я позвонил ему вчера, чтобы поблагодарить его.|I called him yesterday [to thank him].~Yesterday I called him to thank him.~I phoned him yesterday to thank him.~I rang him yesterday to thank him.|Звонок был вчера, поэтому called. Цель звонка передаёт to thank.
 Я хотел бы научиться рисовать.|I [would like to learn] to draw.~I'd like to learn how to draw.~I'd like to learn to paint.~I'd like to learn how to paint.|Начни с вежливого I'd like to learn. Дальше назови навык через to draw или to paint.|What would you like to do here?
 Да, я хочу начать сегодня.|Yes, I [want to start] today.~Yes, I'd like to start today.~Yes, I want to begin today.|Сегодня уточняет время начала. Форму to start определяет want.|We have a class in an hour. Would you like to join us?
-Тебе нравится готовить?|Do you [enjoy cooking]?~Do you like cooking?~Do you like to cook?
-Я закончил готовить.|I [finished cooking].~I've finished cooking.
-Нам нужно уйти сейчас.|We [need to leave] now.~We need to go now.
-Мы хотим остаться.|We [want to stay].
-Он хотел бы заказать чай.|He [would like to order] tea.~He'd like to order some tea.~He'd like to order a tea.
-Он пришёл сюда, чтобы заказать обед.|He came here [to order lunch].
-Ты закончил читать книгу?|Have you [finished reading] the book?~Did you finish reading the book?~Have you finished reading the book yet?
-Она хочет прочитать эту книгу.|She [wants to read] this book.~She wants to read that book.
-Я открыл окно, чтобы впустить кота.|I opened the window [to let the cat in].~I opened the window to let in the cat.
-Мы зашли в кафе, чтобы согреться.|We went into a cafe [to get warm].~We went into the cafe to warm up.~We went into a cafe to warm up.~We stopped at a cafe to warm up.
+Тебе нравится готовить?|Do you [enjoy cooking]?~Do you like cooking?~Do you like to cook?|После enjoy форма с -ing.
+Я закончил готовить.|I [finished cooking].~I've finished cooking.|После finish форма с -ing.
+Нам нужно уйти сейчас.|We [need to leave] now.~We need to go now.|После need нужен to.
+Мы хотим остаться.|We [want to stay].|После want нужен to.
+Он хотел бы заказать чай.|He [would like to order] tea.~He'd like to order some tea.~He'd like to order a tea.|После would like нужен to.
+Он пришёл сюда, чтобы заказать обед.|He came here [to order lunch].|Цель прихода вводит to.
+Ты закончил читать книгу?|Have you [finished reading] the book?~Did you finish reading the book?~Have you finished reading the book yet?|После finish reading, а результат даёт have.
+Она хочет прочитать эту книгу.|She [wants to read] this book.~She wants to read that book.|С she wants, дальше to.
+Я открыл окно, чтобы впустить кота.|I opened the window [to let the cat in].~I opened the window to let in the cat.|Цель вводит to, после let глагол без to.
+Мы зашли в кафе, чтобы согреться.|We went into a cafe [to get warm].~We went into the cafe to warm up.~We went into a cafe to warm up.~We stopped at a cafe to warm up.|Цель вводит to, get warm это согреться.
 
 @A219|Дождь перед игрой|Ваша команда обычно играет во дворе. Объясни, что вы делаете в плохую погоду и как решите вопрос с завтрашней игрой.
 Правило для всех случаев или план на один раз?|В Zero Conditional обе части часто стоят в Present Simple. Для реальной возможности в будущем в First Conditional после if обычно остаётся Present Simple, а в результате появляется will.|Скажи If I'm late, I call home, если так поступаешь каждый раз. В If I'm late tonight, I'll call home речь об одном возможном опоздании. Проверяй, о чём ты сообщаешь, ведь даже без слова tomorrow план может относиться к будущему. У he и she после if не забывай окончание -s.
@@ -519,16 +519,16 @@
 Он отправит нам карту, если у него будет время.|He'll [send us a map if he has] time.~He'll send us the map if he has time.~If he has time he'll send us a map.~If he has time he'll send us the map.|Получатель us может идти сразу после send. В условии «у него будет» превращается в he has.
 Мы будем играть в парке, если будет солнечно.|We'll play in the park [if it's sunny].~If it's sunny we'll play in the park.|О солнечной погоде говорим через it is sunny. Will нужен в части с планом.|Where will we play tomorrow?
 Если пойдёт дождь, мы не будем играть.|If it [rains], we won't play.~We won't play if it rains.|Условие остаётся утвердительным. Отрицание относится к результату, значит, нужен won't play.|And what if it rains?
-Если я устаю, я делаю перерыв.|If I get tired, I [take a break].~If I'm tired I take a break.~I take a break if I get tired.~I take a break if I'm tired.
-Если я устану, я сделаю перерыв.|If I get tired, I [will take a break].~I'll take a break if I get tired.~If I'm tired I'll take a break.
-Если ты голоден, съешь яблоко.|If you [are hungry], eat an apple.~Eat an apple if you're hungry.~If you're hungry have an apple.
-Я куплю яблоки, если магазин будет открыт.|I'll buy apples [if the shop is open].~If the shop is open I'll buy apples.~I'll buy some apples if the store is open.~I'll buy apples if the store is open.
-Что ты сделаешь, если мы опоздаем?|What [will you do] if we're late?~If we're late what will you do?
-Если мы опоздаем, я позвоню Анне.|[If we're late], I'll call Anna.~I'll call Anna if we're late.~If we're late I'll phone Anna.
-Если он не придёт, я начну без него.|If he [doesn't come], I'll start without him.~I'll start without him if he doesn't come.
-Я не начну без тебя, если ты опоздаешь.|I [won't start] without you if you're late.~If you're late I won't start without you.
-Если у тебя есть вопросы, спроси меня.|If you [have any questions], ask me.~If you have questions ask me.~Ask me if you have any questions.
-Если у неё будут вопросы, она напишет мне.|If she [has any questions], she'll write to me.~If she has questions she'll write to me.~She'll write to me if she has any questions.~If she has any questions she'll text me.
+Если я устаю, я делаю перерыв.|If I get tired, I [take a break].~If I'm tired I take a break.~I take a break if I get tired.~I take a break if I'm tired.|Так бывает всегда, поэтому настоящее в обеих частях.
+Если я устану, я сделаю перерыв.|If I get tired, I [will take a break].~I'll take a break if I get tired.~If I'm tired I'll take a break.|Это будущий случай, поэтому will во второй части.
+Если ты голоден, съешь яблоко.|If you [are hungry], eat an apple.~Eat an apple if you're hungry.~If you're hungry have an apple.|После if настоящее, потом совет.
+Я куплю яблоки, если магазин будет открыт.|I'll buy apples [if the shop is open].~If the shop is open I'll buy apples.~I'll buy some apples if the store is open.~I'll buy apples if the store is open.|Will в главной части, после if просто is.
+Что ты сделаешь, если мы опоздаем?|What [will you do] if we're late?~If we're late what will you do?|Will you do в вопросе, после if are.
+Если мы опоздаем, я позвоню Анне.|[If we're late], I'll call Anna.~I'll call Anna if we're late.~If we're late I'll phone Anna.|После if are, хотя по-русски будущее.
+Если он не придёт, я начну без него.|If he [doesn't come], I'll start without him.~I'll start without him if he doesn't come.|Отрицание после if это doesn't, а не won't.
+Я не начну без тебя, если ты опоздаешь.|I [won't start] without you if you're late.~If you're late I won't start without you.|Won't в главной части, после if are.
+Если у тебя есть вопросы, спроси меня.|If you [have any questions], ask me.~If you have questions ask me.~Ask me if you have any questions.|После if have, потом просьба.
+Если у неё будут вопросы, она напишет мне.|If she [has any questions], she'll write to me.~If she has questions she'll write to me.~She'll write to me if she has any questions.~If she has any questions she'll text me.|После if has, во второй части she'll.
 
 @A220|Порядок действий перед открытием|Завтра вы открываете кафе. Объясни помощнику, что сделать перед открытием, когда позвонить и до какого момента подождать.
 Ты ждёшь событие или допускаешь его?|В рассказе о будущем после when и as soon as обычно ставь настоящее время. When означает «когда», а as soon as подчёркивает, что паузы почти не будет.|В I'll call when I arrive ты рассчитываешь приехать. В I'll call if I arrive приезд под вопросом. Проверь, указывает ли when время другого действия. В прямом вопросе When will you arrive? такого действия нет, поэтому will вполне уместен.
@@ -547,13 +547,293 @@
 Если найдёшь мой номер, запиши его.|[If you find] my number, write it down.~Write it down if you find my number.~If you find my phone number write it down.|Здесь ещё неизвестно, найдёшь ли ты номер. В условии оставь find и поставь it между write и down.
 Я включу свет, когда приду.|I'll turn on the lights [when I arrive].~I'll turn the lights on when I get there.~When I arrive I'll turn on the lights.~I'll turn on the light when I arrive.~I'll switch on the lights when I arrive.~I'll turn on the lights when I get there.|Приезд задаёт время, поэтому when I arrive. С существительным lights возможны оба порядка у turn on.|What will you do first at the cafe tomorrow?
 Я позвоню тебе, как только всё будет готово.|I'll call you [as soon as everything is ready].~As soon as everything is ready I'll call you.~I'll phone you as soon as everything is ready.|As soon as обещает звонок без промедления. Everything согласуется с is.|When will you call me?
-Когда ты вернёшься?|When [will you be back]?~When will you come back?~When will you return?~When are you coming back?
-Я буду дома, когда ты вернёшься.|I'll be home [when you get back].~I'll be at home when you come back.~I'll be home when you come back.~When you get back I'll be home.~I'll be home when you return.
-Перед тем как уйдёшь, закрой окно.|[Before you leave], close the window.~Close the window before you leave.~Shut the window before you leave.
-После того как уйдёшь, я закрою окно.|[After you leave], I'll close the window.~I'll close the window after you leave.~I'll shut the window after you leave.
-Останься здесь, пока не приедет такси.|Stay here [until the taxi arrives].~Stay here till the taxi arrives.~Stay here until the taxi comes.
-Я заплачу, как только приедет такси.|I'll pay [as soon as the taxi arrives].~As soon as the taxi arrives I'll pay.~I'll pay as soon as the taxi comes.
-Она напишет мне, когда будет свободна.|She'll write to me [when she's free].~She'll text me when she's free.~When she's free she'll write to me.~She'll message me when she's free.
-Она напишет мне, если будет свободна.|She'll write to me [if she's free].~She'll text me if she's free.~If she's free she'll write to me.~She'll message me if she's free.
-Поужинаем перед тем, как начнётся фильм.|We'll have dinner [before the film starts].~Let's have dinner before the film starts.~We'll have dinner before the movie starts.~Let's eat before the movie starts.
-Мы ляжем спать после того, как фильм закончится.|We'll go to bed [after the film ends].~We'll go to bed after the film is over.~We'll go to bed after the movie ends.~After the film ends we'll go to bed.
+Когда ты вернёшься?|When [will you be back]?~When will you come back?~When will you return?~When are you coming back?|Это сам вопрос, а не часть с when, поэтому will.
+Я буду дома, когда ты вернёшься.|I'll be home [when you get back].~I'll be at home when you come back.~I'll be home when you come back.~When you get back I'll be home.~I'll be home when you return.|После when настоящее, а I'll в главной части.
+Перед тем как уйдёшь, закрой окно.|[Before you leave], close the window.~Close the window before you leave.~Shut the window before you leave.|После before настоящее, потом просьба.
+После того как уйдёшь, я закрою окно.|[After you leave], I'll close the window.~I'll close the window after you leave.~I'll shut the window after you leave.|После after настоящее, а I'll в главной части.
+Останься здесь, пока не приедет такси.|Stay here [until the taxi arrives].~Stay here till the taxi arrives.~Stay here until the taxi comes.|Until и настоящее с s.
+Я заплачу, как только приедет такси.|I'll pay [as soon as the taxi arrives].~As soon as the taxi arrives I'll pay.~I'll pay as soon as the taxi comes.|As soon as и настоящее с s.
+Она напишет мне, когда будет свободна.|She'll write to me [when she's free].~She'll text me when she's free.~When she's free she'll write to me.~She'll message me when she's free.|Когда точно будет, поэтому when и is.
+Она напишет мне, если будет свободна.|She'll write to me [if she's free].~She'll text me if she's free.~If she's free she'll write to me.~She'll message me if she's free.|Будет ли, неизвестно, поэтому if и is.
+Поужинаем перед тем, как начнётся фильм.|We'll have dinner [before the film starts].~Let's have dinner before the film starts.~We'll have dinner before the movie starts.~Let's eat before the movie starts.|Фильм ещё впереди, но после before starts.
+Мы ляжем спать после того, как фильм закончится.|We'll go to bed [after the film ends].~We'll go to bed after the film is over.~We'll go to bed after the movie ends.~After the film ends we'll go to bed.|Конец фильма впереди, но после after ends.
+
+@A221|После скучной лекции|Вы с другом выходите с лекции. Скажи, что чувствуешь ты и какой была сама лекция.
+Кто чувствует, а что вызывает чувство?|Форма на -ed описывает того, кто чувствует. Форма на -ing описывает то, что это чувство вызывает.|По-русски помогают разные слова. «Мне скучно» говорит о твоём состоянии, «скучная» описывает лекцию. В английском корень один, поэтому смысл держится на окончании. Фраза I'm boring тоже правильная, но она значит «я скучный человек».
+Чувствую|I'm [bored].|Мне скучно.|Речь о твоём состоянии. Форма на -ed показывает того, кто скучает.
+Вызывает|The lecture is [boring].|Лекция скучная.|Лекция ничего не чувствует. Она наводит скуку на слушателей, поэтому -ing.
+Может ли человек быть на -ing?|Человека тоже можно описать формой на -ing, если чувство возникает у других. Вещь с формой на -ed звучит странно, потому что вещи не чувствуют.|Сравни Our guide was tired и Our guide was tiring. В первой фразе устал сам гид, во второй он утомил всю группу. Спроси себя, кому досталось чувство. Так же проверяй confused и confusing, surprised и surprising.
+Чувство у него|Our teacher is [interested].|Нашему учителю интересно.|Учитель сам испытывает интерес. Это его состояние.
+Чувство у других|Our teacher is [interesting].|Наш учитель интересный.|Интерес возникает у учеников, а учитель его вызывает.
+Фильм никому не понравился, все ждали большего. Опиши фильм.|The film was [disappointing].|disappointed|disappoint|Фильм вызвал чувство у зрителей. Для причины чувства нужна форма на -ing.
+За окном гроза, детям страшно. Опиши детей.|The children are [frightened].|frightening|frighten|Страх чувствуют сами дети. Frightening значило бы, что они пугают других.
+Ты трижды прочитал инструкцию и ничего не понял. Опиши инструкцию.|These instructions are [confusing].|confused|confuse|Инструкция сбивает с толку читателя. Сама она ничего не чувствует.
+Мне интересна история.|I / am / interested / in history.
+Работа была утомительной.|The work was [tiring].~The job was tiring.|Уставали люди, а работа их утомляла. Для причины выбери -ing.
+Мне было скучно на вечеринке.|I [was bored] at the party.~I got bored at the party.|«Мне скучно» превращается в I и форму be. Прошлое показывает was.
+Это самая захватывающая игра года.|It's [the most exciting] game of the year.~This is the most exciting game of the year.|Захватывает игра, поэтому exciting. Перед длинным словом поставь the most.
+Почему ты так удивлён?|Why are you [so surprised]?~What are you so surprised about?|Удивление чувствует собеседник. Нужна форма на -ed.
+Она была длинной, и мне было скучно.|It was long, and I [was bored].~It was long and I got bored.|Первая часть о лекции, вторая о твоём чувстве.|How was the lecture?
+Нет, вопросы были интересными.|No, the questions [were interesting].~No, the questions were really interesting.|Вопросы вызвали интерес у слушателей. Их несколько, поэтому were.|Was all of it boring?
+Дети в восторге.|The children are [excited].~The kids are excited.|Восторг чувствуют дети. Exciting описало бы то, что их радует.
+Поездка была захватывающей.|The trip was [exciting].|Поездка вызвала восторг у других. Для причины нужна форма на -ing.
+Он был потрясён.|He [was shocked].|Потрясение испытал он сам, поэтому -ed.
+Новость была шокирующей.|The news [was shocking].|News по-английски в единственном числе. Новость потрясла других, отсюда -ing.
+Я в замешательстве.|I'm [confused].~I am puzzled.|Замешательство чувствуешь ты. С I поставь am и форму на -ed.
+Эта карта сбивает с толку.|This map is [confusing].|Карта путает того, кто на неё смотрит. Сама она не запуталась.
+Она раздражена.|She is [annoyed].~She is irritated.|Раздражение чувствует она, поэтому -ed.
+Этот звук раздражает.|This sound is [annoying].~This noise is annoying.~That sound is annoying.|Звук вызывает раздражение у слушателя. По-русски здесь глагол, по-английски be и форма на -ing.
+Мне неловко.|I'm [embarrassed].~I feel embarrassed.|По-русски «мне», по-английски подлежащим станет I. Чувство твоё, поэтому -ed.
+Это был неловкий вопрос.|It was [an embarrassing question].~That was an embarrassing question.~It was an awkward question.|Вопрос поставил других в неловкое положение. Перед гласным звуком нужен an.
+
+@A222|Кого взять в поход|Вы собираете группу в поход. Расскажи, кто что умеет, кому что интересно и кто чего боится.
+Какой предлог нужен после прилагательного?|У многих прилагательных есть свой предлог. Русский подскажет смысл, но сам предлог нужно запомнить вместе со словом.|По-русски «бояться собак» обходится без предлога, а по-английски скажи afraid of dogs. «Интересуется музыкой» превращается в interested in music. Учи сразу три слова, например good at chess. Тогда предлог не придётся вспоминать отдельно.
+Умение|Olga is [good at] maps.|Ольга хорошо разбирается в картах.|At показывает область, в которой у неё получается.
+Страх|Olga is [afraid of] spiders.|Ольга боится пауков.|Of вводит то, что вызывает страх. Глагол be обязателен.
+Что делать, если дальше идёт действие?|После предлога действие получает форму на -ing. Предлог при этом остаётся на месте.|Сравни good at chess и good at playing chess. В первом случае названа игра, во втором занятие. Форма с to после этих предлогов не подходит. Время выражает be, поэтому I was afraid of falling и I am afraid of falling отличаются одним словом.
+Предмет|Max is [interested in photos].|Макс интересуется фотографиями.|После in стоит название вещи.
+Занятие|Max is [interested in taking photos].|Максу интересно фотографировать.|После in действие take принимает форму taking.
+Город известен своими мостами.|The town is famous [for] its bridges.|with|by|Причину известности вводит for. Русское «своими» предлога не подскажет.
+Мой брат плохо готовит.|My brother is bad [at cooking].|in cook|to cook|С bad та же пара, что и с good. После at действие получает -ing.
+Она отвечает за билеты.|She is responsible [for] the tickets.|of|on|Responsible сочетается с for, хотя по-русски тоже «за».
+Дети боятся темноты.|The children / are / afraid / of the dark.
+Я плохо разбираюсь в картах.|I'm [bad at] maps.~I'm not good at maps.~I am not very good at maps.|Можно взять bad или отрицание с good. Предлог в обоих случаях at.
+Ему интересно изучать языки.|He is [interested in learning] languages.~He is interested in studying languages.|После in поставь занятие на -ing. С he нужен is.
+Раньше я боялся летать, а сейчас не боюсь.|I was [afraid of flying], but now I'm not.~I used to be afraid of flying but now I'm not.~I was scared of flying but now I'm not.|Время меняет was, форма flying остаётся прежней. Во второй части хватит I'm not.
+Ты готов к экзамену?|Are you [ready for] the exam?~Are you ready for the test?~Are you prepared for the exam?|После ready перед названием события ставь for. Для вопроса вынеси are вперёд.
+Да, он хорошо ориентируется по карте.|Yes, he is [good at reading] maps.~Yes, he's good with maps.~Yes, he is good at using maps.|Назови занятие после at. Read a map значит «ориентироваться по карте».|Can Leo find the way without a phone?
+Немного, но он боится высоты.|A little, but he's [afraid of] heights.~A bit, but he's scared of heights.~A little, but he is scared of heights.|Страх вводит of. Высота в этом значении обычно стоит во множественном числе.|Does he climb too?
+Она хорошо поёт.|She is [good at singing].~She sings well.~She is a good singer.|Умение можно передать через good at и форму на -ing.
+Она интересуется пением.|She is [interested in singing].|После interested стоит in, а не at. Форма на -ing та же.
+Мы опоздали на урок.|We were [late for] the lesson.~We were late for class.~We were late for the class.|Русское «на» здесь превращается в for.
+Мы готовы к уроку.|We are [ready for] the lesson.~We are ready for class.~We are ready for the class.|Ready и late берут один и тот же предлог for.
+Он похож на отца?|Is he [similar to] his father?~Is he like his father?~Does he look like his father?|С similar нужен to. С like отдельный предлог не нужен.
+Мой ответ отличается от твоего.|My answer is [different from] yours.~My answer is different from your answer.~My answer is different to yours.|Different обычно сочетается с from. Yours заменяет your answer.
+Полки полны книг.|The shelves are [full of] books.|Full берёт of. По-русски в этом месте родительный падеж без предлога.
+Я сыт по горло ожиданием.|I'm [tired of waiting].~I'm sick of waiting.~I'm fed up with waiting.|После of действие wait получает -ing.
+Спасибо, это было мило с твоей стороны.|Thanks, that was [nice of you].~Thanks, that was kind of you.~Thank you, it was very nice of you.|Оценку поступка связывает с человеком предлог of.
+Она всегда добра к животным.|She is always [kind to] animals.~She is always nice to animals.|Отношение к кому-то передаёт to. Сравни с kind of you, где оценивают поступок.
+
+@A223|Кто платит за ужин|Вы с друзьями решаете, куда пойти. Выясни, от чего зависит выбор, кого ждёте и кто сегодня платит.
+Зачем глаголу предлог?|Многие глаголы связываются с предметом через свой предлог. Русский предлог при этом часто другой, а иногда его нет совсем.|По-русски ты слушаешь музыку, а по-английски скажи listen to music. «Зависит от погоды» превращается в depends on the weather, хотя on обычно значит «на». Запоминай глагол и предлог как одно слово. Предлог сохраняется в любом времени, например we waited for you.
+Без имени|We're [waiting].|Мы ждём.|Кого ждут, не сказано. Предлог появляется только перед предметом.
+Кого ждём|We're [waiting for Kate].|Мы ждём Катю.|По-русски предлога нет. По-английски между wait и человеком стоит for.
+Куда девается предлог в вопросе?|В вопросе предлог обычно остаётся на своём месте после глагола, даже если предмет ушёл в начало. Есть и глаголы, которым предлог не нужен вовсе.|Возьми You are waiting for Kate и спроси о Кате. Получится Who are you waiting for? По-русски вопрос начинается с «кого», и конец пустеет, а в английском for остаётся. У discuss, enter, answer и phone предлога нет, хотя по-русски часто есть «обсуждать о», «войти в».
+С предлогом|What are you [listening to]?|Что ты слушаешь?|Предмет ушёл в начало, а to осталось рядом с глаголом.
+Без предлога|What are you [discussing]?|Что вы обсуждаете?|После discuss предлога нет ни в утверждении, ни в вопросе.
+Всё зависит от погоды.|It depends [on] the weather.|from|of|Русское «от» подталкивает к from, но у depend свой предлог on.
+Кто заплатил за билеты?|Who paid [for] the tickets?|on|to|Покупку после pay вводит for. Самого человека или счёт ставят иначе.
+Она никогда не слушает мои советы.|She never listens [to] my advice.|for|at|После listen перед предметом нужен to, хотя по-русски предлога нет.
+Кого ты ждёшь?|Who / are / you / waiting / for?
+Подожди нас у входа.|[Wait for] us at the entrance.~Wait for us by the entrance.~Wait for us near the entrance.|После wait перед человеком нужен for. Место назови в конце.
+Это зависит от цены.|It [depends on] the price.~That depends on the price.|С it у depend появляется окончание -s, предлог остаётся.
+О чём они говорили?|What were they [talking about]?~What did they talk about?|Предлог about остаётся в конце вопроса. Прошедшее показывают were или did.
+Мы обсудили план вчера.|We [discussed the plan] yesterday.~Yesterday we discussed the plan.~We talked about the plan yesterday.|После discuss предмет идёт сразу, а talk требует about.
+Я заплачу за ужин.|I [will pay for] dinner.~I will pay for the dinner.~I'll get dinner.|Решение принято в разговоре, поэтому will. За что платишь, показывает for.|Dinner was great. Who's paying?
+Спасибо, но это зависит от счёта.|Thanks, but it [depends on] the bill.~Thank you, but it depends on the bill.~Thanks, but that depends on the check.|Русское «зависит от» целиком превращается в depends on.|I can help. Shall we split it?
+Посмотри на это фото.|[Look at] this photo.~Look at this picture.~Take a look at this photo.|Взгляд направляет at. Без предмета достаточно Look!
+Я ищу своё пальто.|I'm [looking for] my coat.|Другой предлог меняет смысл. Look for значит «искать».
+Она думает о работе.|She is [thinking about] work.~She is thinking about her job.~She thinks about work.|Предмет мысли после think вводит about.
+Он вошёл в комнату.|He [entered] the room.~He came into the room.~He went into the room.|У enter предлога нет. С go или come нужен into.
+Эта сумка принадлежит моей сестре.|This bag [belongs to] my sister.~This is my sister's bag.|Владельца после belong вводит to.
+Я согласен с тобой.|I [agree with] you.|С человеком соглашаются через with. Глагол be здесь не нужен.
+Он попросил помощи.|He [asked for] help.~He asked for some help.|То, что хотят получить, после ask вводит for.
+Он спросил меня о цене.|He [asked me about] the price.~He asked about the price.|Человек идёт сразу после ask, тему вопроса вводит about.
+Ты веришь в удачу?|Do you [believe in] luck?|Believe in значит верить в то, что что-то существует или работает.
+Мы ответили на все вопросы.|We [answered] all the questions.~We answered every question.|Русского «на» у answer нет, предмет идёт сразу.
+
+@A224|Два новых соседа|Ты знакомишься с соседом, и оказывается, что у вас много общего. Соглашайся с ним коротко, без повторения всей фразы.
+Как сказать «я тоже»?|На утвердительную фразу ответь через so, на отрицательную через neither. После них поставь вспомогательный глагол, а потом себя.|Порядок здесь как в вопросе, хотя ты ничего не спрашиваешь. На I am tired получится So am I, на I can't swim получится Neither can I. Слово neither уже содержит отрицание, поэтому второе not не нужно. В разговоре часто говорят и просто Me too или Me neither.
+На «да»|I live here. — [So do I].|Я живу здесь. — Я тоже.|Сосед сказал утверждение. So показывает, что и у тебя так же.
+На «нет»|I don't live here. — [Neither do I].|Я здесь не живу. — Я тоже.|Сосед сказал отрицание. По-русски снова «я тоже», а по-английски уже neither.
+Откуда берётся do, am или have?|Вспомогательный глагол бери из фразы собеседника. Если его там не видно, в настоящем нужен do или does, а в прошедшем did.|He works at night и So does Ann связаны через спрятанное does. В She has been to Rome уже есть has, поэтому ответ So have I. Лицо выбирай по тому, о ком говоришь ты, а время по фразе собеседника.
+Настоящее|I like rain. — [So does] my sister.|Я люблю дождь. — Моя сестра тоже.|В like спрятан do. С сестрой он превращается в does.
+Прошедшее|I liked the film. — [So did] my sister.|Мне понравился фильм. — Моей сестре тоже.|Окончание в liked выдаёт прошедшее, поэтому did.
+Сосед говорит I'm from the north. Ты тоже с севера.|So [am] I.|do|is|В его фразе есть am, его и повтори. С I нужна форма am.
+Он говорит I can't cook. Ты тоже не умеешь.|[Neither] can I.|So|Neither not|Фраза собеседника отрицательная. Neither передаёт это без второго not.
+Она говорит I went to bed late. Ты тоже лёг поздно.|So [did] I.|do|went|Went прячет did. После so нужен вспомогательный глагол, а не сам went.
+Он не любит кофе, и я тоже.|He / doesn't like / coffee, / and / neither / do I.
+«I work on Sundays.» Скажи, что ты тоже.|[So do I].~I do too.~Me too.~I work on Sundays too.|В work спрятан do. Поставь его между so и I.
+«I haven't finished.» Скажи, что ты тоже нет.|[Neither have I].~I haven't either.~Me neither.~Nor have I.|В ответе остаётся have из фразы собеседника. Отрицание передаёт neither.
+Я люблю джаз, и мой брат тоже.|I like jazz, and [so does my brother].~I like jazz and my brother does too.~I love jazz, and so does my brother.~I like jazz and my brother likes it too.|Для брата нужен does. Окончание уходит из глагола во вспомогательное слово.
+Она не была дома, и мы тоже.|She wasn't at home, and [neither were we].~She wasn't at home and we weren't either.~She was not home and neither were we.|Первая часть отрицательная. С we форма was меняется на were.
+Я тоже. Он мне очень понравился.|[So did I]. I liked it a lot.~Me too. I liked it a lot.~So did I. I really liked it.~I did too. I liked it a lot.|Собеседник говорит о прошлом, поэтому did. Дальше идёт обычная фраза.|I loved the concert last night.
+Я тоже нет. Давай возьмём такси.|[Neither do I]. Let's take a taxi.~Me neither. Let's take a taxi.~I don't either. Let's take a taxi.~Neither do I. Let's get a taxi.|Собеседник сказал don't. Ответь через neither и do.|But I don't have a car.
+«I'm hungry.» Скажи, что ты тоже.|[So am I].~Me too.~I am too.|В утверждении есть am, его и повторяешь.
+«I'm not hungry.» Скажи, что ты тоже.|[Neither am I].~Me neither.~I'm not either.~Nor am I.|По-русски ответ тот же, а по-английски отрицание требует neither.
+Он умеет плавать, и я тоже.|He can swim, and [so can I].~He can swim and I can too.|Can не меняется, просто повтори его.
+Он не умеет водить, и я тоже.|He can't drive, and [neither can I].~He can't drive and I can't either.|Neither уже отрицает, поэтому дальше can без not.
+«I saw that film.» Скажи, что Анна тоже.|[So did Anna].~Anna did too.~Anna saw it too.|Saw прячет did. Подлежащим стала Анна.
+«I didn't see it.» Скажи, что Анна тоже.|[Neither did Anna].~Anna didn't either.~Nor did Anna.|Did уже стоит в исходной фразе, not уходит в neither.
+Они живут здесь, и мы тоже.|They live here, and [so do we].~They live here and we do too.~They live here and we live here too.|В live спрятан do.
+Они ещё не ели, и мы тоже.|They haven't eaten yet, and [neither have we].~They haven't eaten yet and we haven't either.|Have переходит в ответ, отрицание передаёт neither.
+Я люблю лето. А я нет.|I like summer. [I don't].~I love summer. I don't.|Второй человек не согласен. Для возражения хватит I и отрицательного вспомогательного глагола.
+Я не люблю зиму. А я люблю.|I don't like winter. [I do].~I don't love winter. I do.|Второй возражает на отрицание. Ответь через I и утвердительное do.
+
+@A225|Переезд за выходные|Вы с друзьями готовитесь к переезду. Распредели дела, пожалуйся на усталость и предложи сделать перерыв.
+Делать это do или make?|Make подходит, когда в итоге что-то появляется, например ужин или список. Do берут для работы и занятий, где важно само выполнение.|Скажи make a cake и do the dishes. В первом случае появится торт, во втором посуда просто станет чистой. Правило помогает часто, но не всегда. Make a mistake, make a phone call и do someone a favour лучше запомнить целиком.
+Появится|I'll [make] a list.|Я составлю список.|Списка ещё не было, он появится. Подходит make.
+Выполню|I'll [do] the shopping.|Я займусь покупками.|Покупки это дело, которое нужно выполнить. Подходит do.
+Что значит get в get tired?|Get с прилагательным показывает перемену, а be описывает состояние. Get с вещью часто значит «получить» или «купить».|I was tired говорит, что усталость уже была. I got tired отмечает момент, когда она пришла. Так же работают get cold, get dark, get better и get lost. С have и take есть готовые пары, например have lunch, have a rest, take a photo, take a taxi.
+Состояние|It [is] dark outside.|На улице темно.|Ты описываешь, что видишь сейчас.
+Перемена|It [is getting] dark outside.|На улице темнеет.|Света становится всё меньше. Перемену передаёт get.
+Я каждый день делаю домашнюю работу.|I [do] my homework every day.|make|take|Домашняя работа это задание, которое выполняют. С homework говорят do.
+Она допустила ошибку в адресе.|She [made] a mistake in the address.|did|had|Ошибка появляется в результате. Устойчивая пара make a mistake.
+Давай сделаем перерыв.|Let's [take] a break.|do|make|С break говорят take, а в британской речи ещё и have.
+Мы заблудились по дороге домой.|We / got lost / on / the way home.
+Кто моет посуду сегодня?|Who is [doing the dishes] today?~Who does the dishes today?~Who is washing the dishes today?~Who's doing the dishes tonight?|Мытьё посуды это работа по дому. Подходит do the dishes.
+Я замёрз и пошёл домой.|I [got cold] and went home.~I was cold and went home.~I got cold so I went home.|Сначала пришло ощущение холода. Перемену передаёт got.
+Мой брат уже приготовил обед.|My brother has already [made lunch].~My brother already made lunch.~My brother has already cooked lunch.|Обед появился, поэтому make. Для результата к настоящему подойдёт has made.
+Ты можешь сделать мне одолжение?|Can you [do me a favour]?~Could you do me a favour?~Can you do a favour for me?|Одолжение делают через do. Получателя me поставь сразу после глагола.
+Да, давай пообедаем.|Yes, let's [have lunch].~Yes, let's eat lunch.~Yes, let's get lunch.~Yes, let's get some lunch.|Приём пищи обычно передают через have. Приготовить обед было бы make lunch.|I'm hungry. Are you?
+Отлично. А потом я сделаю несколько звонков.|Great. And then I'll [make some calls].~Great. Then I'll make a few calls.~Great. And then I'll make a few phone calls.|Звонок сочетается с make, хотя по-русски подходит и «сделать», и «позвонить».|OK, let's order pizza.
+Ты сделал уроки?|Have you [done your homework]?~Did you do your homework?|У do третья форма done.
+Ты приготовил кофе?|Have you [made the coffee]?~Have you made coffee?~Did you make coffee?~Did you make the coffee?|Кофе появляется, поэтому make. Третья форма совпадает с прошедшей.
+Я устаю после работы.|I [get tired] after work.~I'm tired after work.|Каждый раз наступает усталость. Перемену показывает get.
+Мне становится лучше.|I'm [getting better].~I'm feeling better.|Улучшение ещё идёт, поэтому get на -ing.
+Она вчера купила новый телефон.|She [got a new phone] yesterday.~She bought a new phone yesterday.~Yesterday she got a new phone.~Yesterday she bought a new phone.|Get с вещью может значить «купить» или «получить».
+Мы поехали туда на такси.|We [took a taxi] there.~We got a taxi there.~We went there by taxi.|С транспортом обычно говорят take.
+Я сделал много фотографий.|I [took a lot of photos].~I took many photos.~I took a lot of pictures.|Фотографии «берут», а не делают.
+Не шуми, пожалуйста.|Please [don't make noise].~Don't make any noise, please.~Please don't make any noise.~Don't make noise, please.|Шум возникает из-за тебя, поэтому make.
+Мы хорошо провели время.|We [had a good time].~We had a great time.~We had fun.|«Провести время» передаёт готовая пара have a good time.
+Я старался изо всех сил.|I [did my best].~I tried my best.~I tried hard.|Дословно «сделал своё лучшее». Устойчивая пара do my best.
+
+@A226|Кафе напротив вокзала|Друг не может найти кафе. Объясни, что рядом с ним, что напротив и где искать вход.
+Рядом или посередине?|Next to значит «рядом, вплотную», near — «недалеко». Between помещает предмет между двумя другими.|После between назови обе стороны и соедини их через and, например between the bank and the school. Если сторон две, но одинаковых, достаточно множественного числа, например between the houses. У next есть to, а у near его нет.
+Рядом|The cafe is [next to] the bank.|Кафе рядом с банком.|Оно стоит вплотную, с одной стороны от банка.
+Посередине|The cafe is [between] the bank and the school.|Кафе между банком и школой.|Теперь названы оба соседа, поэтому нужны between и and.
+Впереди или напротив?|In front of значит «перед», прямо у передней стороны. Opposite значит «напротив», через дорогу или через стол.|Машина in front of the hotel стоит на той же стороне, что и отель. Магазин opposite the hotel смотрит на него с другой стороны улицы. Обратное к in front of слово behind. У behind и opposite второго предлога нет.
+Перед|The car is [in front of] the hotel.|Машина перед отелем.|Машина у самого входа, на этой же стороне.
+Напротив|The car is [opposite] the hotel.|Машина напротив отеля.|Между машиной и отелем улица. После opposite сразу идёт the hotel.
+Аптека стоит вплотную к почте.|The pharmacy is [next to] the post office.|next|near to|В значении «рядом» нужны оба слова next to.
+Мой дом за парком, с дороги его не видно.|My house is [behind] the park.|in front of|opposite|Парк закрывает дом. «За» передаёт behind.
+Я сидел между Анной и Томом.|I sat [between] Anna and Tom.|next|behind|С двух сторон по соседу. Их соединяет and.
+Остановка напротив музея.|The bus stop / is / opposite / the museum.
+Кто стоит рядом с твоим братом?|Who is [standing next to] your brother?~Who is next to your brother?~Who is standing beside your brother?|Who заменяет неизвестного человека. После next не забудь to.
+Перед домом есть маленький сад.|There is a small garden [in front of] the house.~There is a small garden in front of the home.~In front of the house there is a small garden.|О новом предмете начни с there is. «Перед» передают три слова in front of.
+Картина висит над диваном.|The picture is [above the sofa].~The picture is over the sofa.~The painting is above the sofa.~The picture is hanging above the sofa.|Картина выше дивана и не касается его. Подходит above.
+Мы припарковались за магазином.|We parked [behind the shop].~We parked behind the store.~We parked the car behind the shop.|После behind второго предлога нет.
+Оно между банком и аптекой.|It's [between] the bank and the pharmacy.~It's between the bank and the chemist's.|Назови две стороны и поставь между ними and.|Where is the cafe exactly?
+Да, оно прямо напротив входа.|Yes, it's [right opposite] the entrance.~Yes, it's directly opposite the entrance.~Yes, it is just opposite the entrance.~Yes, it's opposite the entrance.|«Прямо» усиливает right. После opposite предлог не нужен.|I'm at the station entrance. Can I see it from here?
+Банк рядом со школой.|The bank is [next to] the school.~The bank is beside the school.|Здания стоят вплотную.
+Банк недалеко от школы.|The bank is [near] the school.~The bank is close to the school.~The bank is not far from the school.|Near говорит о небольшом расстоянии и обходится без to.
+Лампа над столом.|The lamp is [above] the table.~The lamp is over the table.~The lamp is above the desk.|Между лампой и столом есть расстояние, поэтому above, а не on.
+Кот под столом.|The cat is [under] the table.~The cat is below the table.|Кота накрывает стол. Для этого обычно берут under.
+Кто сидит за тобой?|Who is [sitting behind] you?~Who sits behind you?|После behind местоимение стоит в форме you.
+Кто сидит напротив тебя?|Who is [sitting opposite] you?~Who sits opposite you?|Человек сидит лицом к тебе, предлога после opposite нет.
+Дверь между окнами.|The door is [between the windows].~The door is between two windows.~The door is between the two windows.|Стороны одинаковые, поэтому хватает множественного числа.
+Перед нами была длинная очередь.|There was a long queue [in front of us].~There was a long line in front of us.~There was a long queue ahead of us.|Люди стояли впереди вас. После of нужна форма us.
+Сядь рядом со мной.|[Sit next to] me.~Sit beside me.~Sit down next to me.|После to ставь me.
+Ключ под ковриком.|The key is [under] the mat.|Коврик закрывает ключ сверху.
+
+@A227|Попутчик в поезде|В поезде ты разговорился с соседом. Расспроси его о поездке, о возрасте и о том, почему он едет именно сейчас.
+Почему или который?|Why спрашивает о причине, в ответе обычно звучит because. Which просит выбрать из известных вариантов, а what оставляет выбор открытым.|После вопросительного слова порядок обычный для вопроса. Сначала do, did, is или другой вспомогательный глагол, затем человек. В Which seat is yours? мест перед вами два или три. В What music do you like? вариантов бесконечно много.
+Любые|[What] books do you read?|Какие книги ты читаешь?|Вариантов бесконечно много, список не задан.
+Из известных|[Which] book do you want?|Какую книгу ты хочешь?|Перед вами несколько книг, выбрать нужно из них.
+Что можно узнать с how?|How соединяется со словом, которое называет признак. How far спрашивает о расстоянии, how long о длительности, how old о возрасте, how often о частоте.|По-русски вопросы звучат по-разному, «далеко ли», «сколько лет», «как долго». По-английски сначала how, затем признак, и они не разрываются. Возраст в английском это состояние, поэтому нужен be. How old are you? дословно «насколько ты стар?». О длительности урока спроси How long is the lesson?
+Расстояние|[How far] is your town?|Далеко ли твой город?|Ответом будут километры или минуты пути.
+Длительность|[How long] is your trip?|Сколько длится твоя поездка?|Ответом будет время, например три дня.
+Перед вами два выхода. Спроси, какой нам нужен.|[Which] exit do we need?|How|Why|Выходов два, оба известны. Выбор из них передаёт which.
+Узнай возраст его дочери.|How [old is] your daughter?|old has|many years is|Возраст спрашивают через how old и be. Вариант с «сколько лет» дословно не переводится.
+Спроси, часто ли он ездит в Москву.|How [often] do you go to Moscow?|long|far|Нужна частота, поэтому often. Long спросило бы о длительности.
+Почему ты едешь сегодня?|Why / are you / travelling / today?
+Сколько времени занимает дорога?|[How long does it take]?~How long is the journey?~How long is the trip?~How long does the journey take?|Подлежащим становится it. С does глагол take остаётся без окончания.
+Почему ты не поехал вчера?|Why [didn't you go] yesterday?~Why did you not go yesterday?|После why в прошедшем стоит didn't, затем человек и начальная форма go.
+Какой вагон наш?|[Which carriage] is ours?~Which car is ours?~Which one is our carriage?|Вагоны перед вами, выбор ограничен. Ours заменяет our carriage.
+Насколько большой ваш город?|[How big] is your town?~How big is your city?~How large is your city?~How large is your town?|После how сразу назови признак. Глагол is стоит перед городом.
+Потому что билеты были дешевле.|[Because] the tickets were cheaper.~Because tickets were cheaper.|На why отвечает because. Дальше идёт полная фраза с глаголом.|Why did you take the night train?
+Недалеко, около десяти минут пешком.|[Not far], about ten minutes on foot.~Not far, about a ten-minute walk.~It's not far, about ten minutes on foot.~It isn't far, about ten minutes on foot.|На how far можно ответить расстоянием или временем в пути.|How far is your house from the station?
+Сколько лет этому поезду?|[How old] is this train?|Вещи спрашивают о возрасте так же, как человека.
+Как долго ты здесь живёшь?|[How long] have you lived here?~How long have you been living here?|Жизнь началась в прошлом и продолжается, поэтому Present Perfect.
+Почему окно открыто?|[Why is] the window open?|Is встаёт перед the window, как в любом вопросе с be.
+Почему они молчат?|[Why are they] silent?~Why are they quiet?~Why are they so quiet?~Why don't they say anything?|Молчат здесь описывает состояние. Между why и they поставь are.
+Какой чай ты обычно пьёшь?|[What tea] do you usually drink?~What kind of tea do you usually drink?~Which tea do you usually drink?|Вариантов много, поэтому обычно what. Usually стоит перед drink.
+Какая чашка твоя, белая или синяя?|[Which cup] is yours, the white one or the blue one?~Which cup is yours, white or blue?~Which cup is yours, the white or the blue one?|Чашек две, обе названы. Подходит which.
+Насколько высока эта гора?|[How high] is this mountain?~How tall is this mountain?|О горах обычно говорят high, о людях tall.
+Какого он роста?|[How tall] is he?~What is his height?|О росте человека спрашивают через tall и be.
+Как часто ходят автобусы?|[How often] do the buses run?~How often do buses run?~How often do the buses come?|Автобусов несколько, поэтому do. Глагол run остаётся в начальной форме.
+Далеко ли отсюда до моря?|[How far] is it from here to the sea?~How far is the sea from here?~How far is the sea?~Is it far from here to the sea?|Подлежащим служит it. Начальную точку вводит from, конечную to.
+
+@A228|Билеты на праздник|Ты заказываешь билеты по телефону. Назови число гостей, дату, цену и номер брони.
+Двести или двести сотен?|После числа слова hundred, thousand и million остаются без -s. Окончание появляется, когда точного числа нет.|Сравни three hundred people и hundreds of people. В первой фразе счёт точный, во второй просто «сотни». Между сотнями и десятками британцы вставляют and, например a hundred and twenty. В американской речи and часто пропускают.
+Точно|There were [two hundred] guests.|Было двести гостей.|Перед hundred стоит число, поэтому без -s.
+Примерно|There were [hundreds of] guests.|Были сотни гостей.|Точного числа нет. Появляются -s и of.
+Как назвать дату и цену?|Дату называют порядковым числительным, а перед днём ставят on. Цена читается без лишних слов, сначала крупная часть, потом мелкая.|Пишут May 5 или 5 May, а произносят May the fifth или the fifth of May. Год обычно делят пополам, 1995 читают nineteen ninety-five. Цену $4.50 скажут four fifty или four dollars fifty. Первые три порядковых особые, first, second, third, дальше обычно -th.
+Сколько дней|The party is in [five days].|Вечеринка через пять дней.|Ты считаешь дни, нужно обычное число.
+Какого числа|The party is on [the fifth].|Вечеринка пятого числа.|Называешь дату. Для неё нужны the и порядковое числительное.
+Билет стоит триста рублей.|The ticket costs three [hundred] roubles.|hundreds|hundreds of|Число точное, поэтому hundred без -s и без of.
+Мой день рождения третьего марта.|My birthday is on March [third].|three|threeth|Дату называют порядковым числом. От three оно особое, third.
+Он живёт на втором этаже этого дома.|He lives on the [second] floor.|two|twoth|Этаж называет место по порядку. Second не похоже на two.
+Концерт начинается в половине восьмого.|The concert / starts / at half / past seven.
+Нам нужно сто двадцать стульев.|We need [a hundred and twenty] chairs.~We need one hundred and twenty chairs.~We need one hundred twenty chairs.~We need 120 chairs.|Hundred остаётся без -s, перед ним нужен a или one.
+Она родилась в тысяча девятьсот девяностом году.|She was born in [nineteen ninety].~She was born in 1990.|Год делят на две половины. Родиться передаёт was born.
+Встреча двадцать первого мая.|The meeting is [on May twenty-first].~The meeting is on May 21.~The meeting is on the twenty-first of May.~The meeting is on 21 May.~The meeting is on May 21st.|Порядковой становится только последняя часть, twenty-first. Перед датой нужен on.
+Тысячи людей смотрели игру.|[Thousands of people] watched the game.~Thousands of people watched the match.~Thousands of people were watching the game.|Точного числа нет, поэтому -s и of.
+Да, на двенадцатое июня, пожалуйста.|Yes, [for June twelfth], please.~Yes, for the twelfth of June, please.~Yes, for June 12, please.~Yes, for 12 June, please.~Yes, for June 12th, please.|Twelfth пишется без буквы e после v, она заменяется на f. Бронь «на дату» вводит for.|Would you like to book the tickets for a certain date?
+Два взрослых и три детских, пожалуйста.|[Two adults and three children], please.~Two adult and three child tickets, please.~Two adult tickets and three child tickets, please.|Можно посчитать людей. У child особое множественное число.|How many tickets would you like?
+Это стоит две тысячи долларов.|It costs [two thousand dollars].~It is two thousand dollars.~It costs 2000 dollars.|После two слово thousand без -s, а доллары во множественном числе.
+Это стоит миллионы.|It costs [millions].~It costs millions of dollars.|Точного числа нет, поэтому окончание появляется.
+Сегодня первое января.|Today is [January first].~Today is January 1.~Today is January 1st.~Today is the first of January.~It is January first today.~Today is 1 January.|Дату называет порядковое first. Предлог после is не нужен.
+Это мой первый день здесь.|This is [my first day] here.~It's my first day here.|My занимает место артикля перед first.
+Мы встретились в две тысячи десятом году.|We met [in two thousand and ten].~We met in 2010.~We met in twenty ten.~We met in two thousand ten.|Перед годом стоит in. Слово «год» обычно не переводят.
+Он пришёл третьим.|He [came third].~He finished third.~He came in third.~He was third.|О месте в соревновании говорят без the.
+Билет стоит десять долларов.|The ticket [is ten dollars].~The ticket costs ten dollars.~The ticket costs 10 dollars.|Цену можно передать через is или costs.
+Это билет за десять долларов.|It's a [ten-dollar] ticket.~This is a ten-dollar ticket.~It is a 10-dollar ticket.|Перед предметом dollar теряет -s, между словами ставят дефис.
+Полмиллиона человек живут здесь.|[Half a million] people live here.~Half a million people live in this city.|Half стоит перед a million. Предлог of не нужен.
+Сейчас без четверти девять.|It's [a quarter to nine] now.~It's a quarter to nine.~It is quarter to nine.~It's eight forty-five.|To показывает, сколько осталось до следующего часа.
+
+@A229|Ещё чашка чая|Гости засиделись. Предложи ещё чаю, найди другую чашку и посчитай, сколько гостей осталось.
+Ещё один или совсем другой?|Another это an и other, написанные вместе. Слово значит «ещё один» или «другой» и стоит перед одним предметом.|Артикль уже внутри, поэтому the another и an another не говорят. Перед множественным числом бери other, например other cups. С числом another всё же возможно, например another two minutes, потому что две минуты воспринимаются как один кусок времени.
+Один предмет|Take [another] cup.|Возьми другую чашку.|Годится любая ещё одна. Артикль уже спрятан в another.
+Несколько|Take [other] cups.|Возьми другие чашки.|Чашек несколько, поэтому an внутри больше не подходит.
+Когда нужен the?|The other указывает на оставшийся предмет из известного набора. Без существительного множественное число превращается в others.|У тебя две руки, и если одна занята, вторая только the other hand. Из трёх чашек одна твоя, остальные the other cups или коротко the others. Others без the значит «другие люди или вещи вообще», например Some people like tea, others like coffee.
+Любой другой|I need [another key].|Мне нужен другой ключ.|Ключей много, подойдёт ещё один любой.
+Оставшийся|I need [the other key].|Мне нужен второй ключ.|Ключей два, один уже у тебя. Остался единственный.
+Чай понравился. Попроси ещё чашку.|Can I have [another] cup of tea?|other|the other|Одна дополнительная чашка, любая. Подходит another.
+У меня два брата. Один живёт здесь, второй в Риме.|One lives here, [the other] lives in Rome.|another|other|Братьев двое. После первого остаётся единственный второй, поэтому the.
+Одни гости уехали, другие остались танцевать.|Some guests left, [others] stayed to dance.|other|another|После пропуска нет существительного, а людей несколько. Нужна форма others.
+У тебя есть другие вопросы?|Do you / have / any / other / questions?
+Давай встретимся в другой день.|Let's meet [another day].~Let's meet on another day.~Let's meet some other day.|День один и пока любой. Артикль внутри another, отдельный не нужен.
+Где остальные стулья?|Where are [the other chairs]?~Where are the rest of the chairs?~Where are the other ones?|Стулья известны, часть из них уже здесь. Остальные вводит the other.
+Эта чашка грязная. Дай мне, пожалуйста, другую.|This cup is dirty. Give me [another one], please.~This cup is dirty. Can I have another one, please?~This cup is dirty. Please give me another one.~This cup is dirty. Give me another, please.|Подойдёт любая чистая. One заменяет cup, чтобы не повторять слово.
+Мой другой чемодан тяжелее.|[My other suitcase] is heavier.|My занимает место артикля, поэтому после него other, а не another.
+Да, ещё один кусок, пожалуйста.|Yes, [another piece], please.~Yes, one more piece, please.~Yes, another slice, please.~Yes, one more slice, please.|К уже съеденному добавляется один кусок. Можно сказать и one more.|Would you like some more cake?
+Они на кухне, а остальные в саду.|They're in the kitchen, and [the others] are in the garden.~They're in the kitchen and the rest are in the garden.|Остальные гости известны, существительного после слова нет. Нужны the и -s.|Where are Mia and Leo?
+Я хочу посмотреть другой фильм.|I want to watch [another film].~I want to watch a different film.~I want to watch another movie.~I want to watch a different movie.|Фильм один и любой.
+Я видел другие фильмы этого актёра.|I've seen [other films] by this actor.~I have seen other movies by this actor.~I saw other films by this actor.|Фильмов несколько, список не задан. Артикль не нужен.
+Подними другую руку.|Raise [your other hand].~Raise the other hand.~Put up your other hand.~Lift your other hand.|Рук две, осталась одна. Вместо the естественно your.
+Подожди ещё пять минут.|Wait [another five minutes].~Wait five more minutes.~Wait for another five minutes.|Пять минут здесь один кусок времени, поэтому another возможно.
+Один ключ у меня. Где второй?|I have one key. Where is [the other one]?~I have one key. Where's the other?~I've got one key. Where is the other one?|Ключей два, поэтому второй становится the other one.
+Нам нужен ещё один стул.|We need [another chair].~We need one more chair.|К имеющимся стульям добавляется один любой.
+Одни любят лето, другие любят зиму.|Some people like summer, [others] like winter.~Some like summer, others like winter.~Some people love summer, others love winter.|Речь о людях вообще. Others без the и без существительного.
+Она живёт в другом городе.|She lives in [another city].~She lives in a different city.~She lives in another town.|Город один, какой именно, не сказано.
+Они живут на другой стороне улицы.|They live on [the other side] of the street.~They live on the other side of the road.~They live across the street.|У улицы две стороны, вторая единственная.
+Помоги другим.|[Help others].~Help other people.|Речь о людях вообще, поэтому others без the.
+
+@A230|Успели до отправления|Вы едете на вокзал. Поезд уходит точно по расписанию, а билеты ещё не куплены. Расскажи, чем всё закончилось.
+Вовремя это по графику или успели?|On time значит точно по расписанию. In time значит с запасом, до того как стало поздно.|Представь расписание и часы. On time ставит событие прямо на отметку, как on Monday ставит его на день. In time помещает внутрь срока, до его конца. Поэтому после in time часто добавляют, для чего успели, например in time for dinner или in time to help.
+По графику|The bus came [on time].|Автобус пришёл вовремя.|Он пришёл в минуту, указанную в расписании.
+Успели|We came [in time] for the bus.|Мы пришли вовремя, чтобы сесть на автобус.|Автобус ещё не ушёл. Запас мог быть любым.
+В конце чего или в итоге?|At the end стоит рядом с названием предмета или периода и показывает его последний кусок. In the end сообщает, чем всё закончилось.|После at the end обычно идёт of, например at the end of the film. In the end обходится без of, потому что речь о развязке всей истории. По-русски сравни «в конце фильма» и «в конце концов». Для начала есть похожая пара, at first значит «сперва, а потом изменилось», first просто называет первый шаг.
+В конце периода|We were tired [at the end] of the day.|Мы устали к концу дня.|Назван отрезок, у которого есть последняя часть.
+В итоге|We were late, but [in the end] we got tickets.|Мы опоздали, но в итоге купили билеты.|Рассказ пришёл к развязке. Предмета после in the end нет.
+Самолёт вылетел точно по расписанию.|The plane left [on time].|in time|at time|Вылет совпал с расписанием. Для точности нужен on.
+Скорая приехала как раз вовремя, чтобы помочь.|The ambulance arrived just [in time] to help.|on time|at time|Расписания у скорой нет, важно, что ещё не поздно. Подходит in time.
+Имена актёров показали в конце фильма.|The names appeared [at the end] of the film.|in the end|on the end|Назван фильм, у него есть последняя часть. Подсказкой служит of.
+Мы долго спорили, но в итоге согласились.|We / argued for a long time, / but / in the end / we agreed.
+Наш начальник всегда приходит вовремя.|Our boss always [comes on time].~Our boss is always on time.~Our manager always comes on time.~Our boss always arrives on time.|Рабочий день начинается в назначенный час. Для привычки с he нужно comes.
+Мы встретимся в конце месяца.|We will meet [at the end of] the month.~We are meeting at the end of the month.~We'll meet at the end of this month.|После at the end назови период через of.
+Мы пришли домой как раз к ужину.|We got home [just in time for] dinner.~We came home just in time for dinner.~We got home in time for dinner.|Ужин ещё не начался, вы успели. Событие после in time вводит for.
+Сначала мне не нравился этот город.|[At first] I didn't like this city.~I didn't like this city at first.~At first I didn't like this town.|Чувство потом изменилось. На это намекает at first.
+В итоге мы поехали на автобусе.|[In the end] we took the bus.~In the end we went by bus.~We took the bus in the end.|Собеседник спрашивает о развязке, поэтому in the end.|Did you catch your train?
+Нет, поезд ушёл вовремя, а мы опоздали.|No, the train [left on time], and we were late.~No, the train left on time but we were late.|Поезд ушёл по расписанию, поэтому on time.|So the train wasn't delayed?
+Начни вовремя.|[Start on time].~Begin on time.|Начало назначено на определённый час.
+Мы успели к началу.|We were [in time for] the start.~We were in time for the beginning.~We arrived in time for the start.~We came in time for the start.|Вы пришли раньше, чем началось. Событие вводит for.
+В конце улицы есть парк.|There is a park [at the end of] the street.~There's a park at the end of the road.|У улицы, как и у фильма, есть конец. Подходит at the end of.
+В конце концов она согласилась.|[In the end] she agreed.~She agreed in the end.~Finally she agreed.~She finally agreed.|Это развязка, а не последняя часть чего-то.
+В начале урока мы поём.|[At the beginning of] the lesson we sing.~We sing at the beginning of the lesson.~At the start of the lesson we sing.~We sing at the start of the lesson.|Начало отрезка передаёт at the beginning of.
+Сначала вымой руки.|[First], wash your hands.~Wash your hands first.~First of all, wash your hands.|Это первый шаг, ничего не меняется. Подходит first, а не at first.
+Сначала было скучно, а потом стало интересно.|[At first] it was boring, but then it got interesting.~At first it was boring, but then it became interesting.~It was boring at first, but then it got interesting.|Впечатление изменилось, поэтому at first. Перемену передаёт got.
+Я плачу за квартиру в конце месяца.|I [pay for] the flat at the end of the month.~I pay the rent at the end of the month.~I pay for the apartment at the end of the month.~I pay my rent at the end of the month.|После pay нужен for. Период назван, поэтому at the end of.
+Он боится опоздать.|He is [afraid of being late].~He's afraid of being late.~He is afraid to be late.~He is scared of being late.|После of действие получает -ing. От be получается being.
+Другие пришли вовремя.|[The others] came on time.~The others were on time.~The others arrived on time.|Группа известна, существительного нет, поэтому the others.
