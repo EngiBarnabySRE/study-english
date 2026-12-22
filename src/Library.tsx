@@ -3,6 +3,7 @@ import {ArrowLeft, Bookmark, Check, ChevronRight, CircleCheck, Layers, Pencil, P
 import type {Snapshot} from './main'
 import {SpeakPair, useAutoSpeech} from './Speak'
 import './library.css'
+import { fetchAgain } from './net'
 
 const sections = [
   ['levels','Уровни'], ['goals','Цели'], ['situations','Ситуации'],
@@ -87,7 +88,7 @@ export function Library({state, initData, focus, quick, known, current, close, u
   const headers={'X-Telegram-Init-Data':initData,'Content-Type':'application/json'}
 
   async function request(path:string,body?:unknown){
-    const res=await fetch('/api/'+path,{
+    const res=await fetchAgain('/api/'+path,{
       method:body?'POST':'GET', headers, body:body?JSON.stringify(body):undefined,
       signal:AbortSignal.timeout(30000)
     })

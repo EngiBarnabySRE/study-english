@@ -4,6 +4,7 @@ import './grammar.css'
 import {RememberLesson, History, deepKey, lessonAction, type LessonProgress} from './RememberLesson'
 import {LessonBanner} from './LessonBanner'
 import {learnVoices,Speak} from './Speak'
+import { fetchAgain } from './net'
 
 type Tab='roadmap'|'review'|'errors'
 type Kind='write'|'review'|'retry'
@@ -82,7 +83,7 @@ export function Grammar({initData,close,course,initial='roadmap'}:{
   const fixed=plan?.diary.filter(d=>d.fixed)||[]
 
   async function api(body?:object){
-    const res=await fetch('/api/grammar',{
+    const res=await fetchAgain('/api/grammar',{
       headers:{'X-Telegram-Init-Data':initData,'Content-Type':'application/json'},
       method:body?'POST':'GET',body:body?JSON.stringify(body):undefined, signal:AbortSignal.timeout(20000)
     })

@@ -5,6 +5,7 @@ import './drills.css'
 import {BlockScreen, ErrorsScreen, Home, ModesScreen, SectionScreen} from './DrillMenu'
 import {Finish, Task} from './DrillTask'
 import type {Block, Menu, Question, Repeat, Result, Section, Setup} from './drill-types'
+import { fetchAgain } from './net'
 
 type Place = {at:'home'|'modes'|'errors'} | {at:'section', source:string} | {at:'block', source:string, block:number}
 type Props = {initData:string, close:()=>void, initial?:'menu'|'errors'|'quick'}
@@ -39,10 +40,11 @@ export function Drills({initData, close, initial='menu'}:Props) {
     finally {lock.current=false; wait(false)}
   }
   async function api(body?:Record<string,unknown>) {
-    const res = await fetch('/api/drills', {
+    const reading = !body || body.action==='section' || body.action==='words'
+    const res = await fetchAgain('/api/drills', {
       headers:{'X-Telegram-Init-Data':initData, 'Content-Type':'application/json'},
       method:body?'POST':'GET', body:body?JSON.stringify(body):undefined, signal:AbortSignal.timeout(20000)
-    })
+    }, reading)
     const data = await res.json()
     if (!res.ok) throw new Error(typeof data.detail==='string'?data.detail:'Не удалось получить задание.')
     return data

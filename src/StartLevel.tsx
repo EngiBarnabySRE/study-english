@@ -2,6 +2,7 @@ import {useEffect,useState} from 'react'
 import {ArrowRight,Check,CircleHelp} from 'lucide-react'
 import {cardCount} from './Library'
 import './welcome.css'
+import { fetchAgain } from './net'
 
 export type Level='A1'|'A2'|'B1'|'B2'|'C1'|'C2'
 type Info={start:Level|null, levels:{level:Level,count:number,examples:string[]}[]}
@@ -14,7 +15,7 @@ export function StartLevel({initData,busy,first,choose,guide}:Props){
   useEffect(()=>{
     if(failed)return
     const stop=new AbortController()
-    fetch('/api/vocabulary/start',{headers:{'X-Telegram-Init-Data':initData},signal:stop.signal})
+    fetchAgain('/api/vocabulary/start',{headers:{'X-Telegram-Init-Data':initData},signal:stop.signal})
       .then(res=>{if(!res.ok)throw new Error();return res.json()})
       .then((data:Info)=>{load(data);pick(data.start??'A1')})
       .catch(()=>{if(!stop.signal.aborted)fail(true)})
