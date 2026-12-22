@@ -24,6 +24,10 @@ RATE = 24000
 LIMIT = 330  # phonemes in one go; the model accepts 510 but keeps a steadier pace below that
 SPEAKERS = {"A": "af_heart", "B": "am_michael"}
 AMERICAN = "af_bella"
+# The model blurs the first consonant of a recording: «fish» sounds like «vish».
+# So a lone word follows «Here is the next word on the list.», which is then cut off.
+LEAD = "hˈɪɹ ɪz ðə nˈɛkst wˈɜɹd ɑn ðə lˈɪst. "
+FRAME = RATE // 200
 
 
 def silence(seconds):
@@ -36,6 +40,12 @@ def trim(audio, floor=0.012):
     if not len(loud):
         raise ValueError("Silence")
     return audio[max(0, loud[0] - RATE // 25):loud[-1] + RATE // 12]
+
+
+def quiet(audio):
+    """True for every 5 ms of silence."""
+    peaks = np.array([np.abs(audio[i:i + FRAME]).max() for i in range(0, len(audio) - FRAME, FRAME)])
+    return peaks < 0.012 * peaks.max()
 
 
 def level(audio, target=0.095):
@@ -74,15 +84,28 @@ class Speaker:
         session = onnxruntime.InferenceSession(str(model), options, providers=["CPUExecutionProvider"])
         self.model = Kokoro.from_session(session, str(voices))
 
+    def raw(self, sound, voice, speed):
+        return np.asarray(self.model.create(sound, voice=voice, speed=speed, is_phonemes=True)[0], np.float32)
+
     def line(self, sound, voice, speed=1.0):
-        audio = self.model.create(sound, voice=voice, speed=speed, is_phonemes=True)[0]
-        return level(trim(np.asarray(audio, np.float32)))
+        return level(trim(self.raw(sound, voice, speed)))
+
+    def word(self, sound, voice, speed=1.0):
+        audio = self.raw(LEAD + sound, voice, speed)
+        still = quiet(audio)
+        edges = np.flatnonzero(np.diff(still.astype(int))) + 1
+        # The pause before the word is longer than any pause inside of a word.
+        pauses = [(end - start, start, end) for start, end in zip(edges, edges[1:]) if still[start]]
+        length, start, end = max(pauses, default=(0, 0, 0))
+        if length < 16:
+            return self.line(sound, voice, speed)
+        # A soft consonant may begin below the threshold, so keep a part of the pause.
+        return level(trim(audio[max(start + 4, end - 10) * FRAME:], 0.006))
 
     def say(self, text, voice, kind):
         if kind == "word":
             sound = phonemes(text, voice, headword=True)
-            # A lone word comes out cleaner without the falling tone of a full stop.
-            pieces = [self.line(sound if " " in sound else sound.rstrip("."), voice)]
+            pieces = [self.word(sound, voice)]
         else:
             pieces = []
             for speaker, part in turns(text, voice):
