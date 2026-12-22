@@ -78,7 +78,7 @@ export function Today({d,screen,go,setGoal,busy,feedback,initData}:Props){
     {to:'grammar',title:'Короткие уроки',note:'Грамматика от A1 до B2 · '+g.solved+' из '+g.total},
     {to:'mistakes',title:'Дневник ошибок',note:mistakes?'Ещё раз разобрать · '+mistakes:'Слова, курс и короткие уроки'},
     {to:'reading',title:'Чтение',note:'Текст дня и библиотека'},
-    {to:'dialogues',title:'Диалоги',note:'Сценариев · '+d.dialogues.total},
+    {to:'dialogues',title:'Диалоги',note:'Разговоры от A1 до B2 · '+d.dialogues.total},
     friends
   ]
   const dateText=date(d.day).toLocaleDateString('ru',{weekday:'long',month:'long',day:'numeric'})

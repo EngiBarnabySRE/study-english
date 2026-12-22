@@ -1,0 +1,507 @@
+# b2_incident | Сбой в рабочей системе | Руководитель смены | alert | Доложи о сбое чётко, предложи план и договорись о разборе.
+@start I'm getting messages that customers can't pay. What do we know so far?
+? Доложи факты: половина платежей не проходит с 14:10, или скажи, что причина пока неизвестна.
+! «Не проходят» — are failing. «Мы ещё выясняем» — we're still looking into it.
++ About half of the payments have been failing since ten past two. | Have been failing — началось и продолжается. Сначала факт, потом цифра и время. > scope
++ We're still looking into it, but the payment service is clearly affected. | Look into — «разбираться». Affected — «затронут». > cause
+- Everything is broken, and it's a nightmare. | Эмоции понятны, но фактов для решения здесь нет.
+@scope That's a lot. Is it getting worse or holding steady?
+? Скажи, что за последние десять минут число ошибок не растёт.
+! «Держится на одном уровне» — has leveled off.
++ It has leveled off over the last ten minutes. | Level off — «перестать расти». > fix
+- It has gone through the roof in the last ten minutes. | Go through the roof — «резко взлететь».
+- It gets worse every winter. | Present Simple с every winter — о привычном ходе вещей.
+@cause Any idea what might have triggered it?
+? Предположи: возможно, это утреннее обновление.
+! Предположение о прошлом — might have been.
++ It might have been this morning's release. | Might have been — «возможно, это был», не обвинение. > fix
+- It must be the release, no doubt about it. | Must и no doubt — полная уверенность, а проверки ещё не было.
+- The release should have been this morning. | Should have been — «должен был состояться».
+@fix What are our options?
+? Предложи откатить обновление, пока причина ищется.
+! «Откатить» — roll back. «Пока» — while.
++ I suggest rolling back the release while we find the cause. | После suggest — глагол с -ing. > who
+- I suggest we wait and see what customers do. | Wait and see — «подождать», а платежи теряются.
+- I suggest to roll our eyes. | Roll one's eyes — «закатывать глаза».
+@who Makes sense. Who needs to sign off on that?
+? Скажи, что решение за руководителем, а технически всё готово.
+! «Утвердить» — sign off on. «Мы готовы» — we're ready to go.
++ You do, actually. Technically, we're ready to go. | Sign off on — «утвердить». Actually смягчает: «вообще-то вы». > risk
+- Nobody. I've already done it without asking. | В разгар сбоя тайные решения только добавят путаницы.
+- I sign my name with a blue pen. | Sign one's name — «расписаться», а sign off on — «дать добро».
+@risk All right. And what's the downside?
+? Назови минус: новый отчёт пропадёт на день, но данные не пострадают.
+! «Недоступен» — unavailable. «Не будут потеряны» — won't be lost.
++ The new report will be unavailable for a day, but no data will be lost. | Will be lost — пассив в будущем: важен результат. > decide
++ We'd lose the new report for a day. That seems a fair price. | We'd — would: последствие решения, которого ещё нет. > price
+- There is no downside at all, trust me. | Минус есть, и о нём спросили прямо.
+@price Agreed, payments come first. How long will it take?
+? Скажи, что минут пятнадцать, если не случится ничего неожиданного.
+! «Если только не» — unless.
++ Fifteen minutes or so, unless something unexpected comes up. | Unless — «если только не». Comes up — «возникнет». > write
+- Fifteen minutes, if something unexpected comes up. | С if смысл обратный.
+- It took fifteen minutes. | Took — уже закончилось.
+@decide All right, go ahead. When can I expect an update?
+? Пообещай новости через пятнадцать минут, даже если ничего не изменится.
+! «Даже если» — even if.
++ In fifteen minutes, even if nothing changes. | Even if — «даже если». Точное время успокаивает лучше общих слов. > write
+- As soon as I feel like it. | Feel like it — «когда захочется».
+- Fifteen minutes ago. | Ago — о прошлом.
+@write Good. What should we tell customers in the meantime?
+? Предложи короткое честное сообщение: знаем о проблеме, деньги не списаны дважды.
+! «Мы знаем о» — we're aware of.
++ That we're aware of the issue and nobody will be charged twice. | Aware of — «в курсе». Charged — «списали деньги». > after
+- That it's probably their bank's fault. | Перекладывать вину, не зная причины, рискованно.
+- That we were unaware of it. | Unaware — «не знали», это подрывает доверие.
+@after Fine, I'll pass it on. And I'll want to know how this got past our tests.
+? Предложи провести разбор завтра, без поиска виноватых, или пообещай письменный отчёт.
+! «Без обвинений» — blameless. «Подробно изложить» — write up.
+= Let's hold a blameless review tomorrow and go through the timeline. | Blameless review — разбор без поиска виноватых. | Good. Put it on the calendar, and thanks for staying calm.
+= I'll write it up and share it with you by tomorrow evening. | Write up — «оформить письменно». | Perfect. Now go and fix it. We'll talk tomorrow.
+- I'll find out who did it and let you punish them. | Так люди начнут скрывать ошибки.
+
+# b2_review | Разговор о результатах | Руководитель | chart | Обсуди итоги года, прими критику и договорись о росте.
+@start So, how do you feel this year has gone?
+? Оцени год: в целом хорошо, особенно один проект, или признай, что начало было трудным.
+! «В целом» — overall. «Поначалу было непросто» — got off to a rocky start.
++ Overall, pretty well. I'm especially proud of the new search. | Proud of — «горжусь». Конкретный пример сильнее общих слов. > proud
++ It got off to a rocky start, but it picked up in the spring. | Rocky start — «трудное начало», pick up — «пойти в гору». > rocky
+- I feel tired after lunch. | Вопрос о годе работы, а не о самочувствии.
+@proud You should be. The customers love it. What made it work?
+? Отдай должное команде и назови свой вклад.
+! «Командная работа» — a team effort. «Мой вклад» — my part.
++ It was a team effort. My part was simplifying the design early on. | Early on — «на раннем этапе». Вклад назван честно и скромно. > improve
+- I did it all alone, to be honest. | To be honest не спасает: заслуга команды исчезла.
+- Nothing special, it was just luck. | Так обесценивается твой собственный труд.
+@rocky What changed in the spring?
+? Объясни: регулярные созвоны с дизайнерами помогли замечать проблемы раньше.
+! «Замечать на раннем этапе» — catch early.
++ Weekly calls with the designers helped us catch problems early. | Help somebody do — «помочь сделать», to можно опустить. > improve
+- The weather got much better. | Spring здесь — время проекта, а не погода.
+- The designers called us weekly names. | Call names — «обзываться».
+@improve That makes sense. If I had to pick one thing to work on, it would be delegating.
+? Прими замечание и попроси пример.
+! «Справедливо» — fair point. «Можно пример?» — could you give me an example.
++ That's a fair point. Could you give me an example? | Fair point — «справедливо». Просьба о примере делает критику полезной. > example
++ I've noticed that too. I tend to do things myself when I'm in a hurry. | Tend to — «есть склонность», мягкое признание привычки. > habit
+- That's not true. I delegate all the time. | Спор закрывает разговор раньше, чем ты услышишь пример.
+@example In June you rewrote Tom's report instead of sending it back to him.
+? Признай это и скажи, как лучше было поступить.
+! Сожаление о прошлом — I should have.
++ You're right. I should have gone through it with him. | Should have gone — «надо было пройтись». > goal
+- You're right. I must have gone with him. | Must have gone — предположение: «наверное, так и было».
+- Tom should have written it better. | Вина переходит на Тома, а речь о тебе.
+@habit What could help you break that habit?
+? Предложи: заранее решать, какие задачи отдаёшь другим.
+! «Заранее» — up front.
++ Deciding up front which tasks I hand over. | Hand over — «передать». Подлежащее — глагол с -ing. > goal
+- Working faster on everything myself. | Так привычка только закрепится.
+- Breaking my arm would help. | Break a habit — «избавиться от привычки».
+@goal That's good to hear. And where do you see yourself going next?
+? Скажи, что хочешь вести проект целиком, от начала до конца.
+! «От начала до конца» — from start to finish.
++ I'd like to lead a project from start to finish. | Lead a project — «вести проект». > money
+- I see myself in the mirror. | See yourself going — «видеть своё будущее».
+- I'd like to finish before I start. | From start to finish — «от начала до конца».
+@money There's one coming up in March. I think you'd be a good fit.
+? Обрадуйся и осторожно спроси, отразится ли это на зарплате.
+! «Отразится ли это на» — would that be reflected in.
++ I'd be thrilled. Would that be reflected in my salary as well? | Thrilled — «в восторге». Reflected in — «отразится на». > salary
+- Only if you double my salary today. | Ультиматум портит хорошую новость.
+- I'd be a good fit for my jeans. | A good fit — «подходящий человек».
+@salary It's a reasonable question. I can't promise anything before the budget is approved.
+? Прими это и предложи вернуться к теме в конкретный срок.
+! «Вернуться к теме» — revisit.
++ I understand. Could we revisit it once the budget is approved? | Once — «как только», после него Present: is approved. > last
+- Promise me now, or I'll leave. | Угроза отрезает путь к договорённости.
+- I understand. Let's never talk about money. | Важный для тебя вопрос потеряется.
+@last Absolutely. Let's say the second week of February.
+? Поблагодари или предложи прислать краткий итог разговора.
+! «Подвести итог» — sum up.
+= Sounds good. I'll send you a short summary of what we agreed. | What we agreed — «то, о чём договорились». | Please do. And well done this year, I mean it.
+= Great, thank you. I really appreciate the honest feedback. | Feedback неисчисляемое: без a и без -s. | My pleasure. Keep it up!
+- Great. I'll forget it by then. | Так ты сводишь на нет всю договорённость.
+
+# b2_hardquestions | Сложное собеседование | Интервьюер | mic | Ответь на неудобные вопросы спокойно и конкретно.
+@start Thanks for coming in. I see you left your last job after only eight months. Why was that?
+? Объясни без жалоб: роль оказалась не той, или компания закрыла проект.
+! «Оказалась» — turned out to be. «Закрыли» — was shut down.
++ The role turned out to be quite different from what we'd discussed. | Turn out to be — «оказаться». Факт без обиды. > role
++ The project was shut down, and my team was let go. | Let go — смягчённое «уволили». > project
+- My boss was an idiot, frankly. | Даже если это правда, так говорят не о начальнике, а о себе.
+@role In what way was it different?
+? Уточни: обещали разработку, а почти всё время занимала поддержка.
+! «В основном сводилось к» — it was mostly.
++ I was hired as a developer, but it was mostly customer support. | Was hired as — «взяли на должность». > weakness
+- It was in a different way. | Повтор слов вопроса ничего не объясняет.
+- I'm a different person every day. | Different здесь — о работе.
+@project I see. How did you handle that?
+? Скажи, что помощь коллегам с поиском работы шла параллельно со своей учёбой.
+! «Одновременно с» — while + -ing.
++ I helped my teammates find jobs while learning Go myself. | While learning — «параллельно изучая». > weakness
+- I handled the door carefully. | Handle a problem — «справляться», handle — ещё и «ручка».
+- I couldn't handle it, so I gave up. | Give up — «сдаться», это слабый ответ.
+@weakness OK. What would your former colleagues say is your biggest weakness?
+? Назови настоящую слабость и скажи, что с ней делаешь.
+! «Мне трудно» — I find it hard to.
++ That I find it hard to say no. I now check my workload before agreeing. | Слабость и способ с ней работать, всё в двух фразах. > no
++ Probably that I go too deep into details. I set myself time limits now. | Go too deep — «слишком углубляться». > details
+- That I work too hard and I'm too perfect. | Такой ответ звучит заученно и не вызывает доверия.
+@no That's a common one. Has checking your workload actually made a difference?
+? Приведи пример: пришлось отказаться от одной задачи, зато главный проект сдали вовремя.
+! «Отказаться от задачи» — turn down a task. «В срок» — on time.
++ It has. I turned down one task, and we delivered the main project on time. | It has — короткий ответ на Has it. Turn down — «отказаться». > pressure
+- Yes. I turned down the volume. | Turn down the volume — «убавить звук».
+- Not really, I still say yes to everything. | Честно, но так слабость остаётся слабостью.
+@details Can you think of a time when that caused a problem?
+? Приведи пример: неделя на настройку отчёта, который почти никто не читал.
+! «Который почти никто» — that hardly anyone.
++ I once spent a week on a report that hardly anyone read. | Hardly anyone — «почти никто», второе отрицание не нужно. > pressure
+- I can think of it every time. | Think of a time — «вспомнить случай».
+- No, it has never caused any problems. | Тогда непонятно, почему это слабость.
+@pressure Good example. How do you cope when several people want something from you at once?
+? Расскажи: сначала узнаёшь сроки, потом честно говоришь, что подождёт.
+! «Подождать» — wait. «Честно говорить» — be upfront about.
++ I ask about the deadlines first, then I'm upfront about what has to wait. | Be upfront about — «говорить прямо». > gap
+- I do everything at once, so nobody waits. | Обещание, которое никто не выполнит.
+- I turn off my phone and hide. | Шутка может сработать, но вопрос серьёзный.
+@gap We're also looking for someone who knows Kubernetes. It isn't on your CV.
+? Признай пробел и покажи, что умеешь быстро учиться.
+! «Пока нет, но» — not yet, but. «Освоить» — pick up.
++ I haven't used it in production yet, but I picked up Docker in a month. | Pick up — «быстро освоить». Честно и с доказательством. > salary
+- I know it very well. I just forgot to mention it. | Неправда обнаружится на первом же техническом вопросе.
+- I don't think you need it. | Требования определяет компания.
+@salary Fair enough. What are your salary expectations?
+? Назови вилку и добавь, что её можно обсудить, или спроси, какой у них бюджет.
+! «В районе» — somewhere around. «Заложен бюджет» — have in mind.
++ Somewhere around eighty to ninety thousand, but I'm open to discussion. | Open to discussion — «это можно обсудить». > questions
++ Could I ask what range you have in mind? | Have in mind — «иметь в виду». > range
+- As much as possible, obviously. | Ответа на вопрос в этой фразе нет.
+@questions That's within our budget. Do you have any questions for me?
+? Спроси, как выглядит успех через полгода, или что собеседнику нравится в компании.
+! «Выглядеть» об успехе — look like.
+= What would success look like after six months? | What would … look like — «как бы это выглядело». | Great question. Running your first project on your own. We'll be in touch soon!
+= What do you enjoy most about working here? | Enjoy + -ing или существительное. | The people, honestly. We'll be in touch by Friday!
+- No, I think I know everything. | Отсутствие вопросов выглядит как отсутствие интереса.
+@range Between seventy-five and ninety, depending on experience.
+? Скажи, что это тебя устраивает, и уточни следующий этап.
+! «Меня устраивает» — that works for me.
+= That works for me. What are the next steps? | Next steps — обычный способ спросить, что дальше. | A short technical task. We'll email it to you tomorrow.
+- That's insulting, but OK. | Insulting — «оскорбительно», тон закрывает двери.
+- Depending on experience of what? | Depending on experience — «в зависимости от опыта», всё уже сказано.
+
+# b2_deadline | Перенос срока | Заказчица | clock | Сообщи о задержке заранее и договорись о новом сроке.
+@start Hello! I hope you're calling with good news about Friday.
+? Скажи прямо, что к пятнице всё не успеть, или начни с хорошей новости.
+! «Боюсь, мы не успеем» — I'm afraid we won't make it.
++ I'm afraid we won't be able to finish everything by Friday. | I'm afraid смягчает новость, но не прячет её. > why
++ Partly. The website is ready, but the app needs more time. | Partly — «отчасти». Сначала готовое, потом задержка. > partly
+- Yes, everything is great! | Приятно, но в пятницу правда всё равно откроется.
+@partly How much more time are we talking about?
+? Скажи: около недели, если проверка пройдёт гладко.
+! «При условии, что» — provided (that).
++ About a week, provided the testing goes smoothly. | Provided — «при условии, что», деловой вариант if. > launch
+- A week ago, provided the testing. | Ago — о прошлом, а нужен новый срок.
+- As long as it takes. | «Столько, сколько потребуется» — заказчице не на что опереться.
+@why That's disappointing. What went wrong?
+? Объясни: недооценили объём, и признай, что надо было сказать раньше.
+! «Недооценили» — underestimated.
++ We underestimated the amount of work, and I should have told you sooner. | Should have told — «надо было сказать». Причина и ответственность вместе. > launch
+- You kept changing your mind, that's what. | Даже если это так, упрёк не вернёт время.
+- Something went wrong with Friday. | Так причина остаётся неизвестной.
+@launch But we've already announced the launch! What am I supposed to tell people?
+? Покажи, что понимаешь, и предложи запустить сайт в срок, а приложение позже.
+! «Я понимаю, в какое положение» — I realize this puts you in a difficult position.
++ I realize this is awkward. What if we launched the website on time and the app a week later? | What if + Past Simple — предложение: «что, если нам запустить». > split
++ I understand. Which part matters most to your customers on day one? | Сначала узнать главное, потом предлагать решение. > main
+- Tell them it's not my problem. | После этой фразы искать решение будет не с кем.
+@main The website, definitely. Most people will come from the ads.
+? Предложи: сайт в пятницу, приложение неделей позже.
+! «Неделей позже» — a week later.
++ Then let's launch the website on Friday and the app a week later. | Then — «в таком случае»: решение вытекает из её ответа. > cost
+- Then let's cancel the website. | Сайт как раз важнее всего.
+- Then let's buy more ads. | Реклама приведёт людей, но срок не сдвинет.
+@split Hmm. That could work. Will the website be fully functional?
+? Скажи, что да, кроме входа через приложение.
+! «За исключением» — except for.
++ Yes, except for signing in through the app. | Except for + -ing — «кроме». > cost
+- Yes, everything except the website. | Именно сайт и должен работать.
+- Yes, accept it, please. | Accept — «принять», except — «кроме». Звучат почти одинаково.
+@cost And who's paying for the extra week?
+? Возьми расходы на себя, так как задержка по вине твоей команды.
+! «Мы покроем» — we'll cover.
++ We'll cover it, since the delay is on us. | On us — «на нашей совести» и «за наш счёт». Since — «поскольку». > guarantee
+- You will, obviously. | Obviously здесь звучит грубо.
+- We'll recover soon. | Recover — «поправиться», cover — «покрыть расходы».
+@guarantee I appreciate that. How can I be sure it won't slip again?
+? Предложи показывать прогресс каждые два дня или скажи, что в плане есть запас.
+! «Каждые два дня» — every other day. «Короткий показ» — a quick demo.
++ I'll give you a quick demo every other day, so there are no surprises. | Every other day — «через день». > need
++ We've already left a two-day buffer in the new plan. | Buffer — «запас». > need
+- You can never be sure of anything. | Верно в философии, но не в работе.
+@need Good. Is there anything you need from us to speed things up?
+? Попроси прислать все тексты до среды или назначить одного человека для вопросов.
+! «До среды» — by Wednesday. «Контактное лицо» — a single point of contact.
++ If we had all the texts by Wednesday, that would help a lot. | If we had … would — мягкая просьба: «если бы у нас были». > letter
++ A single point of contact would save us days. | A single point of contact — «один человек, к которому идут с вопросами». > letter
+- Yes, more patience. | Колкость после признания своей вины неуместна.
+@letter All right. Can you put all that in writing today?
+? Согласись и уточни, кому отправить копию, или скажи, к какому часу пришлёшь.
+! «Поставить в копию» — copy in.
+= Of course. Is there anyone else I should copy in? | Copy somebody in — «поставить в копию». | Yes, our marketing lead. I'll send you her address. Thank you for being upfront.
+= You'll have it by five. | You'll have it by — «получите к». Коротко и надёжно. | Good. And next time, please call me earlier.
+- I don't like writing. | Письменное подтверждение нужно обеим сторонам.
+
+# b2_hotel | Жалоба в гостинице | Дежурный администратор | hotel | Добейся решения вежливо и твёрдо.
+@start Good evening. Is everything all right with your room?
+? Скажи, что номер не соответствует описанию, или что ночью невозможно спать.
+! «Не то, за что я плачу» — not what I'm paying for.
++ I'm afraid it isn't. The room is nothing like the one I booked. | Nothing like — «совсем не похож». > different
++ Not really. I've hardly slept because of the construction outside. | Hardly — «почти не», второе отрицание не нужно. > noise
+- Yes, but I hate this place. | Yes обещает, что всё хорошо, а дальше обратное.
+@different I'm sorry to hear that. What exactly is different?
+? Перечисли: заявлен вид на море, а окно выходит на парковку.
+! «Выходит на» об окне — overlooks.
++ It was advertised with a sea view, but it overlooks the parking lot. | Overlook — «выходить на». Was advertised — «в объявлении было». > options
+- I overlooked the sea this morning. | Overlook о человеке — «не заметить».
+- The sea is different every day. | Нужны отличия номера от описания.
+@noise I do apologize. The work was supposed to stop at six.
+? Скажи, что работы шли до полуночи и об этом стоило предупредить.
+! «Меня следовало предупредить» — I should have been warned.
++ It went on until midnight, and I should have been warned about it. | Should have been warned — пассив: предупредить должны были тебя. > options
+- It went on until midnight, and I should have warned you. | Так выходит, что предупредить следовало тебе.
+- It was supposed to be fun. | Be supposed to — «предполагалось», но жалобы здесь нет.
+@options I understand. Unfortunately, we're fully booked tonight.
+? Спроси, что они могут предложить вместо этого, или попроси позвать управляющего.
+! «Взамен» — instead.
++ I appreciate that, but what can you offer me instead? | I appreciate that — «я понимаю», вежливая опора перед but. > offer
++ In that case, I'd like to speak to the manager, please. | In that case — «в таком случае». Твёрдо и вежливо. > manager
+- Then I'll sleep in your room. | Угроза-шутка не приближает к решению.
+@manager She's off until the morning, but I'm authorized to help. What would you consider fair?
+? Предложи: скидка за прошлую ночь и другой номер завтра.
+! «Частичный возврат» — a partial refund.
++ A partial refund for last night and a different room tomorrow. | Partial refund — «частичный возврат». > policy
+- It's not fair that she's off. | Справедливость чужого выходного тут ни при чём.
+- Free everything, forever. | Завышенное требование легко отклонить.
+@offer I could give you a free breakfast.
+? Поблагодари, но скажи, что этого мало с учётом ситуации.
+! «Учитывая» — given.
++ That's kind, but given the situation, I don't think it's enough. | Given — «учитывая». I don't think смягчает отказ. > policy
+- That's kind. I love breakfast, thank you! | Так жалоба закончится одним завтраком.
+- Given a breakfast, I'll eat it. | Given — «учитывая», но возражения нет.
+@policy I see your point. The thing is, our policy doesn't allow refunds after check-in.
+? Возрази спокойно: гостиница нарушила условия первой.
+! «Насколько я понимаю» — as I see it.
++ As I see it, the hotel didn't keep its side of the agreement. | Keep one's side — «выполнить свою часть». > proof
+- Your policy is stupid. | Грубость даёт повод прекратить разговор.
+- I see. Policy is policy. | По заданию нужно возразить.
+@proof Hmm. Do you have anything to support that?
+? Скажи, что есть подтверждение брони и фотографии, сделанные сегодня.
+! Подтверждение брони — booking confirmation.
++ I have my booking confirmation and photos I took today. | Photos I took — «фотографии, которые сделаны мной», which можно опустить. > solution
+- I support my local football team. | Support a claim — «подтвердить», support a team — «болеть за».
+- You'll have to take my word for it. | Take my word — «поверьте на слово», а доказательства у тебя есть.
+@solution Fair enough. I can take thirty percent off your bill and move you tomorrow.
+? Согласись, но попроси подтвердить письменно.
+! «Письменно» — in writing.
++ That sounds reasonable. Could I have that in writing? | In writing — «в письменном виде». > move
++ I can accept that, as long as the new room is quiet. | As long as — «при условии, что». > quiet
+- Thirty percent of what? The sea? | Сарказм разрушит почти готовое решение.
+@move Certainly. I'll print it out now. When would you like to move?
+? Скажи, что сразу после завтрака, или попроси перенести вещи без тебя.
+! «Сразу после» — right after.
+= Right after breakfast, if possible. | Right after — «сразу после». | Of course. And breakfast is on us. Good night!
+= Could someone move my luggage while I'm out? | While I'm out — «пока меня нет». | No problem, we'll take care of it. Once again, I'm sorry.
+- I move a lot when I dance. | Move здесь — «двигаться».
+@quiet It's on the top floor, facing the garden. You won't hear a thing.
+? Поблагодари за решение вопроса.
+! «Разобраться с этим» — sort this out.
+= Perfect. Thank you for sorting this out. | Sort out — «уладить». | You're welcome. Sleep well, and breakfast is on us.
+- I can't hear you. | Won't hear a thing — «не услышите ни звука», это про номер.
+- Then what's the point of the garden? | По заданию вопрос решён, пора поблагодарить.
+
+# b2_remote | Спор об удалённой работе | Коллега | message | Возрази по существу, признай сильные доводы и найди общее.
+@start I think everyone should come back to the office full-time. Remote work just doesn't work.
+? Мягко не согласись или спроси, почему коллега так думает.
+! «Я вижу это иначе» — I see it differently. «Что заставляет тебя» — what makes you.
++ I see it a bit differently, to be honest. | A bit и to be honest смягчают несогласие. > why
++ What makes you say that? | What makes you say — «почему ты так считаешь». Make без to. > reason
+- That's nonsense, and you know it. | Nonsense — «чепуха». Дальше будет ссора, а не разговор.
+@reason People answer slower, and the new hires feel lost.
+? Согласись насчёт новичков, но усомнись насчёт скорости.
+! «В этом есть смысл» — you have a point about.
++ You have a point about the new hires, but are answers really slower? | You have a point — «в этом есть смысл». Согласие с частью усиливает возражение. > numbers
+- Yes, new hires are always lost in the building. | Feel lost — «чувствовать растерянность».
+- Then we should stop hiring people. | Вывод никак не следует из довода.
+@why Really? Don't you miss talking to people face to face?
+? Признай, что скучаешь по этому, но тишина дома важнее для сложных задач.
+! «Лично, вживую» — in person. «Сосредоточиться» — focus.
++ I do, but I focus better at home when the task is hard. | I do отвечает на Don't you: «да, скучаю». > numbers
+- Yes, I don't. | Yes требует do: Yes, I do.
+- No, I talk to my face every day. | Face to face — «лично».
+@numbers Maybe it's just my impression. Do we have any numbers?
+? Скажи: по опросу, 70 % успевают больше дома.
+! «Согласно» — according to.
++ According to the survey, seventy percent get more done at home. | Get more done — «успевать больше». > survey
++ Not many. But the last three releases were all on time. | Факт вместо общих слов. On time — «в срок». > releases
+- In my opinion, the survey is long. | Спрашивают о данных, а не о длине опроса.
+@survey Seventy? That's higher than I expected. Who took part?
+? Скажи, что почти все: около двухсот человек, не считая стажёров.
+! «Не считая» — apart from.
++ Almost everyone, about two hundred people, apart from the interns. | Apart from — «не считая». Almost everyone — «почти все». > doubt
+- I took a part of the cake. | Take part in — «участвовать», take a part of — «взять кусок».
+- The interns took it apart. | Take apart — «разобрать на части».
+@releases True. But that could be a coincidence.
+? Согласись, что возможно, но заметь, что раньше такого не бывало.
+! «Не случалось до того, как» — hadn't happened before.
++ It could, but that had never happened before we went remote. | Had never happened — раньше другого прошлого события. > doubt
+- It couldn't. You're wrong. | Категоричность без довода.
+- Yes, two coins in each pocket. | Coincidence — «совпадение», coin — «монета».
+@doubt Hmm. But numbers never tell the whole story.
+? Согласись, что цифры ещё не всё, но напомни о текучке: людей стало уходить меньше.
+! «Тем не менее» — still. «Уволилось» — have left.
++ Fair, numbers aren't everything. Still, fewer people have left this year. | Still в начале — «и всё же». Fewer — о людях. > bond
+- My number hasn't changed. | Number здесь — «цифра, данные», а не номер телефона.
+- Then why did you ask for them? | Упрёк справедлив, но разговор застрянет.
+@bond OK, but how do you build a team if nobody ever meets?
+? Предложи: два общих дня в офисе в месяц.
+! «Как насчёт компромисса» — what about a compromise.
++ What if we all came in for two days a month? | What if + Past Simple — осторожное предложение. > newbies
+- Nobody ever builds anything. | Build a team — «сплачивать команду».
+- We could never meet, and that's fine. | По заданию нужен компромисс.
+@newbies I could live with that. And the new hires?
+? Предложи новичкам первый месяц работать в офисе рядом с наставником.
+! «Чем …, тем …» — the sooner …, the better. «Их первый месяц» — their first month.
++ They could spend their first month in the office with a mentor. | Spend a month — без for. Mentor — «наставник». > propose
++ The sooner they meet the team, the better. Let's start them in the office. | The sooner, the better — «чем раньше, тем лучше». > propose
+- They could hire other people. | Hire — «нанимать».
+@propose You know what, that actually sounds reasonable. Shall we suggest it to the boss?
+? Согласись и предложи написать вместе или попроси коллегу выступить, а цифры возьми на себя.
+! «Набросать» — draft. «Ты говоришь, я готовлю» — you do the talking.
+= Let's draft it together this afternoon. | Draft — «набросать черновик». | Deal. I'll bring the coffee, you bring the numbers.
+= You do the talking, and I'll prepare the numbers. | Do the talking — «вести разговор». | Ha, fine. But you owe me a coffee.
+- No, I've changed my mind. Let's stay in the office. | Общее решение уже найдено.
+
+# b2_lease | Договор аренды | Владелец квартиры | file | Обсуди спорные пункты договора до того, как подписать.
+@start So, here's the contract. Just sign at the bottom, and the keys are yours.
+? Попроси время прочитать или скажи, что есть вопросы по двум пунктам.
+! «Внимательно просмотреть» — go over. Пункт договора — clause.
++ Would you mind if I went over it first? | Would you mind if + Past Simple — «вы не против, если». > read
++ Before I sign, I have questions about two clauses. | Clause — «пункт договора». > clauses
+- Sure, where's the pen? | Подпись до чтения — самый дорогой способ узнать условия.
+@read Not at all. Take your time. Is anything unclear?
+? Скажи, что смущает пункт о повышении платы в любое время.
+! «Меня беспокоит» — I'm concerned about.
++ I'm concerned about the clause that lets you raise the rent at any time. | Let somebody do — «позволять», без to. Raise — «повышать». > raise
+- I'm concerned about your health. | Concerned about — «беспокоит», но речь о договоре.
+- The rent rises early in the morning. | Rise — «подниматься» само, raise — «поднимать» что-то.
+@clauses Go on. What's bothering you?
+? Назови главное: плату можно повысить в любое время без предупреждения.
+! «Без предупреждения» — without notice.
++ It says you can raise the rent at any time without notice. | It says — «там написано». Without notice — «без предупреждения». > raise
+- I didn't notice the rent. | Notice как глагол — «замечать».
+- Nothing, I'm just nervous. | По заданию вопросы есть.
+@raise That's just standard wording. I've never actually used it.
+? Спокойно предложи записать: не чаще раза в год и с уведомлением за два месяца.
+! «Не чаще чем» — no more than. «Уведомление за два месяца» — two months' notice.
++ In that case, could we limit it to once a year with two months' notice? | In that case — «раз так». Two months' notice — с апострофом. > agree
++ I believe you, but I'd feel safer if it were in writing. | If it were — условие, ставшее вежливой просьбой. > written
+- If you never use it, I'll never pay. | Угроза вместо предложения.
+@written All right, how would you put it?
+? Предложи формулировку: раз в год, уведомление за два месяца.
+! «Не чаще» — no more than once a year.
++ No more than once a year, with two months' notice. | No more than — «не чаще». > deposit
+- I would put it on the table. | Put it здесь — «сформулировать», а не «положить».
+- Whenever you like, really. | Whenever — «когда угодно», от этого ты и уходишь.
+@agree Once a year is fine. Two months is a bit long, though. Would one do?
+? Согласись на месяц, если залог вернут за две недели.
+! «При условии, что» — on condition that.
++ One month is fine, on condition that the deposit is returned within two weeks. | On condition that — «при условии, что». Уступка в обмен на уступку. > deposit
+- One month is too short for a vacation. | Речь о сроке уведомления.
+- Fine, whatever you say. | Уступка даром, а можно было получить что-то взамен.
+@deposit OK. And as for the deposit, I keep it if anything gets damaged.
+? Уточни, что обычный износ не считается, и предложи описать состояние квартиры.
+! «Обычный износ» — normal wear and tear.
++ That shouldn't include normal wear and tear, though. | Wear and tear — «естественный износ». > photos
++ Then let's list the current condition of everything. | Condition — «состояние». > photos
+- I never damage anything, ever. | Обещание не заменяет пункт договора.
+@photos Reasonable. How do we record that?
+? Предложи сегодня же вместе сделать фотографии и приложить к договору.
+! «Приложить к» — attach to.
++ Let's take photos today and attach them to the contract. | Attach to — «приложить к». > pets
+- Let's record a song. | Record — «зафиксировать», но не песню.
+- Let's trust our memory. | Через год у каждого будет своя память.
+@pets Good idea. One more thing: no pets. Is that a problem?
+? Скажи, что животных нет, но попроси оставить возможность договориться позже.
+! «Открытым» — open.
++ I don't have any, but could we leave that open to discussion? | Leave open — «оставить открытым». > sign
+- No problem, my dog is very quiet. | Собака — тоже животное, конфликт уже в первый день.
+- Yes, pets are a problem in the city. | Спрашивают о тебе.
+@sign I guess so. A small one, maybe. So, are we good to go?
+? Скажи, что подпишешь, как только правки внесут, или попроси прислать новую версию на почту.
+! «Как только внесут правки» — once the changes are made.
+= I'll sign as soon as the changes are made. | После as soon as — настоящее время: are made. | Fair. Give me ten minutes and a printer.
+= Could you email me the updated version tonight? | Updated — «обновлённый». | Sure. You'd make a good lawyer, you know.
+- Yes, let's go for a walk. | Good to go — «всё готово», а не приглашение гулять.
+
+# b2_friend | Поддержать друга | Крис | heart | Выслушай друга и помоги без непрошеных советов.
+@start Hey. Sorry I've been so quiet lately. Things have been a bit rough.
+? Покажи, что звонок тебя радует, и предложи поговорить, или скажи, что извиняться не за что.
+! «Не нужно извиняться» — no need to apologize.
++ I'm glad you called. Do you want to talk about it? | Do you want to talk about it? оставляет выбор за другом. > talk
++ No need to apologize. I'm here whenever you're ready. | Whenever — «когда бы ни». > quiet
+- You could at least have texted me. | Could have texted — упрёк, а другу и так нелегко.
+@quiet Thanks. That means a lot. I just didn't know who to tell.
+? Мягко предложи рассказать тебе.
+! «Я весь внимание» — I'm all ears.
++ You can tell me. I'm all ears. | I'm all ears — «внимательно слушаю». > job
+- You should tell a professional. | Совет может быть верным, но сейчас звучит как «не ко мне».
+- Tell me something funny. | Другу сейчас не до шуток.
+@talk I guess so. It's just hard to know where to start.
+? Скажи, что можно начать с чего угодно, торопиться некуда.
+! «С чего угодно» — wherever you like. «Нет спешки» — there's no rush.
++ Start wherever you like. There's no rush. | Wherever you like — «откуда хочешь». > job
+- Start at the beginning and be quick. | Be quick торопит, а другу нужно время.
+- It's hard to start a car in winter. | Start здесь — о разговоре.
+@job I lost my job last month. And I've been pretending everything's fine.
+? Посочувствуй и признай, как это тяжело: сначала потеря, потом притворство.
+! «Должно быть, это» — that must have been.
++ I'm so sorry. That must have been exhausting. | Must have been — «наверняка было». Exhausting — «изматывающе». > shame
+- Don't worry, everyone loses jobs. | «У всех так» обесценивает чувства.
+- You must have done something wrong. | Must have done — предположение, которое звучит как обвинение.
+@shame It is. I feel like a failure, to be honest.
+? Возрази тепло: потеря работы не делает человека неудачником, или напомни, как Крис поддержал тебя в прошлом году.
+! «Не делает тебя» — doesn't make you.
++ Losing a job doesn't make you a failure. | Losing a job — подлежащее с -ing. Make you a failure — «делать неудачником». > family
++ You were there for me last year. You're not a failure to me. | Be there for somebody — «поддержать, быть рядом». > last
+- Failure is the first step to success. | Лозунг с плаката вместо живых слов.
+@last I'd forgotten about that. It feels like ages ago.
+? Скажи, что ты помнишь, и что тогда это очень помогло.
+! «Очень помогло» — made a huge difference.
++ I haven't. It made a huge difference to me. | I haven't — коротко: «а я помню». Make a difference — «многое изменить». > family
+- It was exactly a year ago, on Monday. | Дата верна, но другу важно не это.
+- Ages are different for everyone. | Ages здесь — «целая вечность».
+@family Thanks. I haven't even told my parents yet.
+? Спроси, что останавливает, не давая оценок.
+! «Что тебя удерживает» — what's holding you back.
++ What's holding you back, do you think? | Hold back — «удерживать». Вопрос без осуждения. > afraid
+- Why on earth haven't you? | On earth добавляет возмущение: «да почему же».
+- I'll tell them for you. | Решать, когда сказать, должен друг.
+@afraid I'm afraid they'll be disappointed.
+? Предположи, что они скорее захотят помочь, или предложи порепетировать разговор.
+! «Скорее» — more likely.
++ They might worry, but I doubt they'd be disappointed. | I doubt — «сомневаюсь». Без обещаний за других. > help
++ Do you want to practice what to say with me? | Practice — «потренировать». Предложение, а не указание. > help
+- They definitely will be. | Definitely отнимает последнюю надежду.
+@help Maybe you're right. I'll call them tomorrow.
+? Предложи конкретную помощь: посмотреть резюме вместе в выходные.
+! «Если захочешь» — if you like.
++ And if you like, we could go over your CV this weekend. | If you like оставляет выбор. Go over — «просмотреть». > end
+- And you should send fifty CVs a day. | Непрошеный план давит.
+- And I hope you'll find something someday. | Доброе пожелание, но помощи в нём нет.
+@end I'd like that. Honestly, I feel lighter already.
+? Договорись о встрече или скажи, что звонить можно в любое время.
+! «В любое время» — any time, day or night.
+= Saturday, my place? I'll cook something. | My place — «у меня дома». | You, cooking? Now I'm really worried. See you on Saturday!
+= Call me any time, day or night. | Day or night — «днём и ночью». | I will. Thank you. You're a good friend.
+- You've lost some weight, then? | Feel lighter — «стало легче на душе», а не о весе.

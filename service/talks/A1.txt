@@ -1,0 +1,309 @@
+# a1_class | Первый день на курсах | Анна | users | Познакомься с соседкой по парте и расскажи о себе.
+@start Hi! Is this seat free?
+? Пригласи Анну сесть или предложи ей другое место.
+! Free здесь значит «свободно». Соглашаются через yes, sure.
++ Yes, it is. Please sit down. | Please sit down — вежливое приглашение сесть. > name
++ Sorry, my friend sits here. This one is free. | This one указывает на другое место рядом. > name2
+- Yes, I am free tomorrow. | Free tomorrow — «завтра есть время». Анна спрашивает про место.
+@name Thank you! I'm Anna. What's your name?
+? Назови своё имя и добавь «приятно познакомиться».
+! При первой встрече говорят nice to meet you.
++ I'm Alex. Nice to meet you, Anna. | Nice to meet you говорят только при первой встрече. > from
+- My friend's name is Alex. | Так называют имя друга, а не своё.
+- I'm fine, thank you. | Это ответ на How are you?
+@name2 Oh, thanks! I'm Anna, by the way.
+? Назови своё имя в ответ.
+! By the way значит «кстати». В ответ достаточно I'm и имени.
++ Nice to meet you, Anna. I'm Alex. | В ответ на знакомство тоже называют имя. > from
+- See you later, Anna. | See you later говорят на прощание.
+- She is Alex. | She — «она». О себе говорят I'm.
+@from Nice to meet you too! Where are you from?
+? Скажи, из какой ты страны.
+! Место рождения или страну вводит from.
++ I'm from Russia. And you? | And you? возвращает вопрос собеседнику. > job
+- I'm in the classroom. | Это ответ на вопрос «где ты сейчас».
+- I'm going to Russia. | Going to Russia — «еду в Россию», а не «я из России».
+@job I'm from Spain. Are you a student?
+? Скажи, что нет, ты работаешь в банке.
+! Место работы вводят слова work in.
++ No, I work in a bank. | Work in a bank — «работаю в банке». > tea
+- No, I go to the bank every day. | Go to the bank — «хожу в банк», например платить.
+- Yes, I'm a student here. | По заданию у тебя есть работа.
+@tea Cool! We have a break at eleven. Do you want some tea then?
+? Согласись или предложи кофе вместо чая.
+! Согласиться можно словами yes, I'd love some.
+= Yes, I'd love some tea. | I'd love some — тёплое «с удовольствием». | Great! There is a small cafe downstairs.
+= Can we have coffee? I don't drink tea. | I don't drink — «не пью» вообще, по привычке. | Sure! They have very good coffee here.
+- Yes, the tea is on the table. | Здесь ты говоришь, где стоит чай. Анна зовёт тебя пить его вместе.
+
+# a1_cafe | Чай в кафе | Бариста | coffee | Закажи напиток, выбери еду и оплати заказ.
+@start Good morning! What would you like?
+? Попроси чай или кофе.
+! Вежливая просьба начинается с can I have.
++ Can I have a tea, please? | Can I have — самый простой вежливый заказ. > tea
++ A coffee, please. | Короткий заказ с please тоже звучит вежливо. > coffee
+- Do you like tea? | Так спрашивают о вкусах собеседника.
+@tea Sure. Black or green?
+? Выбери зелёный чай без сахара.
+! «Без» — without или слово no перед предметом.
++ Green, please. No sugar. | No sugar — «без сахара». > size
+- Green, please. With sugar. | With sugar — «с сахаром».
+- I don't like green tea. | Так отказываются от зелёного чая.
+@coffee Of course. With milk?
+? Попроси немного молока.
+! «Немного» с молоком — a little.
++ Yes, a little milk, please. | A little подходит к тому, что не считают штуками. > size
+- No milk, thank you. | Так просят кофе без молока.
+- Yes, two milks, please. | Two milks — две порции. По заданию молока нужно немного.
+@size Small or large?
+? Возьми маленькую порцию.
+! Когда предмет понятен, его заменяет one.
++ A small one, please. | One заменяет слово cup, чтобы не повторять его. > food
+- It's too small. | Так говорят, что порция слишком маленькая.
+- A large one, please. | Large — большая порция.
+@food Anything to eat? We have cakes and sandwiches.
+? Спроси, сколько стоит сэндвич с сыром.
+! О цене одного предмета спрашивают how much is.
++ How much is the cheese sandwich? | How much is — о цене одного предмета. > pay
+- How many sandwiches do you have? | How many — о количестве, а не о цене.
+- What is in the cheese sandwich? | Здесь речь о составе.
+@pay It's four dollars.
+? Возьми сэндвич и заплати картой или откажись от него.
+! «Я возьму это» — I'll take it. «Картой» — by card.
+= OK, I'll take it. Can I pay by card? | I'll take it говорят, когда решение принято. | Sure. Tap here, please. Enjoy!
+= No, thanks. Just the drink, please. | Just the drink — «только напиток». | No problem. That's three dollars. Thank you!
+- OK, I'll make it. | I'll make it — «я его приготовлю».
+
+# a1_family | Фото семьи | Коллега | image | Расскажи коллеге о людях на фотографии.
+@start What a nice photo! Who are these people?
+? Скажи, что это твоя семья, или назови родителей.
+! О нескольких людях говорят these are.
++ This is my family. | Family — одно слово для всей группы, поэтому this is. > big
++ These are my parents. | These are — о двух и более людях. > parents
+- They are at home now. | Так говорят, где люди находятся.
+@big How lovely! Is this your sister?
+? Скажи, что да, и назови её возраст: 20 лет.
+! О возрасте говорят с глаголом be: she is.
++ Yes, she is twenty. | Возраст называют с is, а не с has. > live
+- Yes, she has twenty books. | Has twenty books — «у неё двадцать книг».
+- No, she is my mother. | По заданию это сестра.
+@parents They look so young! What does your father do?
+? Скажи, что папа учитель.
+! What does he do? — вопрос о работе. Перед профессией нужен a.
++ He is a teacher. | Перед профессией ставят a. > live
+- He is reading now. | Это о том, чем папа занят сейчас.
+- He likes teachers. | Likes — «ему нравятся».
+@live I see. Do they live near you?
+? Скажи, что нет, они живут в другом городе.
+! «Другой» — another.
++ No, they live in another city. | Another city — «другой город». > see
+- No, they don't like this city. | Здесь говорится, что город им не нравится.
+- Yes, they live next door. | Next door — «в соседней квартире».
+@see Oh. How often do you see them?
+? Скажи, что видитесь каждый месяц.
+! «Каждый» — every, без предлога.
++ Every month. | Every month отвечает на how often. > dog
+- For a month. | For a month — «в течение месяца».
+- Last month. | Last month — «в прошлом месяце», один раз.
+@dog That's nice. And whose dog is this?
+? Скажи, что собака твоя или сестры.
+! Whose — «чья». «Моя» без существительного — mine.
+= It's mine. His name is Rex. | Mine заменяет my dog. | He's so cute! You have a lovely family.
+= It's my sister's dog. | Чья собака, показывает 's после слова sister. | He looks very happy! Thanks for the photo.
+- It's a small dog. | Так описывают размер, а вопрос о хозяине.
+
+# a1_shirt | Покупка футболки | Продавец | shirt | Найди свой размер и цвет, примерь и купи футболку.
+@start Hello! Can I help you?
+? Скажи, что ищешь футболку, или что просто смотришь.
+! «Ищу» — I'm looking for.
++ Yes, I'm looking for a T-shirt. | Look for — «искать». > size
++ I'm just looking, thanks. | Just looking — «просто смотрю», так вежливо отказываются от помощи. > call
+- Yes, I'm looking at the door. | Look at — «смотреть на», а не «искать».
+@call No problem. Call me if you need help.
+? Попроси показать синюю футболку.
+! «Можно посмотреть…?» — can I see.
++ Excuse me, can I see the blue T-shirt? | Excuse me привлекает внимание. > fit
+- Excuse me, is the shop open tomorrow? | Это вопрос о работе магазина.
+- Sorry, I don't like blue. | Здесь ты говоришь, что синий не нравится.
+@size Sure. What size do you wear?
+? Назови размер M.
+! Размер M — medium.
++ I wear a medium. | Wear — «носить». Размер называют с a. > fit
+- I wear a jacket. | Это ответ на вопрос, какую одежду носишь.
+- I'm twenty-five. | Так называют возраст.
+@fit Here you are. This one is a medium.
+? Спроси, можно ли её примерить.
+! «Примерить» — try on.
++ Can I try it on? | It ставят между try и on. > room
+- Can I turn it on? | Turn on — «включить», например свет.
+- Can I give it to you? | Так предлагают отдать вещь.
+@room Of course. The fitting room is over there.
+? Футболка мала. Попроси размер больше.
+! «Больше» — bigger.
++ It's too small. Do you have a bigger one? | Too small — «слишком мала», поэтому нужна bigger. > price
+- It's too big. Do you have a smaller one? | По заданию футболка мала, а не велика.
+- It's very nice. I'll take it. | Так соглашаются купить, но размер не подходит.
+@price Yes, here is a large. How is it?
+? Скажи, что подходит, и купи её или спроси про другой цвет.
+! «Подходит по размеру» — it fits.
+= It fits well. I'll take it. | Fit — о размере: «сидит хорошо». | Great! That's fifteen dollars, please.
+= It fits. Do you have it in black? | In black — «в чёрном цвете». | Yes, we do. Here is the black one.
+- It's near the window. | Так говорят, где вещь находится.
+
+# a1_way | Дорога к метро | Прохожая | map | Спроси дорогу и пойми, куда идти.
+@start Hi! You look lost. Are you OK?
+? Скажи, что ищешь метро, или спроси, где ты сейчас.
+! Метро в США — subway.
++ I'm looking for the subway station. | Look for — «искать». > near
++ What street is this? | Так узнают, на какой ты улице. > street
+- I'm a tourist guide. | Гид показывает дорогу другим, а помощь нужна тебе.
+@street This is Green Street. Where do you want to go?
+? Скажи, что тебе нужна станция метро.
+! «Мне нужно к…» — I need to go to.
++ I need to go to the subway station. | Need to go to — «нужно попасть в». > near
+- I come from the subway station. | Come from — «иду оттуда».
+- I live on Green Street. | Это ответ на вопрос, где ты живёшь.
+@near It's not far. Go straight and turn left at the bank.
+? Проверь, что путь понят: прямо, потом налево.
+! Чтобы проверить себя, повтори путь с вопросом.
++ Straight, and then left at the bank? | Повтор с вопросом — простой способ проверить себя. > time
+- Straight, and then right at the bank? | Right — направо, а нужно налево.
+- Is the bank open today? | Банк здесь только ориентир.
+@time That's right. It's next to a big supermarket.
+? Спроси, сколько минут туда идти.
+! О времени в пути — how long does it take.
++ How long does it take? | How long — о длительности. > walk
+- How long is the street? | Здесь вопрос о длине улицы.
+- What time is it? | Так узнают, который час.
+@walk About ten minutes. Or you can take the bus.
+? Скажи, что лучше пройдёшься пешком или что поедешь на автобусе.
+! «Пойду пешком» — I'll walk.
++ Thanks! I'll walk. | I'll — решение, принятое в этот момент. > first
++ Where is the bus stop? | Bus stop — остановка автобуса. > bus
+- Thanks! I work there. | Work и walk звучат похоже. Work — «работать».
+@bus It's just behind you. Take bus number five.
+? Уточни, где выходить: на второй остановке?
+! «Выходить» из автобуса — get off.
+= Do I get off at the second stop? | Get off — «выходить», get on — «садиться». | Yes, the second one. Good luck!
+- Do I get on at the second stop? | Get on — «садиться», а остановка уже рядом.
+- How many buses do you have? | Количество автобусов дороги не покажет.
+@first Good idea, it's a lovely day. Is it your first time here?
+? Скажи, что да, и что город тебе нравится, или что приезжаешь сюда каждый год.
+! «Впервые» — my first time. «Каждый год» — every year.
+= Yes, it is. I like this city! | It is — короткий ответ на Is it. | I'm glad! Have a nice walk. Bye!
+= No, I come here every year. | Every year — без предлога in. | Oh, then you know it well! Bye!
+- No, I'm the second. | First time — «первый раз», а не номер в очереди.
+
+# a1_weekend | Планы на выходные | Том | calendar | Договорись с другом о встрече в субботу.
+@start Hi! Are you free on Saturday?
+? Скажи, что суббота свободна или что утром у тебя дела.
+! О днях недели — on, о части дня — in the morning.
++ Yes, I am. Why? | Короткий ответ на Are you? — Yes, I am. > film
++ I'm busy in the morning, but free in the evening. | Busy — «есть дела», in the evening — «вечером». > evening
+- Yes, it's Saturday today. | Так называют день недели.
+@film There is a new film at the cinema. Do you want to go?
+? Согласись и спроси, во сколько начало.
+! О начале — what time does it start.
++ I'd love to! What time does it start? | I'd love to — «с удовольствием». > seven
+- I'd love to! Who is in it? | Так узнают, кто играет в фильме.
+- No, I don't like films. | По заданию нужно согласиться.
+@evening Evening is perfect! Let's go to the cinema.
+? Согласись и спроси, какой это фильм.
+! «Какой» о фильме — what film.
++ Great idea! What film is it? | What film — «какой фильм». > seven
+- Great idea! Where is my phone? | Вопрос не связан с планом.
+- Sorry, I can't. I'm at work. | Так отказываются, а вечер у тебя свободен.
+@seven It's a comedy, and it starts at seven.
+? Предложи встретиться в половине седьмого.
+! Предложение начинается с let's.
++ Let's meet at half past six. | Half past six — 6:30. > where
+- Let's meet at half past seven. | Half past seven — 7:30, фильм уже начнётся.
+- I usually get up at half past six. | Это рассказ о привычке.
+@where OK! Where do we meet?
+? Предложи встретиться у входа в кинотеатр.
+! «Перед, у входа» — in front of.
++ In front of the cinema. | In front of — «перед зданием». > food
+- Behind the cinema. | Behind — «позади».
+- In the cinema on Sunday. | Встреча в субботу, а не в воскресенье.
+@food Good. Do you want to eat something too?
+? Предложи пиццу после фильма или скажи, что хватит попкорна.
+! «После» — after, «хватит» — is enough.
+= Yes! Let's have a pizza after the film. | Have a pizza — «съесть пиццу». | Perfect plan. See you on Saturday!
+= No, popcorn is enough for me. | Enough for me — «мне хватит». | Then big popcorn for two! See you!
+- Yes, I'm eating a pizza now. | Eating now — «ем прямо сейчас».
+
+# a1_market | На рынке | Продавщица | apple | Купи фрукты и проверь цену.
+@start Hello! The apples are very good today.
+? Попроси килограмм яблок или спроси цену.
+! «Килограмм чего-то» — a kilo of.
++ A kilo of apples, please. | A kilo of — «килограмм чего-то». > color
++ How much are they? | Are — потому что яблок много. > price
+- I eat apples every day. | Это рассказ о привычке, а не просьба.
+@price Three dollars a kilo. They are very sweet.
+? Возьми два килограмма.
+! После числа kilo получает окончание -s.
++ OK, two kilos, please. | После two слово kilo получает -s. > color
+- OK, two apples, please. | Two apples — «два яблока».
+- That's very cheap. Bye! | Так прощаются без покупки.
+@color Red or green ones?
+? Попроси красные.
+! Ones заменяет слово apples.
++ The red ones, please. | Ones — «те, что красные», чтобы не повторять apples. > else
+- The green ones, please. | Green — зелёные.
+- I have a red bag. | Red относится к сумке, а не к яблокам.
+@else Here you are. Anything else?
+? Спроси, есть ли у неё бананы.
+! «У вас есть…?» — do you have any.
++ Do you have any bananas? | Any ставят в вопросах о наличии. > bananas
+- Do you like bananas? | Так спрашивают о вкусах.
+- I have some bananas at home. | Так говорят, что бананы уже есть дома.
+@bananas Yes, but they are a little green.
+? Откажись от бананов или возьми несколько.
+! «Несколько» — a few.
++ No, thanks. That's all. | That's all — «это всё». > bag
++ That's OK. A few, please. | A few — «несколько», о том, что считают штуками. > bag
+- Yes, I like green tea. | Green tea — «зелёный чай», а речь о бананах.
+@bag OK! Do you need a bag?
+? Откажись: сумка у тебя есть, или попроси пакет.
+! «У меня есть своя» — I have my own.
+= No, thanks. I have my own bag. | My own — «своя собственная». | Good for you! That's six dollars. Have a nice day!
+= Yes, please. A paper one. | One заменяет a bag. | Here you are. That's six dollars. Thank you!
+- No, I don't have a bag. | Здесь смысл обратный: сумки нет.
+
+# a1_neighbor | Новая соседка | Мия | home | Познакомься с соседкой и предложи помощь.
+@start Hi! I'm Mia. I live in apartment five. It's my first day here!
+? Поздоровайся и скажи, где живёшь: в квартире шесть или этажом выше.
+! «Номер квартиры» — in apartment six. «Наверху» — upstairs.
++ Hi, Mia! I'm in apartment six. | In apartment six — «в шестой квартире». > next
++ Welcome! I live upstairs. | Upstairs — «этажом выше», без предлога. > up
+- Hi! I work in an office. | Это о работе, а не о доме.
+@next Oh, we are neighbors! Is it a quiet house?
+? Скажи, что да, дом очень тихий.
+! Quiet — «тихий», quite — «довольно».
++ Yes, it's very quiet. | Very усиливает прилагательное. > help
+- Yes, it's a very old house. | Old — «старый», а вопрос о тишине.
+- No, it's very loud. | Loud — «шумный».
+@up Nice! Do you like it here?
+? Скажи, что тебе нравится: люди дружелюбные.
+! «Дружелюбный» — friendly.
++ Yes, the people are friendly. | People — «люди», поэтому are. > help
+- Yes, I like your bag. | Here — «здесь», вопрос о доме.
+- No, the people are always angry. | Angry — «сердитый».
+@help Good! These boxes are so heavy...
+? Предложи помощь.
+! Предложить помощь — can I help you или let me help.
++ Let me help you. | Let me — «давай я». > thanks
+- Can you help me? | Так просят о помощи, а не предлагают её.
+- What color are the boxes? | Цвет коробок сейчас не важен.
+@thanks Thank you so much! Is there a supermarket near here?
+? Скажи, что да, магазин за углом.
+! «За углом» — around the corner.
++ Yes, there is one around the corner. | One заменяет a supermarket. > coffee
+- Yes, I'm in the supermarket. | Так говорят, где находишься ты.
+- No, there isn't a bank here. | Мия спрашивает о магазине.
+@coffee You're so kind! Would you like to come in for coffee?
+? Согласись или вежливо перенеси на завтра.
+! Would you like — вежливое приглашение.
+= Yes, please! Thank you. | На приглашение отвечают yes, please. | Great! Sorry, I only have two cups!
+= Thanks, but I'm busy now. Maybe tomorrow? | Maybe tomorrow? оставляет приглашение в силе. | Of course! Come any time after six.
+- Yes, I like you. | Would you like — это предложение, а не вопрос о симпатии.

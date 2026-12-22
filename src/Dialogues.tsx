@@ -1,13 +1,16 @@
 import {useEffect, useRef, useState} from 'react'
-import {ArrowLeft, ArrowRight, BriefcaseBusiness, CalendarDays, Check, ChevronRight,
-  CircleCheck, HandCoins, Hotel, KeyRound, Lightbulb, MessagesSquare, RotateCcw,
-  Users, Utensils, Video, X} from 'lucide-react'
+import {Apple, ArrowLeft, ArrowRight, BriefcaseBusiness, CalendarDays, ChartLine, Check, ChevronRight,
+  CircleCheck, Clock, Coffee, CreditCard, Dumbbell, FileText, HandCoins, Handshake, Heart, Hotel, House,
+  Image, KeyRound, Lightbulb, Luggage, Map as MapIcon, MessageCircle, MessagesSquare, Mic, Plane, RotateCcw,
+  Scissors, Search, Shirt, ShoppingBag, Stethoscope, TrainFront, TriangleAlert, Users, Utensils, Video,
+  Volume2, Wifi, Wrench, X} from 'lucide-react'
 import {hush, learnVoices, Speak, SpeakAll} from './Speak'
 import './dialogues.css'
 import { fetchAgain } from './net'
 
-type Scenario = {key:string, title:string, goal:string, total:number}
-type Entry = Scenario & {active:boolean, completed:boolean, today:boolean}
+type Level = 'A1'|'A2'|'B1'|'B2'
+type Scenario = {key:string, level:Level, title:string, goal:string, total:number}
+type Entry = Scenario & {icon:string, active:boolean, completed:boolean, today:boolean}
 type Turn = {line:string, say:string, why:string, first:boolean}
 type Session = Scenario & {
   token:string, role:string, done:boolean, history:Turn[], line:string, score:number,
@@ -16,8 +19,23 @@ type Session = Scenario & {
 type Request = {action:'next'} | {action:'start', key:string} |
   {action:'answer', key:string, token:string, picked:number} | {action:'restart', key:string, token:string}
 const icons:Record<string,typeof Hotel> = {
-  hotel:Hotel, restaurant:Utensils, appointment:CalendarDays, meet:Users, rent:KeyRound,
-  call:Video, interview:BriefcaseBusiness, salary:HandCoins
+  alert:TriangleAlert, apple:Apple, bag:ShoppingBag, briefcase:BriefcaseBusiness, calendar:CalendarDays,
+  card:CreditCard, chart:ChartLine, clock:Clock, coffee:Coffee, coins:HandCoins, dumbbell:Dumbbell, file:FileText,
+  handshake:Handshake, heart:Heart, home:House, hotel:Hotel, image:Image, key:KeyRound, luggage:Luggage,
+  map:MapIcon, message:MessageCircle, mic:Mic, plane:Plane, scissors:Scissors, search:Search, shirt:Shirt,
+  stethoscope:Stethoscope, train:TrainFront, users:Users, utensils:Utensils, video:Video, volume:Volume2,
+  wifi:Wifi, wrench:Wrench
+}
+const levels:Record<Level,string> = {
+  A1:'Короткие простые фразы: познакомиться, купить, спросить дорогу.',
+  A2:'Бытовые дела: врач, билеты, возврат покупки, гостиница.',
+  B1:'Объяснить проблему, договориться, извиниться и настоять на своём.',
+  B2:'Трудные разговоры: сбой на работе, жалоба, спор, поддержка друга.'
+}
+const replies = new Intl.PluralRules('ru')
+function length(n:number) {
+  const form = replies.select(n)
+  return n+' '+(form==='one'?'реплика':form==='few'?'реплики':'реплик')
 }
 
 function Transcript({turns}:{turns:Turn[]}) {
@@ -36,6 +54,7 @@ export function Dialogues({initData, close, initial='menu'}:{
 }) {
   const [entries, setEntries] = useState<Entry[]>([])
   const [scene, setScene] = useState<Session>()
+  const [level, pickLevel] = useState<Level>()
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const lock = useRef(false)
@@ -52,9 +71,12 @@ export function Dialogues({initData, close, initial='menu'}:{
       const data = await res.json()
       if (!res.ok) throw new Error(typeof data.detail==='string'?data.detail:'Не удалось открыть диалог.')
       learnVoices(data.voice)
-      if (body) setScene(data)
-      else {
+      if (body) {
+        setScene(data)
+        pickLevel(data.level)
+      } else {
         setEntries(data.scenarios)
+        pickLevel(old=>old??data.level)
         setScene(undefined)
       }
       window.scrollTo(0, 0)
@@ -69,7 +91,8 @@ export function Dialogues({initData, close, initial='menu'}:{
   useEffect(()=>hush, [scene?.token])
   const previous = scene?.history.at(-1)
   const mistake = scene?.tried.length?scene.mistakes.at(-1):undefined
-  const completed = entries.filter(item=>item.completed).length
+  const passed = (items:Entry[]) => items.filter(item=>item.completed).length
+  const shown = entries.filter(item=>item.level===level)
   return <div className="dialogues">
     <header>
       <button className="icon" aria-label={scene?'К диалогам':'Назад'}
@@ -77,7 +100,7 @@ export function Dialogues({initData, close, initial='menu'}:{
       <div className="title"><h1>{scene?.title||'Диалоги'}</h1>
         <small>{scene?(scene.done?'Разговор завершён':
           'Шаг '+(scene.history.length+1)+' из '+scene.total):
-          entries.length?'Пройдено '+completed+' из '+entries.length:'Разговорная практика'}</small>
+          entries.length?'Пройдено '+passed(entries)+' из '+entries.length:'Разговорная практика'}</small>
       </div>
       {scene&&<button className="icon" onClick={close} aria-label="Закрыть диалоги"><X/></button>}
     </header>
@@ -87,15 +110,25 @@ export function Dialogues({initData, close, initial='menu'}:{
     {!scene&&!entries.length&&busy&&<p role="status">Загружаем диалоги…</p>}
     {!scene&&entries.length>0&&<>
       <h2>Выбери ситуацию</h2>
-      <p>Отвечай по-английски. От первой реплики зависит продолжение. Если ошибёшься, можно попробовать ещё раз.</p>
+      <p>Отвечай по-английски. От твоих реплик зависит продолжение. Если ошибёшься, можно попробовать ещё раз.</p>
+      <div className="dg-levels" role="group" aria-label="Уровень диалогов">
+        {(Object.keys(levels) as Level[]).map(name=>{
+          const items = entries.filter(item=>item.level===name)
+          return <button key={name} aria-pressed={name===level} onClick={()=>pickLevel(name)}>
+            {name}<small>{passed(items)} из {items.length}</small>
+          </button>
+        })}
+      </div>
+      {level&&<p className="dg-about">{levels[level]}</p>}
       <div className="dg-list surface">
-        {entries.map(item=>{
-          const Icon = icons[item.key]||MessagesSquare
+        {shown.map(item=>{
+          const Icon = icons[item.icon]||MessagesSquare
           return <button key={item.key} disabled={busy} onClick={()=>request({action:'start',key:item.key})}>
             <span className="dg-icon"><Icon size={20}/></span>
             <span>{item.title}<small>{item.goal}</small>
-              {item.active?<b>Продолжить</b>:item.completed&&
-                <b className="dg-ok"><Check size={15}/>{item.today?'Пройдено сегодня':'Пройдено'} · Итог</b>}
+              {item.active?<b>Продолжить</b>:item.completed?
+                <b className="dg-ok"><Check size={15}/>{item.today?'Пройдено сегодня':'Пройдено'} · Итог</b>:
+                <small className="dg-length">{length(item.total)}</small>}
             </span>
             <ChevronRight size={18}/>
           </button>
