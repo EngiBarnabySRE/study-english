@@ -70,7 +70,7 @@
   background: linear-gradient(90deg, #4fafff, #86ffe4);
   animation: launch-travel 1.5s ease-in-out infinite alternate;
 }
-#launch-label { color: #d0e4ff }
+#launch-label { color: #d0e4ff; max-width: min(84vw, 340px); overflow-wrap: anywhere }
 .launch-retry {
   position: absolute;
   top: calc(100% + 10px);
@@ -140,3 +140,5 @@
   .launch-center img, .launch-sky i, .launch-track::after { animation: none }
   .launch-track::after { width: 100% }
 }
+#launch-screen[data-failed] .launch-track { visibility: hidden }
+#launch-screen[data-failed] .launch-retry { visibility: visible; animation: none }
