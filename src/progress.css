@@ -22,6 +22,8 @@
 .pg-climb p{font-size:14px;font-weight:550;color:#ceffef}
 .pg-track{position:relative;height:6px;background:#06296070;border-radius:6px;margin:2px 0 13px}
 .pg-track i{display:block;height:100%;background:#8df4d2;border-radius:inherit;box-shadow:0 0 11px #86ffd560}
+.pg-known{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:0 12px;background:#03295c66;border-radius:13px;margin-bottom:12px;color:#fff;font-size:15px}
+.pg-known b{margin-left:auto;color:#a9ffe6;font-size:17px}
 .pg-summary{margin:0 -19px;width:calc(100% + 38px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:13px 7px 14px;gap:0;background:#062e697a;color:#d5eaff;font-size:12px;font-weight:400;border-radius:0}
 .pg-summary span{min-width:0;line-height:1.32}
 .pg-summary span+span{border-left:1px solid #93c4e052}

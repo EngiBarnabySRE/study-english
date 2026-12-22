@@ -18,7 +18,7 @@ export type Overview={
 }
 export type HubPanel='home'|'practice'|'stats'|'mistakes'
 export type Course='cards'|'settings'|'pick'|'drills'|'grammar'|'course'|'dialogues'|'reading'|'library'|'feedback'|'friends'|HubPanel
-export type Intent='quick'|'review'|'errors'|'next'|'menu'|'remember'
+export type Intent='quick'|'review'|'errors'|'next'|'menu'|'remember'|'known'
 type Props={d:Overview, screen:HubPanel, go:(where:Course,initial?:Intent)=>void,
   setGoal:(n:number)=>void, all:()=>void, busy:boolean, feedback:boolean, initData:string}
 const plural=new Intl.PluralRules('ru')

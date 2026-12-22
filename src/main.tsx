@@ -60,6 +60,8 @@ export type Snapshot = {
   headings: number
   leveled: number
   seen: number
+  known_count: number
+  known_undo: {id:number,word:string}|null
   week: {date: string, reviews: number}[]
   card: {id:number,review:boolean,dialog:boolean,icon?:string,mine?:string[],front: string, back: string, intervals: string[]} | null
   undo: boolean
@@ -83,7 +85,7 @@ function App(){
   const [notice, setNotice] = useState('')
   const [outside, setOutside] = useState(false)
   const [draft, setDraft] = useState('')
-  const [libraryMode, setLibrary] = useState<'browse'|'find'|'save'>('browse')
+  const [libraryMode, setLibrary] = useState<'browse'|'find'|'save'|'known'>('browse')
   const lock = useRef(false)
   useLaunchReady(Boolean(state || outside || error))
   const req = async (action='', params:Record<string,unknown>={},target:Panel='cards') => {
@@ -118,7 +120,7 @@ function App(){
         !state && action==='/today' ? 'Не удалось загрузить план. Проверь соединение и попробуй ещё раз.' :
         action==='/pace' ? 'Не удалось подтвердить сохранение. Обнови настройки или попробуй ещё раз.' :
         'Не удалось получить ответ. Обнови карточку, чтобы проверить результат.')
-      if (action==='/pace') window.scrollTo(0,0)
+      if (action==='/pace'||action==='/known'||action==='/restore') window.scrollTo(0,0)
     } finally {
       lock.current=false
       setBusy(false)
@@ -154,7 +156,7 @@ function App(){
   function open(next: Panel) {
     setPanel(next);setError('');setNotice('');window.scrollTo(0,0)
   }
-  function library(mode:'browse'|'find'|'save'){
+  function library(mode:'browse'|'find'|'save'|'known'){
     if(panel==='cards')source('cards')
     setLibrary(mode)
     open('library')
@@ -167,10 +169,18 @@ function App(){
     if(hub(to)){void req('/today',{},to);return}
     source(hub(panel)?panel:'cards')
     mode(initial)
-    if(to==='library')library('browse')
+    if(to==='library')library(initial==='known'?'known':'browse')
     else open(to)
   }
   const card=state?.card
+  const previous=state?.known_undo
+  const undoKnown=previous&&<div className="known-undo" role="status">
+    <span><b lang="en">{previous.word}</b> в «Уже знаю»</span>
+    <button type="button" disabled={busy} onClick={()=>void req('/restore',{cid:previous.id})}>
+      <RotateCcw size={15}/>Отменить</button>
+  </div>
+  const markKnown=card&&!card.review&&<button type="button" className="mark-known" disabled={busy}
+    onClick={()=>void req('/known')}><CircleCheck size={18}/>Уже знаю</button>
   // The API only returns escaped text and a small list of formatting tags.
   const [answer,...sections]=(card?.back || '').split(/<br>\s*<br>/i)
   const reviewing = panel==='cards'
@@ -282,13 +292,20 @@ function App(){
           </div>}
         </section>
         <div className="actions">
-          {!show ? <button className="primary" disabled={busy} onClick={()=>{reveal(true);tg?.HapticFeedback?.selectionChanged()}}>Показать ответ</button> :
+          {!show ? <div className="front-actions">
+            <button className="primary" disabled={busy} onClick={()=>{reveal(true);tg?.HapticFeedback?.selectionChanged()}}>Показать ответ</button>
+            {markKnown}
+          </div> : <>
             <div className="rates">{names.map((name,i)=><button key={name} disabled={busy}
               onClick={()=>{void req('/answer',{rating:i+1});tg?.HapticFeedback?.selectionChanged()}}>
-              {name}<span>{interval(card.intervals[i])}</span></button>)}</div>}
+              {name}<span>{interval(card.intervals[i])}</span></button>)}</div>
+            {markKnown}
+          </>}
+          {undoKnown||(!show&&!card.review&&!state.known_count&&<p className="known-hint">Слово из «Уже знаю» не займёт место в дневном лимите и не придёт на повторение.</p>)}
         </div>
       </> : <div className="surface empty queue-done">
         <CircleCheck size={42}/><h2>Сейчас всё повторено</h2>
+        {undoKnown}
         {state.active!=='all'&&!state.extra_options.length&&
           <p>В наборе «{state.deck}» сейчас нет доступных новых карточек.</p>}
         <p>Ответов сегодня — {state.week[6].reviews}</p>
@@ -314,6 +331,7 @@ function App(){
     </>}
     {state && (panel==='library'||panel==='pick') && <Library state={state} initData={tg?.initData||''}
       quick={panel==='pick'} focus={panel==='library'&&libraryMode==='find'}
+      known={panel==='library'&&libraryMode==='known'}
       current={panel==='library'&&libraryMode==='save'?state.card?.id:undefined} close={back}
       update={(next,study)=>{snapshot(next);if(next.card?.id!==card?.id||study)reveal(false);if(study)open('cards')}}/>}
     {state && panel==='feedback' && <form className="surface panel" onSubmit={event=>{

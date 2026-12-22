@@ -29,6 +29,10 @@
 .group-mark{background:var(--tint);display:grid;place-items:center;border-radius:13px;width:42px;height:42px;flex:none}
 .group-row span:nth-child(2){flex:1}
 .group-row svg,.save-line svg{color:var(--accent);flex:none}
+.library .known-mark,.known-title .group-mark,.known-row .group-mark{background:light-dark(#dff6ee,#164c43);color:light-dark(#076747,#90f3ce)}
+.known-row .group-mark svg{color:inherit}
+.library .known-mark{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;font-size:12px;line-height:1.35;font-weight:650;padding:2px 6px;border-radius:6px;vertical-align:1px}
+.known-title .group-mark{width:46px;height:46px}
 .group-row small,.result small,.topic small,.save-line small,.credits{font-weight:400;font-size:13px;margin-top:3px}
 .lib-heading{min-height:45px;margin:12px 2px 4px}
 .lib-heading .link{font-size:15px}
@@ -78,6 +82,7 @@ body:has(dialog[open]){overflow:hidden}
 .sheet>.line button{width:44px}
 .sheet p{margin-bottom:17px}
 .sheet .secondary{background:var(--tint);box-shadow:none;width:100%;margin:0 0 14px}
+.sheet .restore-known{margin-bottom:10px;min-height:48px;font-size:16px}
 .preview-question{font-size:22px;line-height:1.38;text-align:center;margin:5px 0 23px}
 .preview-question b{color:var(--accent)}
 .save-line small{margin-left:auto;color:var(--accent)}

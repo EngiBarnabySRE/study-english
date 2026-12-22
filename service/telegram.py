@@ -19,7 +19,7 @@ from aiogram.types import (
     WebAppInfo,
 )
 from .cards import Conflict, StorageFull
-from .chat import Pairing, click, render
+from .chat import Pairing, click, known_list, render
 from .introduction import DECK, METHOD, WELCOME
 from .friends import ALPHABET
 from .grammar import StalePractice
@@ -168,7 +168,7 @@ def choice(state):
     text = ("Что будем учить?\n\n"
             "Основная колода — слова на разные темы без новых фразовых глаголов.\n"
             "В наборах можно выбрать тему или уровень от A1 до C2. На каждом уровне можно добавить фразовые глаголы и мини-диалоги.\n"
-            "В обоих случаях повторяем все знакомые слова по расписанию.\n\n"
+            "В обоих случаях повторяем все начатые карточки по расписанию.\n\n"
             "Изменить выбор можно через /sets. Прогресс сохранится.")
     if not state["needs_choice"]:
         active = "Основная колода" if state["active"] == "all" else state["deck"]
@@ -388,8 +388,8 @@ async def serve_bot(cfg, store, *, local_username=None, pairing=None, ready=None
             handler = choose_set if selecting else click
             update = await handler(store, uid, query.data)
         except (Conflict, ValueError):
-            await query.answer("Открой выбор заново через /sets." if selecting
-                               else "Открой текущую карточку через /study.")
+            await query.answer("Открой выбор заново через /sets." if selecting else
+                               "Открой текущую карточку через /study или список знакомых слов через /known.")
             return
         await query.answer()
         try:
@@ -515,11 +515,14 @@ async def serve_bot(cfg, store, *, local_username=None, pairing=None, ready=None
                                      "Затем открой ответ и оцени себя. Команды — /help.")
             state = await store.call(uid, "view")
             await message.answer(**(choice(state) if cmd == "/sets" or state["needs_choice"] else render(state)))
+        elif cmd == "/known":
+            await message.answer(**await known_list(store, uid))
         elif cmd == "/stats":
             state = await store.call(uid, "view")
             await message.answer(f"Ответов сегодня — {state['week'][-1]['reviews']}\n"
                                  f"За 7 дней — {sum(d['reviews'] for d in state['week'])}\n"
-                                 f"Знакомых карточек — {state['seen']} из {state['total']}\n"
+                                 f"Начато карточек — {state['seen']} из {state['total']}\n"
+                                 f"Уже знаю — {state.get('known_count', 0)} · /known\n"
                                  f"Лимит новых — {state['daily']}")
         elif cmd == "/pace":
             await message.answer(await pace_command(store, uid, value), parse_mode="HTML")
@@ -554,6 +557,7 @@ async def serve_bot(cfg, store, *, local_username=None, pairing=None, ready=None
                    "/friends — пригласить друга или посмотреть запросы\n"
                    if link else "") +
                 "/study — заниматься в чате\n/sets — выбрать набор или основную колоду\n"
+                "/known — список «Уже знаю» и возврат карточек в обучение\n"
                 "/grammar — грамматика в контексте\n"
                 "/stats — прогресс по карточкам\n/week — итоги семи дней\n"
                 "/weekly on — получать отчёты по воскресеньям\n/weekly off — отключить отчёты\n"
@@ -623,6 +627,7 @@ async def serve_bot(cfg, store, *, local_username=None, pairing=None, ready=None
         commands = [
             ("start", "Открыть «Сегодня»" if link else "Начать занятие"),
             ("study", "Заниматься в чате"), ("sets", "Выбрать набор или основную колоду"),
+            ("known", "Уже знаю · вернуть карточки в обучение"),
             ("grammar", "Грамматика в контексте"), ("stats", "Прогресс по карточкам"),
             ("pace", "Темп, совет по нагрузке и автооптимизация FSRS"),
             ("limit", "Лимит новых карточек в день"),

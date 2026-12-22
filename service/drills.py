@@ -63,7 +63,7 @@ class Drills:
 
     def _errors(self):
         return [(mode, cid) for mode, cid in self.db.execute("select mode,cid from drill_errors")
-                if cid in self.library.entries and mode in MODES]
+                if cid in self.library.entries and cid not in self.library.known and mode in MODES]
 
     def daily(self, day=None):
         counts = self._counts(day or today())

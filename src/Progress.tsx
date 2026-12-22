@@ -1,12 +1,12 @@
 import {useEffect,useState} from 'react'
 import {Award,BookOpen,CalendarCheck,ChevronRight,Flame,Flag,GraduationCap,Info,Layers,Medal,MessagesSquare,PenLine,Timer,Trophy,Users} from 'lucide-react'
-import type {Course,Overview} from './Today'
+import type {Course,Intent,Overview} from './Today'
 import {ActivityCalendar} from './ActivityCalendar'
 import {Forecast,Trends} from './ProgressPlot'
 import {type History,daysLabel,duration,label,num,quantity,sum} from './progressData'
 import './progress.css'
 
-type Props={d:Overview,go:(where:Course)=>void,initData:string}
+type Props={d:Overview,go:(where:Course,initial?:Intent)=>void,initData:string}
 type Panel={d:Overview,data:History}
 const tabs=['Обзор','Календарь','Награды']
 function milestones(total:number){
@@ -49,10 +49,11 @@ function Summit(){
   </svg>
 }
 
-function Journey({d,data,calendar}:Panel&{calendar:()=>void}){
-  const {seen,total,headings,leveled}=d.state
+function Journey({d,data,calendar,known}:Panel&{calendar:()=>void,known:()=>void}){
+  const {seen,total,headings,leveled,known_count=0}=d.state
+  const available=total-known_count
   const [details,showDetails]=useState(false)
-  const next=milestones(total).find(n=>n>seen)??total
+  const next=milestones(available).find(n=>n>seen)??available
   const remaining=next-seen
   const timing=sum(data.days).ms
   return <section className="pg-hero">
@@ -62,17 +63,23 @@ function Journey({d,data,calendar}:Panel&{calendar:()=>void}){
         <Layers size={17}/>Начато карточек<Info size={15}/>
       </button>
       <div><b>{num(seen)}</b> из {num(total)}</div>
-      <p>{!seen?'Всё впереди':remaining>0?'До '+num(next)+' ещё '+num(remaining):'Вся колода в работе'}</p>
+      <p>{remaining<=0?'Новых карточек нет':!seen?'Всё впереди':'До '+num(next)+' ещё '+num(remaining)}</p>
     </div>
     <div className="pg-track" role="progressbar" aria-label="Начато карточек в колоде" aria-valuenow={seen} aria-valuemin={0} aria-valuemax={total}>
       <i style={{width:(total?seen/total*100:0)+'%'}}/>
     </div>
+    <button type="button" className="pg-known" onClick={known}>
+      <BookOpen size={17}/>Уже знаю<b>{num(known_count)}</b><ChevronRight size={17}/>
+    </button>
     <div className="pg-breakdown" hidden={!details} id="collection-totals">
       {headings!==total&&<div><span>Всего карточек</span><b>{num(total)}</b></div>}
       <div><span>Разных слов и выражений</span><b>{num(headings)}</b></div>
-      <div><span>Ещё не начато</span><b>{num(total-seen)}</b></div>
+      <div><span>Начато</span><b>{num(seen)}</b></div>
+      <div><span>Уже знаю</span><b>{num(known_count)}</b></div>
+      <div><span>Осталось новых</span><b>{num(available-seen)}</b></div>
       {headings>leveled&&<div><span>Без метки уровня</span><b>{num(headings-leveled)}</b></div>}
       <p>В стандартной колоде на каждое слово или выражение приходится одна карточка. Она считается начатой после первой оценки, даже если входит в несколько наборов.</p>
+      <p>Слова из «Уже знаю» не попадают в повторения и не засчитываются как ответы.</p>
       <p>Повторения идут по общему расписанию. Уровень A1–C2 зависит от значения в примере и служит ориентиром.</p>
     </div>
     <button className="pg-summary" aria-label="Открыть календарь активности" onClick={calendar}>
@@ -201,7 +208,7 @@ export function Progress({d,go,initData}:Props){
       {tabs.map((name,i)=><button key={name} type="button" aria-pressed={i===tab} onClick={()=>show(i)}>{name}</button>)}
     </div>
     {tab===0&&<>
-      <Journey d={d} data={data} calendar={()=>show(1)}/>
+      <Journey d={d} data={data} calendar={()=>show(1)} known={()=>go('library','known')}/>
       <Trends data={data} go={go}/>
       <button className="surface pg-friends" onClick={()=>go('friends')}>
         <Users size={23}/><span>Друзья<small>Сравнить прогресс за разные периоды</small></span><ChevronRight size={18}/>

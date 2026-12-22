@@ -14,6 +14,7 @@ from anki.collection import (
     ImportAnkiPackageOptions,
     ImportAnkiPackageRequest,
 )
+from anki.consts import CARD_TYPE_NEW, QUEUE_TYPE_NEW, QUEUE_TYPE_SUSPENDED
 from anki.decks import DeckId
 from .library import Library, ALL, normal
 from .grammar import Grammar
@@ -169,6 +170,7 @@ class Vocabulary:
             raise
         self.current = None
         self.can_undo = False
+        self.known_undo = None
         self.undo_day = None
         self.view_day = self.col.sched.today
         self.version = secrets.token_hex(16)
@@ -178,7 +180,7 @@ class Vocabulary:
         self.col.close()
 
     def browse(self, key=ALL, query="", offset=0):
-        return self.library.search(key, query, offset)
+        return {**self.library.search(key, query, offset), "version": self.version}
 
     def detail(self, cid):
         if cid not in self.library.entries:
@@ -186,7 +188,7 @@ class Vocabulary:
         note = self.col.get_card(cid).note()
         return {"id": cid, "front": safe_text(note["Front"]),
                 "back": safe_text(note["Back"]) + self.library.answer_examples(cid),
-                "icon": self.library.entries[cid].icon}
+                "icon": self.library.entries[cid].icon, "known": cid in self.library.known}
 
     def edit_set(self, version, action, key=ALL, name="", cid=None, enabled=None):
         self._check(version)
@@ -196,10 +198,11 @@ class Vocabulary:
             self._change()
         return {"key": changed, "state": self.view()}
 
-    def _change(self, undo=False):
+    def _change(self, undo=False, marked=None):
         self.current = None
         self.version = secrets.token_hex(16)
         self.can_undo = undo
+        self.known_undo = marked
         self.undo_day = self.pace.today if undo else None
 
     def _check(self, version):
@@ -250,6 +253,8 @@ class Vocabulary:
             "version": self.version,
             "card": current,
             "undo": self.can_undo,
+            "known_count": len(self.library.known),
+            "known_undo": self.known_undo,
             "deck": self.library.groups[self.library.active][0],
             "main_count": len(self.library.groups[ALL][2]),
             "active": self.library.active,
@@ -310,6 +315,31 @@ class Vocabulary:
             deck["newLimitToday"] = {"today": self.view_day,
                                      "limit": self._used_today(deck, "newToday") + amount}
             self.col.decks.update_dict(deck)
+        self._change()
+        return self.view()
+
+    def mark_known(self, version):
+        self._check(version)
+        queue = self.col.sched.get_queued_cards()
+        if (self.view_day != self.col.sched.today or not self.current or not queue.cards
+                or self.current.id != queue.cards[0].card.id):
+            raise Conflict
+        card = self.col.get_card(self.current.id)
+        if card.type != CARD_TYPE_NEW or card.queue != QUEUE_TYPE_NEW or card.reps or card.odid:
+            raise Conflict
+        self.library.set_known(card, True)
+        self.library.remember_choice()
+        self._change(marked={"id": card.id, "word": self.library.entries[card.id].word})
+        return self.view()
+
+    def restore_known(self, version, cid):
+        self._check(version)
+        if type(cid) is not int or cid not in self.library.known:
+            raise Conflict
+        card = self.col.get_card(cid)
+        if card.type != CARD_TYPE_NEW or card.queue != QUEUE_TYPE_SUSPENDED or card.reps or card.odid:
+            raise Conflict
+        self.library.set_known(card, False)
         self._change()
         return self.view()
 

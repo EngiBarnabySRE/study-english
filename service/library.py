@@ -6,6 +6,9 @@ import json
 from pathlib import Path
 import re
 import sqlite3
+import time
+
+from anki.consts import QUEUE_TYPE_NEW, QUEUE_TYPE_SUSPENDED
 
 from . import frequency, variants
 
@@ -28,6 +31,8 @@ for topic in list(CATALOG["topics"]):
                                       icon=topic["icon"], name=suffix.upper()+" · С выражениями"))
 CATALOG["topics"].extend(VERB_GROUPS)
 ALL = "all"
+KNOWN = "known"
+KNOWN_STAMP = "et_known"
 PHRASAL = "phrasal_all"
 SECTIONS = {ALL: "all", PHRASAL: "phrasal", **{t["key"]: t.get("section", "topics") for t in CATALOG["topics"]},
             **{g["key"]: "phrases" for g in PHRASES}}
@@ -183,6 +188,15 @@ class Library:
                         self.first.clear()
                         self._index_entries()
         self._hide_archived()
+        # A suspended card by itself is NOT proof the learner marked it known.
+        # Load only the app's own markers, never hidden seed variants.
+        marked = {}
+        for cid in self.col.db.list("select id from cards where type=0 and queue=-1 and reps=0"):
+            if cid in self.entries:
+                stamp = json.loads(self.col.get_card(cid).custom_data or "{}").get(KNOWN_STAMP)
+                if type(stamp) is int and stamp > 0:
+                    marked[cid] = stamp
+        self.known = dict(sorted(marked.items(), key=lambda item: item[1]))
         self.archived_seen = len(self.archived.keys() & set(self.col.db.list(
             "select id from cards where queue=-1 and reps>0")))
         del self.raw
@@ -292,23 +306,43 @@ class Library:
     def groups_view(self):
         seen = set(self.col.db.list("select id from cards where reps>0"))
         return [{"key": key, "name": name, "icon": icon, "count": len(ids),
-                 "section": SECTIONS.get(key, "mine"),
+                 "section": SECTIONS.get(key, "mine"), "known": len(self.known.keys() & ids),
                  "mine": key.startswith("p") and key[1:].isdigit(), "seen": len(seen & ids)}
                 for key, (name, icon, ids) in self.groups.items()]
 
+    def set_known(self, card, known):
+        # Save the marker and queue together in ONE Anki operation. Preserve
+        # scheduling, other custom fields and membership in every set.
+        data = json.loads(card.custom_data or "{}")
+        if known:
+            data[KNOWN_STAMP] = time.time_ns() // 1_000_000
+            card.queue = QUEUE_TYPE_SUSPENDED
+        else:
+            del data[KNOWN_STAMP]
+            card.queue = QUEUE_TYPE_NEW
+        card.custom_data = json.dumps(data, ensure_ascii=False, separators=(",", ":")) if data else ""
+        self.col.update_card(card)
+        if known:
+            self.known[card.id] = data[KNOWN_STAMP]
+        else:
+            del self.known[card.id]
+
     def search(self, key=ALL, q="", offset=0):
-        if key != "catalog" and key not in self.groups:
+        if key not in ("catalog", KNOWN) and key not in self.groups:
             raise ValueError("Набор не найден.")
         query = normal(q)
-        ids = self.entries if key == "catalog" else self.groups[key][2]
-        items = [e for e in self.entries.values() if e.id in ids and query in e.index]
+        if key == KNOWN:
+            items = [self.entries[cid] for cid in reversed(self.known) if query in self.entries[cid].index]
+        else:
+            ids = self.entries if key == "catalog" else self.groups[key][2]
+            items = [e for e in self.entries.values() if e.id in ids and query in e.index]
         if query:
             items.sort(key=lambda e: (normal(e.word)!=query, not normal(e.word).startswith(query),
                                       query not in normal(e.short), len(e.word)))
         return {"active": self.active, "groups": self.groups_view(), "total": len(items),
                 "results": [{"id": e.id, "word": e.word, "front": e.front, "meaning": e.short,
                              "icon": e.icon, "mine": sorted(self.mine.get(e.id, set())),
-                             "level": WORD_LEVEL.get(normal(e.word))}
+                             "level": WORD_LEVEL.get(normal(e.word)), "known": e.id in self.known}
                             for e in items[offset:offset+30]]}
 
     def edit(self, action, key, name, cid, enabled):

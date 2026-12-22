@@ -1,5 +1,5 @@
 import {useEffect, useRef, useState, type ReactNode} from 'react'
-import {ArrowLeft, Bookmark, Check, ChevronRight, Layers, Pencil, Plus, Search, Trash2, X} from 'lucide-react'
+import {ArrowLeft, Bookmark, Check, ChevronRight, CircleCheck, Layers, Pencil, Plus, Search, Trash2, X} from 'lucide-react'
 import type {Snapshot} from './main'
 import './library.css'
 
@@ -8,13 +8,13 @@ const sections = [
   ['topics','Темы'], ['phrases','Разговорные фразы'], ['phrasal','Фразовые глаголы']
 ] as const
 type Category = typeof sections[number][0]
-type SetInfo = {key:string, name:string, count:number, mine:boolean, icon:string|null, seen:number, section:'all'|'mine'|'levels_all'|Category}
-type Result = {id:number, word:string, front:string, meaning:string, icon:string|null, mine:string[], level:'A1'|'A2'|'B1'|'B2'|'C1'|'C2'|null}
+type SetInfo = {key:string, name:string, count:number, mine:boolean, icon:string|null, seen:number, known:number, section:'all'|'mine'|'levels_all'|Category}
+type Result = {id:number, word:string, front:string, meaning:string, icon:string|null, mine:string[], known:boolean, level:'A1'|'A2'|'B1'|'B2'|'C1'|'C2'|null}
 type Page = {active:string, groups:SetInfo[], total:number, results:Result[]}
-type Info = {id:number, front:string, back:string, icon:string|null}
+type Info = {id:number, front:string, back:string, icon:string|null, known:boolean}
 type Operation = {action:'create'|'membership'|'study'|'rename'|'delete', key?:string, name?:string, cid?:number, enabled?:boolean}
 type Props = {
-  state:Snapshot, initData:string, focus:boolean, quick:boolean, current?:number, close:()=>void,
+  state:Snapshot, initData:string, focus:boolean, quick:boolean, known?:boolean, current?:number, close:()=>void,
   update:(s:Snapshot, study:boolean)=>void
 }
 
@@ -22,6 +22,10 @@ const plural = new Intl.PluralRules('ru')
 export function cardCount(n:number) {
   const form = plural.select(n)
   return n.toLocaleString('ru')+' '+(form==='one'?'карточка':form==='few'?'карточки':'карточек')
+}
+
+function groupStats(g:SetInfo) {
+  return 'Начато '+g.seen+' из '+g.count+(g.known?' · Уже знаю '+g.known:'')
 }
 
 export function Drawing({id,size=44}:{id?:string|null,size?:number}) {
@@ -41,8 +45,8 @@ function Sheet({children,close}:{children:ReactNode,close:()=>void}){
   </dialog>
 }
 
-export function Library({state, initData, focus, quick, current, close, update}:Props){
-  const [key,select] = useState('all')
+export function Library({state, initData, focus, quick, known, current, close, update}:Props){
+  const [key,select] = useState(known?'known':'all')
   const [search,query] = useState('')
   const [inMain,openMain] = useState(false)
   const [globalList,showGlobal] = useState(focus)
@@ -62,6 +66,7 @@ export function Library({state, initData, focus, quick, current, close, update}:
   const searchRef=useRef<HTMLInputElement>(null)
   const generation=useRef(0)
   const lock=useRef(false)
+  const knownList=key==='known'
   const group = page?.groups.find(g=>g.key===key)
   const mine=page?.groups.filter(g=>g.mine)??[]
   const levels=page?.groups.filter(g=>g.section==='levels')??[]
@@ -79,8 +84,8 @@ export function Library({state, initData, focus, quick, current, close, update}:
   const selected=page?.results.find(c=>c.id===chosen)
   const headers={'X-Telegram-Init-Data':initData,'Content-Type':'application/json'}
 
-  async function get(path:string,body?:unknown){
-    const res=await fetch('/api/library'+path,{
+  async function request(path:string,body?:unknown){
+    const res=await fetch('/api/'+path,{
       method:body?'POST':'GET', headers, body:body?JSON.stringify(body):undefined,
       signal:AbortSignal.timeout(30000)
     })
@@ -94,7 +99,7 @@ export function Library({state, initData, focus, quick, current, close, update}:
     setLoading(true)
     const delay=window.setTimeout(async()=>{
       try{
-        const p:Page=await get('?'+new URLSearchParams({key:requestKey,q:search}))
+        const p:Page=await request('library?'+new URLSearchParams({key:requestKey,q:search}))
         if(serial!==generation.current)return
         setPage(p)
         report('')
@@ -113,14 +118,27 @@ export function Library({state, initData, focus, quick, current, close, update}:
     const serial=generation.current
     setBusy(true)
     try{
-      const next:Page=await get('?'+new URLSearchParams({key:requestKey,q:search,offset:String(page.results.length)}))
+      const next:Page=await request('library?'+new URLSearchParams({key:requestKey,q:search,offset:String(page.results.length)}))
       if(serial===generation.current)setPage({...next,results:[...page.results,...next.results]})
     }catch(e){report(problem(e))}
     finally{setBusy(false)}
   }
   async function detailOf(id:number){
     report('')
-    try{show(await get('/'+id))}catch(e){report(problem(e))}
+    try{show(await request('library/'+id))}catch(e){report(problem(e))}
+  }
+  async function restore(id:number){
+    if(lock.current)return
+    lock.current=true; setBusy(true); report('');notify('')
+    try{
+      const next:Snapshot=await request('vocabulary/restore',{version:state.version,cid:id})
+      update(next,false)
+      show(undefined)
+      notify('Карточка снова среди новых.')
+      refreshPage(x=>x+1)
+      window.scrollTo(0,0)
+    }catch(e){report(problem(e))}
+    finally{setBusy(false);lock.current=false}
   }
   function finish(){
     edit(null);show(undefined);rename('');report('')
@@ -133,7 +151,7 @@ export function Library({state, initData, focus, quick, current, close, update}:
     if(lock.current)return
     lock.current=true; setBusy(true); report('');notify('')
     try{
-      const result:{key:string,state:Snapshot}=await get('',{...op,version:state.version})
+      const result:{key:string,state:Snapshot}=await request('library',{...op,version:state.version})
       update(result.state,op.action==='study')
       if(op.action==='study')return
       if(op.action==='membership'&&adding&&page){
@@ -155,7 +173,7 @@ export function Library({state, initData, focus, quick, current, close, update}:
   function groupRow(g:SetInfo){
     return <button key={g.key} className="group-row" disabled={busy} onClick={()=>openGroup(g)}>
       <span className="group-mark">{g.mine?<Bookmark size={19}/>:<Layers size={20}/>}</span>
-      <span>{g.name}<small>Пройдено {g.seen} из {g.count}</small></span>
+      <span>{g.name}<small>{groupStats(g)}</small></span>
       {g.key===state.active&&<Check size={18}/>}<ChevronRight size={18}/>
     </button>
   }
@@ -184,7 +202,7 @@ export function Library({state, initData, focus, quick, current, close, update}:
     <div className="topic-grid">{ready.map(g=><button key={g.key} className="topic" disabled={busy} onClick={()=>openGroup(g)}>
         <span className="tile-art"><Drawing id={g.icon} size={46}/>{state.active===g.key&&<Check size={20}/>}</span>
         <span>{g.name}</span>
-        <small>{quick&&!g.seen?cardCount(g.count):'Пройдено '+g.seen+' из '+g.count}</small>
+        <small>{quick&&!g.seen&&!g.known?cardCount(g.count):groupStats(g)}</small>
         {!quick&&<progress value={g.seen} max={g.count} aria-label={g.name}/>}
     </button>)}</div>
     {selectedCategory?.id==='levels'&&<p className="credits">Уровни определены по контексту с опорой на <a href="https://github.com/openlanguageprofiles/olp-en-cefrj" target="_blank" rel="noreferrer">CEFR-J 1.5</a> (A1–B2, Yukio Tono, TUFS) и <a href="https://github.com/openlanguageprofiles/olp-en-cefrj#terms-of-use" target="_blank" rel="noreferrer">Octanove Labs</a> (C1–C2, адаптация по <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a>).</p>}
@@ -213,8 +231,15 @@ export function Library({state, initData, focus, quick, current, close, update}:
     </div>}
     {(key!=='all'||inMain)&&group&&<div className="collection-title">
       <Drawing id={group.icon} size={46}/>
-      <div><h2>{group.name}</h2><p>{adding?'Выбирай карточки из всей колоды':'Пройдено '+group.seen+' из '+group.count}</p></div>
+      <div><h2>{group.name}</h2><p>{adding?'Выбирай карточки из всей колоды':groupStats(group)}</p></div>
     </div>}
+    {knownList&&<>
+      <div className="collection-title known-title">
+        <span className="group-mark"><CircleCheck size={22}/></span>
+        <div><h2>Уже знаю</h2><p>{cardCount(state.known_count)} без повторений</p></div>
+      </div>
+      {state.known_count>0&&<p className="category-note">Открой карточку, чтобы вернуть её в обучение.</p>}
+    </>}
     {inMain&&<p className="category-note">Новые фразовые глаголы вынесены в отдельный набор. Повторения общие.</p>}
     {group&&(inMain||key!=='all')&&<div className="study-controls">
       {!adding&&<button className="primary" disabled={busy||!group.count} onClick={()=>apply({action:'study',key})}>
@@ -224,14 +249,21 @@ export function Library({state, initData, focus, quick, current, close, update}:
     </div>}
     <div className="find">
       <Search size={20}/><input type="search" ref={searchRef} maxLength={100} value={search}
-        placeholder={requestKey==='catalog'?'Слово, перевод или пример':'Поиск в наборе'} aria-label="Поиск карточек"
+        placeholder={knownList?'Поиск среди знакомых':requestKey==='catalog'?'Слово, перевод или пример':'Поиск в наборе'} aria-label="Поиск карточек"
         onChange={e=>{query(e.target.value);notify('')}}/>
       {search&&<button aria-label="Очистить" onClick={()=>{query('');searchRef.current?.focus()}}><X size={18}/></button>}
     </div>
-    {!editor&&fail}
-    {message&&<div className="message" role="status">{message}<button onClick={()=>notify('')}><X size={16}/></button></div>}
+    {!editor&&!detail&&fail}
+    {message&&<div className="message" role="status">{message}<button aria-label="Скрыть сообщение" onClick={()=>notify('')}><X size={16}/></button></div>}
     {overview&&page&&<>
-      <div className="surface group-rows">{groupRow(page.groups[0])}{phrasal&&groupRow(phrasal)}</div>
+      <div className="surface group-rows">
+        {groupRow(page.groups[0])}{phrasal&&groupRow(phrasal)}
+        <button className="group-row known-row" disabled={busy} onClick={()=>navigate('known')}>
+          <span className="group-mark"><CircleCheck size={21}/></span>
+          <span>Уже знаю<small>{cardCount(state.known_count)} без повторений</small></span>
+          <ChevronRight size={18}/>
+        </button>
+      </div>
       <div className="line lib-heading"><h2>Мои наборы</h2>
         <button className="link" onClick={()=>{choose(undefined);edit('create')}}><Plus size={18}/>Создать</button></div>
       {mine.length?<div className="surface group-rows">{mine.map(groupRow)}</div>:
@@ -244,10 +276,14 @@ export function Library({state, initData, focus, quick, current, close, update}:
       <div className="line lib-heading"><p>Найдено {page.total}</p>
        {key==='all'&&<button className="link" onClick={()=>{choose(undefined);edit('create')}}><Plus size={18}/>Новый набор</button>}</div>
       <div className="surface results">
-        {!page.total&&<p className="empty">{search?'Попробуй другое слово или часть перевода.':'Здесь пока нет слов. Нажми «Добавить слова».'}</p>}
+        {!page.total&&<p className="empty">{search?'Попробуй другое слово или часть перевода.':
+          knownList?'Нажми «Уже знаю» на новой карточке, и она появится здесь. Дневной лимит сохранится.':
+          'Здесь пока нет слов. Нажми «Добавить слова».'}</p>}
         {page.results.map(card=><div key={card.id} className="result">
           <button className="preview" onClick={()=>detailOf(card.id)}>
-            <span><b>{card.word}</b>{card.level&&<span className="level-mark" aria-label={'Уровень '+card.level}>{card.level}</span>} <span>{card.meaning}</span><small>{card.front}</small></span>
+            <span><b>{card.word}</b>{card.level&&<span className="level-mark" aria-label={'Уровень '+card.level}>{card.level}</span>}
+              {card.known&&!knownList&&<span className="known-mark"><CircleCheck size={13}/>Уже знаю</span>}
+              {' '}<span>{card.meaning}</span><small>{card.front}</small></span>
           </button>
           <button className={'tag '+(card.mine.length?'saved':'')} disabled={busy}
             aria-label={(adding&&card.mine.includes(key)?'Убрать ':'Сохранить ')+card.word}
@@ -260,10 +296,12 @@ export function Library({state, initData, focus, quick, current, close, update}:
     </>}
     {loading&&(!overview||!page)&&<p className="empty">Загружаем карточки…</p>}
     {detail&&<Sheet close={finish}>
-      <div className="line"><b>Карточка</b><button onClick={finish} aria-label="Закрыть"><X/></button></div>
+      <div className="line"><b>{detail.known?'Уже знаю':'Карточка'}</b><button onClick={finish} aria-label="Закрыть"><X/></button></div>
+      {fail}
       <div className="preview-question" lang="en" dangerouslySetInnerHTML={{__html:detail.front}}/>
       <Drawing id={detail.icon} size={76}/>
-      <button className="secondary" onClick={()=>save(detail.id)}><Bookmark size={18}/>В мой набор</button>
+      {detail.known&&<button className="primary restore-known" disabled={busy} onClick={()=>restore(detail.id)}>Вернуть в обучение</button>}
+      <button className="secondary" disabled={busy} onClick={()=>save(detail.id)}><Bookmark size={18}/>В мой набор</button>
       <div className="explain" dangerouslySetInnerHTML={{__html:detail.back}}/>
     </Sheet>}
     {editor&&<Sheet close={finish}>

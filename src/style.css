@@ -53,6 +53,17 @@ details[open] summary svg{transform:rotate(180deg)}
 code{white-space:pre-wrap;overflow-wrap:anywhere}
 .actions{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 14px);padding:15px 0 calc(6px + env(safe-area-inset-bottom));z-index:1}
 .primary{width:100%;color:#fff;background:var(--primary);min-height:54px;font-size:17px;border-radius:16px}
+.front-actions{display:flex;gap:9px}
+.front-actions .primary{flex:1;min-width:0}
+.mark-known{color:light-dark(#096e58,#8df4d2)}
+.front-actions .mark-known{flex:0 0 41%;background:light-dark(#d5f4e9,#163c3a);border-radius:16px}
+.actions>.mark-known{margin:4px auto 0}
+.known-hint{text-align:center;font-size:13px;text-wrap:balance;line-height:1.35;padding:8px 4px}
+.known-undo{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 6px 0 12px;margin-top:8px;background:var(--paper);border-radius:13px;font-size:14px;text-align:left;color:var(--muted)}
+.known-undo b{color:var(--text);overflow-wrap:anywhere}
+.known-undo button,.empty .known-undo button{margin:0;flex-shrink:0;color:var(--accent)}
+.queue-done .known-undo{margin-bottom:10px;background:var(--bg)}
+@media(max-width:360px){.front-actions button{font-size:15px;padding-inline:4px}}
 .entry{display:grid;gap:15px;margin:16px auto;text-align:center;text-wrap:balance}
 .entry a{display:grid;place-items:center;text-decoration:none;font-weight:600}
 .choice{display:grid;gap:12px;padding-top:clamp(0px,3vh,32px)}

@@ -190,6 +190,10 @@ class Extra(Version):
     amount: int = Field(strict=True, ge=1, le=20)
 
 
+class RestoreKnown(Version):
+    cid: int = Field(strict=True, gt=0, le=2**53-1)
+
+
 class Limit(Version):
     number: int = Field(strict=True, ge=0, le=100)
 
@@ -421,6 +425,14 @@ def create(settings=None):
     @app.post("/api/vocabulary/extra")
     async def extra(body: Extra, uid: int = Depends(user)):
         return await change(uid, "extra", body.version, body.amount)
+
+    @app.post("/api/vocabulary/known")
+    async def mark_known(body: Version, uid: int = Depends(user)):
+        return await change(uid, "mark_known", body.version)
+
+    @app.post("/api/vocabulary/restore")
+    async def restore_known(body: RestoreKnown, uid: int = Depends(user)):
+        return await change(uid, "restore_known", body.version, body.cid)
 
     @app.post("/api/vocabulary/limit")
     async def limit(body: Limit, uid: int = Depends(user)):
