@@ -162,8 +162,10 @@ def fix(items, args):
     fixed = json.loads(target.read_text("utf8")) if target.exists() else {}
     for text, voice, kind, entry in list(doubtful(items[part - 1::parts], found)):
         best = [entry[0]]
+        # A character of a conversation or a story must not change from a man to a woman for one phrase.
+        voices = [v for v in VOICES if kind not in ("dialogue", "story") or v[1] == voice[1]]
         for speed in (1.0, 0.88):
-            for other in dict.fromkeys((voice, *VOICES)):
+            for other in dict.fromkeys((voice, *voices)):
                 if best[0] == 0 or speed != 1 and kind != "word":
                     break
                 if other == voice and speed == 1:
