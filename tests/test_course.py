@@ -71,8 +71,9 @@ class CourseTest(unittest.TestCase):
                         self.assertTrue(book.marked(row['english']))
                         self.assertNotIn(tuple(book.forms(book.plain(row['english']))), answers)
                     # English quoted in tables, steps and prose must not give answers away either.
-                    # A single form such as `the` is the topic itself, so only whole phrases count.
-                    sentences = {a for a in answers if len(a) > 2}
+                    # A choice fills a gap with a form such as `will have to`, which is the topic itself.
+                    sentences = {tuple(book.forms(variant)) for t in tasks if t['kind'] != 'choice'
+                                 for variant in t.get('variants', [t['answer']])}
                     for phrase in book.PHRASE.findall(json.dumps(blocks, ensure_ascii=False)):
                         self.assertNotIn(tuple(book.forms(book.plain(phrase))), sentences, phrase)
                     self.assertNotIn(check['prompt'], [t.get('prompt') for t in tasks])
