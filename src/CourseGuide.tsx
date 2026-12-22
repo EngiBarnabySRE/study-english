@@ -1,14 +1,10 @@
 import {useState} from 'react'
 import {ArrowRight,BookOpen,Check,ChevronDown,Lightbulb,RotateCcw} from 'lucide-react'
+import {English,type Theory} from './LessonTheory'
 
 type Example={label:string,english:string,ru:string,note:string}
 type Panel={title:string,rule:string,detail:string,examples:Example[]}
-export type Content={scene:string,setup:string,panels:Panel[],title:string,code:string,key:string,focus:string}
-
-function English({phrase}:{phrase:string}){
-  const [start,focus,end]=phrase.split(/[\[\]]/)
-  return <span lang="en">{start}<em>{focus}</em>{end}</span>
-}
+export type Content={scene:string,setup:string,panels:Panel[],title:string,code:string,key:string,focus:string,theory?:Theory}
 
 function MiniTest({panel,seed}:{panel:Panel,seed:number}){
   const [picked,choose]=useState<number>()

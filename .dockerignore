@@ -9,6 +9,8 @@
 !service/*.py
 !service/course/
 !service/course/*.txt
+!service/course/theory/
+!service/course/theory/*.txt
 !service/topics.json
 !service/phrases.json
 !service/phrasal.json

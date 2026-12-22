@@ -209,7 +209,7 @@ class Grammar:
         if key in coursebook.PLAN and (action in ACTIONS or action == "course_guide"):
             lesson = DetailedLesson(self.db,key)
             if action == "course_guide":
-                return dict(guide=lesson.book.guide,progress=lesson.summary(today()))
+                return dict(guide=coursebook.guide(key),progress=lesson.summary(today()))
             return lesson.run(action,key,token,text,today())
         if key not in BY_KEY:
             raise ValueError("Такой темы нет.")

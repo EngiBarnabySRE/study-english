@@ -45,6 +45,127 @@ def marked(s):
     return match.group(1).strip()
 
 
+PHRASE = re.compile(r'`([^`]*)`')
+STEP = re.compile(r'(\d+)\. +(.+)')
+
+
+def inline(text):
+    """Check `English [focus]` and **bold** marks in running text."""
+    text = text.strip()
+    if text.count('`') % 2 or text.count('**') % 2:
+        raise ValueError('Unpaired mark')
+    for phrase in PHRASE.findall(text):
+        rest = MARK.sub('', phrase)
+        if not plain(phrase) or '[' in rest or ']' in rest:
+            raise ValueError('Broken phrase ' + phrase)
+    if '[' in PHRASE.sub('', text) or ']' in PHRASE.sub('', text):
+        raise ValueError('Focus outside a phrase')
+    return text
+
+
+def table_row(line):
+    if len(line) < 3 or not line.endswith('|'):
+        raise ValueError('A table row must end with |')
+    return [inline(cell) for cell in line[1:-1].split('|')]
+
+
+def parse_theory(lines, codes):
+    """Read the learner-facing explanations, independently of the graded tasks.
+
+    The first character of a line decides what it is. AUTHORING.md lists the marks.
+    """
+    lessons = {}
+    lesson = section = None
+    for n, raw in enumerate(lines, 1):
+        line = raw.strip()
+        if not line:
+            continue
+        try:
+            if line.startswith('@'):
+                code = line[1:]
+                if code in lessons or code not in codes:
+                    raise ValueError(f'Unexpected lesson {code}')
+                lessons[code] = lesson = dict(sections=[])
+                section = None
+            elif lesson is None or 'check' in lesson:
+                raise ValueError('Expected a lesson code')
+            elif line.startswith(('# ', '## ')):
+                marks, title = line.split(' ', 1)
+                title = title.strip()
+                if any(s['title'] == title for s in lesson['sections']):
+                    raise ValueError(f'Duplicate title {title}')
+                section = dict(title=title, blocks=[])
+                if marks == '##':
+                    section['summary'] = True
+                elif any(s.get('summary') for s in lesson['sections']):
+                    raise ValueError('A step cannot follow the summary')
+                lesson['sections'].append(section)
+            elif line.startswith('#') or section is None:
+                raise ValueError('Expected a section title')
+            elif line.startswith('?'):
+                prompt, english, note = [part.strip() for part in line[1:].split('|')]
+                if not prompt or not note or not marked(english):
+                    raise ValueError('Incomplete check')
+                lesson['check'] = dict(prompt=prompt, english=english, note=note)
+            elif line.startswith('|'):
+                cells = table_row(line)
+                last = section['blocks'][-1] if section['blocks'] else None
+                if isinstance(last, dict) and 'rows' in last:
+                    if len(cells) != len(last['head']):
+                        raise ValueError(f"Expected {len(last['head'])} cells, got {len(cells)}")
+                    last['rows'].append(cells)
+                else:
+                    if len(cells) < 2:
+                        raise ValueError('A table needs two columns')
+                    section['blocks'].append(dict(head=cells, rows=[]))
+            elif line.startswith('!'):
+                label, text = [part.strip() for part in line[1:].split('|')]
+                if not label or not text:
+                    raise ValueError('Incomplete callout')
+                section['blocks'].append(dict(label=label, text=inline(text)))
+            elif match := STEP.fullmatch(line):
+                last = section['blocks'][-1] if section['blocks'] else None
+                if not (isinstance(last, dict) and 'steps' in last):
+                    last = dict(steps=[])
+                    section['blocks'].append(last)
+                if int(match[1]) != len(last['steps']) + 1:
+                    raise ValueError('Steps must be numbered in order')
+                last['steps'].append(inline(match[2]))
+            elif '|' in line:
+                english, ru, note = [part.strip() for part in line.split('|')]
+                if not ru or not note:
+                    raise ValueError('Incomplete example')
+                if not marked(english):
+                    raise ValueError('Empty focus')
+                section['blocks'].append(dict(english=english, ru=ru, note=inline(note)))
+            else:
+                section['blocks'].append(inline(line))
+        except ValueError as exc:
+            raise ValueError(f'Theory line {n}: {exc}') from exc
+    if list(lessons) != codes:
+        raise ValueError(f'Expected lessons in order {codes}, found {list(lessons)}')
+    for code, lesson in lessons.items():
+        if not lesson['sections'] or 'check' not in lesson or any(
+                not s['blocks'] or any(isinstance(b, dict) and b.get('rows') == [] for b in s['blocks'])
+                for s in lesson['sections']):
+            raise ValueError(f'Incomplete theory for {code}')
+    return lessons
+
+
+@lru_cache(maxsize=4)
+def theory_level(level):
+    codes = [entry['code'] for entry in PLAN.values() if entry['level'] == level]
+    with (ROOT / 'theory' / (level + '.txt')).open(encoding='utf-8-sig') as source:
+        return parse_theory(source, codes)
+
+
+def guide(key):
+    # The pilot still uses its original session key and interactive examples.
+    entry = PLAN[key]
+    theory = theory_level(entry['level'])[entry['code']]
+    return dict(material(key).guide, theory=theory)
+
+
 def forms(text):
     """Expand contractions, keeping ambiguous auxiliaries distinct."""
     text = unicodedata.normalize('NFKC', text).casefold()
