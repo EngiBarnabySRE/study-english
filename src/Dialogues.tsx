@@ -2,6 +2,7 @@ import {useEffect, useRef, useState} from 'react'
 import {ArrowLeft, ArrowRight, BriefcaseBusiness, CalendarDays, Check, ChevronRight,
   CircleCheck, HandCoins, Hotel, KeyRound, Lightbulb, MessagesSquare, RotateCcw,
   Users, Utensils, Video, X} from 'lucide-react'
+import {hush, learnVoices, Speak, SpeakAll} from './Speak'
 import './dialogues.css'
 
 type Scenario = {key:string, title:string, goal:string, total:number}
@@ -22,8 +23,8 @@ function Transcript({turns}:{turns:Turn[]}) {
   return <details className="dg-history">
     <summary>Разговор и разбор реплик <ChevronRight size={17}/></summary>
     {turns.map((turn, i)=><div key={i}>
-      <p lang="en">{turn.line}</p>
-      <b lang="en">{turn.say}</b>
+      <div className="dg-said"><p lang="en">{turn.line}</p><Speak text={turn.line}/></div>
+      <div className="dg-said"><b lang="en">{turn.say}</b><Speak text={turn.say}/></div>
       <p>{turn.why}</p>
     </div>)}
   </details>
@@ -50,6 +51,7 @@ export function Dialogues({initData, close, initial='menu'}:{
       })
       const data = await res.json()
       if (!res.ok) throw new Error(typeof data.detail==='string'?data.detail:'Не удалось открыть диалог.')
+      learnVoices(data.voice)
       if (body) setScene(data)
       else {
         setEntries(data.scenarios)
@@ -64,6 +66,7 @@ export function Dialogues({initData, close, initial='menu'}:{
     }
   }
   useEffect(()=>{void request(initial==='next'?{action:'next'}:undefined)}, [])
+  useEffect(()=>hush, [scene?.token])
   const previous = scene?.history.at(-1)
   const mistake = scene?.tried.length?scene.mistakes.at(-1):undefined
   const completed = entries.filter(item=>item.completed).length
@@ -101,11 +104,12 @@ export function Dialogues({initData, close, initial='menu'}:{
     </>}
     {scene&&<section key={scene.token} className="dg-play" aria-live="polite">
       <progress aria-label="Выполнено шагов" max={scene.total} value={scene.history.length}/>
-      {previous&&<div className="dg-user" lang="en">{previous.say}</div>}
-      <div className="dg-host"><small>{scene.role}</small><span lang="en">{scene.line}</span></div>
+      {previous&&<div className="dg-user"><span lang="en">{previous.say}</span><Speak text={previous.say}/></div>}
+      <div className="dg-host"><small>{scene.role}</small><span lang="en">{scene.line}</span><Speak text={scene.line}/></div>
       {scene.done?<div className="surface dg-result">
         <h2><CircleCheck size={25}/>Диалог пройден</h2>
         <p>С первой попытки — {scene.score} из {scene.total}. Ошибок — {scene.mistakes.length}.</p>
+        <SpeakAll texts={[...scene.history.flatMap(turn=>[turn.line,turn.say]),scene.line]}>Весь диалог</SpeakAll>
         <Transcript turns={scene.history}/>
         {scene.mistakes.length>0&&<details className="dg-history">
           <summary>Что можно улучшить <ChevronRight size={17}/></summary>

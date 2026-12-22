@@ -1,6 +1,7 @@
 import {useState} from 'react'
 import {ArrowRight,BookOpen,Check,ChevronDown,Lightbulb,RotateCcw} from 'lucide-react'
 import {English,type Theory} from './LessonTheory'
+import {Speak} from './Speak'
 
 type Example={label:string,english:string,ru:string,note:string}
 type Panel={title:string,rule:string,detail:string,examples:Example[]}
@@ -38,6 +39,7 @@ function Comparison({panel,seed,revealed}:{panel:Panel,seed:number,revealed:bool
       <div className="paired">
         {panel.examples.map((x,i)=><div key={i}>
           <small>{x.label}</small>
+          <Speak text={x.english}/>
           <English phrase={x.english}/>
           <p>{x.ru}</p>
           <p className="cg-note">{x.note}</p>

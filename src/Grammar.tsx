@@ -3,6 +3,7 @@ import {ArrowLeft,ArrowRight,Check,ChevronRight,CircleCheck,RotateCcw,Lightbulb,
 import './grammar.css'
 import {RememberLesson, History, deepKey, lessonAction, type LessonProgress} from './RememberLesson'
 import {LessonBanner} from './LessonBanner'
+import {learnVoices,Speak} from './Speak'
 
 type Tab='roadmap'|'review'|'errors'
 type Kind='write'|'review'|'retry'
@@ -35,8 +36,8 @@ function Theory({lesson:l}:{lesson:Lesson}){
   return <div className="theory">
     <p>{l.rule}</p>
     <div className="paired">
-      <div><b lang="en">{l.example}</b><p>{l.translation}</p></div>
-      <div><b lang="en">{l.contrast}</b><p>{l.contrastTranslation}</p></div>
+      <div><Speak text={l.example}/><b lang="en">{l.example}</b><p>{l.translation}</p></div>
+      <div><Speak text={l.contrast}/><b lang="en">{l.contrast}</b><p>{l.contrastTranslation}</p></div>
     </div>
     <div className="self-test"><Lightbulb size={20}/><p>{l.check}</p></div>
   </div>
@@ -87,6 +88,7 @@ export function Grammar({initData,close,course,initial='roadmap'}:{
     })
     const data=await res.json()
     if(!res.ok)throw new Error(typeof data.detail==='string'?data.detail:'Не удалось открыть задание.')
+    learnVoices(data.voice)
     return data
   }
   async function run(fn:()=>Promise<void>){
@@ -296,7 +298,7 @@ export function Grammar({initData,close,course,initial='roadmap'}:{
       </form>:<>
         <div className="paired">
           {recall.answer&&<div><small>Твой ответ</small><b lang="en">{recall.answer}</b></div>}
-          <div><small>Один из вариантов</small><b lang="en">{recall.example}</b></div>
+          <div>{recall.example&&<Speak text={recall.example}/>}<small>Один из вариантов</small><b lang="en">{recall.example}</b></div>
         </div>
         <p>{recall.why}</p>
         <p>Оцени форму и смысл сам. Другие слова и сокращения допустимы.</p>

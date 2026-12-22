@@ -71,3 +71,17 @@
 .grammar .gr-grade button+button{color:var(--ok);background:var(--okbg)}
 .grammar .actions .link{width:100%;margin-top:6px}
 @media(max-width:359px){.grammar h2{font-size:21px}.task-prompt{font-size:20px}.lesson-list button{font-size:15px}}
+.cd-all{margin:16px 0 4px}
+.cd-topic{margin-top:14px;padding-block:6px}
+.cd-topic>summary{gap:10px;line-height:1.3;padding:8px 0;color:var(--text);font-size:17px}
+.cd-topic>summary small{font-size:13px;font-weight:400;margin-top:3px}
+.cd-topic article{border-top:1px solid var(--rule);padding:14px 0 4px}
+.cd-topic article>small{font-size:13px}
+.grammar .cd-topic article p{color:var(--text);margin:4px 0 8px}
+.cd-topic article details{margin-top:8px;border-bottom:1px solid var(--rule)}
+.cd-topic article .link{padding-left:0}
+.cd-wrong{display:block;color:var(--fail)}
+.cd-right{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.cd-right b{color:var(--ok);font-size:17px}
+.cd-topic article details:not([open]) summary svg{transform:none}
+.cd-topic article details[open]{padding-bottom:8px}

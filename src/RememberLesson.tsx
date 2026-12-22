@@ -3,11 +3,12 @@ import {ArrowLeft,ArrowRight,Check,ChevronDown,CircleCheck,CalendarDays,Lightbul
 import {RememberGuide} from './RememberGuide'
 import {CourseGuide,type Content} from './CourseGuide'
 import {LessonTheory} from './LessonTheory'
+import {hush,Speak} from './Speak'
 import './remember.css'
 
 export const deepKey='remember_forms'
 type Skill='meaning'|'time'|'transfer'|'circle'
-type Task={
+export type Task={
   id:string, kind:'choice'|'order'|'write', skill:Skill, stage:'guided'|'mixed'|'story'|'circle'|'recall'|'review',
   context:string, prompt:string, options:string[], scene?:string, hint?:string
 }
@@ -16,13 +17,14 @@ export type LessonProgress={
   review:boolean,passed:boolean,remainingErrors:number,
   recent:{day:string,gap:number,right:number,total:number}[]
 }
+export type Feedback={answer:string,example:string,correct:boolean,why:string,tip?:string,topic?:string,uncertain?:boolean}
 type Session=LessonProgress&{
   token:string,task?:Task,retry:boolean,errors:number,uncertain:number,stats:Partial<Record<Skill,{right:number,total:number}>>,
   recap?:{
     kinds:Partial<Record<Task['kind'],{right:number,total:number}>>,
     notes:{id:string,context:string,answer:string,example:string,why:string,uncertain:boolean,fixed:boolean}[]
   },
-  result?:{answer:string,example:string,correct:boolean,why:string,tip?:string,topic?:string,uncertain?:boolean}
+  result?:Feedback
 }
 type Action='lesson'|'lesson_review'|'lesson_restart'|'lesson_answer'|'lesson_next'
 type Page='theory'|'compare'|'practice'
@@ -38,7 +40,7 @@ export function lessonAction(d:LessonProgress){
   return d.done?'Посмотреть итог':'К практике'
 }
 
-function Problem({session:s,send,busy}:{session:Session,send:(text:string)=>void,busy:boolean}){
+export function Problem({session:s,send,busy,label}:{label?:string,session:Pick<Session,'task'|'result'|'retry'|'index'|'total'>,send:(text:string)=>void,busy:boolean}){
   const t=s.task!,r=s.result
   const [draft,type]=useState('')
   const [order,pick]=useState<number[]>([])
@@ -48,7 +50,7 @@ function Problem({session:s,send,busy}:{session:Session,send:(text:string)=>void
   return <>
     <section className="surface rl-problem">
       <div className="line">
-        <b>{s.retry?'Вторая попытка':stages[t.stage]}</b>
+        <b>{label??(s.retry?'Вторая попытка':stages[t.stage])}</b>
         <small>{s.index+1} из {s.total}</small>
       </div>
       <progress value={s.index+(r?1:0)} max={s.total} aria-label="Прогресс занятия"/>
@@ -91,6 +93,7 @@ function Problem({session:s,send,busy}:{session:Session,send:(text:string)=>void
         {t.kind!=='choice'&&!scene&&<><small>Твой ответ</small><div lang="en">{r.answer}</div></>}
         {(!r.correct||t.kind==='write'||t.kind==='order')&&r.answer!==r.example&&<>
           <small>{r.correct?'Ещё один вариант':'Пример ответа'}</small><div lang="en">{r.example}</div></>}
+        <Speak text={r.example}>Послушать</Speak>
         <p>{r.why}</p>
         {r.tip&&<p className="rl-tip"><Lightbulb size={17}/>{r.tip}</p>}
         {r.topic&&<small className="rl-topic">{r.topic}</small>}
@@ -143,6 +146,7 @@ function Results({session:s,start,close,busy,pilot}:{
           <p>{n.context}</p>
           <small>Первая попытка</small><span lang="en">{n.answer}</span>
           <small>Один из вариантов</small><b lang="en">{n.example}</b>
+          <Speak text={n.example}/>
           <p>{n.why}</p>
         </article>)}
       </details>}
@@ -192,6 +196,7 @@ export function RememberLesson({initial,api,close,guide,content}:Props){
     void run(current.ready?'lesson_review':'lesson')
   }
   useEffect(()=>{if(page==='practice')start()},[])
+  useEffect(()=>hush,[page,s?.token])
   const label=lessonAction(current)
   return <div className="grammar rl">
     <header>

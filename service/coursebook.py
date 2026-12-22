@@ -189,8 +189,8 @@ SAME.update(zip(('30', '40', '50', '60', '70', '80', '90'),
 PHONE = re.compile(r"(^|\b(?:to|will|not|can|could|should|must|may|might|did|do|please|i|you|we|they) )phone\b")
 
 
-def forms(text):
-    """Expand contractions, keeping ambiguous auxiliaries distinct."""
+def spelled(text):
+    """Expand contractions, keeping ambiguous auxiliaries distinct, and use one spelling."""
     text = unicodedata.normalize('NFKC', text).casefold()
     text = re.sub(r"[’‘ʼ\x60]", "'", text)
     text = re.sub(r"\bwon't\b", "will not", text)
@@ -204,9 +204,16 @@ def forms(text):
     text = re.sub(r"\b(neighb|fav|col|lab)our", r"\1or", text)
     text = re.sub(r'\btravell(ed|ing)\b', r'travel\1', text)
     text = re.sub(r'\b(real|apolog|organ|recogn|memor)is(e|es|ed|ing)\b', r'\1iz\2', text)
-    text = re.sub(r"\bno one\b", 'nobody', re.sub(r" o'clock\b", '', text))
-    words = re.findall(r"#[ds]|\w+(?:'\w+)*'?", PHONE.sub(r'\1call', text.strip().replace('café','cafe')))
-    return [SAME.get(word, word) for word in words]
+    return re.sub(r"\bno one\b", 'nobody', re.sub(r" o'clock\b", '', text)).strip().replace('café','cafe')
+
+
+def words(text):
+    return re.findall(r"#[ds]|\w+(?:'\w+)*'?", text)
+
+
+def forms(text):
+    """Words for comparison. Interchangeable ones become the same."""
+    return [SAME.get(word, word) for word in words(PHONE.sub(r'\1call', spelled(text)))]
 
 
 DAY = '(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)'
@@ -380,6 +387,7 @@ def circle_task(code, i, row):
                 prompt='', options=[], skill='circle', answer=variants[0], example=variants[0], why=why,
                 variants=variants)
     if earlier:
+        task['origin'] = earlier[0]
         # Shown with the answer, because before it the name would give the form away.
         task['topic'] = '{} · Урок {} · {}'.format(earlier[0][:2], int(earlier[0][2:]), next(
             item['title'] for item in PLAN.values() if item['code'] == earlier[0]))

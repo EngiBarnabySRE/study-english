@@ -1,195 +1,104 @@
-import { useEffect, useRef, useState } from 'react'
-import {
-  ArrowLeft, ArrowRight, ChevronRight, CircleCheck, ListChecks, MoveHorizontal, PanelsTopLeft,
-  PenLine, RotateCcw, Shuffle, TextCursorInput
-} from 'lucide-react'
+import {useEffect, useRef, useState} from 'react'
+import {ArrowLeft} from 'lucide-react'
+import './library.css'
 import './drills.css'
+import {BlockScreen, ErrorsScreen, Home, ModesScreen, SectionScreen} from './DrillMenu'
+import {Finish, Task} from './DrillTask'
+import type {Block, Menu, Question, Repeat, Result, Section, Setup} from './drill-types'
 
-const labels = {
-  reverse: ['Обратный перевод', 'Напиши слово или выражение в словарной форме.'],
-  gap: ['Пропуск в предложении', 'Вставь слово в нужной форме.'],
-  build: ['Собери предложение', 'Нажимай на части по порядку. Ещё одно нажатие вернёт часть вниз.'],
-  choice: ['Выбери слово', 'Найди подходящий перевод.'],
-  translate: ['Самостоятельный перевод', 'Переведи на английский и сравни свой вариант с примером.']
-}
-const icons = {reverse: MoveHorizontal, gap: TextCursorInput, build: PanelsTopLeft, choice: ListChecks, translate: PenLine}
-type Key = keyof typeof labels
-type Question = {
-  label:string, done:boolean, number:number, total:number, score:number, errors:number,
-  token:string, mode:Key, prompt:string, sentence?:string, parts?:string[], options?:string[],
-  translation?:boolean, revealed?:boolean, correct?:boolean, word?:string, target?:string,
-  example?:string, meaning?:string
-}
-type Menu = {
-  active:string, seen:number, errors:number, session:Question|null,
-  sources:{key:string,name:string,count:number}[],
-  modes:{key:Key,name:string,attempts:number,correct:number,errors:number}[]
-}
-type Props = {initData:string,close:()=>void,initial?:'menu'|'errors'|'quick'}
+type Place = {at:'home'|'modes'|'errors'} | {at:'section', source:string} | {at:'block', source:string, block:number}
+type Props = {initData:string, close:()=>void, initial?:'menu'|'errors'|'quick'}
+const SETUP = 'drill-setup'
 
-export function Drills({initData,close,initial='menu'}:Props){
-  const [menu,load] = useState<Menu>()
-  const [errors,showErrors] = useState(initial==='errors')
-  const [source,select] = useState('')
-  const [size,setSize] = useState(5)
-  const [question,open] = useState<Question>()
-  const [draft,write] = useState('')
-  const [parts,arrange] = useState<number[]>([])
-  const [picked,pick] = useState<number>()
-  const [busy,wait] = useState(false)
-  const [error,fail] = useState('')
+function saved():Setup {
+  try {
+    const value = JSON.parse(localStorage.getItem(SETUP) ?? '')
+    if ([5,10,20].includes(value.size)&&[0,1,2,3].includes(value.level)) return {size:value.size, level:value.level}
+  } catch {/* The storage may be empty or closed. */}
+  return {size:10, level:0}
+}
+
+export function Drills({initData, close, initial='menu'}:Props) {
+  const [menu, load] = useState<Menu>()
+  const [section, setSection] = useState<Section>()
+  const [block, setBlock] = useState<Block>()
+  const [place, move] = useState<Place>({at:initial==='errors'?'errors':'home'})
+  const [question, open] = useState<Question|Result>()
+  const [setup, change] = useState(saved)
+  const [tab, pick] = useState('topics')
+  const [source, select] = useState('')
+  const [busy, wait] = useState(false)
+  const [error, fail] = useState('')
   const lock = useRef(false)
 
-  function reset(){
-    arrange([]);write('');pick(undefined);fail('')
+  async function run(job:()=>Promise<void>) {
+    if (lock.current) return
+    lock.current=true; wait(true); fail('')
+    try {await job()}
+    catch (e) {fail(e instanceof Error&&e.name==='Error'?e.message:'Нет связи. Попробуй ещё раз.')}
+    finally {lock.current=false; wait(false)}
   }
-  async function request(action?:string, extra:Record<string,unknown>={}){
-    if(lock.current)return
-    lock.current=true;wait(true);fail('')
-    try{
-      const res=await fetch('/api/drills',{
-        headers:{'X-Telegram-Init-Data':initData,'Content-Type':'application/json'},
-        method:action?'POST':'GET',
-        body:action?JSON.stringify({action,token:question?.token,...extra}):undefined,
-        signal:AbortSignal.timeout(20000)
-      })
-      const data=await res.json()
-      if(!res.ok) throw new Error(typeof data.detail==='string'?data.detail:'Не удалось получить задание.')
-      if(action){
-        if(question?.token!==data.token)reset()
-        open(data)
-      }else{
-        load(data);open(undefined);reset()
-        select(old=>old || (data.active==='all' && data.seen?'seen':data.active))
-      }
-      window.scrollTo(0,0)
-    }catch(e){
-      fail(e instanceof Error&&e.name==='Error'?e.message:'Нет связи. Попробуй ещё раз.')
-    }finally{lock.current=false;wait(false)}
+  async function api(body?:Record<string,unknown>) {
+    const res = await fetch('/api/drills', {
+      headers:{'X-Telegram-Init-Data':initData, 'Content-Type':'application/json'},
+      method:body?'POST':'GET', body:body?JSON.stringify(body):undefined, signal:AbortSignal.timeout(20000)
+    })
+    const data = await res.json()
+    if (!res.ok) throw new Error(typeof data.detail==='string'?data.detail:'Не удалось получить задание.')
+    return data
   }
-  useEffect(()=>{ void request(initial==='quick'?'quick':undefined, {resume:true}) },[])
-  const goMenu=()=>{showErrors(false);void request()}
-  const back=()=>question||errors?goMenu():close()
-  const q=question
-  const checked=q?.correct!==undefined
-  const manual=q?.mode==='translate'
-  const hidden=!checked&&!q?.revealed
-  const writing=q?.mode==='gap'||q?.mode==='reverse'
-  const assembled=parts.map(i=>q?.parts?.[i]).join(' ')
-  const answer=()=>request('answer',{answer:q?.mode==='build'?parts:draft})
+  const visit = (next:Place) => run(async()=>{
+    if (next.at==='section') setSection(await api({action:'section', source:next.source}))
+    else if (next.at==='block') setBlock(await api({action:'words', source:next.source, block:next.block}))
+    else {
+      const data:Menu = await api()
+      load(data)
+      select(old=>old||(data.seen?'seen':data.active))
+    }
+    move(next); open(undefined); window.scrollTo(0,0)
+  })
+  const begin = (body:Record<string,unknown>) => run(async()=>{open(await api(body)); window.scrollTo(0,0)})
+  const act = (action:string, extra:Record<string,unknown>={}) => run(async()=>{
+    const next = await api({action, token:question&&!question.done?question.token:undefined, ...extra})
+    open(next)
+    if (action==='next') window.scrollTo(0,0)
+  })
+  function adjust(next:Setup) {
+    change(next)
+    try {localStorage.setItem(SETUP, JSON.stringify(next))} catch {/* Not important. */}
+  }
+  useEffect(()=>{void (initial==='quick'?begin({action:'quick', resume:true, size:5, level:0}):visit(place))}, [])
+
+  function back() {
+    if (question) return void visit(place)
+    if (place.at==='block') return void visit({at:'section', source:place.source})
+    if (place.at==='home'||initial==='errors'&&place.at==='errors') return close()
+    void visit({at:'home'})
+  }
+  const again = (repeat:Repeat) => Object.keys(repeat).length?()=>void begin({action:'start', ...repeat}):undefined
+  const task = question&&!question.done?question:undefined
+  const title = task?task.name:question?'Итоги':place.at==='errors'?'Повтор ошибок':place.at==='modes'?'Виды заданий':
+    place.at==='block'&&block?'Блок '+block.block:place.at==='section'&&section?section.name:'Тренировка слов'
+  const note = question?question.label:place.at==='block'&&block?block.name:place.at==='section'?'Тренировка слов':'Расписание карточек не меняется'
+  const returnTo = place.at==='block'?'К блоку':place.at==='section'?'К разделу':'К тренировкам'
   return <div className="drills">
     <header>
       <button className="icon" aria-label="Назад" onClick={back} disabled={busy}><ArrowLeft/></button>
-      <div className="title"><h1>{q&&!q.done?labels[q.mode][0]:errors?'Повтор ошибок':'Тренировка'}</h1>
-        <small>{q?q.label:'Отдельно от расписания Anki'}</small></div>
+      <div className="title"><h1>{title}</h1><small>{note}</small></div>
     </header>
-    {error&&<div className="message" role="alert">{error}<button onClick={goMenu}>К режимам</button></div>}
-    {!q&&!menu&&busy&&<p role="status">Готовим тренировку…</p>}
-    {!q&&menu&&<>
-      {menu.session&&<button className="dr-resume" onClick={()=>open(menu.session!)}>
-        <span>Продолжить · {menu.session.number} из {menu.session.total}<small>{menu.session.label}</small></span><ChevronRight/>
-      </button>}
-      {!errors&&<>
-        <div className="dr-setup">
-          <label>Какие слова тренировать
-            <select value={source} disabled={busy} onChange={e=>select(e.target.value)}>
-              {menu.seen>0&&<option value="seen">Уже начатые · {menu.seen}</option>}
-              {menu.sources.map(s=><option key={s.key} value={s.key}>
-                {s.key===menu.active?'Сейчас · ':''}{s.name} · {s.count}
-              </option>)}
-            </select>
-          </label>
-          <div className="line"><span>Число заданий</span>
-            <div className="dr-toggle">{[5,10].map(n=><button key={n} aria-pressed={n===size} onClick={()=>setSize(n)}>{n}</button>)}</div>
-          </div>
-          <p>Если карточек меньше, возьмём все подходящие. Выбор здесь не меняет набор в Anki.</p>
-        </div>
-      </>}
-      {errors&&<p>{menu.errors?'Повторяй задания в том режиме, в котором ошибся. Верный ответ убирает задание из списка.':'Ошибок для повтора пока нет.'}</p>}
-      {(!errors||menu.errors>0)&&<div className="surface dr-list">
-        {menu.modes.filter(m=>!errors||m.errors>0).map(m=>{
-          const Icon=icons[m.key]
-          return <button key={m.key} disabled={busy}
-            onClick={()=>request(errors?'errors':'start',{mode:m.key,source,size})}>
-            <span className="dr-symbol"><Icon size={21}/></span>
-            <span>{m.name}<small>{errors?'Осталось заданий — '+m.errors:
-              m.attempts?'Верно за всё время · '+m.correct+' из '+m.attempts:
-              m.key==='translate'?'С примером и самооценкой':m.key==='choice'?'Варианты из колоды':m.key==='build'?'Из перемешанных частей':'Ввод с клавиатуры'}</small></span>
-            <ChevronRight size={18}/>
-          </button>
-        })}
-      </div>}
-      {menu.errors>0&&<button className="dr-repeat" disabled={busy} onClick={()=>errors?request('errors',{size}):showErrors(true)}>
-        <RotateCcw size={18}/>{errors?'Повторить вместе':'Повтор ошибок'} · {menu.errors}
-      </button>}
-      {errors?<button className="dr-repeat" onClick={goMenu}>Все режимы</button>:
-        <button className="dr-repeat" disabled={busy} onClick={()=>request('quick',{size})}><Shuffle size={18}/>Быстрая тренировка</button>}
-      {!errors&&<p>Быстрая тренировка смешивает режимы и берёт уже начатые слова. Если их пока нет, начнём с активного набора.</p>}
-    </>}
-    {q&&!q.done&&<>
-      <section className="surface dr-task">
-        <div className="line"><small>Задание {q.number} из {q.total}</small><small>Верно · {q.score}</small></div>
-        <progress aria-label="Выполнено" max={q.total} value={q.number-1+Number(checked)}/>
-        <p>{manual&&!q.translation?'Составь свою фразу по значению слова и сравни её с примером.':labels[q.mode][1]}</p>
-        <h2>{q.prompt}</h2>
-        {q.sentence&&<div className="dr-sentence" lang="en">{q.sentence}</div>}
-        {q.options&&<div className="dr-options">
-          {q.options.map((o,i)=><button key={i} lang="en"
-            className={checked&&q.target===o?'dr-good':checked&&picked===i?'dr-bad':''}
-            onClick={()=>{pick(i);void request('answer',{answer:i})}} disabled={checked||busy}>{o}</button>)}
-        </div>}
-        {q.parts&&!checked&&<>
-          <div className="dr-bits dr-tray" lang="en">
-            {!parts.length&&<small>Здесь появится предложение</small>}
-            {parts.map(i=><button key={i} disabled={busy} onClick={()=>arrange(parts.filter(x=>x!==i))}>{q.parts![i]}</button>)}
-          </div>
-          <div className="dr-bits" lang="en">
-            {q.parts.map((s,i)=>parts.includes(i)?null:<button key={i} disabled={busy}
-              onClick={()=>arrange([...parts,i])}>{s}</button>)}
-          </div>
-        </>}
-        {writing&&!checked&&<form onSubmit={e=>{e.preventDefault();if(draft.trim())void answer()}}>
-          <input lang="en" value={draft} onChange={e=>write(e.target.value)} aria-label="Твой ответ" placeholder="Ответ по-английски"
-            autoComplete="off" spellCheck={false} autoCorrect="off" autoCapitalize="none" maxLength={180} disabled={busy}/>
-        </form>}
-        {manual&&hidden&&<>
-          <textarea lang="en" value={draft} onChange={e=>write(e.target.value)} rows={3} spellCheck={false}
-            autoCorrect="off" aria-label="Твой перевод" placeholder="Напиши перевод или ответь мысленно"/>
-          <small>Черновик остаётся на устройстве до выхода из задания. Смысл и грамматику проверяешь сам.</small>
-        </>}
-        {!hidden&&<div className="dr-result" role="status">
-          {checked&&<b className={q.correct?'dr-good':'dr-bad'}>{q.correct?'Верно':'Добавлено к ошибкам'}</b>}
-          {(draft||assembled)&&<p>Твой ответ</p>}
-          {(draft||assembled)&&<div lang="en">{draft||assembled}</div>}
-          <p>{manual?'Один из вариантов':'Ответ на карточке'}</p>
-          <strong lang="en">{q.target}</strong>
-          {q.example!==q.target&&<div lang="en">{q.example}</div>}
-          {(manual||q.mode==='gap')&&<p>{q.word} — {q.meaning}</p>}
-          {manual&&!checked&&<p>Сохранился ли смысл? Другой естественный вариант тоже подходит.</p>}
-        </div>}
-      </section>
-      <div className="actions">
-        {checked?<button disabled={busy} className="primary" onClick={()=>request('next')}>
-          {q.number===q.total?'Итоги':'Дальше'}<ArrowRight size={18}/></button>:
-        manual?q.revealed?<div className="dr-rate">
-          <button disabled={busy} onClick={()=>request('rate',{correct:false})}>Повторить</button>
-          <button className="primary" disabled={busy} onClick={()=>request('rate',{correct:true})}>Получилось</button>
-        </div>:<button className="primary" disabled={busy} onClick={()=>request('reveal')}>Сверить с примером</button>:
-        <>
-          {!q.options&&<button className="primary" disabled={busy||(writing?!draft.trim():parts.length!==q.parts?.length)}
-            onClick={answer}>Проверить</button>}
-          <button disabled={busy} className="dr-repeat" onClick={()=>request('skip')}>Не помню</button>
-        </>}
-      </div>
-    </>}
-    {q?.done&&<section className="surface dr-finish">
-      <CircleCheck size={42}/><h2>Верно {q.score} из {q.total}</h2>
-      <p>Результат сохранён. Расписание повторений осталось прежним.</p>
-      {q.errors>0&&<button className="dr-repeat" onClick={()=>request('errors',{size})} disabled={busy}>
-        <RotateCcw size={18}/>Повтор ошибок · {q.errors}
-      </button>}
-      <button className="primary" onClick={goMenu} disabled={busy}>К режимам</button>
-      <button onClick={close}>На главную</button>
-    </section>}
+    {error&&<div className="message" role="alert">{error}<button onClick={()=>visit({at:'home'})}>К разделам</button></div>}
+    {question?(question.done?<Finish r={question} busy={busy} again={again(question.repeat)} place={returnTo} leave={()=>visit(place)} close={close}
+        errors={()=>begin({action:'errors', size:setup.size})}/>:
+      <Task key={question.token} q={question} busy={busy} act={act}/>):
+    place.at==='section'&&section?<SectionScreen key={section.key} data={section} busy={busy} setup={setup} change={adjust}
+      open={n=>visit({at:'block', source:section.key, block:n})} start={()=>begin({action:'start', source:section.key, ...setup})}/>:
+    place.at==='block'&&block?<BlockScreen data={block} busy={busy} setup={setup} change={adjust}
+      start={()=>begin({action:'start', source:block.source, block:block.block, level:setup.level})}/>:
+    !menu?busy&&<p role="status">Готовим тренировку…</p>:
+    place.at==='modes'?<ModesScreen menu={menu} busy={busy} source={source} select={select} setup={setup} change={adjust}
+      start={mode=>begin({action:'start', mode, source, size:setup.size})}/>:
+    place.at==='errors'?<ErrorsScreen menu={menu} busy={busy} home={()=>visit({at:'home'})} start={mode=>begin({action:'errors', mode, size:setup.size})}/>:
+    <Home menu={menu} busy={busy} setup={setup} change={adjust} tab={tab} pick={pick} resume={()=>{open(menu.session!);window.scrollTo(0,0)}}
+      quick={()=>begin({action:'quick', ...setup})} recall={()=>begin({action:'recall', size:setup.size})} section={key=>visit({at:'section', source:key})} show={screen=>visit({at:screen})}/>}
   </div>
 }

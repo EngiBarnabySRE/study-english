@@ -1,0 +1,101 @@
+"""Text to Kokoro phonemes with misaki, plus what misaki gets wrong in our phrases.
+
+Symbols are those of misaki: https://github.com/hexgrad/misaki/blob/main/EN_PHONES.md
+"""
+import re
+
+from misaki import en
+
+# Words that misaki does not know or reads differently from our cards. American only.
+LEXICON = {
+    "mortis": "mˈɔɹtɪs", "knick-knack": "nˈɪknˌæk", "knick-knacks": "nˈɪknˌæks", "cron": "kɹˈɑn",
+    "shenanigan": "ʃənˈænəɡən", "shenanigans": "ʃənˈænəɡənz", "namespace": "nˈAmspˌAs", "blonde": "blˈɑnd",
+    "hometown": "hˈOmtˌWn", "headphone": "hˈɛdfˌOn", "fest": "fˈɛst", "stdout": "stˈændəɹd ˈWt",
+    "stderr": "stˈændəɹd ˈɛɹəɹ", "sed": "sˈɛd", "uniq": "junˈik", "nginx": "ˌɛnʤənˈɛks", "config": "kˈɑnfɪɡ",
+    "frontend": "fɹˈʌntˌɛnd", "healthcheck": "hˈɛlθʧˌɛk", "kubernetes": "kˌubəɹnˈɛTiz",
+    "observability": "əbzˌɜɹvəbˈɪləTi", "remedied": "ɹˈɛmədid", "treehouse": "tɹˈihˌWs", "seatbelts": "sˈitbˌɛlts",
+    "donuts": "dˈOnˌʌts", "café": "kæfˈA", "denied": "dənˈId", "payphone": "pˈAfˌOn", "withdrew": "wɪðdɹˈu",
+    "messi": "mˈɛsi", "gunmen": "ɡˈʌnmən", "touchscreen": "tˈʌʧskɹˌin", "heavier": "hˈɛviəɹ", "copied": "kˈɑpid",
+    "nodded": "nˈɑdəd", "bookshop": "bˈʊkʃˌɑp", "schoolchildren": "skˈulʧˌɪldɹən", "beauchamp": "bˈiʧəm",
+    "beethoven's": "bˈAtˌOvənz", "baikal": "bIkˈɑl", "kilimanjaro": "kˌɪləmənʤˈɑɹO", "bellwick": "bˈɛlwɪk",
+    "redford": "ɹˈɛdfəɹd", "agnes": "ˈæɡnəs", "aya": "ˈIə", "carla": "kˈɑɹlə", "celia": "sˈiliə", "celia's": "sˈiliəz",
+    "edwin": "ˈɛdwɪn", "eva": "ˈivə", "fran": "fɹˈæn", "gordon": "ɡˈɔɹdᵊn", "gordon's": "ɡˈɔɹdᵊnz", "ira": "ˈɪɹə",
+    "jo": "ʤˈO", "jo's": "ʤˈOz", "kim": "kˈɪm", "lia": "lˈiə", "lina": "lˈinə", "lucia": "lˈuʃə", "lucia's": "lˈuʃəz",
+    "mia": "mˈiə", "mina": "mˈinə", "nina": "nˈinə", "olga": "ˈOlɡə", "olya": "ˈOljə", "rafael": "ɹˌɑfIˈɛl",
+    "rita": "ɹˈiTə",
+    "anxious": "ˈæŋkʃəs", "athletic": "æθlˈɛTɪk", "athletics": "æθlˈɛTɪks", "basil": "bˈAzᵊl",
+    "consortium": "kənsˈɔɹʃiəm", "derby": "dˈɜɹbi", "disguise": "dɪsɡˈIz", "disguised": "dɪsɡˈIzd",
+    "disgusting": "dɪsɡˈʌstɪŋ", "massage": "məsˈɑʒ", "niche": "nˈiʃ", "premiere": "pɹəmˈɪɹ", "prestige": "pɹɛstˈiʒ",
+    "terminate": "tˈɜɹmənˌAt", "terminated": "tˈɜɹmənˌATᵻd",
+}
+# A lone word has no sentence around it, so its card decides which pronunciation comes first.
+HEADWORDS = {
+    "torment": "tɔɹmˈɛnt", "deliberate": "dəlˈɪbəɹət", "content": "kəntˈɛnt", "wind": "wˈInd", "conduct": "kəndˈʌkt",
+    "excuse": "ɪkskjˈus", "object": "ˈɑbʤəkt", "permit": "pəɹmˈɪt", "advocate": "ˈædvəkət", "convict": "kənvˈɪkt",
+    "bass": "bˈAs", "alternate": "ˈɔltəɹnət", "console": "kənsˈOl", "animate": "ˈænəmˌAt", "elaborate": "əlˈæbəɹət",
+    "intimate": "ˈɪntəmət", "attribute": "ətɹˈɪbjˌut", "insert": "ɪnsˈɜɹt", "insult": "ɪnsˈʌlt",
+    "supplement": "sˈʌpləmənt", "discharge": "dɪsʧˈɑɹʤ", "addict": "ˈædɪkt", "use": "jˈuz", "associate": "əsˈOsiˌAt",
+    "defect": "dˈifɛkt", "digest": "dIʤˈɛst", "restart": "ɹistˈɑɹt", "progress": "pɹˈɑɡɹəs", "decrease": "dəkɹˈis",
+    "row": "ɹˈW", "tear": "tˈɪɹ", "overthrow": "ˌOvəɹθɹˈO", "frustrate": "fɹˈʌstɹˌAt",
+}
+# The same spelling, another word. Phonemes are American; `british` adapts them.
+HOMOGRAPHS = [(re.compile(pattern), sound) for pattern, sound in [
+    (r"(?:hasn't|Have you|subtitle|translation and) \b(read)\b", "ɹˈɛd"),
+    (r"(?:users never|We|I often|The more you|the faster you) \b(read)\b(?! the ideas)", "ɹˈid"),
+    (r"(?:the other|helped us) \b(lives)\b", "lˈɪvz"),
+    (r"\b(live)\b (?:entertainment|commentary)", "lˈIv"),
+    (r"come this \b(close)\b", "klˈOs"),
+    (r"which address to \b(use)\b", "jˈuz"),
+    (r"(?:\b(?:get|gets|getting|got|am|is|are|not|still|you)|'m) \b(used)\b to (?:\w+ing|it|the|such|all)\b", "jˈust"),
+    (r"terrible \b(row)\b", "ɹˈW"),
+    (r"take a \b(bow)\b", "bˈW"),
+]]
+PARTICLES = {"ˌʌp": "ˈʌp", "ˌɔn": "ˈɔn", "dˌWn": "dˈWn"}
+QUESTION = re.compile(r"(?:can|could|do|does|did|is|are|what|how|would|will|which|where|why|who) ", re.I)
+WORD = re.compile(r"[^\W\d_]+(?:['-][^\W\d_]+)*")
+G2P = {british: en.G2P(trf=False, british=british, fallback=None) for british in (False, True)}
+
+
+def unusual(text):
+    """British voices skip these phrases, because the lexicon above is American."""
+    return any(word.lower() in LEXICON for word in WORD.findall(text))
+
+
+def spoken(text):
+    """Spell out what a reader would say differently from how it is written."""
+    text = re.sub(r"\s*\((?:см|see)\.[^)]*\)\.?", "", text).replace("`", "").replace("(an)", "an")
+    text = re.sub(r"\bCtrl\+(\w)", r"control \1", text).replace("/metrics", "slash metrics")
+    text = re.sub(r"(\d)–(\d)", r"\1 to \2", re.sub(r"\b(\d+):1\b", r"\1 to 1", text))
+    text = re.sub(r"\b(\d{1,2}):0(\d)\b", r"\1 oh \2", text)
+    text = re.sub(r"\b(\d{1,2}):(\d\d)\b", r"\1 \2", text)
+    text = re.sub(r"(?<![\d$£€,.])(1[1-9]|20)([1-9]\d)(s?)(?![\d,%])", r"\1 \2\3", text)
+    return re.sub(r"\b911\b", "nine one one", text.replace("8080", "80 80").replace("443", "four four three"))
+
+
+def british(sound):
+    return sound.replace("O", "Q").replace("u", "uː").replace("i", "iː")
+
+
+def phonemes(text, voice, headword=False):
+    gb = voice.startswith("b")
+    text = spoken(text)
+    if headword:
+        bare = text.lower()
+        if bare in HEADWORDS:
+            return HEADWORDS[bare] + "."
+        text += "?" if QUESTION.match(text) else "."
+    marks = []
+    for pattern, sound in HOMOGRAPHS:
+        marks += [(m.start(1), m.end(1), british(sound) if gb else sound) for m in pattern.finditer(text)]
+    if not gb:
+        marks += [(m.start(), m.end(), LEXICON[m[0].lower()]) for m in WORD.finditer(text) if m[0].lower() in LEXICON]
+    for start, end, sound in sorted(marks, reverse=True):
+        text = f"{text[:start]}[{text[start:end]}](/{sound}/){text[end:]}"
+    result = G2P[gb](text)[0]
+    if headword and " " in result:
+        words = result.rstrip(".?").split(" ")
+        if len(words) <= 3 and result.endswith("."):
+            result = " ".join(PARTICLES.get(word, word) for word in words) + "."
+    if "❓" in result:
+        raise ValueError(f"No pronunciation: {text} → {result}")
+    return result

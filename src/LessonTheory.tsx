@@ -1,5 +1,6 @@
 import {useRef} from 'react'
 import {ArrowRight,ArrowUp,ChevronDown,List,PenLine} from 'lucide-react'
+import {Speak} from './Speak'
 import './lesson-theory.css'
 
 export function English({phrase}:{phrase:string}){
@@ -39,6 +40,7 @@ function Piece({block:b}:{block:Block}){
   if('steps' in b)return <ol className="lt-steps">{b.steps.map((s,i)=><li key={i}><Rich text={s}/></li>)}</ol>
   if('label' in b)return <div className="lt-callout"><b>{b.label}</b><p><Rich text={b.text}/></p></div>
   return <div className="lt-example">
+    <Speak text={b.english}/>
     <English phrase={b.english}/>
     <p>{b.ru}</p>
     <p className="lt-note"><Rich text={b.note}/></p>
@@ -84,6 +86,7 @@ export function LessonTheory({theory:{sections,check},next,busy=false}:{
       <details>
         <summary>Сверить с примером<ChevronDown size={18}/></summary>
         <div className="lt-example">
+          <Speak text={check.english}/>
           <English phrase={check.english}/>
           <p>{check.note}</p>
         </div>

@@ -3,6 +3,7 @@ import {ArrowLeft,ArrowRight,CalendarDays,Check,ChevronDown,ChevronRight,Search,
 import {RememberLesson, type LessonProgress} from './RememberLesson'
 import type {Content} from './CourseGuide'
 import {CourseProject} from './CourseProject'
+import {learnVoices} from './Speak'
 import './course.css'
 
 type Entry={key:string,code:string,level:string,title:string,unit:string,goal:string,focus:string,progress:LessonProgress|null}
@@ -62,6 +63,7 @@ export function GrammarCourse({initData,close,quick,short}:{
       signal:AbortSignal.timeout(20000),body:JSON.stringify(body)})
     const data=await res.json()
     if(!res.ok)throw new Error(typeof data.detail==='string'?data.detail:'Не удалось открыть урок.')
+    learnVoices(data.voice)
     return data
   }
   async function run(fn:()=>Promise<void>){

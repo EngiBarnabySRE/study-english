@@ -3,6 +3,7 @@
 Only public() goes to the learner. Translations are matched as whole sentences.
 Diagnostics describe recognizable mistakes, not arbitrary unmatched answers.
 """
+from functools import lru_cache
 import re
 import unicodedata
 
@@ -20,6 +21,27 @@ def _normalize(text):
 def public(task):
     fields = ("id", "kind", "skill", "stage", "context", "prompt", "scene", "hint")
     return {**{k: task[k] for k in fields if k in task}, "options": list(task["options"])}
+
+
+def uses_all_parts(text, options):
+    """Check one use per block without precomputing all possible sentences."""
+    @lru_cache(None)
+    def match(rest, remaining):
+        if not remaining:
+            return rest == ""
+        return any(rest.startswith(piece+" ") and match(rest[len(piece)+1:], remaining[:i]+remaining[i+1:])
+                   for i, piece in enumerate(remaining))
+    return match(text+" ", tuple(options))
+
+
+def valid(task, text):
+    """Refuse an answer that this kind of exercise can't have."""
+    if not isinstance(text, str) or not text.strip() or len(text) > 400:
+        raise ValueError("Введи ответ от 1 до 400 символов.")
+    if task["kind"] == "choice" and text not in task["options"]:
+        raise ValueError("Выбери один из предложенных вариантов.")
+    if task["kind"] == "order" and not uses_all_parts(text, task["options"]):
+        raise ValueError("Собери фразу из всех предложенных частей.")
 
 
 def check(task, text):
