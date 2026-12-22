@@ -213,6 +213,10 @@ class PaceSettings(Limit):
     auto: bool = Field(strict=True)
 
 
+class StartLevel(Version):
+    level: Literal["A1", "A2", "B1", "B2", "C1", "C2"]
+
+
 class Autoplay(BaseModel):
     enabled: bool = Field(strict=True)
 
@@ -454,6 +458,14 @@ def create(settings=None):
     @app.post("/api/vocabulary/restore")
     async def restore_known(body: RestoreKnown, uid: int = Depends(user)):
         return await change(uid, "restore_known", body.version, body.cid)
+
+    @app.get("/api/vocabulary/start")
+    async def start_levels(uid: int = Depends(user)):
+        return await change(uid, "start_levels")
+
+    @app.post("/api/vocabulary/start")
+    async def set_start(body: StartLevel, uid: int = Depends(user)):
+        return await change(uid, "set_start", body.version, body.level)
 
     @app.post("/api/vocabulary/limit")
     async def limit(body: Limit, uid: int = Depends(user)):

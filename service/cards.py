@@ -16,7 +16,7 @@ from anki.collection import (
 )
 from anki.consts import CARD_TYPE_NEW, QUEUE_TYPE_NEW, QUEUE_TYPE_SUSPENDED
 from anki.decks import DeckId
-from . import voice
+from . import starting, voice
 from .library import Library, ALL, normal
 from .grammar import Grammar
 from .dashboard import dashboard, report
@@ -279,6 +279,7 @@ class Vocabulary:
             "main_count": len(self.library.groups[ALL][2]),
             "active": self.library.active,
             "needs_choice": self.library.needs_choice,
+            "start": starting.chosen(self.library.db),
             "daily": daily,
             "extra_options": self._extra_options() if current is None else [],
             "extra_today": today_limit.get("today") == self.view_day,
@@ -360,6 +361,15 @@ class Vocabulary:
         if card.type != CARD_TYPE_NEW or card.queue != QUEUE_TYPE_SUSPENDED or card.reps or card.odid:
             raise Conflict
         self.library.set_known(card, False)
+        self._change()
+        return self.view()
+
+    def start_levels(self):
+        return starting.describe(self.library)
+
+    def set_start(self, version, level):
+        self._check(version)
+        starting.choose(self.library, level)
         self._change()
         return self.view()
 
