@@ -47,10 +47,13 @@ def distance(a, b):
 
 
 def score(text, heard, kind):
+    letters = [re.sub("[^a-z]", "", t.lower()) for t in (text, heard)]
+    if letters[0] == letters[1]:
+        return 0.0
     a, b = sounds(text, kind == "word"), sounds(heard, kind == "word") if heard.strip() else ""
     if heard.strip() and not (a and b):
         # The recogniser made up a word. Its spelling still shows how close it was.
-        a, b = (re.sub("[^a-z]", "", t.lower()) for t in (text, heard))
+        a, b = letters
     return round(distance(a, b) / max(1, len(a)), 3)
 
 
@@ -172,7 +175,9 @@ def main():
     parser.add_argument("--part", default="1/1")
     parser.add_argument("--fix", action="store_true")
     parser.add_argument("--index", action="store_true")
+    parser.add_argument("--doubt", type=float, default=DOUBT["word"], help="wrong sounds that a lone word may have")
     args = parser.parse_args()
+    DOUBT["word"] = args.doubt
     items = json.loads(args.texts.read_text("utf8"))
     (index if args.index else fix if args.fix else listen)(items, args)
 
