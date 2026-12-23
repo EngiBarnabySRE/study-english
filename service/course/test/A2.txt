@@ -1,0 +1,119 @@
+@A201
+Ты говоришь о книгах вообще, а не о тех, что лежат на столе.|[Books] are expensive these days.|The books|Book|Речь о книгах в целом, поэтому множественное число без артикля. The books были бы конкретными книгами.
+Я купил куртку и свитер. Куртка синяя, а свитер серый.|I bought [a jacket] and [a sweater]. [The jacket] is blue, and [the sweater] is grey.~I bought a jacket and a jumper. The jacket is blue, and the jumper is grey.~I bought a jacket and a sweater. The jacket is blue, but the sweater is grey.|В первой фразе вещи новые для собеседника, поэтому a. Во второй они уже знакомы, поэтому the.
+
+@A202
+Ты отдаёшь коллеге забытый зонт.|Is this umbrella [yours]?|your|you|Дальше предмета нет, поэтому yours. Your ставят перед предметом, например your umbrella.
+Чей это велосипед? Это велосипед моего брата, а мой дома.|[Whose] bike is this? It's [my brother's] bike, and [mine] is at home.~Whose bike is this? It's my brother's bike, but mine is at home.~Whose bike is this? It's my brother's, and mine is at home.~Whose bike is this? It's my brother's, but mine is at home.~Whose is this bike? It's my brother's bike, and mine is at home.~Whose is this bike? It's my brother's, and mine is at home.|Whose спрашивает о хозяине. Mine заменяет my bike, чтобы не повторять слово.
+
+@A203
+Ты обошёл всю квартиру, она пустая.|There isn't [anybody] in the flat.|nobody|somebody|Отрицание уже есть в isn't, поэтому nobody сделало бы его двойным. После not нужно anybody.
+Все знают её имя, но никто не знает её адрес.|[Everybody knows] her name, but [nobody knows] her address.|Everybody и nobody согласуются как he, поэтому knows. В nobody уже есть отрицание, второе не нужно.
+
+@A204
+Кофе почти закончился.|There is very [little] coffee left.|few|many|Кофе не считают поштучно, поэтому little. Few подошло бы к чашкам кофе.
+В холодильнике много сыра, но мало яиц.|There is [a lot of] cheese in the fridge, but there are [few] eggs.~There is a lot of cheese in the fridge, but there aren't many eggs.~There is a lot of cheese in the fridge, but not many eggs.~There is a lot of cheese in the fridge but few eggs.~There is lots of cheese in the fridge, but there aren't many eggs.~There is lots of cheese in the fridge, but there are few eggs.~There is lots of cheese in the fridge, but not many eggs.|A lot of подходит и к сыру, и к яйцам. Мало того, что можно посчитать, это few или not many.
+
+@A205
+Мария говорит в том же темпе, что и ты.|Maria speaks as [quickly] as you.|quick|quicker|Описываем, как она говорит, поэтому нужно наречие на ly. Между as и as стоит обычная форма, а не сравнительная.
+Этот стол достаточно большой, но он слишком дорогой.|This table is [big enough], but it is [too expensive].~This desk is big enough, but it is too expensive.|Enough стоит после прилагательного, а too перед ним.
+
+@A206
+Ты пробуешь суп.|This soup [needs] more salt.|is needing|need|Нуждаться это состояние, поэтому Present Simple, даже если суп прямо перед тобой. Суп это it, отсюда s.
+Обычно мы живём в городе, но этим летом живём у моей тёти.|We usually [live] in the city, but this summer we [are living] with my aunt.~Usually we live in the city, but this summer we are living with my aunt.~We usually live in the city, but this summer we are staying with my aunt.~We usually live in the city, but we are living with my aunt this summer.~We usually live in the city, but we are staying with my aunt this summer.~We usually live in the city, but this summer we are living at my aunt's.~We usually live in the city, but this summer we are staying at my aunt's.~Usually we live in the city, but this summer we are staying with my aunt.|Постоянное и временное стоят рядом. Для временного нужны are и форма на ing.
+
+@A207
+Поезд прибывает в Казань вечером.|The train arrives [in] Kazan in the evening.|to|on|После arrive город стоит с in, а вокзал или здание с at. To с этим глаголом не используют.
+Перейди мост, потом поверни налево у банка.|Go [across] the bridge, then turn left [at] the bank.~Walk across the bridge, then turn left at the bank.~Go across the bridge and then turn left at the bank.~Walk across the bridge and then turn left at the bank.~Go over the bridge, then turn left at the bank.~Cross the bridge, then turn left at the bank.~Cross the bridge and then turn left at the bank.|По мосту идут с одного края на другой, поэтому across. Банк это точка на маршруте, поэтому at.
+
+@A208
+Ты просишь разрешения у руководителя.|[May I] leave early today?|Do I|May I to|Разрешение спрашивают через may или can. После них глагол стоит без to.
+В пять лет я умел читать, но не умел писать.|I [could read] when I was five, but I [couldn't write].~When I was five, I could read, but I couldn't write.~At five I could read, but I couldn't write.~At the age of five I could read, but I couldn't write.~I could read when I was five but couldn't write.~I could read at five, but I couldn't write.|Умение в прошлом передают could и couldn't. Глагол после них не меняется.
+
+@A209
+Завтра выходной, можно спать сколько хочешь.|You [don't have to] get up early tomorrow.|mustn't|haven't to|Вставать рано не нужно, но никто этого не запрещает. Mustn't означало бы запрет.
+Каску надеть обязательно, а перчатки можно не надевать. Начни с you.|You [must wear] a helmet, but you [don't have to] wear gloves.~You have to wear a helmet, but you don't have to wear gloves.~You must wear a helmet, but you don't need to wear gloves.~You need to wear a helmet, but you don't have to wear gloves.~You must wear a helmet, but you needn't wear gloves.~You must put on a helmet, but you don't have to put on gloves.|Первое обязательно, второе по желанию. По желанию это don't have to, а mustn't было бы запретом.
+
+@A210
+Гость ёжится у открытого окна.|You look cold. I [will close] the window.|close|closed|Решение пришло в эту секунду, поэтому will. Простое настоящее говорило бы о привычке.
+Поезд уходит в шесть, поэтому мы договорились встретиться в пять. Во второй части скажи «встречаемся».|The train [leaves] at six, so we [are meeting] at five.~The train departs at six, so we are meeting at five.~Our train leaves at six, so we are meeting at five.|Расписание передаёт Present Simple, а личную договорённость Present Continuous.
+
+@A211
+Ты вошёл и застал их перед телевизором.|When I came in, they [were watching] TV.|watched|are watching|Они смотрели телевизор ещё до твоего прихода. Такой процесс передают were и форма на ing.
+Я гулял в парке, когда увидел старого друга.|I [was walking] in the park when I [saw] an old friend.~When I saw an old friend, I was walking in the park.~I was walking in the park when I met an old friend.|Прогулка длилась, и на этом фоне появился друг. Фон передаёт Past Continuous, событие Past Simple.
+
+@A212
+Кто-то позвонил Анне. Ты хочешь узнать, кто.|Who [called] Anna?|did called|was called|Who здесь сам звонит, поэтому did не нужно, и глагол сразу стоит в прошедшем времени.
+Кто сломал стул? Что ты видел?|Who [broke] the chair? What [did you see]?|В первом вопросе who действует сам, поэтому did нет. Во втором действуешь ты, и нужно did.
+
+@A213
+Брат сейчас в Лондоне, домой он ещё не вернулся.|My brother has [gone] to London.|been|went|Been значит, что человек съездил и вернулся. Раз брат ещё там, нужно gone.
+Ты когда-нибудь пробовал вьетнамскую еду? Я никогда её не пробовал.|[Have you ever tried] Vietnamese food? I['ve never tried] it.~Have you ever eaten Vietnamese food? I've never eaten it.~Have you ever had Vietnamese food? I've never had it.~Have you ever tried Vietnamese food? I have never tried Vietnamese food.|Опыт без даты это have и третья форма. Ever ставят в вопрос, never в ответ.
+
+@A214
+Ты называешь день, когда отправил письмо.|I [sent] the letter on Tuesday.|have sent|send|День назван, и он уже прошёл, поэтому Past Simple. Have sent не сочетается с законченным сроком.
+Я уже купил билеты. Я купил их вчера.|I [have already bought] the tickets. I [bought] them yesterday.~I have bought the tickets already. I bought them yesterday.~I've already got the tickets. I bought them yesterday.|В первой фразе важен результат, во второй назван день. Поэтому время меняется.
+
+@A215
+Магазин открыт с девяти до шести.|The shop is open from nine [until] six.|by|since|Until показывает, до какого момента всё длится. By называет крайний срок для одного дела.
+Она работает здесь с мая, а я работаю здесь три года.|She [has worked] here [since] May, and I [have worked] here [for] three years.~She has been working here since May, and I have been working here for three years.~She has worked here since May, but I have worked here for three years.~She has been working here since May, but I have been working here for three years.|Since ведёт от начала, for называет длину срока. Работа продолжается, поэтому Present Perfect.
+
+@A216
+Музыка играет слишком громко.|Please turn [it down].|down it|down|Местоимение стоит между глаголом и частицей. С существительным можно и так, и так, например turn the music down.
+Где твои очки? Надень их.|Where are your glasses? [Put them on].|Them встаёт между put и on. Очки по-английски всегда во множественном числе, поэтому are и them.
+
+@A217
+Коллега сообщил тебе о собрании.|He [told] me about the meeting.|said|explained|Собеседник назван сразу после глагола, поэтому told. После said и explained понадобилось бы to me.
+Я отправил ей фотографии, и она показала их своим родителям.|I [sent her] the photos, and she [showed them to] her parents.~I sent the photos to her, and she showed them to her parents.~I sent her photos, and she showed them to her parents.~I sent her some photos, and she showed them to her parents.|Если первым назван человек, предлог не нужен. Если первым идёт предмет them, перед человеком появляется to.
+
+@A218
+Стены покрашены, работа завершена.|We have finished [painting] the walls.|to paint|paint|После finish действие называют формой на ing. To понадобилось бы после want или need.
+Мне нравится плавать, но я не хочу вставать в шесть.|I [enjoy swimming], but I [don't want to get up] at six.~I like swimming, but I don't want to get up at six.~I love swimming, but I don't want to get up at six.~I like to swim, but I don't want to get up at six.~I like swimming, but I don't want to wake up at six.~I enjoy swimming, but I don't want to wake up at six.|После enjoy нужна форма на ing, после want нужно to.
+
+@A219
+Подруга может опоздать.|If she [comes] late, we will start without her.|will come|came|После if о будущем говорим в настоящем времени. Will остаётся только во второй части.
+Если я не успею на автобус, я возьму такси.|If I [don't catch] the bus, I['ll take] a taxi.~If I miss the bus, I'll take a taxi.~I'll take a taxi if I don't catch the bus.~I'll take a taxi if I miss the bus.~If I miss the bus, I'll get a taxi.~If I don't catch the bus, I'll get a taxi.|В части с if стоит настоящее время, хотя речь о будущем. Will нужно только в той части, где результат.
+
+@A220
+Ты обещаешь позвонить из гостиницы.|I'll call you when I [get] to the hotel.|will get|got|После when о будущем говорим в Present Simple, хотя по-русски здесь «доберусь».
+Как только я закончу отчёт, я отправлю его тебе.|As soon as I [finish] the report, I['ll send] it to you.~I'll send it to you as soon as I finish the report.~I'll send you the report as soon as I finish it.~I'll send the report to you as soon as I finish it.~As soon as I have finished the report, I'll send it to you.~I'll send you the report as soon as I have finished it.|После as soon as стоит настоящее время. Will остаётся только во второй части.
+
+@A221
+Фильм длинный, и ты чуть не уснул.|I was [bored] during the film.|boring|bore|Скучно было тебе, поэтому bored. Boring описывало бы сам фильм.
+Новость была удивительной, и все были удивлены.|The news was [surprising], and everybody was [surprised].~The news was surprising, and everybody was very surprised.|Новость вызывает чувство, отсюда ing. Люди его испытывают, отсюда ed. News по-английски в единственном числе.
+
+@A222
+Сестра хорошо рисует.|My sister is good [at drawing].|in drawing|at draw|Good требует предлога at, а после предлога глагол получает ing.
+Мой сын боится собак, но интересуется лошадьми.|My son is [afraid of] dogs, but he is [interested in] horses.~My son is scared of dogs, but he is interested in horses.~My son is afraid of dogs but interested in horses.~My son is scared of dogs but interested in horses.|У каждого прилагательного свой предлог. Русский падеж его не подскажет.
+
+@A223
+Ты советуешь другу новую песню.|Listen [to] this song!|on|for|Listen присоединяет то, что слушают, через to. По-русски предлога здесь нет, поэтому его легко забыть.
+Кого ты ждёшь? Я жду врача.|Who [are you waiting for]? I['m waiting for] the doctor.~Who are you waiting for? I'm waiting for a doctor.~Whom are you waiting for? I'm waiting for the doctor.|Без for глагол wait не присоединит человека. В вопросе предлог остаётся в конце.
+
+@A224
+Друг не ест мясо, и ты тоже.|I don't eat meat. — [Neither] do I.|So|Either|Первая реплика отрицательная, поэтому neither. So do I отвечает на утверждение.
+Ответь на фразу I love this city. Скажи, что ты тоже, а твой муж нет.|[So do I], but my husband [doesn't].~So do I. My husband doesn't.~Me too, but my husband doesn't.~I do too, but my husband doesn't.|Do в ответе заменяет love. Муж это he, поэтому doesn't.
+
+@A225
+Тянуть больше нельзя, пора решать.|I need to [make] a decision.|do|have|Решения по-английски «делают» через make. Do берут для дел и заданий, например do homework.
+Я сделал домашнее задание, но сделал две ошибки.|I [did] my homework, but I [made] two mistakes.~I did my homework but made two mistakes.~I have done my homework, but I have made two mistakes.~I have done my homework, but I made two mistakes.~I did the homework, but I made two mistakes.|Русское «сделал» здесь распадается на два глагола. Задания делают через do, ошибки через make.
+
+@A226
+Ты в кино, и экран закрывает чья-то спина.|There is a tall man [in front of] me.|behind|opposite|Он сидит ближе к экрану, чем ты, поэтому in front of. Opposite значило бы, что вы сидите лицом друг к другу.
+Наш дом стоит между парком и рекой, а за ним есть небольшой сад.|Our house is [between] the park and the river, and there is a small garden [behind] it.~Our house stands between the park and the river, and there is a small garden behind it.~Our house is between the park and the river, and behind it there is a small garden.~Our house is between a park and a river, and there is a small garden behind it.|Between соединяет два ориентира через and. После behind дом уже назван, поэтому хватает it.
+
+@A227
+Самолёт через три часа, пора вызывать такси.|How [long] does it take to get to the airport?|far|much|Речь о времени в пути, поэтому how long. О расстоянии спросило бы how far.
+Какой длины эта река и почему она такая тёплая?|[How long is] this river, and [why is it] so warm?~How long is this river? Why is it so warm?|После how long и why сначала идёт is, потом то, о чём спрашивают.
+
+@A228
+Ты описываешь большой зал.|There are five [hundred] seats in the hall.|hundreds|hundred of|После точного числа hundred не получает s. Hundreds of говорят, когда числа нет, например hundreds of people.
+Мой день рождения двадцать третьего августа.|My birthday is [on the twenty-third of August].~My birthday is on August the twenty-third.~My birthday is on August twenty-third.~My birthday is on the 23rd of August.~My birthday is on 23rd August.~My birthday is on 23 August.~My birthday is on August 23rd.~My birthday is on August 23.~My birthday is the 23rd of August.~My birthday is August 23rd.~My birthday is August 23.~My birthday is the twenty-third of August.~My birthday is 23 August.|В датах берут порядковое числительное, а перед датой ставят on.
+
+@A229
+Стул сломан, и тебе подойдёт любой целый.|This chair is broken. I need [another] one.|other|the others|Подойдёт любой, поэтому another. Other без артикля перед one не стоит.
+У меня две сестры. Одна живёт в Москве, а другая живёт в Праге.|I have two sisters. One lives in Moscow, and [the other] lives in Prague.~I have two sisters. One lives in Moscow, and the other one lives in Prague.~I have two sisters. One lives in Moscow and the other in Prague.~I have two sisters. One lives in Moscow, but the other lives in Prague.~I have two sisters. One of them lives in Moscow, and the other lives in Prague.|Сестёр всего две, и вторая уже известна. Поэтому the other, а не another.
+
+@A230
+Фильм начинался в семь, и ровно в семь вы были в зале.|We arrived [on time].|in time|at time|Точно по расписанию это on time. In time значит успеть до того, как станет поздно.
+Сначала мне не нравилась эта работа, но в конце концов я её полюбил.|[At first] I didn't like this job, but [in the end] I loved it.~At first I didn't like the job, but in the end I loved it.~At first I didn't like this job, but in the end I came to love it.~I didn't like this job at first, but in the end I loved it.~At first I didn't like this job, but in the end I fell in love with it.|At first противопоставляет начало тому, что стало потом. In the end говорит об итоге, а at the end о конце чего-то конкретного.

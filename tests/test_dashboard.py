@@ -8,7 +8,7 @@ from unittest.mock import patch
 from fastapi.testclient import TestClient
 
 from service.activity import record, today
-from service.grammar import LESSONS
+from service import coursebook
 from service.main import Settings, create
 
 
@@ -49,7 +49,8 @@ class DashboardTest(unittest.TestCase):
         self.assertEqual(empty["day"], today())
         self.assertEqual(empty["state"]["week"][-1]["date"], empty["day"])
         self.assertTrue(empty["reading"]["title"])
-        self.assertTrue(empty["grammar"]["title"])
+        self.assertEqual((empty["course"]["solved"], empty["course"]["next"]), (0, "A101"))
+        self.assertEqual((empty["course"]["tests"], empty["course"]["units"]), (0, 21))
         self.assertTrue(empty["dialogues"]["title"])
         self.assertEqual(empty["drills"], {"errors":0, "modes":[]})
         self.assertEqual(len(empty["calendar"]), 35)
@@ -161,17 +162,17 @@ class DashboardTest(unittest.TestCase):
 
     def test_grammar_and_drills_contribute_once_to_report_even_after_anki_undo(self):
         initial = self.get()
-        lesson = LESSONS[0]
-        key = lesson["key"]
-        grammar = self.post("grammar", action="start", key=key)
+        key = "A101"
+        first, second = coursebook.material(key).tasks[:2]
+        grammar = self.post("grammar", action="lesson", key=key)
         self.assertEqual(self.get()["activeDays"], 0)
-        wrong = (lesson["tasks"][0]["correct"]+1) % 3
-        checked = self.post("grammar", action="answer", key=key, token=grammar["token"], picked=wrong)
-        stale = self.client.post("/api/grammar", json=dict(action="answer", key=key,
-                                 token=grammar["token"], picked=wrong))
+        wrong = next(o for o in first["options"] if o != first["answer"])
+        checked = self.post("grammar", action="lesson_answer", key=key, token=grammar["token"], text=wrong)
+        stale = self.client.post("/api/grammar", json=dict(action="lesson_answer", key=key,
+                                 token=grammar["token"], text=wrong))
         self.assertEqual(stale.status_code, 409)
-        second = self.post("grammar", action="next", key=key, token=checked["token"])
-        self.post("grammar", action="answer", key=key, token=second["token"], picked=lesson["tasks"][1]["correct"])
+        following = self.post("grammar", action="lesson_next", key=key, token=checked["token"])
+        self.post("grammar", action="lesson_answer", key=key, token=following["token"], text=second["answer"])
         task = self.post("drills", action="start", mode="translate")
         self.post("drills", action="reveal", token=task["token"])
         self.post("drills", action="rate", token=task["token"], correct=True)
@@ -183,8 +184,8 @@ class DashboardTest(unittest.TestCase):
         self.assertEqual(result["daily"], {"grammar":2, "drills":1})
         self.assertEqual(result["week"]["grammar"], 2)
         self.assertEqual(result["right"]["grammar"], 1)
-        self.assertEqual(result["grammar"]["errors"], 1)
-        self.assertEqual(result["grammar"]["next"], key)
+        self.assertEqual(result["course"]["errors"], 1)
+        self.assertEqual(result["course"]["next"], key)
         self.assertEqual(result["drills"]["modes"][0]["correct"], 1)
         self.assertEqual(result["streak"], 1)
         self.assertEqual(result["activeDays"], 1)
@@ -214,6 +215,22 @@ class DashboardTest(unittest.TestCase):
         self.assertEqual(self.profile_call(1, "report"), live)
         self.assertEqual(list(self.profiles.open), [2])
 
+    @staticmethod
+    def finish_review(profile):
+        """A known lesson whose review is already due, and the review itself."""
+        key, day = "A101", date.fromisoformat(today())
+        with patch("service.grammar.today", return_value=(day - timedelta(days=8)).isoformat()):
+            q = profile.grammar("quiz", key)
+            answers = {t["id"]: t["answer"] for t in coursebook.material(key).tasks}
+            while not q["done"]:
+                q = profile.grammar("quiz_answer", key, q["token"], text=answers[q["task"]["id"]])
+                q = profile.grammar("quiz_next", key, q["token"])
+        q = profile.grammar("lesson_review", key)
+        answers = {t["id"]: t["answer"] for pair in coursebook.material(key).reviews for t in pair}
+        while not q["done"]:
+            q = profile.grammar("lesson_answer", key, q["token"], text=answers[q["task"]["id"]])
+            q = profile.grammar("lesson_next", key, q["token"])
+
     def test_short_training_and_written_recall_count_for_today(self):
         first = self.get()
         self.assertFalse(first["drillCompleted"] or first["writingCompleted"])
@@ -223,11 +240,8 @@ class DashboardTest(unittest.TestCase):
         self.assertEqual(self.post("drills", action="quick", resume=True), q)
         self.mark_for_repeat(q)
         self.assertTrue(self.get()["drillCompleted"])
-        key = LESSONS[0]["key"]
-        q = self.post("grammar", action="write", key=key)
-        preview = self.post("grammar", action="reveal", key=key, token=q["token"], text="An answer")
         self.assertFalse(self.get()["writingCompleted"])
-        self.post("grammar", action="rate", key=key, token=preview["token"], picked=1)
+        self.on_profile(self.finish_review)
         self.assertTrue(self.get()["writingCompleted"])
         tomorrow = (date.fromisoformat(first["day"]) + timedelta(days=1)).isoformat()
         with patch("service.dashboard.today", return_value=tomorrow):

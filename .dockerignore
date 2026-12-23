@@ -11,6 +11,12 @@
 !service/course/*.txt
 !service/course/theory/
 !service/course/theory/*.txt
+!service/course/circle/
+!service/course/circle/*.txt
+!service/course/test/
+!service/course/test/*.txt
+!service/talks/
+!service/talks/*.txt
 !service/topics.json
 !service/phrases.json
 !service/phrasal.json
@@ -18,8 +24,6 @@
 !service/levels.json
 !service/advanced_levels.json
 !service/context_levels.json
-!service/grammar.json
-!service/grammar_review.json
 !service/translations.json
 !service/reading_*.json
 !service/features_*.json

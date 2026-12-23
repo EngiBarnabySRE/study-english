@@ -1,0 +1,119 @@
+@B201
+Артист опоздал на час, и зрители начали свистеть.|The audience was angry because they [had been waiting] for an hour.|have been waiting|are waiting|Ожидание шло до его выхода и длилось час. Длительность до момента в прошлом передают had been и форма на ing.
+Дороги были мокрые, потому что всю ночь шёл дождь.|The roads were wet because it [had been raining] all night.~The roads were wet because it had rained all night.~The roads were wet because it had been raining the whole night.~The roads were wet because it had rained the whole night.|Дождь шёл до того, как ты увидел дороги. Had been raining показывает процесс, который оставил след.
+
+@B202
+Ты вспоминаешь лето у бабушки.|Every evening she [would tell] us a story.|would have told|had told|Would передаёт то, что в прошлом повторялось снова и снова. Past Perfect говорил бы об одном более раннем событии.
+Он рассказывал историю, которую я уже слышал, поэтому я тихо вышел.|He [was telling] a story I [had already heard], so I quietly [left].~He was telling a story that I had already heard, so I quietly left.~He was telling a story which I had already heard, so I quietly left.~He was telling a story I had already heard, so I left quietly.~He was telling a story that I had already heard, so I left quietly.~He was telling a story which I had already heard, so I left quietly.~He was telling a story I had heard before, so I quietly left.~He was telling a story I had heard before, so I left quietly.~He was telling a story that I had already heard, so I quietly went out.~He was telling a story I had already heard, so I quietly went out.|Рассказ шёл, услышал ты его раньше, а вышел в этот момент. Поэтому у каждого глагола своё время.
+
+@B203
+Гости придут в семь, и ты обещаешь, что к шести торт будет готов.|By six I [will have baked] the cake.|will be baking|have baked|К шести дело будет уже закончено, поэтому will have и третья форма. Will be baking показало бы его в процессе.
+К июню мы проживём здесь десять лет.|By June we [will have lived] here for ten years.~By June we will have been living here for ten years.~We will have lived here for ten years by June.~We will have been living here for ten years by June.|«К июню» это точка в будущем, до которой накопится десять лет. Такой срок передаёт Future Perfect.
+
+@B204
+Соседи уехали утром, а у них до сих пор горит свет.|They [must have forgotten] to turn off the light.|should have forgotten|can't have forgotten|По свету ты делаешь почти уверенный вывод о прошлом, поэтому must have. Can't have значило бы, что забыть они не могли.
+Она не могла уехать без паспорта. Возможно, она ещё дома.|She [can't have left] without her passport. She [might still be] at home.~She couldn't have left without her passport. She might still be at home.~She can't have left without her passport. She may still be at home.~She couldn't have left without her passport. She may still be at home.~She can't have left without her passport. Perhaps she is still at home.~She can't have left without a passport. She might still be at home.~She can't have left without her passport. She could still be at home.~She can't have gone without her passport. She might still be at home.|В первой фразе уверенность, что этого не было. Во второй догадка о настоящем, поэтому might be.
+
+@B205
+Ты привёз свитер и куртку, а на море было жарко.|I [needn't have brought] warm clothes.|mustn't have brought|needn't bring|Вещи ты взял, и это оказалось лишним. Needn't have и третья форма говорят как раз о том, что сделано зря.
+Мы должны были встретиться в шесть, но он не пришёл.|We [were supposed to meet] at six, but he didn't come.~We were supposed to meet at six, but he didn't turn up.~We were supposed to meet at six, but he didn't show up.~We were to meet at six, but he didn't come.|Так договорились, но вышло иначе. Об этом говорит were supposed to.
+
+@B206
+В детстве ты бросил испанский, а теперь живёшь в Мадриде.|If I had learned Spanish as a child, I [would understand] my neighbours now.|would have understood|understood|Причина осталась в прошлом, а результат сейчас, на это указывает now. Поэтому во второй части простое would.
+Если бы я знал итальянский, я бы вчера помог тем туристам.|If I [knew] Italian, I [would have helped] those tourists yesterday.~If I spoke Italian, I would have helped those tourists yesterday.~I would have helped those tourists yesterday if I knew Italian.~I would have helped those tourists yesterday if I spoke Italian.~If I knew Italian, I would have helped the tourists yesterday.|Итальянский ты не знаешь и сейчас, поэтому после if прошедшая форма. Помочь можно было вчера, отсюда would have.
+
+@B207
+Сосед с семи утра сверлит стену.|I wish he [would stop] drilling.|stops|will stop|Ты хочешь перемен, но сам повлиять не можешь. После wish для этого берут would.
+Жаль, что у меня нет сада. Жаль, что я не купил тот дом. Используй wish.|I wish I [had] a garden. I wish I [had bought] that house.~I wish I had a garden. I wish I had bought the house.~I wish that I had a garden. I wish that I had bought that house.|Сожаление о настоящем передаёт прошедшая форма, а о прошлом had и третья форма.
+
+@B208
+Мост закрыт, на нём работают маляры.|The bridge [is being painted].|is painted|is painting|Работа идёт прямо сейчас, поэтому в пассиве появляется being.
+Документы уже проверили. Их нужно подписать до пятницы.|The documents [have already been checked]. They [must be signed] by Friday.~The documents have already been checked. They have to be signed by Friday.~The documents have already been checked. They need to be signed by Friday.~The documents have already been checked. They must be signed before Friday.~The documents have already been checked. They need to be signed before Friday.~The documents have already been checked. They have to be signed before Friday.~The documents have already been checked. They should be signed by Friday.|Результат к настоящему передаёт have been. После must пассив начинается с be.
+
+@B209
+Часы снова идут, мастер знает своё дело.|I [had my watch repaired] last week.|had repaired my watch|was repaired my watch|Чинил мастер, а не ты. Для услуги порядок такой, сначала had, потом предмет, потом третья форма.
+Стены мы покрасили сами, а окна нам поменяли мастера. Начни с we painted.|We [painted] the walls ourselves, but we [had the windows replaced].~We painted the walls ourselves, but we had the windows changed.~We painted the walls ourselves, but we got the windows replaced.~We painted the walls ourselves, but we got the windows changed.~We painted the walls ourselves, and we had the windows replaced.~We painted the walls ourselves but had the windows replaced.~We painted the walls ourselves but had the windows changed.~We painted the walls ourselves, and we had the windows changed.|Стены красили вы, здесь обычный глагол. Работу мастеров передают had, предмет и третья форма.
+
+@B210
+Точную дату постройки замка никто не проверял.|The castle [is said to be] seven hundred years old.|is said being|says to be|Источник не назван, поэтому пассив is said. Дальше мнение о настоящем присоединяют через to be.
+Считается, что он уехал из страны. Начни с he.|He [is believed to have left] the country.~He is thought to have left the country.~He is considered to have left the country.|Уехал он раньше, чем об этом заговорили, поэтому to have left.
+
+@B211
+Сёстры обменялись подарками.|The sisters bought presents for [each other].|themselves|them|Каждая выбирала подарок для другой, поэтому each other. Themselves значило бы, что каждая купила подарок себе.
+Ты не против, если я открою окно? Я сам справлюсь. В первой фразе используй mind.|[Do you mind me opening] the window? I can do it [myself].~Do you mind my opening the window? I can do it myself.~Do you mind if I open the window? I can do it myself.~Would you mind me opening the window? I can do it myself.~Would you mind if I opened the window? I can do it myself.~Do you mind me opening the window? I'll do it myself.~Do you mind if I open the window? I'll do it myself.~Do you mind me opening the window? I can manage it myself.~Do you mind me opening the window? I can manage myself.~Do you mind if I open the window? I can manage myself.|После mind сначала участник, потом форма на ing. Myself показывает, что помощь не нужна.
+
+@B212
+Утюг точно выключен, ты хорошо помнишь этот момент.|I remember [switching off] the iron.|to switch off|switch off|Действие уже было, и ты видишь его в памяти. Remember to switch off значило бы не забыть это сделать.
+Не забудь купить хлеб. Я помню, что вчера ты забыл. В первой фразе используй remember.|[Remember to buy] bread. I remember [you forgetting] yesterday.~Remember to buy bread. I remember that you forgot yesterday.~Remember to buy bread. I remember you forgot yesterday.~Remember to buy some bread. I remember that you forgot yesterday.~Remember to buy some bread. I remember you forgot yesterday.~Remember to buy bread. I remember that you forgot it yesterday.~Remember to buy some bread. I remember that you forgot it yesterday.~Remember to buy some bread. I remember you forgetting yesterday.~Remember to buy some bread. I remember you forgetting it yesterday.~Remember to buy bread. I remember you forgetting it yesterday.|Купить ещё предстоит, поэтому remember to. Вторая часть о том, что уже было.
+
+@B213
+Организаторы пишут зрителям плохую новость.|We regret [to announce] that the concert has been cancelled.|announcing|announce|Новость сообщают прямо сейчас, поэтому regret to. Regret announcing было бы сожалением о том, что уже сообщили.
+Я не хотел тебя будить. Я жалею, что позвонил так поздно. Используй mean и regret.|I didn't [mean to wake] you. I [regret calling] so late.~I didn't mean to wake you up. I regret calling so late.~I didn't mean to wake you. I regret having called so late.~I didn't mean to wake you up. I regret having called so late.~I didn't mean to wake you. I regret calling you so late.~I didn't mean to wake you up. I regret calling you so late.|Mean to говорит о намерении. Regret и форма на ing относятся к тому, что уже сделано.
+
+@B214
+Подруга ждёт, что ты позовёшь её на праздник.|She wants [to be invited].|to invite|being invited|Приглашает не она, приглашают её, поэтому инфинитив пассивный.
+Никто не любит, когда его критикуют, но она надеется, что её услышат. Не используй when и that.|Nobody likes [being criticised], but she hopes [to be heard].~Nobody likes to be criticised, but she hopes to be heard.~Nobody likes being criticized, but she hopes to be heard.~Nobody likes to be criticized, but she hopes to be heard.~Nobody enjoys being criticised, but she hopes to be heard.~Nobody enjoys being criticized, but she hopes to be heard.|В обеих частях человек сам не действует. После like подходит being, а после hope нужно to be.
+
+@B215
+Он пришёл свежий и бодрый.|He seems [to have slept] well.|to sleep|to be sleeping|Сон закончился раньше, чем сложилось впечатление, поэтому to have и третья форма.
+Закрыв магазин, он понял, что оставил кошелёк внутри. Начни с having.|[Having closed] the shop, he realised that he [had left] his wallet inside.~Having closed the shop, he realised he had left his wallet inside.~Having closed the shop, he realised that he had left the wallet inside.~Having closed the shop, he realised he had left the wallet inside.~Having locked the shop, he realised that he had left his wallet inside.~Having locked the shop, he realised he had left his wallet inside.|Having closed показывает, что магазин был уже закрыт. Кошелёк остался внутри ещё раньше, поэтому had left.
+
+@B216
+Брат у тебя один, и живёт он в Канаде.|My brother, [who lives] in Canada, is visiting us in May.|that lives|which lives|Описание в запятых только добавляет подробность. That в таких частях не используют, а which не говорят о человеке.
+Люди, живущие в этом доме, платят меньше. Используй people.|People [living] in this building pay less.~People who live in this building pay less.~People living in this house pay less.~People who live in this house pay less.~The people living in this building pay less.~The people who live in this building pay less.~People that live in this building pay less.|Без описания непонятно, о каких людях речь, поэтому запятых нет. Who live можно сжать до living.
+
+@B217
+Ответов было два, и оба неправильные.|[Neither] answer is correct.|Both|None|После слова стоит единственное число answer is, и ответов два, поэтому neither. Both потребовало бы answers are.
+Богатые не всегда понимают бедных. Не используй people.|[The rich] don't always understand [the poor].|The с прилагательным называет всю группу. Глагол после такой группы стоит во множественном числе.
+
+@B218
+Врач считает, что лететь сейчас опасно.|The doctor advised him [not to fly].|not fly|to don't fly|После advise сначала человек, потом to. Not стоит перед to.
+Она отрицала, что взяла деньги, и настояла на том, чтобы вызвать полицию. Используй deny и insist.|She [denied taking] the money and [insisted on calling] the police.~She denied having taken the money and insisted on calling the police.~She denied that she had taken the money and insisted on calling the police.~She denied taking the money and insisted that we call the police.|После deny действие стоит в форме на ing. Insist требует on, и после него тоже ing.
+
+@B219
+С крыши видно весь город, и ты в восторге.|The view is [absolutely] amazing.|very|slightly|Amazing уже значит «очень красивый», поэтому very с ним не сочетается. Такие слова усиливает absolutely.
+Чем меньше ты спишь, тем труднее сосредоточиться.|[The less] you sleep, [the harder] it is to concentrate.~The less you sleep, the more difficult it is to concentrate.~The less you sleep, the harder it is to focus.~The less you sleep, the more difficult it is to focus.~The less you sleep, the harder it gets to concentrate.|В каждой половине сначала the и сравнительная степень, потом обычный порядок слов.
+
+@B220
+Ты сравниваешь две столицы.|Tokyo is huge, [whereas] Riga is quite small.|despite|therefore|Два факта поставлены рядом для контраста, поэтому whereas. После despite нужен предмет, а не целое предложение.
+План дорогой. Однако он сэкономит нам время.|The plan is expensive. [However], it [will save] us time.~The plan is expensive. However, it is going to save us time.~The plan is expensive. It will, however, save us time.~The plan is costly. However, it will save us time.|However начинает новое предложение и отделяется запятой. Соединить две части, как это делает but, оно не может.
+
+@B221
+Все уже сели, и свет в зале гаснет.|The film is [about to start].|about starting|about start|Be about to значит «вот-вот», после to стоит глагол в начальной форме.
+По расписанию поезд прибывает в шесть, но он, скорее всего, опоздает. Используй due и likely.|The train [is due to arrive] at six, but it [is likely to be] late.~The train is due at six, but it is likely to be late.~The train is due to arrive at six, but it is likely to arrive late.|Due to arrive говорит о расписании, likely to be о вероятности.
+
+@B222
+Свет в спальне уже погас, и тут раздался звонок в дверь.|I [was about to go] to bed when the guests arrived.|am about to go|was about going|Намерение относится к моменту в прошлом, поэтому was. После about идут to и глагол.
+Мы собирались поехать на море, но машина сломалась. Я знал, что так будет.|We [were going to go] to the sea, but the car broke down. I knew this [would happen].~We were going to go to the seaside, but the car broke down. I knew this would happen.~We were going to go to the sea, but the car broke down. I knew it would happen.~We were going to go to the seaside, but the car broke down. I knew it would happen.~We were going to the sea, but the car broke down. I knew this would happen.~We were going to the seaside, but the car broke down. I knew this would happen.~We were going to go to the sea, but the car broke down. I knew that would happen.~We were going to go to the seaside, but our car broke down. I knew this would happen.~We were going to go to the sea, but our car broke down. I knew this would happen.|План, который сорвался, это was going to. Предсказание из прошлого передаёт would.
+
+@B223
+Гость может вернуться раньше тебя.|I'll leave you a key [in case] you get home before me.|if|even if|Ключ оставляют заранее. С if получилось бы, что ты оставишь его, только когда гость уже вернётся.
+Что бы ни случилось, я тебе позвоню, даже если будет поздно. Начни с whatever.|[Whatever happens], I'll call you, [even if] it's late.~Whatever happens, I will call you even if it is late.~Whatever happens, I'll call you, even if it's going to be late.|Речь о будущем, но после whatever и even if глагол стоит в настоящем времени.
+
+@B224
+Ты удивлён тишиной в центре Москвы.|Rarely [do you find] such silence in a city.|you find|you do find|После rarely в начале фразы порядок слов как в вопросе, поэтому do стоит перед you.
+Он не только нашёл ошибку, но и исправил её. Начни с not only.|[Not only did he find] the mistake, but he [also corrected] it.~Not only did he find the mistake, but he also fixed it.~Not only did he find the error, but he also corrected it.~Not only did he find the error, but he also fixed it.~Not only did he find the mistake, but he corrected it too.~Not only did he find the mistake, but he fixed it too.|После not only в начале фразы порядок как в вопросе, поэтому появляется did. Find остаётся в начальной форме.
+
+@B225
+Все благодарят Петра, но отчёт готовил другой человек.|It was Anna [who wrote] the report.|which wrote|wrote|Рамка it was выделяет человека, и дальше его действие вводит who.
+Что меня беспокоит, так это шум. Начни с what.|[What worries me] is the noise.~What bothers me is the noise.~What concerns me is the noise.|What worries me значит «то, что меня беспокоит». После is идёт то, что ты выделяешь.
+
+@B226
+Друг просит одолжить машину, а она в ремонте.|Can I borrow your car? — I'm afraid [not].|so|no|Вместо целой фразы с отрицанием хватает not. I'm afraid so значило бы, что одолжить ты можешь.
+Он опоздает? Боюсь, что да. Если так, начнём без него.|Will he be late? I'm afraid [so]. [If so], we'll start without him.~Is he going to be late? I'm afraid so. If so, we'll start without him.~Will he be late? I'm afraid so. If so, let's start without him.~Is he going to be late? I'm afraid so. If so, let's start without him.~Will he be late? I'm afraid he will. If so, we'll start without him.|So оба раза заменяет целую фразу о том, что он опоздает.
+
+@B227
+Ты описываешь подарок от бабушки.|She gave me a [beautiful old Italian] ring.|old beautiful Italian|Italian beautiful old|Сначала идёт мнение, потом возраст, потом происхождение.
+Мы отправились в трёхдневную поездку на маленьком красном автобусе.|We went on a [three-day] trip in a [small red] bus.~We went on a three-day trip on a small red bus.~We went on a three-day trip in a little red bus.~We went on a three-day trip on a little red bus.~We took a three-day trip in a small red bus.~We took a three-day trip on a small red bus.|В three-day слово day стоит без s, потому что описывает поездку. Размер идёт перед цветом.
+
+@B228
+Ты листаешь старый альбом, снимков в нём мало.|[Most of] the pages are empty.|Most|The most|Перед the нужно of. Most без of говорило бы о страницах вообще.
+Я прочитал все эти книги, но ни одна из них мне не понравилась.|I have read [all of these] books, but I didn't like [any of them].~I have read all these books, but I didn't like any of them.~I have read all of these books, but I liked none of them.~I have read all these books, but I liked none of them.~I read all these books, but I didn't like any of them.~I read all of these books, but I didn't like any of them.|Перед these можно сказать all of и просто all. Отрицание уже есть в didn't, поэтому дальше any of them, а не none.
+
+@B229
+Экскурсовод провёл вас по всем этажам.|We [were shown] the whole building.|showed|were showing|Показывали вам, а не вы, поэтому пассив начинается с we were.
+Нам велели подождать, а потом заставили заполнить ещё одну форму.|We [were told to wait], and then we [were made to fill in] another form.~We were told to wait, and then we were made to fill out another form.~We were told to wait and then made to fill in another form.~We were told to wait and then made to fill out another form.~We were told to wait and then we were made to fill in one more form.~We were asked to wait, and then we were made to fill in another form.|В пассиве после made появляется to, хотя в активе его нет.
+
+@B230
+Ты объясняешь, далеко ли до деревни пешком.|The village is two [hours'] walk from here.|hour's|hours of|Часов два, поэтому апостроф стоит после s.
+Сегодняшняя газета лежит на кухонном столе.|[Today's newspaper] is on the [kitchen table].~Today's paper is on the kitchen table.~Today's newspaper is lying on the kitchen table.|Today берёт 's, как имя хозяина. Kitchen стоит прямо перед table и сам описывает стол.

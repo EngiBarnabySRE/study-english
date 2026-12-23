@@ -58,13 +58,10 @@ def dashboard(profile, goal=None):
     row = db.execute("select value from preferences where key='daily_goal'").fetchone()
     state = profile.view()
     stats = history(col, db, day)
-    grammar = profile.grammar.daily(day)
-    course = {**profile.grammar.deep.catalog(day), "errors": profile.grammar.diary.count()}
+    course = profile.grammar.course(day)
     drills = profile.drills.daily(day)
     round_done = db.execute("select 1 from preferences where key='drills_finished' and value=?",
                             (int(day.replace("-", "")),)).fetchone()
-    written = db.execute("select 1 from grammar_log where day=? and mode in ('write','review') limit 1",
-                         (day,)).fetchone()
     dialogues = profile.dialogues.daily(day)
     reading = profile.reading.daily(day)
     seen = state["seen"]
@@ -77,7 +74,7 @@ def dashboard(profile, goal=None):
              for ago in reversed(range(7))]
     badges = [
         ["Первый ответ", seen > 0], ["Три дня подряд", stats["threeDays"]],
-        ["50 карточек", seen >= 50], ["Первая тема", grammar["solved"] > 0 or course["solved"] > 0],
+        ["50 карточек", seen >= 50], ["Первая тема", course["solved"] > 0 or bool(profile.grammar.former())],
         ["Читатель", bool(db.execute("select 1 from activity where area='reading' limit 1").fetchone())],
         ["Собеседник", bool(db.execute("select 1 from activity where area='dialogues' limit 1").fetchone())],
     ]
@@ -89,9 +86,9 @@ def dashboard(profile, goal=None):
                 badges[i][1] = bool(db.execute("select 1 from preferences where key=?", (f"badge_{i}",)).fetchone())
     return {"state": state, "day": day, "goal": row[0] if row else 3, **stats,
             "forecast": forecast, "gained": gained,
-            "trend": trend, "badges": badges, "grammar": grammar, "course": course, "drills": drills,
+            "trend": trend, "badges": badges, "course": course, "drills": drills,
             "dialogues": dialogues, "reading": reading,
-            "drillCompleted": bool(round_done), "writingCompleted": bool(written) or profile.grammar.deep.practiced(day)}
+            "drillCompleted": bool(round_done), "writingCompleted": profile.grammar.deep.practiced(day)}
 
 
 def report(profile):

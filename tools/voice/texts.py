@@ -11,7 +11,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from service import catalog, coursebook  # noqa: E402
 from service.cards import Vocabulary  # noqa: E402
 from service.dialogues import SCENARIOS  # noqa: E402
-from service.grammar import LESSONS, REVIEW, material as short_material  # noqa: E402
 from service.voice import clean  # noqa: E402
 
 WORD = "af_heart"
@@ -66,16 +65,8 @@ def course():
                     yield block["english"], None, "course"
         yield guide["theory"]["check"]["english"], None, "course"
         material = coursebook.material(key)
-        for task in [*material.tasks, *(t for pair in material.reviews for t in pair)]:
+        for task in [*material.tasks, *material.tests, *(t for pair in material.reviews for t in pair)]:
             yield task["example"], None, "course"
-
-
-def short_lessons():
-    for lesson in LESSONS:
-        yield lesson["example"], None, "short"
-        yield lesson["contrast"], None, "short"
-        for task in [t["id"] for t in lesson["tasks"]] + [f"{lesson['key']}:{i}" for i in range(len(REVIEW[lesson["key"]]))]:
-            yield short_material(lesson["key"], task)["example"], None, "short"
 
 
 def stories():
@@ -87,7 +78,7 @@ def stories():
 
 def collect(seed=Path("data/seed.apkg")):
     seen = {}
-    for source in (cards(seed), dialogues(), course(), stories(), short_lessons()):
+    for source in (cards(seed), dialogues(), course(), stories()):
         for text, voice, kind in source:
             text = clean(text)
             if text and text not in seen:

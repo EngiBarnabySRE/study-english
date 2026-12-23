@@ -220,7 +220,7 @@ export function Progress({d,go,initData}:Props){
       <section className="surface pg-box pg-more">
         <h2>Грамматика</h2>
         <button className="pg-link-row" onClick={()=>go('course')}>Курс грамматики<b>{d.course.solved} из {d.course.total}</b><ChevronRight size={16}/></button>
-        <button className="pg-link-row" onClick={()=>go('grammar')}>Короткие уроки<b>{d.grammar.solved} из {d.grammar.total}</b><ChevronRight size={16}/></button>
+        <button className="pg-link-row" onClick={()=>go('course')}>Тесты блоков<b>{d.course.tests} из {d.course.units}</b><ChevronRight size={16}/></button>
       </section>
       <p className="pg-note">В чате отправь /week для отчёта за неделю. Включить отчёт по воскресеньям — /weekly on, отключить — /weekly off.</p>
     </>}

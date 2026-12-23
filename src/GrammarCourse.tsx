@@ -1,17 +1,18 @@
 import {useEffect,useRef,useState} from 'react'
-import {ArrowLeft,ArrowRight,CalendarDays,Check,ChevronDown,ChevronRight,Search,X,BookOpen,LibraryBig,GraduationCap} from 'lucide-react'
+import {ArrowLeft,ArrowRight,CalendarDays,Check,ChevronDown,ChevronRight,ClipboardCheck,Search,X,BookOpen,ScrollText,GraduationCap} from 'lucide-react'
 import {RememberLesson, type LessonProgress} from './RememberLesson'
 import type {Content} from './CourseGuide'
 import {CourseProject} from './CourseProject'
+import {Quiz} from './Quiz'
+import {found,label,levels,serial,type Entry} from './course-map'
 import {learnVoices} from './Speak'
+import './lesson-banner.css'
 import './course.css'
 
-type Entry={key:string,code:string,level:string,title:string,unit:string,goal:string,focus:string,progress:LessonProgress|null}
-type Index={lessons:Entry[],solved:number,total:number,next:string,continueKey:string,due:number,level:string}
-const levels=['A1','A2','B1','B2']
+type Test={index:number,total:number,active:boolean,best:number|null,passed:boolean}
+type Index={lessons:Entry[],solved:number,total:number,next:string,continueKey:string,due:number,level:string,
+  tests:Record<string,Test>}
 const day=(value:string)=>new Date(value+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'short'})
-const serial=(e:Entry)=>Number(e.code.slice(2))
-const label=(e:Entry)=>e.level+' · '+serial(e)
 const due=(e:Entry)=>e.progress?.ready
 const pending=(e:Entry)=>e.progress?.started&&!e.progress?.done
 function status(e:Entry){
@@ -36,8 +37,8 @@ export function CourseBanner({solved,total,onClick,busy}:{
   </button>
 }
 
-export function GrammarCourse({initData,close,quick,short}:{
-  initData:string,close:()=>void,quick:boolean,short:()=>void
+export function GrammarCourse({initData,close,quick,start,sheets}:{
+  initData:string,close:()=>void,quick:boolean,start?:string,sheets:()=>void
 }){
   const [index,load]=useState<Index>()
   const [level,select]=useState('')
@@ -45,6 +46,7 @@ export function GrammarCourse({initData,close,quick,short}:{
   const [search,filter]=useState('')
   const [unit,expand]=useState('')
   const [lesson,open]=useState<{content:Content,progress:LessonProgress,guide:boolean}>()
+  const [exam,take]=useState<{key:string,title:string}>()
   const [busy,wait]=useState(false)
   const [error,fail]=useState('')
   const lock=useRef(false)
@@ -56,8 +58,13 @@ export function GrammarCourse({initData,close,quick,short}:{
   const recommended=group.find(e=>e.key===index?.next)??group.find(due)??group.find(pending)??group.find(e=>!e.progress?.passed)
   const scheduled=items.filter(e=>e.progress?.due).sort((a,b)=>a.progress!.due!.localeCompare(b.progress!.due!))
   const history=items.filter(e=>e.progress?.passed)
-  const query=search.toLocaleLowerCase().trim().replace(/ё/g,'е')
-  const hits=query?items.filter(e=>[e.title,e.code,e.unit,e.focus].join(' ').toLowerCase().replace(/ё/g,'е').includes(query)):[]
+  const query=search.trim()
+  const hits=found(items,search)
+  const complete=(name:string)=>group.filter(e=>e.unit===name).every(e=>e.progress?.passed)
+  const test=(name:string)=>{const block=group.find(e=>e.unit===name)!.block;return {block,state:index?.tests[block]}}
+  // A finished unit without a test goes before a new lesson, but after reviews and a lesson in progress.
+  const fresh=recommended&&!due(recommended)&&!pending(recommended)
+  const untested=(!recommended||fresh)&&groups.find(name=>complete(name)&&test(name).state?.best==null)
   async function api(body:object){
     const res=await fetch('/api/grammar',{method:'POST',headers:{'X-Telegram-Init-Data':initData,'Content-Type':'application/json'},
       signal:AbortSignal.timeout(20000),body:JSON.stringify(body)})
@@ -85,13 +92,20 @@ export function GrammarCourse({initData,close,quick,short}:{
       load(data)
       const pick=data.lessons.find(e=>e.key===data.next)!
       if(!level){select(pick.level);expand(pick.unit)}
-      if(first&&quick)await read(pick)
+      const wanted=first?data.lessons.find(e=>e.key===start)??(quick?pick:undefined):undefined
+      if(wanted){select(wanted.level);expand(wanted.unit);await read(wanted,!!start)}
       else if(!first)requestAnimationFrame(()=>window.scrollTo(0,scroll.current))
     })
   }
   useEffect(()=>{void reload(true)},[])
   if(lesson)return <RememberLesson key={lesson.content.key} initial={lesson.progress} api={api}
     close={()=>{open(undefined);void reload()}} guide={lesson.guide} content={lesson.content}/>
+  if(exam)return <Quiz name={exam.key} title={exam.title} unit api={api} close={()=>{take(undefined);void reload()}}
+    lesson={key=>{take(undefined);void run(()=>read(items.find(e=>e.key===key)!,true))}}/>
+  function sit(name:string){
+    scroll.current=window.scrollY
+    take({key:test(name).block,title:name})
+  }
   function changeLevel(l:string){
     select(l);filter('');show('map')
     const entries=items.filter(e=>e.level===l)
@@ -111,12 +125,23 @@ export function GrammarCourse({initData,close,quick,short}:{
       <ChevronRight size={17}/>
     </button>
   }
+  function testRow(name:string){
+    const {state}=test(name)
+    return <button className="gc-row" disabled={busy} onClick={()=>sit(name)}>
+      <span className={'gc-number '+(state?.passed?'passed':'')}>{state?.passed?<Check size={18}/>:<ClipboardCheck size={18}/>}</span>
+      <span><b>Тест блока</b>
+        <small>Десять новых вопросов, все пять тем вперемешку</small>
+        {state&&<small className="gc-status">{state.active?'В работе · '+(state.index+1)+' из '+state.total:'Лучший результат · '+state.best+' из '+state.total}</small>}
+      </span>
+      <ChevronRight size={17}/>
+    </button>
+  }
   return <div className="grammar gc">
     <header>
       <button aria-label="Назад" className="icon" onClick={close} disabled={busy}><ArrowLeft/></button>
       <div className="title"><h1>Курс грамматики</h1>
         <small>{index?'Пройдено '+index.solved+' из '+index.total+' уроков':'От A1 до B2'}</small></div>
-      <button className="icon" aria-label="Короткие уроки" onClick={short}><LibraryBig/></button>
+      <button className="icon" aria-label="Шпаргалки" onClick={sheets}><ScrollText/></button>
     </header>
     {error&&<div role="alert" className="message">{error}<button onClick={()=>reload()}>Обновить</button></div>}
     {!index&&busy&&<p role="status">Загружаем курс…</p>}
@@ -137,7 +162,12 @@ export function GrammarCourse({initData,close,quick,short}:{
         </div>
         {query?<>{hits.length?<div className="surface gc-list">{hits.map(e=>row(e,true))}</div>:
           <p>Такой темы не нашли. Попробуй «артикл», «пассив» или «perfect».</p>}</>:<>
-          {recommended?<section className="gc-next">
+          {untested?<section className="gc-next">
+            <small>Блок пройден · {level}</small>
+            <h2>Тест «{untested}»</h2><p>Десять новых вопросов по пяти темам. Покажет, что запомнилось, а к чему вернуться.</p>
+            <button disabled={busy} onClick={()=>sit(untested)}>{test(untested).state?.active?'Продолжить тест':'Начать тест'}<ArrowRight size={18}/></button>
+            {fresh&&<button className="gc-skip" disabled={busy} onClick={()=>run(()=>read(recommended))}>Сначала следующий урок</button>}
+          </section>:recommended?<section className="gc-next">
             <small>{due(recommended)?'Пора повторить':pending(recommended)?'Продолжить':'Следующий урок'} · {label(recommended)}</small>
             <h2>{recommended.title}</h2><p>{recommended.focus}</p>
             <button disabled={busy} onClick={()=>run(()=>read(recommended))}>
@@ -156,12 +186,12 @@ export function GrammarCourse({initData,close,quick,short}:{
                 <span><small>Блок {i+1} · {count} из {entries.length}</small><b>{name}</b></span>
                 <ChevronDown size={20}/>
               </button>
-              {unit===name&&<><p>{entries[0].goal}</p>{entries.map(e=>row(e))}
+              {unit===name&&<><p>{entries[0].goal}</p>{entries.map(e=>row(e))}{testRow(name)}
                 <CourseProject code={entries[entries.length-1].code}/>
               </>}
             </section>
           })}
-          <button className="link gc-short" onClick={short}>Короткие уроки и дневник<ChevronRight size={17}/></button>
+          <button className="link gc-short" onClick={sheets}><ScrollText size={17}/>Шпаргалки ко всем темам<ChevronRight size={17}/></button>
         </>}
       </>}
       {view==='review'&&<>

@@ -1,4 +1,4 @@
-"""Mistakes of the guided lessons. Each one stays until the learner answers it correctly later on."""
+"""Mistakes of the guided lessons and unit tests. Each one stays until the learner answers it correctly later on."""
 from . import coursebook, remember_tasks
 from .activity import record
 
@@ -36,7 +36,7 @@ class CourseDiary:
     @staticmethod
     def _tasks(key):
         book = coursebook.material(key)
-        return {t["id"]: t for t in [*book.tasks, *(t for pair in book.reviews for t in pair)]}
+        return {t["id"]: t for t in [*book.tasks, *book.tests, *(t for pair in book.reviews for t in pair)]}
 
     def _rows(self):
         return [row for row in self.db.execute(OPEN) if row[0] in coursebook.PLAN]
@@ -52,7 +52,6 @@ class CourseDiary:
     def summary(self):
         """Topics with the most mistakes come first."""
         rows = self._rows()
-        codes = {item["code"]: key for key, item in coursebook.PLAN.items()}
         groups, books = {}, {}
         for key, task_id, place, times, day, answer, fixed in rows:
             if fixed:
@@ -65,7 +64,7 @@ class CourseDiary:
             if retried:
                 day, answer = max((day, answer), self._latest(key, task_id), key=lambda pair: pair[0])
             # A sentence from an earlier lesson counts for the lesson it repeats.
-            topic = codes.get(task.get("origin"), key)
+            topic = coursebook.topic(key, task)
             item = coursebook.PLAN[topic]
             group = groups.setdefault(topic, dict(key=topic, code=item["code"], title=item["title"],
                                                   level=item["level"], items=[]))
@@ -86,7 +85,7 @@ class CourseDiary:
         if action == "diary_task":
             return dict(task=remember_tasks.public(task))
         remember_tasks.valid(task, text)
-        result = coursebook.material(key).check(task, text)
+        result = dict(coursebook.material(key).check(task, text), sheet=coursebook.topic(key, task))
         correct = result["correct"]
         if action == "diary_rate":
             # The learner compares only the wording that the lesson does not recognise.

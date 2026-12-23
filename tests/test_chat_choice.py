@@ -130,14 +130,15 @@ class ChatChoiceTest(unittest.IsolatedAsyncioTestCase):
     async def test_grammar_dispatch(self):
         async def scenario(send):
             menu = await send("/grammar")
-            self.assertIn("Грамматика", menu.text)
+            self.assertIn("Шпаргалки", menu.text)
             button = menu.reply_markup.inline_keyboard[1][0].callback_data
             self.assertIn("Нет доступа", (await send(button, chat=8)).text)
-            lesson = await send(button)
-            practice = await send(self.buttons(lesson.reply_markup)["К практике"])
-            option = practice.reply_markup.inline_keyboard[0][0].callback_data
-            self.assertIn("Дальше", self.buttons((await send(option)).reply_markup))
-            self.assertIn("/grammar", (await send(option)).text)
+            block = await send(button)
+            sheet = await send(block.reply_markup.inline_keyboard[0][0].callback_data)
+            self.assertIn("<b>Алгоритм</b>", sheet.text)
+            self.assertIn("← К темам", self.buttons(sheet.reply_markup))
+            # Buttons of the short lessons may still hang in an old message.
+            self.assertIn("/grammar", (await send("g:start:be_present")).text)
         with tempfile.TemporaryDirectory() as root:
             self.store = Profiles(Settings(Path(root), "", "", frozenset(), demo=True))
             try:

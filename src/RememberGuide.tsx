@@ -1,6 +1,6 @@
 import {useState} from 'react'
 import {ArrowRight, Check, ChevronDown, Lightbulb, RefreshCw} from 'lucide-react'
-import {Passport} from './LessonBanner'
+import {Passport} from './Passport'
 
 function SwitchPair({items,value,onChange,title}:{
   items:[string,string],value:number,onChange:(n:number)=>void,title:string

@@ -1,6 +1,6 @@
 """Authored curriculum. Keep answer keys and unapplied reviews on the server."""
 from collections import defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
 from random import Random
@@ -18,21 +18,37 @@ LESSON = 10 + CIRCLE
 
 def plan():
     items = {}
+    level, number = '', 0
     for line in (ROOT / 'plan.txt').read_text('utf-8-sig').splitlines():
         if not line.strip():
             continue
         first, name, focus = [s.strip() for s in line.split('|')]
         if first.startswith('#'):
+            number = number + 1 if first[1:].strip() == level else 1
             level, unit, goal = first[1:].strip(), name, focus
             continue
         key = PILOT if first == 'B212' else first
         if not first.startswith(level) or key in items:
             raise ValueError(line)
-        items[key] = dict(code=first,key=key,level=level,unit=unit,goal=goal,title=name,focus=focus)
+        items[key] = dict(code=first,key=key,level=level,unit=unit,block=f'{level}-{number}',goal=goal,title=name,focus=focus)
     return items
 
 
 PLAN = plan()
+KEYS = {item['code']: key for key, item in PLAN.items()}
+# Lessons of one unit, in order. Each unit ends with a test.
+BLOCKS = {}
+for _key, _item in PLAN.items():
+    BLOCKS.setdefault(_item['block'], []).append(_key)
+# The cheat sheets replaced twenty short lessons. Reading still marks its texts with their names,
+# and a learner who passed one sees that on the sheet of the first lesson here.
+SHORT = {name: [KEYS[code] for code in codes.split()] for name, codes in {
+    'be_present': 'A101 A102', 'present_simple': 'A106', 'do_does': 'A107', 'there_is_are': 'A105',
+    'present_continuous': 'A110 A206', 'past_simple': 'A117 A118', 'much_many': 'A111 A204',
+    'comparatives': 'A114 A205', 'present_perfect': 'A214 A213 B101', 'past_continuous': 'A211 B105',
+    'first_conditional': 'A219', 'passive_voice': 'B106', 'ask_tell_let_make': 'B114', 'try_stop': 'B117',
+    'past_perfect': 'B103', 'remember_forms': 'B212', 'past_deductions': 'B204', 'third_conditional': 'B120',
+    'passive_infinitive': 'B214', 'seem_perfect': 'B215'}.items()}
 MARK = re.compile(r'\[([^\[\]]+)\]')
 
 
@@ -166,6 +182,19 @@ def guide(key):
     entry = PLAN[key]
     theory = theory_level(entry['level'])[entry['code']]
     return dict(material(key).guide, theory=theory)
+
+
+def sheet(key):
+    """The map of forms, the steps and worked phrases of one lesson, without its explanations."""
+    item = PLAN[key]
+    sections = theory_level(item['level'])[item['code']]['sections']
+    return dict({k: item[k] for k in ('key', 'code', 'level', 'title', 'focus', 'unit')},
+                sections=[s for s in sections if s.get('summary')])
+
+
+def topic(key, task):
+    """The lesson an exercise practises. A sentence from an earlier lesson belongs to that lesson."""
+    return KEYS.get(task.get('origin'), key)
 
 
 # Interchangeable words. A learner may pick either, so both sides of a comparison get one of them.
@@ -322,28 +351,38 @@ class Material:
     tasks: list
     reviews: list
     check: object = evaluate
+    tests: list = field(default_factory=list)
+
+
+def choice(key,source,a,b):
+    """One gap and three forms, in an order that stays the same for everybody."""
+    answer=marked(source)
+    options=[answer,a,b]
+    if len(set(options))!=3 or not all(options):
+        raise ValueError('Choice options must differ')
+    Random(key).shuffle(options)
+    return dict(kind='choice',prompt=MARK.sub('___',source),options=options,
+                answer=answer,example=plain(source),variants=[answer])
+
+
+def translation(source):
+    """The first variant is the model answer. Its focus must be marked."""
+    variants=[plain(v) for v in source.split('~')]
+    if not all(variants) or not MARK.search(source.split('~')[0]):
+        raise ValueError('Expected a marked translation')
+    return dict(kind='write',prompt='',options=[],answer=variants[0],example=variants[0],variants=variants)
 
 
 def make_task(code,i,row,panels,scene):
     key=f'{code}_{i:02d}'
     kind='choice' if i<3 else 'order' if i==3 else 'write'
     stage='guided' if i<4 else 'mixed' if i<8 else 'story' if i<10 else 'review'
-    rng=Random(key)
     context,source,*extra=row
     if not context or not source:
         raise ValueError('Empty exercise')
-    options,prompt=[],''
-    targets=[plain(v) for v in source.split('~')]
     if kind=='choice':
         a,b,why=extra
-        answer=marked(source)
-        targets=[answer]
-        options=[answer,a,b]
-        if len(set(options))!=3 or not all(options):
-            raise ValueError('Choice options must differ')
-        rng.shuffle(options)
-        prompt=MARK.sub('___',source)
-        example=plain(source)
+        item=choice(key,source,a,b)
     elif kind=='order':
         if extra:
             raise ValueError('Unexpected fields in order task')
@@ -351,20 +390,20 @@ def make_task(code,i,row,panels,scene):
         if not 3<=len(parts)<=6 or not all(parts):
             raise ValueError('Expected 3–6 parts')
         options=parts.copy()
-        rng.shuffle(options)
+        Random(key).shuffle(options)
         if options==parts:
             options=parts[1:]+parts[:1]
-        example=answer=' '.join(parts)
-        targets=[answer]
+        answer=' '.join(parts)
+        item=dict(kind=kind,prompt='',options=options,answer=answer,example=answer,variants=[answer])
         why='Сравни порядок частей. '+' → '.join(parts)
     else:
-        answer=example=targets[0]
+        targets=[plain(v) for v in source.split('~')]
         if len(extra)!=(2 if stage=='story' else 1) or not all(extra):
             raise ValueError('A translation needs its own explanation')
+        item=dict(kind=kind,prompt='',options=[],answer=targets[0],example=targets[0],variants=targets)
         why=extra[0]
-    task=dict(id=key,kind=kind,stage=stage,context=context,prompt=prompt,options=options,
-              skill='transfer' if i in (6,7,8,9) else 'meaning' if i<3 else 'time',
-              answer=answer,example=example,why=why,variants=targets)
+    task=dict(item,id=key,stage=stage,context=context,why=why,
+              skill='transfer' if i in (6,7,8,9) else 'meaning' if i<3 else 'time')
     if stage=='guided':
         task['hint']=' '.join(p['rule'] for p in panels)
     if stage=='story':
@@ -377,29 +416,33 @@ def circle_task(code, i, row):
     context, source, why, *earlier = row
     if not context or not why or len(earlier) > 1:
         raise ValueError('Incomplete translation in the second circle')
-    order = [item['code'] for item in PLAN.values()]
+    order = list(KEYS)
     if earlier and (earlier[0] not in order or order.index(earlier[0]) >= order.index(code)):
         raise ValueError(f'{earlier[0]} is not an earlier lesson')
-    variants = [plain(v) for v in source.split('~')]
-    if not all(variants) or not MARK.search(source.split('~')[0]):
-        raise ValueError('Expected a marked translation')
-    task = dict(id=f'{code}_c{i}', kind='write', stage='recall' if earlier else 'circle', context=context,
-                prompt='', options=[], skill='circle', answer=variants[0], example=variants[0], why=why,
-                variants=variants)
+    task = dict(translation(source), id=f'{code}_c{i}', stage='recall' if earlier else 'circle', context=context,
+                skill='circle', why=why)
     if earlier:
         task['origin'] = earlier[0]
         # Shown with the answer, because before it the name would give the form away.
-        task['topic'] = '{} · Урок {} · {}'.format(earlier[0][:2], int(earlier[0][2:]), next(
-            item['title'] for item in PLAN.values() if item['code'] == earlier[0]))
+        task['topic'] = '{} · Урок {} · {}'.format(earlier[0][:2], int(earlier[0][2:]), PLAN[KEYS[earlier[0]]]['title'])
     return task
 
 
-@lru_cache(maxsize=4)
-def circles(level):
-    """Six more translations for every lesson, kept apart from the original exercises."""
+def test_task(code, i, row):
+    """A question of the unit test. The first one contrasts neighbouring topics, the second is a translation."""
+    context, source, *wrong, why = row
+    if not context or not why or len(wrong) != (2 if i == 1 else 0):
+        raise ValueError('Incomplete question')
+    key = f'{code}_t{i}'
+    return dict(choice(key, source, *wrong) if wrong else translation(source),
+                id=key, stage='test', skill='test', context=context, why=why)
+
+
+def exercises(folder, level, size, build):
+    """Extra exercises that lie apart from the lessons: a line with the code, then the rows."""
     result = {}
     code = None
-    for line in (ROOT / 'circle' / (level + '.txt')).read_text('utf-8-sig').splitlines():
+    for line in (ROOT / folder / (level + '.txt')).read_text('utf-8-sig').splitlines():
         if not line.strip():
             continue
         if line.startswith('@'):
@@ -409,17 +452,29 @@ def circles(level):
             result[code] = []
             continue
         try:
-            result[code].append(circle_task(code, len(result[code]) + 1, [x.strip() for x in line.split('|')]))
+            result[code].append(build(code, len(result[code]) + 1, [x.strip() for x in line.split('|')]))
         except (KeyError, ValueError) as exc:
-            raise ValueError(f'Second circle of {code}, {line!r}: {exc}') from exc
+            raise ValueError(f'{folder} of {code}, {line!r}: {exc}') from exc
     codes = [item['code'] for item in PLAN.values() if item['level'] == level]
-    if list(result) != codes or any(len(tasks) != CIRCLE for tasks in result.values()):
-        raise ValueError(f'Expected {CIRCLE} translations for each of {codes}')
+    if list(result) != codes or any(len(tasks) != size for tasks in result.values()):
+        raise ValueError(f'{folder}: expected {size} exercises for each of {codes}')
     return result
 
 
+@lru_cache(maxsize=4)
+def circles(level):
+    """Six more translations for every lesson, kept apart from the original exercises."""
+    return exercises('circle', level, CIRCLE, circle_task)
+
+
+@lru_cache(maxsize=4)
+def tests(level):
+    """Two new questions for every lesson. They appear only in the test of its unit."""
+    return exercises('test', level, 2, test_task)
+
+
 def pilot_check(task, text):
-    return evaluate(task, text) if task['skill'] == 'circle' else remember_tasks.check(task, text)
+    return evaluate(task, text) if 'variants' in task else remember_tasks.check(task, text)
 
 
 def content(rows):
@@ -472,6 +527,8 @@ def load_level(level):
             result[key].tasks.extend(circles(level)[key])
         except (KeyError,ValueError) as exc:
             raise ValueError(f'Invalid lesson {key} — {exc}') from exc
+    for key,book in result.items():
+        book.tests=tests(level)[PLAN[key]['code']]
     return result
 
 

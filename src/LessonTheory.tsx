@@ -34,7 +34,7 @@ function Grid({head,rows}:Table){
   </table>
 }
 
-function Piece({block:b}:{block:Block}){
+export function Piece({block:b}:{block:Block}){
   if(typeof b==='string')return <p><Rich text={b}/></p>
   if('rows' in b)return <Grid {...b}/>
   if('steps' in b)return <ol className="lt-steps">{b.steps.map((s,i)=><li key={i}><Rich text={s}/></li>)}</ol>

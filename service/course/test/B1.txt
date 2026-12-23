@@ -1,0 +1,99 @@
+@B101
+Год ещё не закончился, и встречи будут ещё.|We [have had] three meetings this year.|had|have|Этот год продолжается, поэтому have had. Had закрыло бы период, как last year.
+Я жил в Праге два года, а сейчас уже три года живу в Вене.|I [lived] in Prague for two years, and now I [have lived] in Vienna for three years.~I lived in Prague for two years, and I have lived in Vienna for three years now.~I lived in Prague for two years, and now I have been living in Vienna for three years.~I lived in Prague for two years, and I have been living in Vienna for three years now.~I lived in Prague for two years, and I have been living in Vienna for three years.~I lived in Prague for two years, and I have lived in Vienna for three years.|Жизнь в Праге закончилась, поэтому lived. Жизнь в Вене продолжается, поэтому have lived.
+
+@B102
+У коллеги красные глаза, и ты догадываешься почему.|Have you [been working] all night?|worked|been worked|Работа длилась всю ночь, и её след виден сейчас. Процесс передают been и форма на ing.
+Она пишет письма с самого утра и уже написала двадцать.|She [has been writing] emails since morning, and she [has already written] twenty.~She has been writing emails since this morning, and she has already written twenty.~She has been writing emails since morning and has already written twenty.~She has been writing letters since morning, and she has already written twenty.~She has been writing letters since morning and has already written twenty.~She has been writing emails all morning, and she has already written twenty.~She has been writing emails all morning and has already written twenty.~She has been writing emails since early morning, and she has already written twenty.|Первая часть о процессе, вторая о количестве. Количество передаёт Present Perfect Simple.
+
+@B103
+Вы вошли на платформу в 9:05, а поезд ушёл в 9:00.|When we got to the platform, the train [had left].|left|has left|Поезд ушёл до вашего прихода, поэтому had left. Просто left значило бы, что он тронулся при вас.
+Он не мог открыть дверь, потому что оставил ключи в офисе.|He [couldn't open] the door because he [had left] his keys at the office.~He couldn't open the door because he had left his keys in the office.~He couldn't open the door because he had left the keys at the office.~He couldn't open the door because he had left the keys in the office.~He was not able to open the door because he had left his keys at the office.|Ключи остались в офисе раньше, чем он подошёл к двери. Более раннее событие стоит в Past Perfect.
+
+@B104
+Теперь он живёт за городом.|He [used to live] in the city centre.|used live|is used to live|Раньше жил, а теперь нет, это used to. Is used to значит «привык», и после него нужна форма на ing.
+Раньше он ел мясо, но больше не ест.|He [used to eat] meat, but he doesn't eat it [anymore].~He used to eat meat, but he doesn't anymore.~He used to eat meat, but he doesn't eat it any more.~He used to eat meat, but he doesn't any more.~He used to eat meat, but he no longer eats it.~He used to eat meat, but he doesn't eat meat anymore.~He used to eat meat, but he no longer does.~He used to eat meat but doesn't anymore.|Used to показывает привычку, которая закончилась. Anymore стоит в конце отрицания.
+
+@B105
+Ты описываешь двор за минуту до того, как погас свет.|The children [were playing] in the yard when the lights went out.|played|had played|Игра это фон, на котором случилось событие. Фон передаёт Past Continuous.
+Шёл снег, и мы поняли, что забыли карту.|It [was snowing], and we [realised] that we [had forgotten] the map.~It was snowing, and we realised we had forgotten the map.~It was snowing, and we realised that we had forgotten our map.~It was snowing, and we realised we had forgotten our map.~It was snowing, and we understood that we had forgotten the map.~It was snowing, and we realised that we had left the map behind.|Снег это фон, поняли вы в один момент, а карту забыли ещё раньше. Поэтому здесь три разных времени.
+
+@B106
+Ты хвалишь местную пекарню.|The bread here [is baked] every morning.|bakes|is baking|Хлеб ничего не делает сам, его пекут. Поэтому is и третья форма.
+Эту фотографию сделал мой дед, а напечатали её в Москве. Начни с this photo.|This photo [was taken by] my grandfather, and it [was printed] in Moscow.~This photo was taken by my grandfather and printed in Moscow.~This photo was taken by my grandfather and was printed in Moscow.~This photo was made by my grandfather, and it was printed in Moscow.|Рассказ идёт о фотографии, поэтому она стоит первой. Кто её сделал, показывает by.
+
+@B107
+Свет не горит, машины нет. Ты уверен, что дом пуст.|They [can't] be at home.|mustn't|may not|Уверенное «точно нет» передаёт can't. Mustn't было бы запретом, а may not оставило бы сомнение.
+Его нет за столом. Возможно, он на совещании.|He isn't at his desk. He [might be] in a meeting.~He isn't at his desk. He may be in a meeting.~He isn't at his desk. He could be in a meeting.~He isn't at his desk. Maybe he is in a meeting.~He isn't at his desk. He might be at a meeting.~He isn't at his desk. He may be at a meeting.~He isn't at his desk. He is probably in a meeting.|Ты предполагаешь, но не уверен. Для этого подходят might, may и could, а be после них стоит без to.
+
+@B108
+Дверь заклинило, но в конце концов вы вошли.|The door was stuck, but we [managed to] open it.|could|must|Получилось один раз и с усилием, поэтому managed to. Could говорит об умении вообще.
+Вчера мне пришлось работать допоздна, а завтра придётся рано встать.|Yesterday I [had to work] late, and tomorrow I['ll have to get up] early.~I had to work late yesterday, and tomorrow I will have to get up early.~I had to work late yesterday, and I will have to get up early tomorrow.~Yesterday I had to work late, and tomorrow I have to get up early.~I had to work late yesterday, and tomorrow I have to get up early.|У must нет прошедшего и будущего. Их заменяют had to и will have to.
+
+@B109
+Коллега хочет зайти ровно в три.|At three I [will be talking] to a client.|will have talked|have talked|В три разговор будет в самом разгаре. Такой момент в будущем передают will be и форма на ing.
+Завтра в это время я буду сдавать экзамен.|This time tomorrow I [will be taking] an exam.~This time tomorrow I will be taking my exam.~This time tomorrow I will be taking the exam.~At this time tomorrow I will be taking an exam.~At this time tomorrow I will be taking the exam.~I will be taking an exam at this time tomorrow.~This time tomorrow I will be sitting an exam.~This time tomorrow I will be doing an exam.|Экзамен уже начнётся и ещё не закончится. Поэтому will be и форма на ing.
+
+@B110
+Кот спокойный, но не любит, когда его трогают.|He won't bite you [unless] you touch him.|if|as long as|Unless само значит «если не», поэтому дальше отрицание не нужно. С if кот кусал бы всех, кроме тех, кто его трогает.
+Если бы у меня была машина, я бы не ездил на автобусе.|If I [had] a car, I [wouldn't take] the bus.~If I had a car, I wouldn't go by bus.~If I had a car, I wouldn't travel by bus.~I wouldn't take the bus if I had a car.~I wouldn't go by bus if I had a car.~If I had a car, I wouldn't use the bus.~If I had a car, I wouldn't take buses.|Машины нет, это воображаемая ситуация. После if стоит прошедшая форма, во второй части would.
+
+@B111
+Ты показываешь на маму одноклассника своего сына.|That's the woman [whose] son plays chess with mine.|who|which|Сын принадлежит этой женщине, и связь передаёт whose. Who сделало бы её саму действующим лицом.
+Книга, которую ты мне дал, лежит в комнате, где спят дети.|The book [you gave me] is in the room [where] the children sleep.~The book that you gave me is in the room where the children sleep.~The book which you gave me is in the room where the children sleep.~The book you gave me is in the room where the children are sleeping.~The book that you gave me is in the room where the children are sleeping.~The book which you gave me is in the room where the children are sleeping.|После «которую» есть свой участник you, поэтому that можно опустить. Where заменяет комнату.
+
+@B112
+Ты вежливо останавливаешь прохожего.|Could you tell me how much [this costs]?|does this cost|costs this|После вежливого начала порядок слов как в утверждении. Вспомогательное does больше не нужно.
+Ты ведь не занят? Не знаешь, открыт ли банк? Во втором вопросе начни с do you know.|You aren't busy, [are you]? Do you know [if the bank is] open?~You aren't busy, are you? Do you know whether the bank is open?|После отрицания короткий вопрос в конце идёт без not. Дальше «ли» передаёт if, и порядок слов прямой.
+
+@B113
+Год назад Олег сказал тебе I can't swim. Теперь он плавает лучше всех.|Oleg said that he [couldn't] swim.|can't|isn't|После said время сдвигается в прошлое, и can't превращается в couldn't. Can't значило бы, что он не умеет и сейчас.
+Он сказал, что позвонит мне на следующий день.|He said that he [would call] me [the next day].~He said he would call me the next day.~He said that he would call me the following day.~He said he would call me the following day.~He told me that he would call me the next day.~He told me he would call me the next day.~He told me he would call the next day.|Will в пересказе превращается в would, а tomorrow в the next day.
+
+@B114
+Родители считают, что ты ещё плохо водишь.|My parents don't [let] me drive their car.|allow|get|После let глагол стоит без to. Allow потребовало бы me to drive.
+Начальник попросил нас не опаздывать и велел закрыть окна.|The boss [asked us not to be] late and [told us to close] the windows.~My boss asked us not to be late and told us to close the windows.~Our boss asked us not to be late and told us to close the windows.~The boss asked us not to be late and told us to shut the windows.~The manager asked us not to be late and told us to close the windows.|После ask и tell сначала человек, потом to. В просьбе чего-то не делать not стоит перед to.
+
+@B115
+Она спросила тебя Where do you live?|She asked me where [I lived].|did I live|do I live|Чужой вопрос внутри рассказа строится как утверждение, без did. Время сдвигается в прошлое.
+Он спросил, голоден ли я, и предложил пойти в кафе. Используй suggest.|He asked me [if I was] hungry and [suggested going] to a cafe.~He asked if I was hungry and suggested going to a cafe.~He asked me whether I was hungry and suggested going to a cafe.~He asked whether I was hungry and suggested going to a cafe.~He asked if I was hungry and suggested that we go to a cafe.~He asked me if I was hungry and suggested that we go to a cafe.~He asked if I was hungry and suggested we go to a cafe.~He asked me if I was hungry and suggested we go to a cafe.~He asked if I was hungry and suggested going to the cafe.|«Ли» передаёт if или whether. После suggest глагол получает ing, а to не нужно.
+
+@B116
+Ты давно живёшь у железной дороги, и шум тебе не мешает.|I'm used to [sleeping] with the noise.|sleep|slept|To здесь предлог, поэтому дальше форма на ing. Без am получилось бы I used to sleep, то есть раньше спал, а теперь нет.
+Спасибо, что помог мне. Я не привык работать один.|Thank you [for helping] me. I'm not [used to working] alone.~Thanks for helping me. I'm not used to working alone.~Thank you for helping me. I'm not used to working on my own.~Thank you for helping me. I'm not used to working by myself.~Thanks for helping me. I'm not used to working on my own.~Thanks for helping me. I'm not used to working by myself.~Thank you for your help. I'm not used to working alone.~Thanks for your help. I'm not used to working alone.|После предлогов for и to действие стоит в форме на ing.
+
+@B117
+Бегун присел на скамейку, у него развязался шнурок.|He stopped [to tie] his shoelace.|tying|tie|Он остановился ради шнурка, поэтому to tie. Stopped tying значило бы, что он бросил его завязывать.
+Я пытался уснуть, но соседи не переставали петь.|I [tried to sleep], but the neighbours didn't [stop singing].~I tried to fall asleep, but the neighbours didn't stop singing.~I tried to sleep, but my neighbours didn't stop singing.~I tried to fall asleep, but my neighbours didn't stop singing.~I was trying to sleep, but the neighbours didn't stop singing.~I was trying to sleep, but my neighbours didn't stop singing.~I tried to sleep, but the neighbours wouldn't stop singing.~I was trying to fall asleep, but the neighbours didn't stop singing.~I was trying to sleep, but the neighbours wouldn't stop singing.|Tried to говорит об усилии. Stop singing значит прекратить петь, а stop to sing остановиться, чтобы запеть.
+
+@B118
+Матч перенесли, поле засыпало снегом.|The match was cancelled [because of] the snow.|because|although|После because of стоит предмет. После because нужно целое предложение со своим глаголом.
+Несмотря на дождь, мы пошли гулять, хотя у нас не было зонтов.|[Despite] the rain, we went for a walk, [although] we didn't have umbrellas.~Despite the rain, we went for a walk, although we had no umbrellas.~In spite of the rain, we went for a walk, although we didn't have umbrellas.~In spite of the rain, we went for a walk, although we had no umbrellas.~Despite the rain, we went for a walk, though we didn't have umbrellas.~Despite the rain, we went for a walk, even though we didn't have umbrellas.~Despite the rain, we went for a walk, even though we had no umbrellas.~In spite of the rain, we went for a walk, even though we didn't have umbrellas.~Despite the rain, we went for a walk, although we didn't have any umbrellas.|После despite стоит предмет, после although целое предложение с глаголом.
+
+@B119
+Файлы пропали, а копии у тебя нет.|I [should have made] a copy.|should make|must have made|Сожаление о прошлом передают should have и третья форма. Should make было бы советом на будущее.
+Тебе не следовало говорить ему. Ты мог сначала спросить меня.|You [shouldn't have told] him. You [could have asked] me first.~You should not have told him. You could have asked me before.|Оба действия остались в прошлом, поэтому have и третья форма. Could have показывает упущенную возможность.
+
+@B120
+Билетов уже не было, вы слишком долго думали.|If we had booked earlier, we [would have got] good seats.|would get|had got|И причина, и результат остались в прошлом. Во второй части нужны would have и третья форма.
+Если бы ты позвонил, я бы встретил тебя на вокзале.|If you [had called], I [would have met] you at the station.~I would have met you at the station if you had called.~If you had called me, I would have met you at the station.~I would have met you at the station if you had called me.|Ты не позвонил, и изменить это уже нельзя. После if стоят had и третья форма, а would have только во второй части.
+
+@B121
+Группа играла прекрасно.|It was [such a] good concert that we stayed until the end.|so|so a|Дальше стоит существительное concert, поэтому such a. So ставят перед одним прилагательным или наречием.
+Людей было так много, что мы не могли найти столик.|There were [so many] people [that] we couldn't find a table.~There were so many people we couldn't find a table.~There were so many people that we couldn't find a free table.~There were so many people that we weren't able to find a table.|Людей можно посчитать, поэтому so many. То, к чему это привело, вводит that.
+
+@B122
+Ты пробуешь незнакомый суп.|This soup tastes [strange].|strangely|like strange|После taste нужно прилагательное, потому что описываем суп, а не то, как его пробуют.
+Ты выглядишь усталым. Ты выглядишь так, будто не спал.|You [look tired]. You look [as if] you haven't slept.~You look tired. You look as though you haven't slept.~You look tired. You look like you haven't slept.~You look tired. You look as if you didn't sleep.~You look tired. You look like you didn't sleep.~You look tired. You look as though you didn't sleep.~You look tired. It looks as if you haven't slept.~You look tired. It looks like you haven't slept.|После look прилагательное стоит без like. Перед целым предложением нужно as if или like.
+
+@B123
+Темнеет, а фонаря у вас нет.|We [had better go] back.|had better to go|have better go|Had better не меняется, и глагол после него стоит без to.
+Я предпочитаю чай кофе, но сегодня я бы лучше выпил воды. Во второй части используй rather.|I [prefer] tea [to] coffee, but today I['d rather drink] water.~I prefer tea to coffee, but today I'd rather have water.~I prefer tea to coffee, but today I'd rather drink some water.~I prefer tea to coffee, but today I'd rather have some water.~I prefer tea to coffee, but I'd rather drink water today.~I prefer tea to coffee, but I'd rather have water today.|После prefer второй предмет присоединяют через to. После would rather глагол стоит без to.
+
+@B124
+Ты рассказываешь о путешествии по реке.|We sailed down [the Danube].|Danube|a Danube|Названия рек стоят с the. Городам и большинству стран артикль не нужен.
+Летом мы были в Италии и видели Альпы.|We [were in Italy] in summer and saw [the Alps].~We were in Italy in the summer and saw the Alps.~In summer we were in Italy and saw the Alps.~In the summer we were in Italy and saw the Alps.~We were in Italy last summer and saw the Alps.~Last summer we were in Italy and saw the Alps.~We went to Italy in summer and saw the Alps.~We went to Italy in the summer and saw the Alps.~In the summer we went to Italy and saw the Alps.|Италия одна страна, артикль не нужен. Горная цепь стоит во множественном числе и с the.
+
+@B125
+Ты советуешь, как запоминать лексику.|[Learning] ten words a day is enough.|Learn|To learning|Действие стоит на месте подлежащего, поэтому форма на ing. За ней идёт is, потому что занятие одно.
+Жить в центре удобно, но найти там квартиру трудно. Начни с living.|[Living] in the centre is convenient, but it is hard [to find] a flat there.~Living in the centre is convenient, but it is difficult to find a flat there.~Living in the centre is convenient, but finding a flat there is hard.~Living in the centre is convenient, but finding a flat there is difficult.~Living in the city centre is convenient, but it is hard to find a flat there.~Living in the city centre is convenient, but it is difficult to find a flat there.|В начале фразы действие стоит в форме на ing. После it is hard нужно to.

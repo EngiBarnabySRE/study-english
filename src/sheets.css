@@ -1,0 +1,43 @@
+.cs .levels{margin-top:0}
+.cs .gc-plan{margin-top:22px}
+.cs .lesson-theory .lt-section h2,.cs .lesson-theory h2{margin-top:0}
+.cs .lt-section+.lt-section{margin-top:14px}
+.cs-turn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.cs-turn button{background:var(--tint);color:var(--text);font-size:14px;line-height:1.3;text-align:left;justify-content:flex-start;gap:8px;padding:10px 12px;border-radius:15px;min-height:62px}
+.cs-turn button:last-child{justify-content:flex-end;text-align:right}
+.cs-turn small{display:block;font-size:12.5px;font-weight:550;color:var(--accent);margin-bottom:2px}
+.cs-turn svg{flex-shrink:0;color:var(--accent)}
+.cs-known{width:100%;display:grid;grid-template-columns:22px 1fr 17px;gap:11px;text-align:left;line-height:1.3;padding:11px 14px;margin-bottom:12px;border-radius:16px;color:var(--ok);background:var(--okbg)}
+.cs-known b{font-size:16px;font-weight:650}
+.cs-known small{display:block;font-size:13.5px;font-weight:400;color:var(--text);margin-top:1px}
+.rl .cs-peek{border-top:1px solid var(--rule);margin-top:12px;padding-top:2px}
+.rl .cs-peek[open]{padding-bottom:4px}
+.rl details .cs-peek:not([open]) summary svg{transform:none}
+.rl .qz-topics .cs-peek summary{color:var(--accent);font-weight:500}
+.cs-name{display:block;font-size:16px;line-height:1.3}
+.rl .cs-part h2{font-size:14px;font-weight:600;letter-spacing:0;color:var(--accent);margin:14px 0 0}
+.cs-part .lt-table,.cs-part .lt-steps{margin-top:6px}
+.cs-part .lt-table{font-size:14.5px}
+.cs-part td [lang=en],.cs-part th [lang=en],.cs-part li [lang=en]{font-weight:600}
+.cs-part .lt-steps li{font-size:15px}
+/* The sheet may sit inside an answer, where large type belongs to the phrases only. */
+.rl-feedback .cs-peek div,.rl-feedback .cs-part td{font-size:14.5px;font-weight:400}
+.qz-score{text-align:center}
+.rl .qz-score>svg{margin:4px auto 6px;display:block}
+.rl .qz-score h2{font-size:30px;margin:0 0 6px}
+.qz-score>p:last-child{margin-bottom:2px}
+.qz-topics details,.rl .qz-topics details{margin:0;border-top:1px solid var(--rule)}
+.qz-topics h3{padding-bottom:10px}
+.rl .qz-topics>details:first-child{border-top:0}
+.rl .qz-topics>details:first-child>summary{padding-top:2px}
+.rl .qz-topics>details:first-child:not([open])>summary{padding-bottom:2px}
+.qz-topics .line,.rl .qz-topics summary{padding:12px 0;gap:10px;font-size:15px;line-height:1.3;border-top:1px solid var(--rule)}
+.rl .qz-topics summary{border:0;color:var(--text);font-weight:400;min-height:0}
+.qz-topics summary span{flex:1}
+.qz-topics b{font-variant-numeric:tabular-nums;flex-shrink:0}
+.qz-topics summary b{color:var(--fail)}
+.qz-topics .line b{color:var(--ok)}
+.qz-topics article b{color:var(--ok)}
+.qz-topics details>.link{padding-left:0;margin-bottom:6px}
+.qz-topics>p{font-size:14px;padding:10px 0 2px;border-top:1px solid var(--rule)}
+.gc-next .gc-skip{margin-top:4px;background:none;color:#e4f2ff;font-size:14px;min-height:38px}

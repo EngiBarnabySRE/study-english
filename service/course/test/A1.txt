@@ -1,0 +1,79 @@
+@A101
+Мы с братом сейчас дома.|My brother and I [are] at home now.|am|is|Вас двое, то есть «мы», поэтому are. Слово I рядом с глаголом ничего не меняет.
+Моя мама врач, и сейчас она на работе.|My mum [is a] doctor, and she [is] at work now.~My mum is a doctor, and now she is at work.|В русском глагола нет, а в английском is нужен в обеих частях. Перед профессией стоит a.
+
+@A102
+Ты спрашиваешь о новой коллеге.|What [is] her name?|are|does|Имя одно, поэтому is. Does понадобилось бы с другим глаголом, а здесь его нет.
+Они не в школе. Они на стадионе?|They [are not] at school. [Are they] at the stadium?~They are not at school. Are they in the stadium?|В отрицании not стоит после are, а в вопросе are выходит вперёд.
+
+@A103
+Ты показываешь на дома на другой стороне реки.|[Those] houses are old.|That|These|Домов несколько, поэтому that не подходит. Они далеко, а these говорит о том, что рядом.
+Это яблоко, а это груши.|This is [an apple], and these are [pears].~This is an apple, but these are pears.|Apple начинается с гласного звука, поэтому an. Груш несколько, поэтому these are и s на конце.
+
+@A104
+У моего соседа две машины.|My neighbour [has] two cars.|have|is|Сосед это he, поэтому has. Is здесь не подойдёт, ведь сосед и машины не одно и то же.
+Это комната моих сестёр. Их комната маленькая.|This is my [sisters'] room. [Their] room is small.|Сестёр несколько, поэтому апостроф стоит после s. Their отвечает на вопрос «чья», а they на вопрос «кто».
+
+@A105
+В холодильнике три яйца.|There [are] three eggs in the fridge.|is|have|Яиц три, поэтому are. Have нужен, когда назван хозяин, а здесь мы говорим, что где лежит.
+Возле станции есть парк, а в парке есть кафе.|[There is] a park near the station, and [there is a] cafe in the park.~There is a park by the station, and there is a cafe in the park.~There is a park next to the station, and there is a cafe in the park.~There is a park near the station and a cafe in the park.|Парк и кафе появляются впервые, поэтому a. Во второй части парк уже известен, отсюда the park.
+
+@A106
+Мой сосед работает в банке. Это его постоянная работа.|My neighbour [works] in a bank.|work|is working|Постоянная работа требует Present Simple. Сосед это he, поэтому нужна s.
+По субботам папа готовит завтрак, а мы моем посуду.|Dad [makes] breakfast on Saturdays, and we [wash] the dishes.~Dad cooks breakfast on Saturdays, and we wash the dishes.~On Saturdays Dad makes breakfast, and we wash the dishes.~On Saturdays Dad cooks breakfast, and we wash the dishes.~My dad makes breakfast on Saturdays, and we wash the dishes.~On Saturdays my dad makes breakfast, and we wash the dishes.~My dad cooks breakfast on Saturdays, and we wash the dishes.~On Saturdays my dad cooks breakfast, and we wash the dishes.~Dad makes breakfast on Saturdays, and we do the dishes.~On Saturdays Dad makes breakfast, and we do the dishes.|Папа это he, поэтому makes с s. После we глагол остаётся без окончания.
+
+@A107
+Ты спрашиваешь о привычке сестры друга.|[Does] your sister drink coffee?|Do|Is|Сестру можно заменить на she, поэтому does. Is здесь не подойдёт, ведь дальше стоит глагол drink.
+Он не ест рыбу. Что он ест?|He [doesn't eat] fish. What [does he eat]?|При he нужно does, и окончание s есть только в нём. Глагол eat не меняется.
+
+@A108
+Ты называешь день встречи.|The meeting is [on] Monday.|in|at|С днями недели нужен on. In подходит к месяцам и частям суток, at к точному времени.
+Она никогда не опаздывает, но часто забывает ключи.|She [is never] late, but she [often forgets] her keys.~She is never late but often forgets her keys.~She is never late, but she often forgets the keys.~She is never late but often forgets the keys.|Never стоит после is, а often перед обычным глаголом. При she у forget появляется s.
+
+@A109
+Это Анна и Пётр. Ты хорошо их знаешь.|I know [them] well.|they|their|После глагола нужна форма them. They стоит перед глаголом, their перед предметом.
+Он любит готовить, и я люблю готовить вместе с ним.|He [likes cooking], and I like cooking [with him].~He loves cooking, and I love cooking with him.~He likes to cook, and I like to cook with him.~He loves to cook, and I love to cook with him.~He loves cooking, and I like cooking with him.~He likes cooking, and I love cooking with him.|После with нужна форма him. С like и love занятие называют словом на ing.
+
+@A110
+Ты просишь гостей говорить тише.|Be quiet, please. The baby [is sleeping].|sleeps|sleeping|Ребёнок спит прямо сейчас, поэтому is и форма на ing. Одной формы sleeping без is мало.
+Обычно я езжу на работу на автобусе, но сегодня иду пешком.|I usually [go] to work by bus, but today I [am walking].~Usually I go to work by bus, but today I am walking.~I usually go to work by bus, but I am walking today.~I usually take the bus to work, but today I am walking.~Usually I take the bus to work, but today I am walking.~I usually take the bus to work, but I am walking today.|Первая часть о привычке, вторая о сегодняшнем дне. Поэтому и формы разные.
+
+@A111
+Ты собираешься печь хлеб.|How [much] flour do we need?|many|some|Муку не считают поштучно, поэтому much. Many подошло бы к пакетам муки.
+У меня есть хлеб, но нет помидоров.|I have [some bread], but I don't have [any tomatoes].~I have bread, but I don't have tomatoes.~I have bread, but I don't have any tomatoes.~I have some bread, but I don't have tomatoes.~I have some bread, but I have no tomatoes.~I have some bread but no tomatoes.~I have bread but no tomatoes.~I have bread, but I have no tomatoes.|В утверждении обычно some, после don't нужно any. Хлеб не считают, а помидоры считают, поэтому tomatoes.
+
+@A112
+Ты делаешь заказ в кафе.|I'd like [to try] the soup.|try|trying|После I'd like действие присоединяют через to. Без to можно назвать только предмет, например I'd like some soup.
+Я бы хотел чай, а моя дочь хочет сок.|I['d like] some tea, and my daughter [wants] some juice.~I would like tea, and my daughter wants juice.~I would like a tea, and my daughter wants a juice.~I would like a cup of tea, and my daughter wants some juice.~I would like some tea, and my daughter would like some juice.~I would like some tea, but my daughter wants some juice.|I'd like звучит мягче, чем I want, поэтому так делают заказ. Дочь это she, поэтому wants с s.
+
+@A113
+Ты просишь соседа по столу.|[Could] you pass the salt, please?|Do|Are|Вежливую просьбу начинают с could. Вопрос с do был бы о привычке, а не о просьбе.
+Я не умею плавать, но умею ездить на велосипеде.|I [can't swim], but I [can ride] a bike.~I can't swim but can ride a bike.|После can и can't глагол стоит в начальной форме, без to и без s.
+
+@A114
+Новый телефон оказался тяжелее старого.|My new phone is [heavier] than my old one.|more heavy|heavy|Than показывает сравнение, поэтому одного heavy мало. В коротком слове y меняется на i, получается heavier, и more уже не нужно.
+Этот отель дешевле, но комнаты меньше.|This hotel is [cheaper], but the rooms are [smaller].~This hotel is cheaper, but its rooms are smaller.|Cheap и small короткие, поэтому er. Than не нужно, пока второй отель не назван.
+
+@A115
+В магазине много курток. Дешевле этой нет ни одной.|This is [the cheapest] jacket in the shop.|cheaper|the most cheap|Выбираем одну из всех курток, поэтому the и окончание est. Для короткого cheap most не нужно.
+Это лучший ресторан в нашем городе, но не самый дорогой.|This is [the best] restaurant in our city, but not [the most expensive].~This is the best restaurant in our town, but not the most expensive.~This is the best restaurant in our city, but not the most expensive one.~This is the best restaurant in our city, but it is not the most expensive.~This is the best restaurant in our city, but it is not the most expensive one.~It is the best restaurant in our city, but not the most expensive.~It is the best restaurant in our city, but not the most expensive one.|Good меняется целиком, и получается the best. Expensive длинное, поэтому the most.
+
+@A116
+Вчера магазины были закрыты.|The shops [were] closed yesterday.|was|are|Магазинов несколько, и речь о вчерашнем дне, поэтому were.
+Вчера было холодно, и мы были дома.|It [was] cold yesterday, and we [were] at home.~Yesterday it was cold, and we were at home.~It was cold yesterday, so we were at home.|О погоде говорят через it, поэтому was. С we в прошедшем времени нужно were.
+
+@A117
+Ты рассказываешь, что сделал вчера.|We [bought] a lamp yesterday.|buy|buyed|Yesterday требует прошедшего времени. У buy своя форма bought, окончание ed к нему не добавляют.
+Два дня назад я потерял телефон, а вчера нашёл его.|I [lost] my phone two days ago, and I [found] it yesterday.~Two days ago I lost my phone, and yesterday I found it.~I lost my phone two days ago, but I found it yesterday.~I lost my phone two days ago but found it yesterday.~I lost my phone two days ago and found it yesterday.~Two days ago I lost my phone, but yesterday I found it.~I lost my phone two days ago, and yesterday I found it.~I lost my phone two days ago, but yesterday I found it.|Lose и find в прошедшем времени меняются целиком. Ago стоит после срока.
+
+@A118
+Ты расспрашиваешь друга о вчерашнем матче.|When [did] it start?|was|does|Дальше стоит глагол start, поэтому did. Was подошло бы без другого глагола, например When was it?
+Она не пришла. Она была больна?|She [didn't come]. [Was she] ill?~She didn't come. Was she sick?|Прийти это действие, поэтому didn't. Больна это состояние, и вопрос начинается с was.
+
+@A119
+Ты уже всё решил и купил краску.|I'm [going to paint] the kitchen this weekend.|going paint|go to paint|В намерении три части подряд. Сначала am, потом going to, потом глагол.
+Что ты собираешься готовить? Давай закажем пиццу.|What [are you going to cook]? [Let's order] a pizza.~What are you going to cook? Let's order pizza.~What are you going to make? Let's order a pizza.|В вопросе are выходит вперёд. После let's глагол стоит без to.
+
+@A120
+Магазин был закрыт. Ты говоришь, что из этого вышло.|The shop was closed, [so] we went home.|because|but|Закрытый магазин это причина, а возвращение домой её следствие. Следствие вводит so, а because ввело бы причину.
+Мы хотели погулять, но было холодно, поэтому мы пошли в кафе.|We wanted to go for a walk, [but] it was cold, [so] we went to a cafe.~We wanted to walk, but it was cold, so we went to a cafe.~We wanted to go for a walk, but it was cold, so we went to the cafe.~We wanted to take a walk, but it was cold, so we went to a cafe.|But вводит помеху, so показывает, к чему она привела. В каждой части обычный порядок слов.

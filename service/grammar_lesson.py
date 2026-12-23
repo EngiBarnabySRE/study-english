@@ -1,4 +1,4 @@
-"""Persistent guided lesson. Its attempts and dates stay separate from the short drills."""
+"""Persistent guided lesson with its own queue, attempts and review dates."""
 from datetime import date, timedelta
 import json
 import secrets
@@ -9,6 +9,7 @@ from . import coursebook, remember_tasks
 
 KEY = coursebook.PILOT
 INTERVALS = (1, 3, 7, 14, 30)
+KNOWN = 2
 ACTIONS = ("lesson", "lesson_answer", "lesson_next", "lesson_review", "lesson_restart")
 
 
@@ -17,14 +18,12 @@ class StalePractice(Exception):
 
 
 
-class DetailedLesson:
-    def __init__(self, db, key=KEY):
+class SavedPractice:
+    """One saved state per key. Every step changes the token, so an old screen cannot answer twice."""
+    def __init__(self, db, key):
         self.db = db
         self.key = key
-
-    @property
-    def book(self):
-        return coursebook.material(self.key)
+        self.row = key
 
     @staticmethod
     def install(db):
@@ -38,16 +37,17 @@ class DetailedLesson:
             create index if not exists grammar_lesson_day on grammar_lesson_attempts(day);
         """)
 
+    @staticmethod
+    def _empty():
+        raise NotImplementedError
+
     def _load(self):
-        row = self.db.execute("select token,state from grammar_lesson_session where lesson=?", (self.key,)).fetchone()
-        if row:
-            return row[0], json.loads(row[1])
-        return "", dict(run=0, index=0, queue=[], base=0, review=False, reviews=0, passed=False,
-                        result=None, step=0, due=None, last=None, remainingErrors=0, uncertain=0, recent=[])
+        row = self.db.execute("select token,state from grammar_lesson_session where lesson=?", (self.row,)).fetchone()
+        return (row[0], json.loads(row[1])) if row else ("", self._empty())
 
     def _store(self, previous, state):
         token = secrets.token_hex(8)
-        values = token, json.dumps(state, ensure_ascii=False), self.key
+        values = token, json.dumps(state, ensure_ascii=False), self.row
         if previous:
             change = self.db.execute("update grammar_lesson_session set token=?,state=? where lesson=? and token=?",
                                      (*values, previous))
@@ -57,6 +57,30 @@ class DetailedLesson:
         if change.rowcount != 1:
             raise StalePractice
         return token
+
+
+class DetailedLesson(SavedPractice):
+    def __init__(self, db, key=KEY):
+        super().__init__(db, key)
+
+    @property
+    def book(self):
+        return coursebook.material(self.key)
+
+    @staticmethod
+    def _empty():
+        return dict(run=0, index=0, queue=[], base=0, review=False, reviews=0, passed=False,
+                    result=None, step=0, due=None, last=None, remainingErrors=0, uncertain=0, recent=[])
+
+    def skip(self, day):
+        """The learner already knows the topic. The first review comes in a week instead of tomorrow."""
+        token, state = self._load()
+        if state["run"] or state["passed"]:
+            raise StalePractice
+        due = date.fromisoformat(day) + timedelta(days=INTERVALS[KNOWN])
+        state.update(passed=True, step=KNOWN, last=day, due=due.isoformat())
+        self._store(token, state)
+        return state["due"]
 
     @staticmethod
     def _summary(state, day):
@@ -76,7 +100,7 @@ class DetailedLesson:
             (select max(rowid) from grammar_lesson_attempts a where a.lesson=grammar_lesson_session.lesson) desc""")
         summaries = {k:self._summary(json.loads(raw),day) for k,raw in rows if k in coursebook.PLAN}
         due = sorted((s["due"],k) for k,s in summaries.items() if s["ready"])
-        active = [k for k,s in summaries.items() if not s["done"]]
+        active = [k for k,s in summaries.items() if s["started"] and not s["done"]]
         remaining = [k for k in coursebook.PLAN if not summaries.get(k,{}).get("passed")]
         # Respect a learner who starts at A2/B1/B2. Do not make them finish
         # beginner units to continue where they opted in.
@@ -181,7 +205,7 @@ class DetailedLesson:
         if not out["done"]:
             out["task"] = remember_tasks.public(self._task(state))
             if state["result"] is not None:
-                out["result"] = state["result"]
+                out["result"] = dict(state["result"], sheet=coursebook.topic(self.key, self._task(state)))
         else:
             # A learner can revisit the reasons after the retries. Keep this
             # out of the exercise payload, where it would reveal the answers.
@@ -219,13 +243,13 @@ class DetailedLesson:
         info = self._summary(state, day)
         attempt = None
         if action == "lesson":
-            if current:
+            if info["started"]:
                 return self._response(state, current, day)
             self._start(state, False)
         elif action == "lesson_review":
             if not info["ready"]:
                 raise StalePractice
-            if not info["done"]:
+            if info["started"] and not info["done"]:
                 return self._response(state, current, day)
             self._start(state, True)
         elif not current or current != token:
