@@ -1,0 +1,162 @@
+{
+  "be_present": [
+    {"context":"Я в саду.","example":"I am in the garden.","why":"С I нужна форма am, а с we — are."},
+    {"context":"Твой брат дома?","example":"Is your brother at home?","why":"В вопросе is или are оказывается перед подлежащим. Сверь число."},
+    {"context":"Она ещё не готова.","example":"She isn't ready yet.","why":"В отрицании not ставим после be. С she нужна форма is, с they — are."},
+    {"context":"Мы в саду.","example":"We are in the garden.","why":"С I нужна форма am, а с we — are."},
+    {"context":"Твои братья дома?","example":"Are your brothers at home?","why":"В вопросе is или are оказывается перед подлежащим. Сверь число."},
+    {"context":"Они ещё не готовы.","example":"They aren't ready yet.","why":"В отрицании not ставим после be. С she нужна форма is, с they — are."}
+  ],
+  "present_simple": [
+    {"context":"Я читаю перед сном.","example":"I read before bed.","why":"О привычке говорим в Present Simple. С he к read добавляется -s."},
+    {"context":"Магазин закрывается в семь.","example":"The shop closes at seven.","why":"Магазин — это it, поэтому closes. Для нескольких магазинов окончание -s у глагола исчезает."},
+    {"context":"Она учит французский по вечерам.","example":"She studies French in the evenings.","why":"С she у study меняется окончание на -ies. С we сохраняется study."},
+    {"context":"Он читает перед сном.","example":"He reads before bed.","why":"О привычке говорим в Present Simple. С he к read добавляется -s."},
+    {"context":"Магазины закрываются в семь.","example":"The shops close at seven.","why":"Магазин — это it, поэтому closes. Для нескольких магазинов окончание -s у глагола исчезает."},
+    {"context":"Мы учим французский по вечерам.","example":"We study French in the evenings.","why":"С she у study меняется окончание на -ies. С we сохраняется study."}
+  ],
+  "do_does": [
+    {"context":"Твоя дочь играет в теннис?","example":"Does your daughter play tennis?","why":"Does берёт на себя окончание третьего лица. После него нужна начальная форма play."},
+    {"context":"Я не ем мясо.","example":"I don't eat meat.","why":"После don't и doesn't остаётся eat. Проверь, кто отказывается от мяса."},
+    {"context":"Где ты работаешь?","example":"Where do you work?","why":"Вопросительное слово where идёт перед do или does, затем называем человека."},
+    {"context":"Твои дети играют в теннис?","example":"Do your children play tennis?","why":"Does берёт на себя окончание третьего лица. После него нужна начальная форма play."},
+    {"context":"Он не ест мясо.","example":"He doesn't eat meat.","why":"После don't и doesn't остаётся eat. Проверь, кто отказывается от мяса."},
+    {"context":"Где твоя мама работает?","example":"Where does your mother work?","why":"Вопросительное слово where идёт перед do или does, затем называем человека."}
+  ],
+  "there_is_are": [
+    {"context":"Внизу есть кафе.","example":"There is a café downstairs.","why":"Число определяет существительное после there is или there are."},
+    {"context":"Поблизости есть банкомат?","example":"Is there a cash machine nearby?","why":"Вопрос о наличии начинай с Is there для одного предмета или Are there для нескольких."},
+    {"context":"В холодильнике нет молока.","example":"There isn't any milk in the fridge.","why":"С неисчисляемым milk ставим isn't, а с множественным eggs — aren't."},
+    {"context":"Внизу есть два кафе.","example":"There are two cafés downstairs.","why":"Число определяет существительное после there is или there are."},
+    {"context":"Поблизости есть банкоматы?","example":"Are there any cash machines nearby?","why":"Вопрос о наличии начинай с Is there для одного предмета или Are there для нескольких."},
+    {"context":"В холодильнике нет яиц.","example":"There aren't any eggs in the fridge.","why":"С неисчисляемым milk ставим isn't, а с множественным eggs — aren't."}
+  ],
+  "present_continuous": [
+    {"context":"Я сейчас читаю новости.","example":"I'm reading the news now.","why":"Сейчас действие в процессе. Вспомни форму be перед reading. Привычку передаёт Present Simple."},
+    {"context":"Что ты сейчас готовишь?","example":"What are you cooking right now?","why":"В вопросе о процессе ставим are перед you. Если спрашиваешь про привычку, нужен do."},
+    {"context":"На этой неделе она работает дома.","example":"She's working from home this week.","why":"Для временной ситуации подходит is working. Обычный график можно описать словом works."},
+    {"context":"Я каждое утро читаю новости.","example":"I read the news every morning.","why":"Сейчас действие в процессе. Вспомни форму be перед reading. Привычку передаёт Present Simple."},
+    {"context":"Что ты обычно готовишь?","example":"What do you usually cook?","why":"В вопросе о процессе ставим are перед you. Если спрашиваешь про привычку, нужен do."},
+    {"context":"По пятницам она работает дома.","example":"She works from home on Fridays.","why":"Для временной ситуации подходит is working. Обычный график можно описать словом works."}
+  ],
+  "past_simple": [
+    {"context":"Вчера я купил билеты.","example":"I bought the tickets yesterday.","why":"У buy прошедшая форма bought. В отрицании прошлое уже выражено через didn't."},
+    {"context":"Ты видел Лиз вчера вечером?","example":"Did you see Liz last night?","why":"У see в утверждении форма saw. В вопросе с did возвращается see."},
+    {"context":"Когда они переехали в Йорк?","example":"When did they move to York?","why":"Вопрос о прошедшем событии требует did и начальной формы. В утверждении ставим -ed."},
+    {"context":"Вчера я не купил билеты.","example":"I didn't buy the tickets yesterday.","why":"У buy прошедшая форма bought. В отрицании прошлое уже выражено через didn't."},
+    {"context":"Я видел Лиз вчера вечером.","example":"I saw Liz last night.","why":"У see в утверждении форма saw. В вопросе с did возвращается see."},
+    {"context":"Они переехали в Йорк в июне.","example":"They moved to York in June.","why":"Вопрос о прошедшем событии требует did и начальной формы. В утверждении ставим -ed."}
+  ],
+  "much_many": [
+    {"context":"Сколько риса у нас осталось?","example":"How much rice do we have left?","why":"Определи, что измеряешь. Rice обозначает продукт, bags — отдельные упаковки."},
+    {"context":"Сколько времени нам нужно?","example":"How much time do we need?","why":"У time здесь значение «время», а минуты можно пересчитать по одной."},
+    {"context":"Сколько у тебя работы сегодня?","example":"How much work do you have today?","why":"Work в значении «работа» неисчисляемое. Tasks можно считать."},
+    {"context":"Сколько пакетов риса у нас осталось?","example":"How many bags of rice do we have left?","why":"Определи, что измеряешь. Rice обозначает продукт, bags — отдельные упаковки."},
+    {"context":"Сколько минут нам нужно?","example":"How many minutes do we need?","why":"У time здесь значение «время», а минуты можно пересчитать по одной."},
+    {"context":"Сколько у тебя задач сегодня?","example":"How many tasks do you have today?","why":"Work в значении «работа» неисчисляемое. Tasks можно считать."}
+  ],
+  "comparatives": [
+    {"context":"Автобус дешевле поезда.","example":"The bus is cheaper than the train.","why":"С коротким cheap используй -er, с expensive — more. Слово than вводит второй вариант."},
+    {"context":"Эта камера лучше моей.","example":"This camera is better than mine.","why":"У good и bad особые формы сравнения. Проверь better или worse перед than."},
+    {"context":"Это упражнение легче предыдущего.","example":"This exercise is easier than the previous one.","why":"Сравни форму easy с useful. У первой меняется окончание, перед второй нужно more."},
+    {"context":"Автобус дороже поезда.","example":"The bus is more expensive than the train.","why":"С коротким cheap используй -er, с expensive — more. Слово than вводит второй вариант."},
+    {"context":"Эта камера хуже моей.","example":"This camera is worse than mine.","why":"У good и bad особые формы сравнения. Проверь better или worse перед than."},
+    {"context":"Это упражнение полезнее предыдущего.","example":"This exercise is more useful than the previous one.","why":"Сравни форму easy с useful. У первой меняется окончание, перед второй нужно more."}
+  ],
+  "present_perfect": [
+    {"context":"Я работаю здесь уже год.","example":"I've worked here for a year.","why":"Если срок продолжается сейчас, используй have worked. Если речь о закончившемся периоде, подходит worked."},
+    {"context":"Ты когда-нибудь был в Канаде?","example":"Have you ever been to Canada?","why":"С ever можно спросить об опыте до сих пор. Для конкретного прошлого лета нужен Past Simple."},
+    {"context":"Пока мы продали три билета.","example":"We've sold three tickets so far.","why":"So far подводит промежуточный итог, last week обозначает закончившийся период."},
+    {"context":"Я проработал там год и уволился.","example":"I worked there for a year and then quit.","why":"Если срок продолжается сейчас, используй have worked. Если речь о закончившемся периоде, подходит worked."},
+    {"context":"Ты был в Канаде прошлым летом?","example":"Were you in Canada last summer?","why":"С ever можно спросить об опыте до сих пор. Для конкретного прошлого лета нужен Past Simple."},
+    {"context":"На прошлой неделе мы продали три билета.","example":"We sold three tickets last week.","why":"So far подводит промежуточный итог, last week обозначает закончившийся период."}
+  ],
+  "past_continuous": [
+    {"context":"Когда пришёл Дэн, я уже готовил чай.","example":"I was already making tea when Dan arrived.","why":"Уточни, началось ли действие до прихода гостя. В процессе — was making, отдельное событие — made."},
+    {"context":"В восемь вечера они ещё ужинали.","example":"They were still having dinner at eight.","why":"В первый момент ты видишь процесс, во втором называешь законченное действие."},
+    {"context":"Что ты делал в тот момент, когда зазвонил телефон?","example":"What were you doing when the phone rang?","why":"Для процесса нужна форма was или were с -ing. Отдельный звонок передаём через rang."},
+    {"context":"Когда пришёл Дэн, я приготовил чай.","example":"I made tea when Dan arrived.","why":"Уточни, началось ли действие до прихода гостя. В процессе — was making, отдельное событие — made."},
+    {"context":"Они поужинали в восемь вечера.","example":"They had dinner at eight.","why":"В первый момент ты видишь процесс, во втором называешь законченное действие."},
+    {"context":"Я мыл посуду, когда зазвонил телефон.","example":"I was washing the dishes when the phone rang.","why":"Для процесса нужна форма was или were с -ing. Отдельный звонок передаём через rang."}
+  ],
+  "first_conditional": [
+    {"context":"Если завтра будет тепло, мы пойдём плавать.","example":"If it's warm tomorrow, we'll go swimming.","why":"В реальном условии после if достаточно настоящего времени. В решении на будущее подходит will."},
+    {"context":"Ты позвонишь мне, если найдёшь ключи?","example":"Will you call me if you find the keys?","why":"Вопрос о результате начинается с will. Порядок частей предложения не меняет время после if."},
+    {"context":"Если автобус не придёт, я пойду пешком.","example":"If the bus doesn't come, I'll walk.","why":"В условии выбирай doesn't come или comes. Отрицание результата передаёт won't."},
+    {"context":"Если завтра будет холодно, мы останемся дома.","example":"If it's cold tomorrow, we'll stay home.","why":"В реальном условии после if достаточно настоящего времени. В решении на будущее подходит will."},
+    {"context":"Я позвоню тебе, если найду ключи.","example":"I'll call you if I find the keys.","why":"Вопрос о результате начинается с will. Порядок частей предложения не меняет время после if."},
+    {"context":"Если автобус придёт, я не пойду пешком.","example":"If the bus comes, I won't walk.","why":"В условии выбирай doesn't come или comes. Отрицание результата передаёт won't."}
+  ],
+  "passive_voice": [
+    {"context":"Письма отправляют каждое утро.","example":"The letters are sent every morning.","why":"Письма отправляют люди. Время выражает are или were, а sent остаётся тем же."},
+    {"context":"Механик починил мой велосипед.","example":"The mechanic repaired my bike.","why":"Обрати внимание, что оказалось в начале. Если это предмет ремонта, нужна форма be и третья форма глагола."},
+    {"context":"Когда построили этот мост?","example":"When was this bridge built?","why":"В пассивном вопросе ставь be перед подлежащим. Для одного объекта нужен was, для нескольких — were."},
+    {"context":"Письма отправили вчера.","example":"The letters were sent yesterday.","why":"Письма отправляют люди. Время выражает are или were, а sent остаётся тем же."},
+    {"context":"Мой велосипед починили вчера.","example":"My bike was repaired yesterday.","why":"Обрати внимание, что оказалось в начале. Если это предмет ремонта, нужна форма be и третья форма глагола."},
+    {"context":"Когда построили эти мосты?","example":"When were these bridges built?","why":"В пассивном вопросе ставь be перед подлежащим. Для одного объекта нужен was, для нескольких — were."}
+  ],
+  "ask_tell_let_make": [
+    {"context":"Учитель попросил нас подождать.","example":"The teacher asked us to wait.","why":"После asked и told называем человека, затем его действие с to. Принуждение или разрешение с made и let требуют формы без to."},
+    {"context":"Она велела мне уйти.","example":"She told me to leave.","why":"После told me нужен to, после let me ставь начальную форму без to."},
+    {"context":"Они попросили меня позвонить.","example":"They asked me to call.","why":"Отрицание в просьбе относится ко второму действию и стоит перед to."},
+    {"context":"Учитель заставил нас подождать.","example":"The teacher made us wait.","why":"После asked и told называем человека, затем его действие с to. Принуждение или разрешение с made и let требуют формы без to."},
+    {"context":"Она разрешила мне уйти.","example":"She let me leave.","why":"После told me нужен to, после let me ставь начальную форму без to."},
+    {"context":"Они попросили меня не звонить.","example":"They asked me not to call.","why":"Отрицание в просьбе относится ко второму действию и стоит перед to."}
+  ],
+  "try_stop": [
+    {"context":"Мы перестали читать.","example":"We stopped reading.","why":"После stop форма на -ing называет прерванное занятие. Инфинитив с to указывает цель паузы."},
+    {"context":"Я попробовал открыть окно, чтобы проветрить, но в комнате всё равно было душно.","example":"I tried opening the window to let some air in, but the room was still stuffy.","why":"Try doing описывает проверку способа. Try to do выделяет усилие. Иногда возможны оба варианта с разными акцентами."},
+    {"context":"Она перестала разговаривать с ним.","example":"She stopped talking to him.","why":"Что прекратилось? Если разговор закончился, подходит talking. Если ради разговора сделали паузу, нужно to talk."},
+    {"context":"Мы остановились, чтобы почитать.","example":"We stopped to read.","why":"После stop форма на -ing называет прерванное занятие. Инфинитив с to указывает цель паузы."},
+    {"context":"Я попытался открыть окно, но оно заело.","example":"I tried to open the window, but it was stuck.","why":"Try doing описывает проверку способа. Try to do выделяет усилие. Иногда возможны оба варианта с разными акцентами."},
+    {"context":"Она остановилась, чтобы с ним поговорить.","example":"She stopped to talk to him.","why":"Что прекратилось? Если разговор закончился, подходит talking. Если ради разговора сделали паузу, нужно to talk."}
+  ],
+  "past_perfect": [
+    {"context":"Когда я вошёл, фильм уже начался.","example":"When I came in, the film had already started.","why":"Когда я вошёл, фильм уже шёл или только начался? Had started показывает, что начало было раньше."},
+    {"context":"До нашей первой встречи я никогда не слышал о ней.","example":"Before we first met, I had never heard of her.","why":"Первая встреча задаёт точку в прошлом. Для опыта до неё ставим had и третью форму."},
+    {"context":"К полудню они уже приняли решение.","example":"By noon they had already made a decision.","why":"К моменту в прошлом проверяешь наличие результата. Отрицание меняет had на hadn't."},
+    {"context":"Когда я вошёл, фильм начался.","example":"When I came in, the film started.","why":"Когда я вошёл, фильм уже шёл или только начался? Had started показывает, что начало было раньше."},
+    {"context":"До нашей первой встречи я уже читал её книгу.","example":"Before we first met, I had already read her book.","why":"Первая встреча задаёт точку в прошлом. Для опыта до неё ставим had и третью форму."},
+    {"context":"К полудню они ещё не приняли решение.","example":"By noon they hadn't made a decision yet.","why":"К моменту в прошлом проверяешь наличие результата. Отрицание меняет had на hadn't."}
+  ],
+  "remember_forms": [
+    {"context":"Я помню, как кормил кота.","example":"I remember feeding the cat.","why":"Пережитый эпизод передаёт doing. Если человек вспомнил о задаче вовремя, подходит to do."},
+    {"context":"Я вспомнил, как выключал утюг.","example":"I remembered turning off the iron.","why":"Форма remembered относит воспоминание в прошлое. Для выбора второй формы реши, что произошло первым."},
+    {"context":"Ты помнишь, как подписывал этот договор?","example":"Do you remember signing this contract?","why":"Вопрос об уже пережитом опыте требует формы на -ing, напоминание о задаче — to и глагола."},
+    {"context":"Я не забыл покормить кота.","example":"I remembered to feed the cat.","why":"Пережитый эпизод передаёт doing. Если человек вспомнил о задаче вовремя, подходит to do."},
+    {"context":"Я не забыл выключить утюг.","example":"I remembered to turn off the iron.","why":"Форма remembered относит воспоминание в прошлое. Для выбора второй формы реши, что произошло первым."},
+    {"context":"Не забудь подписать этот договор.","example":"Remember to sign this contract.","why":"Вопрос об уже пережитом опыте требует формы на -ing, напоминание о задаче — to и глагола."}
+  ],
+  "past_deductions": [
+    {"context":"Должно быть, они пропустили поезд.","example":"They must have missed the train.","why":"Сравни уверенный вывод must have с одной из возможных версий might have. Следом идёт третья форма."},
+    {"context":"Не может быть, чтобы она забыла встречу.","example":"She can't have forgotten the meeting.","why":"Для уверенности, что событие невозможно, подойдёт can't have. Must have передаёт уверенность в обратном."},
+    {"context":"Возможно, он взял мою сумку.","example":"He might have taken my bag.","why":"Догадка касается прошлого, поэтому после модального глагола ставь have и форму taken."},
+    {"context":"Возможно, они пропустили поезд.","example":"They might have missed the train.","why":"Сравни уверенный вывод must have с одной из возможных версий might have. Следом идёт третья форма."},
+    {"context":"Она, должно быть, забыла встречу.","example":"She must have forgotten the meeting.","why":"Для уверенности, что событие невозможно, подойдёт can't have. Must have передаёт уверенность в обратном."},
+    {"context":"Не может быть, чтобы он взял мою сумку.","example":"He can't have taken my bag.","why":"Догадка касается прошлого, поэтому после модального глагола ставь have и форму taken."}
+  ],
+  "third_conditional": [
+    {"context":"Если бы я знал адрес тогда, я бы приехал.","example":"If I had known the address, I would have come.","why":"Упущенная возможность требует had в условии и would have в результате. Если время ещё есть, подходят настоящее время и will."},
+    {"context":"Если бы мы не заблудились, мы бы пришли вовремя.","example":"If we hadn't got lost, we would have arrived on time.","why":"Найди причину в прошлом и верни её в часть с if. Проверяй, где именно стоит отрицание."},
+    {"context":"Ты бы остался вчера, если бы я попросил?","example":"Would you have stayed yesterday if I had asked?","why":"Для воображаемого прошлого результата нужны would have и третья форма. В вопросе would встаёт перед подлежащим."},
+    {"context":"Если я узнаю адрес, я приеду.","example":"If I find out the address, I'll come.","why":"Упущенная возможность требует had в условии и would have в результате. Если время ещё есть, подходят настоящее время и will."},
+    {"context":"Если бы мы взяли карту, мы бы не заблудились.","example":"If we had taken a map, we wouldn't have got lost.","why":"Найди причину в прошлом и верни её в часть с if. Проверяй, где именно стоит отрицание."},
+    {"context":"Я бы остался вчера, если бы ты попросил.","example":"I would have stayed yesterday if you had asked.","why":"Для воображаемого прошлого результата нужны would have и третья форма. В вопросе would встаёт перед подлежащим."}
+  ],
+  "passive_infinitive": [
+    {"context":"Лиза хочет, чтобы её пригласили на ужин.","example":"Lisa wants to be invited to dinner.","why":"Кто получит приглашение? Если это другой человек, назови его после wants перед to be invited."},
+    {"context":"Он хочет сфотографировать команду.","example":"He wants to photograph the team.","why":"Здесь после want нужен инфинитив. Определи, кто будет фотографом, а кто попадёт на снимок."},
+    {"context":"Он вошёл, никого не спросив.","example":"He came in without asking anyone.","why":"После without нужна форма на -ing. Если действуют по отношению к тебе, подойдёт being и третья форма."},
+    {"context":"Лиза хочет, чтобы её брата пригласили на ужин.","example":"Lisa wants her brother to be invited to dinner.","why":"Кто получит приглашение? Если это другой человек, назови его после wants перед to be invited."},
+    {"context":"Он хочет, чтобы его сфотографировали.","example":"He wants to be photographed.","why":"Здесь после want нужен инфинитив. Определи, кто будет фотографом, а кто попадёт на снимок."},
+    {"context":"Он вошёл без приглашения.","example":"He came in without being invited.","why":"После without нужна форма на -ing. Если действуют по отношению к тебе, подойдёт being и третья форма."}
+  ],
+  "seem_perfect": [
+    {"context":"Похоже, он работает в этом театре.","example":"He seems to work at this theatre.","why":"Когда сделан вывод и когда происходило действие? Для более раннего действия используй to have worked."},
+    {"context":"Похоже, кот уже съел рыбу.","example":"The cat seems to have eaten the fish.","why":"Сейчас вывод передаётся через seems, в прошлом — seemed. В обоих случаях еда закончилась до того, как это заметили."},
+    {"context":"На встрече он казался усталым.","example":"At the meeting, he seemed to be tired.","why":"Если состояние совпадало с впечатлением, достаточно to be. Для более раннего состояния подходит to have been."},
+    {"context":"Похоже, раньше он работал в этом театре.","example":"He seems to have worked at this theatre.","why":"Когда сделан вывод и когда происходило действие? Для более раннего действия используй to have worked."},
+    {"context":"Тогда показалось, что кот уже съел рыбу.","example":"The cat seemed to have eaten the fish.","why":"Сейчас вывод передаётся через seems, в прошлом — seemed. В обоих случаях еда закончилась до того, как это заметили."},
+    {"context":"Похоже, вчера он был очень уставшим.","example":"He seems to have been very tired yesterday.","why":"Если состояние совпадало с впечатлением, достаточно to be. Для более раннего состояния подходит to have been."}
+  ]
+}
