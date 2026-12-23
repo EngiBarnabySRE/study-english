@@ -2,75 +2,34 @@
 .grammar h2{font-size:24px;letter-spacing:-.6px;line-height:1.18;margin:0 0 14px;text-wrap:pretty}
 .grammar p{font-size:15px;line-height:1.47;text-wrap:pretty}
 .grammar header small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.grammar .gr-level-switch{width:100%;justify-content:space-between;margin:-10px 0 14px;padding:0 13px;color:var(--accent);background:var(--tint);font-size:15px}
-.grammar .gr-level-switch span{display:flex;align-items:center;gap:5px}
 .grammar .gr-level-label{margin:0 4px;font-size:15px}
 .grammar .gr-level-label small{font-size:13px}
 .grammar .levels{display:flex;gap:4px;border-radius:17px;padding:4px;background:var(--rule);margin:7px 0 14px}
 .grammar .levels button{flex:1;color:var(--muted);font-size:16px}
 .grammar .levels button[aria-pressed=true]{color:#fff;background:var(--primary);box-shadow:var(--lift)}
-.grammar .gr-next{margin-bottom:14px}
-.lesson-list{padding:0 15px;border-radius:20px}
-.lesson-list button{width:100%;text-align:left;display:grid;grid-template-columns:38px 1fr 18px;gap:11px;line-height:1.3;border-radius:0;padding:15px 0}
-.lesson-list button+button{border-top:1px solid var(--rule)}
-.lesson-number{height:38px;border-radius:13px;display:grid;place-items:center;background:var(--tint);color:var(--accent)}
-.lesson-number.complete,.options button.right{color:var(--ok);background:var(--okbg)}
-.lesson-list small{font-size:13px;font-weight:400;margin-top:5px}
-.lesson-list svg{color:var(--muted)}
-.lesson-list .complete svg{color:var(--ok)}
-.grammar .grammar-note{margin:18px 6px;font-size:14px}
-.theory>p,.result-info p{color:var(--text)}
+.options button.right{color:var(--ok);background:var(--okbg)}
 .paired{margin:18px 0;background:var(--tint);border-radius:16px;padding:2px 15px}
 .paired div{padding:14px 0}
 .paired div+div{border-top:1px solid var(--rule)}
 .paired b{color:var(--accent);font-size:17px;line-height:1.4}
 .paired p{margin-top:4px}
-.self-test{display:flex;gap:8px}
-.self-test svg{color:var(--accent);flex-shrink:0;margin-top:1px}
-.practice progress{height:6px;margin:10px 0 14px}
-.practice .line small{font-size:13px}
-.task-prompt{font-size:23px;letter-spacing:-.4px;line-height:1.4;font-weight:550;margin:15px 0 20px}
-.task-prompt b{color:var(--accent);padding-inline:4px;border-radius:6px;background:var(--tint)}
 .options{display:grid;gap:8px}
 .options button{justify-content:flex-start;line-height:1.3;min-height:48px;padding:9px 13px;background:var(--bg);text-align:left;font-size:17px}
 .options button:disabled{cursor:default;opacity:1}
 .options button span{min-width:22px;font-size:13px;opacity:.78}
 .options button.wrong{color:var(--fail);background:var(--failbg)}
 .options svg{margin-left:auto;flex-shrink:0}
-.result-info{margin:18px 0 0}
-.result-info p{margin-top:4px}
-.practice details{margin:16px 0 -9px}
-.practice summary{justify-content:flex-start;gap:8px}
-.practice .theory{padding-bottom:8px}
 .grammar-done{text-align:center}
 .grammar-done>svg{color:var(--ok);margin:15px 0}
 .grammar-done button{margin:14px auto 0}
 .grammar .gr-tabs{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:3px;background:var(--rule);border-radius:16px;padding:4px;margin:-9px 0 18px}
 .grammar .gr-tabs button{min-height:40px;font-size:clamp(12px,3.65vw,15px);padding:0 2px;color:var(--muted);white-space:nowrap}
 .grammar .gr-tabs [aria-pressed=true]{background:var(--paper);color:var(--accent);box-shadow:var(--lift);border-radius:12px}
-.grammar .gr-next h2,.grammar .gr-response h2{margin:7px 0 12px}
-.grammar .gr-next progress{display:block;height:6px;margin-bottom:14px}
-.grammar .gr-next small,.grammar .gr-response>small{font-size:14px;font-weight:550;color:var(--accent)}
-.grammar .gr-next .primary,.grammar .gr-schedule,.grammar .gr-entry,.grammar .gr-fixed{margin-top:14px}
-.grammar .gr-stats{display:grid;margin-top:18px;font-size:15px;padding-bottom:10px}
-.grammar .gr-stats>b{margin-bottom:8px}
-.grammar .gr-stats .line{padding:10px 0;color:var(--muted)}
-.grammar .gr-stats .line+.line{border-top:1px solid var(--rule)}
-.grammar .gr-stats b{color:var(--text);font-variant-numeric:tabular-nums;flex-shrink:0}
-.grammar .gr-entry{padding-bottom:8px}
-.grammar .gr-entry p{margin:7px 0;color:var(--text)}
-.grammar .gr-entry details b{display:block;color:var(--accent)}
-.grammar .gr-entry .link{padding-left:0}
-.grammar .gr-response form,.grammar .gr-grade{display:grid;gap:12px;margin-top:16px}
-.grammar .gr-response .paired b{color:var(--text)}
-.grammar .gr-response .paired div:last-child b{color:var(--accent)}
-.grammar .gr-response p:first-of-type{color:var(--text);margin-bottom:12px}
-.grammar .gr-response label,.grammar .gr-response textarea{font-size:16px}
-.grammar .gr-grade{grid-template-columns:1fr 1fr}
+.grammar .gr-grade{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
 .grammar .gr-grade button{min-height:52px;color:var(--fail);background:var(--failbg);padding:0 2px}
 .grammar .gr-grade button+button{color:var(--ok);background:var(--okbg)}
 .grammar .actions .link{width:100%;margin-top:6px}
-@media(max-width:359px){.grammar h2{font-size:21px}.task-prompt{font-size:20px}.lesson-list button{font-size:15px}}
+@media(max-width:359px){.grammar h2{font-size:21px}}
 .cd-all{margin:16px 0 4px}
 .cd-topic{margin-top:14px;padding-block:6px}
 .cd-topic>summary{gap:10px;line-height:1.3;padding:8px 0;color:var(--text);font-size:17px}

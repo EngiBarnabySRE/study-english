@@ -1,4 +1,3 @@
-import {ArrowRight, BookOpen} from 'lucide-react'
 import './lesson-banner.css'
 
 export function Passport(){
@@ -25,17 +24,4 @@ export function Passport(){
     </g>
     <path d="m117 90 2 8 8 2-8 2-2 8-2-8-8-2 8-2ZM20 2l1.5 5.5L27 9l-5.5 1.5L20 16l-1.5-5.5L13 9l5.5-1.5Z" fill="#fff"/>
   </svg>
-}
-
-export function LessonBanner({onClick,disabled,label='Открыть урок'}:{
-  onClick:()=>void,disabled:boolean,label?:string
-}){
-  return <button className="lesson-banner" onClick={onClick} disabled={disabled}>
-    <span>
-      <small><BookOpen size={15}/>Подробный урок · B2</small>
-      <b lang="en">Remember doing<br/>или remember to do?</b>
-      <span>{label}<ArrowRight size={17}/></span>
-    </span>
-    <Passport/>
-  </button>
 }

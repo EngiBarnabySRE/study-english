@@ -22,8 +22,8 @@ from .cards import Conflict, StorageFull
 from .chat import Pairing, click, known_list, render
 from .introduction import DECK, METHOD, WELCOME
 from .friends import ALPHABET
-from .grammar import StalePractice
-from .grammar_chat import practice_screen
+from .grammar_chat import sheet_screen
+from .grammar_lesson import StalePractice
 
 log = logging.getLogger(__name__)
 
@@ -359,7 +359,7 @@ async def serve_bot(cfg, store, *, local_username=None, pairing=None, ready=None
             await query.answer("Нет доступа.")
             return
         try:
-            update = await practice_screen(store, uid, query.data)
+            update = await sheet_screen(store, uid, query.data)
         except (StalePractice, ValueError, StorageFull):
             await query.answer("Открой тему заново через /grammar.")
             return
@@ -482,7 +482,7 @@ async def serve_bot(cfg, store, *, local_username=None, pairing=None, ready=None
             return
         if cmd == "/week":
             if not has_profile(cfg.root, uid):
-                await message.answer("Для первого отчёта начни занятие через /study или /grammar.", reply_markup=kb)
+                await message.answer("Для первого отчёта начни занятие через /study.", reply_markup=kb)
                 return
             try:
                 report = await store.call(uid, "report")
@@ -508,7 +508,7 @@ async def serve_bot(cfg, store, *, local_username=None, pairing=None, ready=None
                                      " Расписание — по воскресеньям после 18:00 по времени сервера.\n"
                                      "/weekly on — включить\n/weekly off — выключить\n/week — получить один отчёт")
         elif cmd == "/grammar":
-            await message.answer(**await practice_screen(store, uid))
+            await message.answer(**await sheet_screen(store, uid))
         elif cmd in ("/study", "/sets") or (not link and cmd == "/start"):
             if cmd == "/start":
                 await message.answer("Репетитор · Английский\n\nВспомни значение слова в предложении. "
@@ -558,7 +558,7 @@ async def serve_bot(cfg, store, *, local_username=None, pairing=None, ready=None
                    if link else "") +
                 "/study — заниматься в чате\n/sets — выбрать набор или основную колоду\n"
                 "/known — список «Уже знаю» и возврат карточек в обучение\n"
-                "/grammar — грамматика в контексте\n"
+                "/grammar — шпаргалки по грамматике\n"
                 "/stats — прогресс по карточкам\n/week — итоги семи дней\n"
                 "/weekly on — получать отчёты по воскресеньям\n/weekly off — отключить отчёты\n"
                 "/pace — темп, совет по нагрузке и автооптимизация FSRS\n"
@@ -628,7 +628,7 @@ async def serve_bot(cfg, store, *, local_username=None, pairing=None, ready=None
             ("start", "Открыть «Сегодня»" if link else "Начать занятие"),
             ("study", "Заниматься в чате"), ("sets", "Выбрать набор или основную колоду"),
             ("known", "Уже знаю · вернуть карточки в обучение"),
-            ("grammar", "Грамматика в контексте"), ("stats", "Прогресс по карточкам"),
+            ("grammar", "Шпаргалки по грамматике"), ("stats", "Прогресс по карточкам"),
             ("pace", "Темп, совет по нагрузке и автооптимизация FSRS"),
             ("limit", "Лимит новых карточек в день"),
             ("week", "Отчёт за семь дней"), ("weekly", "Настроить воскресные отчёты"),

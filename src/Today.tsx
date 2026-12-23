@@ -1,5 +1,5 @@
 import {Fragment,useState} from 'react'
-import {ArrowRight,BookOpen,ChartNoAxesColumn,Check,ChevronRight,CircleHelp,ClipboardCheck,Compass,Flame,Gauge,GraduationCap,House,Layers,LibraryBig,MessagesSquare,NotebookPen,PenLine,Settings2,Target,Users} from 'lucide-react'
+import {ArrowRight,BookOpen,ChartNoAxesColumn,Check,ChevronRight,CircleHelp,ClipboardCheck,Compass,Flame,Gauge,GraduationCap,House,Layers,LibraryBig,MessagesSquare,NotebookPen,PenLine,ScrollText,Settings2,Target,Users} from 'lucide-react'
 import type {Snapshot} from './main'
 import {CourseBanner} from './GrammarCourse'
 import './today.css'
@@ -10,22 +10,21 @@ export type Overview={
   calendar:{day:string,count:number}[],week:Record<string,number>,right:Record<string,number>,
   daily:Record<string,number>,forecast:number[],gained:number,trend:number[],badges:[string,boolean][],
   drillCompleted:boolean,writingCompleted:boolean,
-  grammar:{due:number,next:string,title:string,solved:number,total:number,errors:number},
-  course:{due:number,solved:number,total:number,level:string,title:string,active:boolean,errors:number},
+  course:{due:number,solved:number,total:number,level:string,title:string,active:boolean,errors:number,tests:number,units:number},
   drills:{errors:number,modes:{name:string,attempts:number,correct:number}[]},
   dialogues:{completed:number,total:number,title:string},
   reading:{key:string,title:string,level:string,topic:string}
 }
 export type HubPanel='home'|'practice'|'stats'|'mistakes'
-export type Course='cards'|'settings'|'pick'|'drills'|'grammar'|'course'|'dialogues'|'reading'|'library'|'feedback'|'friends'|'diary'|'start'|'guide'|HubPanel
-export type Intent='quick'|'review'|'errors'|'next'|'menu'|'remember'|'known'
+export type Course='cards'|'settings'|'pick'|'drills'|'sheets'|'course'|'dialogues'|'reading'|'library'|'feedback'|'friends'|'diary'|'start'|'guide'|HubPanel
+export type Intent='quick'|'review'|'errors'|'next'|'menu'|'known'
 type Props={d:Overview, screen:HubPanel, go:(where:Course,initial?:Intent)=>void,
   setGoal:(n:number)=>void, busy:boolean, feedback:boolean, initData:string}
 const plural=new Intl.PluralRules('ru')
 function days(n:number){const form=plural.select(n);return n+' '+(form==='one'?'день':form==='few'?'дня':'дней')}
 function activities(n:number){const form=plural.select(n);return n+' '+(form==='one'?'занятие':form==='few'?'занятия':'занятий')}
 const date=(d:string)=>new Date(d+'T12:00')
-const icons={cards:Layers,diary:GraduationCap,grammar:BookOpen,course:BookOpen,drills:PenLine,reading:NotebookPen,dialogues:MessagesSquare,
+const icons={cards:Layers,diary:GraduationCap,sheets:ScrollText,course:BookOpen,drills:PenLine,reading:NotebookPen,dialogues:MessagesSquare,
   mistakes:ClipboardCheck,library:LibraryBig,friends:Users}
 type Row={to:keyof typeof icons, title:string, note:string, done?:boolean,intent?:Intent}
 const friends:Row={to:'friends', title:'Друзья', note:'Пригласить в Telegram и сравнить результаты'}
@@ -49,18 +48,15 @@ export function Today({d,screen,go,setGoal,busy,feedback,initData}:Props){
   const s=d.state
   const [fresh,learning,review]=s.counts
   const answered=s.week[6].reviews
-  const g=d.grammar
   const c=d.course
-  const takeShort=g.due>0&&!c.due
-  const mistakes=g.errors+c.errors+d.drills.errors
+  const mistakes=c.errors+d.drills.errors
   const titles={home:'Сегодня',practice:'Практика',stats:'Прогресс',mistakes:'Дневник ошибок'}
   const plan:Row[]=[
     {to:'cards',title:'Карточки',note:s.card?'Новые '+fresh+' · В работе '+learning+' · Повторить '+review:
       s.extra_options.length?'Можно взять ещё новых карточек':'Сейчас нет карточек в очереди',
       done:answered>=5||((!s.card||s.extra_today)&&answered>0)},
-    {to:takeShort?'grammar':'course',title:g.due||c.due?'Повторить грамматику':'Грамматика',
-      note:takeShort?'Короткий урок · '+g.title:c.level+' · '+c.title,
-      intent:takeShort?'review':'next',done:d.writingCompleted||(d.daily.grammar||0)>=4},
+    {to:'course',title:c.due?'Повторить грамматику':'Грамматика',note:c.level+' · '+c.title,
+      intent:'next',done:d.writingCompleted||(d.daily.grammar||0)>=4},
     {to:'drills',title:'Тренировка слов',note:d.drills.errors?'Ошибок для повтора · '+d.drills.errors:'До пяти заданий на запоминание',
       intent:d.drills.errors?'errors':'quick',done:d.drillCompleted||(d.daily.drills||0)>=5},
     {to:'reading',title:'Текст дня · '+d.reading.level,note:d.reading.title,done:!!d.daily.reading},
@@ -75,8 +71,8 @@ export function Today({d,screen,go,setGoal,busy,feedback,initData}:Props){
   const extras:Row[]=[
     {to:'library',title:'Наборы и поиск',note:'Готовые и личные подборки'},
     {to:'drills',title:'Тренировка слов',note:'Темы, уровни, 14 видов заданий и аудирование'},
-    {to:'grammar',title:'Короткие уроки',note:'Грамматика от A1 до B2 · '+g.solved+' из '+g.total},
-    {to:'mistakes',title:'Дневник ошибок',note:mistakes?'Ещё раз разобрать · '+mistakes:'Слова, курс и короткие уроки'},
+    {to:'sheets',title:'Шпаргалки',note:'Формы и алгоритм ко всем '+c.total+' темам'},
+    {to:'mistakes',title:'Дневник ошибок',note:mistakes?'Ещё раз разобрать · '+mistakes:'Слова и курс грамматики'},
     {to:'reading',title:'Чтение',note:'Текст дня и библиотека'},
     {to:'dialogues',title:'Диалоги',note:'Разговоры от A1 до B2 · '+d.dialogues.total},
     friends
@@ -104,7 +100,7 @@ export function Today({d,screen,go,setGoal,busy,feedback,initData}:Props){
           {target<d.goal&&<p>Сегодня карточек в очереди нет, поэтому достаточно четырёх разделов.</p>}
           <div>{[1,2,3,4,5].map(n=><button key={n} disabled={busy} aria-pressed={d.goal===n}
             onClick={()=>{setEdit(false);setGoal(n)}}>{n}</button>)}</div>
-          <p>Карточки и тренировку засчитываем после пяти ответов или раньше, если задания закончились. Для грамматики достаточно четырёх ответов, одного самостоятельного перевода или пары заданий на повторение подробного урока. Для чтения и диалогов — по одной истории. Порядок выбираешь сам.</p>
+          <p>Карточки и тренировку засчитываем после пяти ответов или раньше, если задания закончились. Для грамматики достаточно четырёх ответов, одного самостоятельного перевода или пары заданий на повторение. Для чтения и диалогов — по одной истории. Порядок выбираешь сам.</p>
         </div>}
         <button className="start-today" disabled={busy} onClick={()=>next?go(next.to,next.intent):go('practice')}>
           {next?(done?'Продолжить':'Начать занятие'):'Открыть практику'}<ArrowRight size={19}/>
@@ -133,7 +129,6 @@ export function Today({d,screen,go,setGoal,busy,feedback,initData}:Props){
       <p className="hub-hint">{mistakes?'Вернись к заданиям, которые вызвали трудности.':'Здесь появятся задания, в которых ты ошибся. Пока можно потренироваться в любом разделе.'}</p>
       <Rows go={go} items={[
         {to:'diary',title:'Курс грамматики',note:'Ошибок для разбора · '+c.errors},
-        {to:'grammar',title:'Короткие уроки',note:'Ошибок для разбора · '+g.errors,intent:'errors'},
         {to:'drills',title:'Тренировка слов',note:'Ошибок для повтора · '+d.drills.errors,intent:d.drills.errors?'errors':'menu'},
         {to:'cards',title:'Карточки Anki',note:'Забытые слова возвращаются по расписанию'}
       ]}/>

@@ -5,7 +5,7 @@ import { ArrowLeft, BookOpen, ChartNoAxesColumn, ChevronDown, ChevronsUp, Circle
 import './style.css'
 import { Bookmark, ChevronRight, LibraryBig, PanelsTopLeft, Search } from 'lucide-react'
 import { cardCount, Drawing, Library } from './Library'
-import { Grammar } from './Grammar'
+import { CheatSheets } from './CheatSheets'
 import {GrammarCourse} from './GrammarCourse'
 import { CourseDiary } from './CourseDiary'
 import { Drills } from './Drills'
@@ -87,6 +87,7 @@ function App(){
   const [overview,summary]=useState<Overview>()
   const [origin,source]=useState<HubPanel|'cards'>('home')
   const [intent,mode]=useState<Intent>('menu')
+  const [topic,aim]=useState<string>()
   const [show, reveal] = useState(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
@@ -190,7 +191,7 @@ function App(){
     }
     source(hub(panel)?panel:panel==='guide'?'home':'cards')
     trail.current=[]
-    mode(initial)
+    mode(initial);aim(undefined)
     if(to==='library')library(initial==='known'?'known':'browse')
     else open(to)
   }
@@ -231,9 +232,8 @@ function App(){
       setGoal={goal=>void req('/today',{goal},'home')}/>
   </main>
   if(panel==='course')return <main>{alert}<GrammarCourse {...child} quick={intent==='next'}
-    short={()=>{mode('menu');open('grammar')}}/></main>
-  if(panel==='grammar')return <main>{alert}<Grammar {...child} course={()=>{mode('menu');open('course')}}
-    initial={intent==='review'||intent==='errors'||intent==='next'||intent==='remember'?intent:'roadmap'}/></main>
+    start={topic} sheets={()=>open('sheets')}/></main>
+  if(panel==='sheets')return <main>{alert}<CheatSheets {...child} lesson={key=>{mode('menu');aim(key);open('course')}}/></main>
   if(panel==='diary')return <main>{alert}<CourseDiary {...child} course={()=>{mode('menu');open('course')}}/></main>
   if(panel==='drills')return <main>{alert}<Drills {...child}
     initial={intent==='quick'||intent==='errors'?intent:'menu'}/></main>
@@ -284,7 +284,7 @@ function App(){
         <span>Выбрать набор<small>Выбери уровень, тему, цель или фразовые глаголы.</small></span>
         <ChevronRight size={20}/>
       </button>
-      <button className="surface option" disabled={busy} onClick={()=>go('grammar')}>
+      <button className="surface option" disabled={busy} onClick={()=>go('course')}>
         <span className="option-art"><BookOpen size={27}/></span>
         <span>Грамматика<small>Разбери правило на примере и попробуй применить его в жизни.</small></span>
         <ChevronRight size={20}/>
@@ -295,7 +295,7 @@ function App(){
       <div className="library-bar">
         <button onClick={()=>library('browse')} disabled={busy}><LibraryBig size={18}/>Наборы</button>
         <button onClick={()=>library('find')} disabled={busy}><Search size={17}/>Поиск</button>
-        <button onClick={()=>go('grammar')} disabled={busy}><BookOpen size={18}/>Грамматика</button>
+        <button onClick={()=>go('course')} disabled={busy}><BookOpen size={18}/>Грамматика</button>
       </div>
       {state.active!=='all' && <div className="scope">
         <span>{card?.review?'Новые из набора «'+state.deck+'»':'Повторения из всей колоды'}</span>

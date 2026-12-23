@@ -1,15 +1,17 @@
 import {useEffect,useRef,useState} from 'react'
-import {ArrowLeft,ArrowRight,Check,ChevronDown,CircleCheck,CalendarDays,Lightbulb,RotateCcw,Undo2} from 'lucide-react'
+import {ArrowLeft,ArrowRight,Check,ChevronDown,CircleCheck,CalendarDays,Lightbulb,RotateCcw,Undo2,Zap} from 'lucide-react'
 import {RememberGuide} from './RememberGuide'
 import {CourseGuide,type Content} from './CourseGuide'
 import {LessonTheory} from './LessonTheory'
 import {hush,Speak} from './Speak'
+import {SheetPeek,type Api} from './Sheet'
+import {Quiz} from './Quiz'
 import './remember.css'
 
-export const deepKey='remember_forms'
-type Skill='meaning'|'time'|'transfer'|'circle'
+const deepKey='remember_forms'
+type Skill='meaning'|'time'|'transfer'|'circle'|'test'
 export type Task={
-  id:string, kind:'choice'|'order'|'write', skill:Skill, stage:'guided'|'mixed'|'story'|'circle'|'recall'|'review',
+  id:string, kind:'choice'|'order'|'write', skill:Skill, stage:'guided'|'mixed'|'story'|'circle'|'recall'|'review'|'test',
   context:string, prompt:string, options:string[], scene?:string, hint?:string
 }
 export type LessonProgress={
@@ -17,7 +19,7 @@ export type LessonProgress={
   review:boolean,passed:boolean,remainingErrors:number,
   recent:{day:string,gap:number,right:number,total:number}[]
 }
-export type Feedback={answer:string,example:string,correct:boolean,why:string,tip?:string,topic?:string,uncertain?:boolean}
+export type Feedback={answer:string,example:string,correct:boolean,why:string,tip?:string,topic?:string,sheet?:string,uncertain?:boolean}
 type Session=LessonProgress&{
   token:string,task?:Task,retry:boolean,errors:number,uncertain:number,stats:Partial<Record<Skill,{right:number,total:number}>>,
   recap?:{
@@ -28,9 +30,9 @@ type Session=LessonProgress&{
 }
 type Action='lesson'|'lesson_review'|'lesson_restart'|'lesson_answer'|'lesson_next'
 type Page='theory'|'compare'|'practice'
-type Props={initial:LessonProgress, api:(body:object)=>Promise<Session>,close:()=>void,guide:boolean,content?:Content}
-const stages={guided:'С опорой на пример',mixed:'Самостоятельный перевод',story:'Диалог',circle:'Второй круг',recall:'Из прошлых уроков',review:'Повторение'}
-const skills={meaning:'Эпизод или задача',time:'Время воспоминания',transfer:'Остановка или цель',circle:'Второй круг'}
+type Props={initial:LessonProgress, api:Api,close:()=>void,guide:boolean,content?:Content}
+const stages={guided:'С опорой на пример',mixed:'Самостоятельный перевод',story:'Диалог',circle:'Второй круг',recall:'Из прошлых уроков',review:'Повторение',test:'Тест'}
+const skills={meaning:'Эпизод или задача',time:'Время воспоминания',transfer:'Остановка или цель',circle:'Второй круг',test:'Тест'}
 const kinds={choice:'Выбор формы',order:'Сборка фразы',write:'Свой перевод'}
 const dateLabel=(s:string)=>new Date(s+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long'})
 
@@ -40,7 +42,8 @@ export function lessonAction(d:LessonProgress){
   return d.done?'Посмотреть итог':'К практике'
 }
 
-export function Problem({session:s,send,busy,label}:{label?:string,session:Pick<Session,'task'|'result'|'retry'|'index'|'total'>,send:(text:string)=>void,busy:boolean}){
+/** After a mistake the cheat sheet of the topic is one tap away. */
+export function Problem({session:s,send,busy,label,api,quiz}:{label?:string,quiz?:boolean,api:Api,session:Pick<Session,'task'|'result'|'retry'|'index'|'total'>,send:(text:string)=>void,busy:boolean}){
   const t=s.task!,r=s.result
   const [draft,type]=useState('')
   const [order,pick]=useState<number[]>([])
@@ -89,7 +92,7 @@ export function Problem({session:s,send,busy,label}:{label?:string,session:Pick<
       </>}
       {r&&<div role="status" className={'rl-feedback '+(r.correct?'good':'again')}>
         <strong>{r.correct?<Check size={20}/>:<RotateCcw size={17}/>}
-          {r.correct?'Верно':r.uncertain?'Сравни с примером':s.retry?'Разберём ещё раз':'Вернёмся к этой фразе'}</strong>
+          {r.correct?'Верно':r.uncertain?'Сравни с примером':s.retry?'Разберём ещё раз':quiz?'Неверно':'Вернёмся к этой фразе'}</strong>
         {t.kind!=='choice'&&!scene&&<><small>Твой ответ</small><div lang="en">{r.answer}</div></>}
         {(!r.correct||t.kind==='write'||t.kind==='order')&&r.answer!==r.example&&<>
           <small>{r.correct?'Ещё один вариант':'Пример ответа'}</small><div lang="en">{r.example}</div></>}
@@ -97,6 +100,7 @@ export function Problem({session:s,send,busy,label}:{label?:string,session:Pick<
         <p>{r.why}</p>
         {r.tip&&<p className="rl-tip"><Lightbulb size={17}/>{r.tip}</p>}
         {r.topic&&<small className="rl-topic">{r.topic}</small>}
+        {!r.correct&&r.sheet&&<SheetPeek topic={r.sheet} api={api}/>}
       </div>}
     </section>
   </>
@@ -172,6 +176,7 @@ export function RememberLesson({initial,api,close,guide,content}:Props){
   const [s,update]=useState<Session>()
   const theory=content?.theory
   const [page,show]=useState<Page>(!guide&&((initial.started&&!initial.done)||initial.ready)?'practice':theory?'theory':'compare')
+  const [checking,check]=useState(false)
   const [busy,wait]=useState(false)
   const [error,fail]=useState('')
   const lock=useRef(false)
@@ -185,7 +190,7 @@ export function RememberLesson({initial,api,close,guide,content}:Props){
     if(lock.current)return
     lock.current=true;wait(true);fail('')
     try{
-      const data=await api({action,key:lessonKey,token:s?.token,text})
+      const data:Session=await api({action,key:lessonKey,token:s?.token,text})
       update(data);focus('practice')
     }catch(e){
       fail(e instanceof Error&&e.name==='Error'?e.message:'Нет связи. Можно вернуться к последнему сохранённому заданию.')
@@ -198,6 +203,10 @@ export function RememberLesson({initial,api,close,guide,content}:Props){
   useEffect(()=>{if(page==='practice')start()},[])
   useEffect(()=>hush,[page,s?.token])
   const label=lessonAction(current)
+  if(checking)return <Quiz name={lessonKey} title={content!.title} unit={false} api={api} close={passed=>{
+    if(passed)close()
+    else{check(false);window.scrollTo(0,0)}
+  }}/>
   return <div className="grammar rl">
     <header>
       <button className="icon" aria-label="Назад" disabled={busy} onClick={close}><ArrowLeft/></button>
@@ -213,6 +222,9 @@ export function RememberLesson({initial,api,close,guide,content}:Props){
       <button disabled={busy} aria-pressed={page==='practice'} onClick={start}>{current.done&&!current.ready?'Итог':'Практика'}</button>
     </nav>}
     {error&&<div className="message" role="alert">{error}<button onClick={()=>run('lesson')}>Обновить</button></div>}
+    {content&&page!=='practice'&&!current.started&&!current.passed&&<button className="cs-known" disabled={busy} onClick={()=>check(true)}>
+      <Zap size={19}/><span><b>Я это знаю</b><small>Пять переводов без теории, и урок засчитан</small></span><ArrowRight size={17}/>
+    </button>}
     {theory&&page!=='practice'&&<div hidden={page!=='theory'}>
       <LessonTheory theory={theory} next={()=>focus('compare')} busy={busy}/>
     </div>}
@@ -222,7 +234,7 @@ export function RememberLesson({initial,api,close,guide,content}:Props){
       !s?busy&&<p role="status">Загружаем занятие…</p>:s.done?
         <Results pilot={pilot} session={s} start={()=>run(s.ready?'lesson_review':'lesson_restart')} close={close} busy={busy}/>:
         <>
-          <Problem key={s.task!.id+'-'+s.index} session={s} send={text=>run('lesson_answer',text)} busy={busy}/>
+          <Problem key={s.task!.id+'-'+s.index} session={s} send={text=>run('lesson_answer',text)} busy={busy} api={api}/>
           {s.result&&<div className="actions rl-actions">
             <button className="primary" disabled={busy} onClick={()=>run('lesson_next')}>
               {s.index+1===s.total?'Итог':'Дальше'}<ArrowRight size={18}/>

@@ -128,13 +128,7 @@ class Selection:
         plan=self.prefs()
         reader=self.reader
         level=plan["level"]
-        # Compare current grammar only when a learner has been active in that area.
-        targets=set()
-        if self.db.execute("select 1 from sqlite_master where type='table' and name='grammar_log'").fetchone():
-            targets={k for k, in self.db.execute("""
-                select lesson from grammar_sessions union select lesson from grammar_recall
-                union select lesson from grammar_schedule where due<=?
-                union select lesson from (select lesson from grammar_log order by id desc limit 1)""",(day,))}
+        targets=reader.profile.grammar.focus(day)
         stamp=(day,reader.profile.version,json.dumps(plan,sort_keys=True),frozenset(targets))
         if self.cache and self.cache[0]==stamp:
             return self.cache[1]

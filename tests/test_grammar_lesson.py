@@ -1,5 +1,4 @@
 """Detailed grammar uses the same profile and API, with its own durable clock."""
-import asyncio
 from datetime import date, datetime, time, timedelta
 from pathlib import Path
 import sqlite3
@@ -10,7 +9,6 @@ from unittest.mock import patch
 from fastapi.testclient import TestClient
 
 from service.grammar import Grammar, StalePractice
-from service.grammar_chat import practice_screen
 from service.grammar_lesson import KEY
 from service.main import Settings, create
 from service import coursebook
@@ -37,6 +35,9 @@ class DetailedGrammarTest(unittest.TestCase):
     def answer(self, q, text=None):
         return self.grammar("lesson_answer", KEY, q["token"], text=answer_for(q) if text is None else text)
 
+    def entry(self):
+        return next(item for item in self.grammar()["lessons"] if item["key"] == KEY)
+
     def advance(self, q):
         return self.grammar("lesson_next", KEY, q["token"])
 
@@ -51,7 +52,7 @@ class DetailedGrammarTest(unittest.TestCase):
 
     def test_public_view_validation_reopening_and_tokens(self):
         g = self.grammar
-        self.assertFalse(g()["deep"]["started"])
+        self.assertIsNone(self.entry()["progress"])
         with self.assertRaises(ValueError):
             g("lesson", "past_simple")
         with self.assertRaises(StalePractice):
@@ -65,8 +66,8 @@ class DetailedGrammarTest(unittest.TestCase):
         self.assertNotIn("result", q)
         self.assertNotIn("recap", q)
         self.assertFalse({"answer", "example", "why", "accept", "mistakes"}.intersection(q["task"]))
-        self.assertNotIn("token", g()["deep"])
-        self.assertEqual(g()["daily"]["next"], KEY)
+        self.assertNotIn("token", self.entry()["progress"])
+        self.assertEqual(g()["continueKey"], KEY)
         for invalid in ("", "   ", "x" * 401, "not an option"):
             with self.assertRaises(ValueError):
                 self.answer(q, invalid)
@@ -137,13 +138,8 @@ class DetailedGrammarTest(unittest.TestCase):
         self.assertEqual(self.db.execute("select sum(attempts),sum(correct) from activity where area='grammar'").fetchone(),
                          (original + 2, original - 1))
         summary = g()
-        short = next(l for l in summary["lessons"] if l["key"] == KEY)
-        self.assertTrue(short["complete"])
-        self.assertFalse(short["written"])
-        self.assertEqual(short["solved"], 0)
-        self.assertIsNone(short["due"])
-        self.assertEqual(summary["daily"]["solved"], 1)
-        self.assertFalse(summary["diary"] or any(s["attempts"] for s in summary["stats"].values()))
+        self.assertEqual(summary["solved"], 1)
+        self.assertTrue(self.entry()["progress"]["passed"])
 
     def test_review_intervals_reset_new_material_and_replay(self):
         g = self.grammar
@@ -153,8 +149,8 @@ class DetailedGrammarTest(unittest.TestCase):
         with self.assertRaises(StalePractice):
             g("lesson_review", KEY)
         self.day += timedelta(days=2)
-        self.assertEqual(g()["daily"]["due"], 1)
-        self.assertEqual(g()["daily"]["next"], KEY)
+        self.assertEqual(g()["due"], 1)
+        self.assertEqual(g()["next"], KEY)
         q = g("lesson_review", KEY)
         self.assertEqual(q, g("lesson_review", KEY))
         self.assertEqual(q["total"], 2)
@@ -175,7 +171,7 @@ class DetailedGrammarTest(unittest.TestCase):
         self.day += timedelta(days=1)
         replay = self.finish(restarted)
         self.assertEqual((replay["due"], replay["step"]), (done["due"], 1))
-        self.assertEqual(g()["daily"]["solved"], 1)
+        self.assertEqual(g()["solved"], 1)
         self.day += timedelta(days=2)
         q = g("lesson_review", KEY)
         failed = q["task"]["id"]
@@ -195,7 +191,7 @@ class DetailedGrammarTest(unittest.TestCase):
             self.assertEqual(done["step"], i)
             self.assertEqual(done["recent"][0]["gap"], gap)
         self.assertEqual(len(done["recent"]), 5)
-        self.assertEqual(g()["deep"]["recent"], done["recent"])
+        self.assertEqual(self.entry()["progress"]["recent"], done["recent"])
         self.assertIsNone(done["due"])
         with self.assertRaises(StalePractice):
             g("lesson_review", KEY)
@@ -222,12 +218,8 @@ class DetailedGrammarTest(unittest.TestCase):
         self.assertEqual(done["due"], (self.day + timedelta(days=1)).isoformat())
         self.assertEqual(done["recent"][0]["right"], 1)
 
-    def test_delayed_next_does_not_change_dates_or_old_schedule(self):
+    def test_delayed_next_does_not_change_dates(self):
         g = self.grammar
-        short = g("write", KEY)
-        rated = g("reveal", KEY, short["token"], text="An independent attempt")
-        g("rate", KEY, rated["token"], 1)
-        previous = self.db.execute("select * from grammar_schedule").fetchall()
         q = g("lesson", KEY)
         while q["index"] + 1 < q["total"]:
             q = self.advance(self.answer(q))
@@ -236,26 +228,9 @@ class DetailedGrammarTest(unittest.TestCase):
         done = self.advance(saved)
         self.assertTrue(done["ready"])
         self.assertEqual(done["due"], self.day.isoformat())
-        self.assertEqual(g()["daily"]["due"], 1)
+        self.assertEqual(g()["due"], 1)
         self.finish(g("lesson_review", KEY))
-        self.assertEqual(g()["daily"]["due"], 1)
-        self.assertEqual(self.db.execute("select * from grammar_schedule").fetchall(), previous)
-        self.assertEqual(g("review", KEY)["mode"], "review")
-        self.assertEqual(g()["stats"]["write"]["attempts"], 1)
-
-    def test_chat_opens_short_topic_when_only_detailed_review_is_due(self):
-        g = self.grammar
-        self.finish(g("lesson", KEY))
-        self.day += timedelta(days=1)
-
-        class Store:
-            async def call(self, uid, domain, *args):
-                return g(*args)
-
-        page = asyncio.run(practice_screen(Store(), 1, "g:level:B2"))
-        button = page["reply_markup"].inline_keyboard[-1][0]
-        self.assertEqual(button.callback_data, "g:info:" + KEY)
-        asyncio.run(practice_screen(Store(), 1, button.callback_data))
+        self.assertEqual(g()["due"], 0)
 
     def test_http_restart_and_dashboard(self):
         tmp = tempfile.TemporaryDirectory()

@@ -56,7 +56,8 @@ class VariantProgressTest(unittest.TestCase):
         profile.col.sched.today = 100
         profile.col.sched.day_cutoff = int((start + timedelta(days=1)).timestamp())
         profile.view.return_value = {"seen": 4}
-        profile.grammar.daily.return_value = profile.grammar.deep.catalog.return_value = {"solved": 0}
+        profile.grammar.course.return_value = {"solved": 0}
+        profile.grammar.former.return_value = set()
 
         result = progress(profile)
         self.assertEqual(result, stored_progress(folder))

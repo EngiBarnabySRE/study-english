@@ -66,7 +66,7 @@ export function CourseDiary({initData, close, course}:{initData:string, close:()
     {error&&<div className="message" role="alert">{error}<button onClick={list}>Обновить</button></div>}
     {!diary&&busy&&<p role="status">Собираем ошибки…</p>}
     {turn&&item?<>
-      <Problem key={item.id+index} label="Повтор ошибки" busy={busy} send={text=>send('diary_answer', text)}
+      <Problem key={item.id+index} label="Повтор ошибки" busy={busy} api={api} send={text=>send('diary_answer', text)}
         session={{task:turn.task, result:turn.result, retry:false, index, total:queue.length}}/>
       {turn.result&&<div className="actions rl-actions">
         {turn.result.uncertain?<div className="gr-grade">
@@ -94,7 +94,7 @@ export function CourseDiary({initData, close, course}:{initData:string, close:()
       </details>)}
     </>:<section className="surface grammar-done">
       <CircleCheck size={48}/><h2>{diary.fixed?'Все ошибки исправлены':'Ошибок пока нет'}</h2>
-      <p>{diary.fixed?'Исправлено заданий: '+diary.fixed+'.':'Сюда попадут задания из всех уроков курса, в которых ты ошибёшься.'}</p>
+      <p>{diary.fixed?'Исправлено заданий: '+diary.fixed+'.':'Сюда попадут задания из уроков и тестов курса, в которых ты ошибёшься.'}</p>
       <button className="primary" disabled={busy} onClick={course}>К урокам<ArrowRight size={18}/></button>
     </section>)}
   </div>
