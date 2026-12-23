@@ -9,7 +9,7 @@
 ? Объясни: горячей воды нет, есть только холодная.
 ! Нет воды — there is no water. Горячая — hot.
 + There is no hot water, only cold. | There is no — «нет», когда чего-то не хватает. > since
-- The water is too hot. | Too hot — «слишком горячая», это другая проблема.
+- The water is too hot, I can't wash my hands. | Too hot — «слишком горячая», это другая проблема.
 - I don't like cold water. | Это о вкусах, а не о поломке.
 @tap I see. Is there a lot of water?
 ? Скажи, что немного, но она капает всю ночь.
@@ -28,7 +28,7 @@
 ! «После пяти» — after five.
 + I work in the morning. Can he come after five? | После can глагол стоит без to. > key
 - Yes, I'll be at home all morning. | По заданию утро занято работой.
-- I came home after five. | Came — прошлое, а нужно предложить время на завтра.
+- I came home after five, and I was very tired. | Came — прошлое, а нужно предложить время на завтра.
 @key After five is difficult. Can I give him a key?
 ? Согласись или попроси прийти в субботу.
 ! «Я не против» — that's fine with me.
@@ -59,7 +59,7 @@
 ? Скажи, что вчера были морепродукты.
 ! Морепродукты — seafood. Время прошлое.
 + Yes, I had some seafood yesterday. | Have seafood — «есть морепродукты», в прошлом had. > fever
-- Yes, I usually eat at home. | Usually — о привычке, а врач спрашивает о вчерашнем.
+- Yes, I usually eat at home with my family. | Usually — о привычке, а врач спрашивает о вчерашнем.
 - No, I'm not hungry now. | Это о голоде сейчас.
 @fever Do you have a temperature?
 ? Скажи, что вчера вечером температура была, а сейчас нормальная.
@@ -92,7 +92,7 @@
 ! В один конец — one-way, туда и обратно — round-trip.
 + A one-way ticket to Boston, please. | One-way — «в один конец». > day
 + A round-trip ticket to Boston, please. | Round-trip — «туда и обратно» в американском английском. > back
-- I live in Boston. | Так говорят, где живут, а кассиру нужен заказ.
+- I live in Boston, near the train station. | Так говорят, где живут, а кассиру нужен заказ.
 @day One-way to Boston. What day are you traveling?
 ? Скажи, что в эту пятницу.
 ! «В эту пятницу» — this Friday, без предлога on.
@@ -103,7 +103,7 @@
 ? Скажи, что в воскресенье вечером.
 ! С днём недели — on, с частью дня после дня предлога нет.
 + On Sunday evening. | On Sunday evening — один предлог на всё сочетание. > when
-- Last Sunday. | Last Sunday — «в прошлое воскресенье».
+- Last Sunday, in the evening. | Last Sunday — «в прошлое воскресенье».
 - Every Sunday. | Every Sunday — «каждое воскресенье».
 @when And what time do you want to leave?
 ? Скажи, что хочешь уехать как можно раньше.
@@ -116,7 +116,7 @@
 ! Пересадка — change trains.
 + Where do I have to change trains? | Change trains — «пересесть». Поездов два, поэтому множественное число. > nine
 + I'd rather take the direct one. | I'd rather — «я бы лучше», дальше глагол без to. > ten
-- Where can I change money? | Change money — «обменять деньги».
+- Excuse me, where can I change money? | Change money — «обменять деньги».
 @nine In Providence. You'll have twenty minutes there.
 ? Скажи, что это подходит, и спроси про место у окна.
 ! «Место у окна» — a window seat.
@@ -134,7 +134,7 @@
 ! Вернуть деньги за билет — get a refund.
 = Thanks. Which platform does it leave from? | Предлог from остаётся в конце вопроса. | Platform six. Have a good trip!
 = Can I get a refund if I miss it? | Miss a train — «опоздать на поезд». | No, but you can use the ticket on a later train.
-- Thanks. I miss my family. | Miss здесь — «скучать», а поезд остаётся без вопроса.
+- Thanks. I miss my family, they live far away. | Miss здесь — «скучать», а поезд остаётся без вопроса.
 
 # a2_airport | Регистрация на рейс | Сотрудница аэропорта | plane | Сдай багаж и реши вопрос с местом.
 @start Good morning. May I see your passport, please?
@@ -154,25 +154,25 @@
 ! Багаж в салон — carry-on.
 + One suitcase. The backpack is my carry-on. | Carry-on — ручная кладь. > heavy
 - Two suitcases and a backpack. | По заданию сдаётся один чемодан.
-- I packed my suitcase yesterday. | Здесь говорится, когда собран чемодан.
+- I packed my suitcase yesterday, right after dinner. | Здесь говорится, когда собран чемодан.
 @heavy I'm afraid your suitcase is two kilos over the limit.
 ? Предложи переложить вещи или спроси о доплате.
 ! «Переложить» — move … to. Доплата — extra.
 + Can I move some things to my backpack? | Move to — «переложить в». > move
 + How much is the extra charge? | Extra charge — «доплата». > charge
-- Can I lose two kilos? | Lose two kilos — «похудеть на два килограмма».
+- Can I lose two kilos before the summer? | Lose two kilos — «похудеть на два килограмма».
 @move Sure, you can do it right here. Do you need a minute?
 ? Попроси две минуты и поблагодари за терпение.
 ! «Мне понадобится …» — I'll need. «Терпение» — patience.
 + Yes, I'll need two minutes. Thanks for your patience. | I'll need — «мне понадобится». Thanks for — «спасибо за». > seat
 - Yes, I need two tickets. | Two tickets — «два билета», а нужны две минуты.
-- No, the plane is a minute late. | Здесь minute — опоздание самолёта, а спрашивают, нужно ли время тебе.
+- No, the plane is only a minute late, so don't worry. | Здесь minute — опоздание самолёта, а спрашивают, нужно ли время тебе.
 @charge It's thirty dollars.
 ? Это дорого. Скажи, что лучше достанешь пару вещей.
 ! «Достать, вынуть» — take out.
 + That's a lot. I'll take a few things out. | Take out — «вынуть». A few — «несколько». > seat
 - That's cheap. I'll pay now. | По заданию это дорого.
-- That's a lot of people. | A lot относится к людям, а не к цене.
+- That's a lot of people. Is it always like this here? | A lot относится к людям, а не к цене.
 @seat All right, it's fine now. Would you like an aisle seat?
 ? Попроси место рядом с другом.
 ! «Рядом с» — next to.
@@ -197,19 +197,19 @@
 ? Скажи, что они работают, но уши болят.
 ! «Болят» — hurt.
 + They work, but they hurt my ears. | Hurt my ears — «от них болят уши». > receipt
-- They don't work at all. | По заданию они работают.
+- They don't work at all. There's no sound. | По заданию они работают.
 - My ears are cold. | Cold — «замёрзли».
 @broken I'm sorry. What exactly is the problem?
 ? Объясни: звук есть только слева.
 ! «Только в левом» — only on the left side.
 + There is sound only on the left side. | On the left side — «с левой стороны». > receipt
 - There is no sound at all. | At all — «совсем», а слева звук есть.
-- I left them at home. | Left здесь — прошлое от leave, «оставить».
+- I left them at home, on the kitchen table. | Left здесь — прошлое от leave, «оставить».
 @receipt OK. Do you have the receipt?
 ? Скажи, что чека нет, но есть письмо с заказом.
 ! Чек — receipt, p не читается. Подтверждение — confirmation email.
 + No, but I have the confirmation email. | Confirmation email — письмо с подтверждением покупки. > when
-- Yes, here is the recipe. | Recipe — «кулинарный рецепт». Слова похожи, но значат разное.
+- Yes, here is the recipe. It's my grandmother's. | Recipe — «кулинарный рецепт». Слова похожи, но значат разное.
 - No, I paid by card. | Способ оплаты не заменяет подтверждение.
 @when That's fine. When did you buy them?
 ? Скажи, что неделю назад.
@@ -227,7 +227,7 @@
 ? Уточни, вернутся ли деньги на ту же карту.
 ! «Та же» — the same.
 = Will the money go to the same card? | The same — «та же самая», всегда с the. | Yes, it will. You'll get an email too.
-- Will it take the same time? | Здесь вопрос о сроке, а он уже назван.
+- Will it take the same time as last week? | Здесь вопрос о сроке, а он уже назван.
 - Did I use the same card? | Это вопрос о прошлой оплате.
 @other Of course. These are softer, but ten dollars more.
 ? Согласись доплатить.
@@ -297,13 +297,13 @@
 ? Скажи, что нет, и попроси прислать его.
 ! «Прислать мне» — send me.
 + No, sorry. Could you send it to me? | Send it to me: сначала вещь, потом кому. > eat
-- Yes, I sent it to you. | Sent — прошлое от send, «отправить». Адрес же нужен тебе.
+- Yes, I sent it to you yesterday morning. | Sent — прошлое от send, «отправить». Адрес же нужен тебе.
 - No, I don't live there. | Вопрос о том, помнишь ли ты адрес.
 @late Of course! We'll keep some food for you.
 ? Поблагодари и попроси адрес.
 ! «Это мило с твоей стороны» — that's kind of you.
 + That's kind of you! What's your address? | Kind of you — «мило с твоей стороны». > eat
-- What kind of address is it? | What kind of — «какого вида».
+- What kind of address is it? I've never seen one like that. | What kind of — «какого вида».
 - Keep it, please. | Keep it — «оставь себе».
 @eat I'll text you. Is there anything you don't eat?
 ? Скажи, что не ешь мясо, но рыбу ешь.
@@ -322,7 +322,7 @@
 ! Решение в момент речи — I'll.
 + I'll bring a dessert, then. | Then в конце — «тогда». > dog
 + How about a bottle of wine? | How about — «как насчёт». > dog
-- I have to go now. | Have to go — «пора идти», так прощаются.
+- I have to go now. My bus leaves in five minutes. | Have to go — «пора идти», так прощаются.
 @dog Perfect, thank you! By the way, we have a big dog. Is that a problem?
 ? Скажи, что любишь собак, или что у тебя лёгкая аллергия.
 ! «Аллергия на» — allergic to.
@@ -342,7 +342,7 @@
 ! Порядок: размер, цвет, предмет, потом with.
 + It's a small black bag with a white zipper. | Размер ставят перед цветом: small black. > inside
 - It looks at me. | Look at — «смотреть на».
-- I like small black bags. | Это о вкусах.
+- I like small black bags, they're easy to carry. | Это о вкусах.
 @wallet I'm sorry. Where did you see it last?
 ? Скажи, что в кафе на вокзале.
 ! «На вокзале» — at the station.
@@ -354,22 +354,374 @@
 ! Was — вопрос о прошлом. «Немного» — some.
 + Some money, a photo and a bank card. | Some подходит и к деньгам, хотя их не считают штуками. > when
 - It was expensive. | Expensive — «дорогой», а спрашивают о содержимом.
-- I have some money here. | Здесь говорится о деньгах, которые с тобой.
+- I have some money here, so I can pay you now. | Здесь говорится о деньгах, которые с тобой.
 @when And when did you lose it?
 ? Скажи, что около девяти часов утра.
 ! «Около девяти» — around nine.
 + Around nine o'clock this morning. | Around — «около», this morning — «сегодня утром». > check
-- At nine o'clock tomorrow. | Tomorrow — «завтра».
+- At nine o'clock tomorrow, in front of the office. | Tomorrow — «завтра».
 - For nine hours. | For nine hours — «девять часов подряд».
 @check Let me check... Yes, I think we have it! Can you tell me your full name?
 ? Назови имя и скажи, что оно есть на карте.
 ! «На карте» — on the card.
 + Alex Lee. It's on the bank card. | On the card — «на карте» написано. > sign
 - Can I have your name? | Имя спрашивают у тебя.
-- My name is very long. | Имя нужно назвать.
+- My name is very long and difficult to write. | Имя нужно назвать.
 @sign Great, that matches. Please sign here.
 ? Поблагодари или спроси, нужно ли платить.
 ! «Нужно ли мне» — do I have to.
 = Thank you so much! You saved my day. | You saved my day — «вы меня очень выручили». | You're welcome! Please check that everything is there.
 = Sure. Do I have to pay anything? | Do I have to — «нужно ли мне». | No, it's free. But we love chocolate!
-- Sorry, I can't sing. | Sing — «петь», sign — «подписать». Буквы те же, слова разные.
+- Sorry, I can't sing. I never took music lessons. | Sing — «петь», sign — «подписать». Буквы те же, слова разные.
+
+# a2_post | Посылка на почте | Сотрудница почты | package | Отправь посылку и выбери способ доставки.
+@start Next, please! How can I help?
+? Скажи, что хочешь отправить посылку в Испанию, или спроси, сколько стоит отправка за границу.
+! «Отправить» — send. «За границу» — abroad.
++ I'd like to send this package to Spain. | Send something to — «отправить что-то куда-то». > inside
++ How much does it cost to send a package abroad? | Abroad — «за границу», без to. > cost
+- I got a package from my friend in Spain yesterday. | Got from — посылка пришла к тебе, а нужно отправить свою.
+@inside Of course. What's inside?
+? Скажи, что книги и кое-какая одежда.
+! «Одежда» — clothes, всегда во множественном числе.
++ Some books and clothes. | Clothes — «одежда», только множественное число. > fragile
+- There is nobody inside. | Nobody — «никого», это о людях.
+- It's inside the car. | Inside the car — «в машине», а спрашивают о содержимом.
+@cost It depends on the weight. Can you put it here, please?
+? Поставь посылку на весы и спроси, сколько она весит.
+! «Весить» — weigh, это глагол.
++ Sure. How much does it weigh? | Weigh — «весить», weight — «вес». > fragile
+- Sure. How much do you weigh? | Так ты спрашиваешь о весе сотрудницы.
+- Sure. How long can I wait? | Wait — «ждать», weight — «вес». Звучат одинаково, пишутся по-разному.
+@fragile It's just over two kilos. Is there anything fragile in it?
+? Скажи, что да, внутри маленькая стеклянная ваза.
+! «Стеклянный» перед существительным — glass.
++ Yes, there's a small glass vase. | Glass перед существительным — «стеклянный». > speed
+- Yes, I'd like a glass of water. | A glass of — «стакан чего-то».
+- No, I didn't break anything. | Break — «разбить». Спрашивают, есть ли внутри хрупкое.
+@speed Then I'll put a sticker on it. Regular mail or express?
+? Спроси, в чём разница.
+! «Разница» — difference.
++ What's the difference? | Difference — «разница», different — «разный». > choose
+- They look different. | Look different — «выглядят по-разному».
+- I don't mind. | I don't mind — «мне всё равно», а разницу ты пока не знаешь.
+@choose Express takes three days and costs forty dollars. Regular takes two weeks, but it's only fifteen.
+? Выбери обычную доставку или срочную.
+! «Спешить» — be in a hurry.
++ I'll go with regular. I'm not in a hurry. | Go with — «выбрать». In a hurry — «в спешке». > form
++ Express, please. It's a birthday present. | Present — «подарок». Причина коротко объясняет выбор. > form
+- I'm in a hurry, so regular is better. | Кто спешит, выбирает срочную доставку.
+@form All right. Please fill in this form.
+? Спроси, как отследить посылку или где написать адрес.
+! «Отследить» — track.
+= Sure. How can I track the package? | Track — «отслеживать». | The number is on your receipt. Just enter it on our website.
+= OK. Where do I write the address? | После where do I глагол стоит без to. | Right here, at the top. Don't forget the zip code.
+- No, thanks. I'm full, the lunch was great. | I'm full — «больше не съем», fill in — «заполнить».
+
+# a2_course | Запись на курсы | Администратор школы | book | Подбери группу по уровню и расписанию.
+@start Good afternoon, City Language School. What can I do for you?
+? Скажи, что хочешь учить испанский, или спроси, есть ли вечерние занятия.
+! «Вечерние занятия» — evening classes.
++ I'd like to learn Spanish. | Язык пишут с большой буквы и без the. > level
++ Do you have any evening classes? | Any в вопросе — «какие-нибудь». > evening
+- I speak Spanish every day. | Если говоришь каждый день, курсы вряд ли нужны.
+@level Great choice. Have you studied it before?
+? Скажи, что немного в школе, но почти всё забылось.
+! «Почти всё» — almost everything.
++ A little at school, but I've forgotten almost everything. | I've forgotten — результат важен сейчас: ты этого не помнишь. > test
+- Yes, I was often late for school when I was a child. | Late for — «опоздание», а спрашивают об опыте.
+- No, but I've studied French for almost three years. | Вопрос об испанском, и по заданию опыт есть.
+@evening We do, from seven to half past eight. Which language are you interested in?
+? Назови испанский и скажи, что знаешь его совсем немного.
+! «Совсем немного» — only a little.
++ Spanish. I only know a little. | Only a little — «совсем немного». > test
+- Spain. It's a beautiful country. | Spain — страна, Spanish — язык.
+- My teacher is very interesting. | Interesting — «интересный», interested in — «интересоваться».
+@test That's fine. We have a short online test. It takes twenty minutes.
+? Спроси, можно ли сделать его дома.
+! «Делать тест» — do a test.
++ Can I do it at home? | С test говорят do, а не make. > days
+- Can I make it at home? | Make — «изготовить», тест выполняют: do.
+- Is anybody at home? | Так спрашивают, есть ли кто дома.
+@days Of course. I'll send you the link. Which days are good for you?
+? Скажи, что любой день, кроме среды.
+! «Кроме» — except.
++ Any day except Wednesday. | Any day — «любой день». > price
+- Only Wednesday. | Only — «только», смысл обратный.
+- Every day is a good day. | Мысль хорошая, но группу так не подобрать.
+@price Then Tuesdays and Thursdays. It's ninety dollars a month.
+? Спроси, входят ли в цену учебники.
+! «Включено» — included.
++ Are the books included? | Included — «входит в цену». > last
+- Where are my books? | Так ищут свои книги.
+- Do I pay every Tuesday? | Ninety dollars a month — оплата раз в месяц.
+@last Yes, they are. And the first lesson is free. Would you like to try it?
+? Согласись и спроси когда или возьми время подумать.
+! «Подумать об этом» — think about it.
+= Yes, I'd love to. When is it? | I'd love to — «с удовольствием», to заменяет try it. | Next Tuesday at seven. See you there!
+= I need to think about it. Can I call you tomorrow? | Think about — «подумать о». | Sure, take your time. We're open until nine.
+- Yes, I always try to do my best at school. | Try здесь — «стараться», а предлагают пробный урок.
+
+# a2_car | Аренда машины | Сотрудник проката | car | Возьми машину напрокат и проверь условия.
+@start Hi there. Do you have a reservation?
+? Скажи, что бронь на фамилию Миллер, или спроси, есть ли свободные машины.
+! «На фамилию» — under the name. «Свободный» — available.
++ Yes, it's under the name Miller. | Under the name — «на имя, на фамилию». > booked
++ No. Do you have any cars available? | Available — «доступный», часто стоит после существительного. > choice
+- Yes, I have a new car, and I really like it. | Это о твоей машине, а спрашивают о брони.
+@booked Here it is. A small car for three days, right?
+? Поправь: машина нужна на четыре дня.
+! «На сколько времени» — for.
++ Actually, I need it for four days. | For — «на какой срок». Actually мягко поправляет. > license
+- Actually, I needed it four days ago. | Ago — «назад», о прошлом.
+- Yes, it's a small town. | Town — «город».
+@choice We have a few. Do you want a small one or a large one?
+? Попроси маленькую, по возможности с автоматической коробкой.
+! «Если можно» — if possible. «Автомат» — automatic.
++ A small one, automatic if possible. | If possible — «если можно». > license
+- The small one is too small. | Too small — «слишком маленькая», выбора здесь нет.
+- I'm good at small talk. | Small talk — «лёгкая беседа ни о чём».
+@license No problem. Can I see your driver's license, please?
+? Покажи права и спроси, нужен ли паспорт.
+! «Вам нужен…?» — do you need.
++ Here it is. Do you need my passport too? | Too в конце — «тоже». > insurance
+- Sorry, I don't have one. I'm still learning to drive. | Learn to drive — «учиться водить». Без прав машину не дадут.
+- Yes, I'm a good driver. | Просят показать права, а не рассказать о себе.
+@insurance Just the license, thanks. Basic insurance is included. Would you like full insurance?
+? Спроси, что она покрывает.
+! «Покрывать» расходы — cover.
++ What does it cover? | После does глагол стоит без -s: cover. > extra
+- What color is it? | Color — «цвет», cover — «покрывать».
+- I'm sure it's full. | Sure — об уверенности, insurance — «страховка».
+@extra Everything: scratches, glass and tires. It's twelve dollars a day.
+? Согласись на полную страховку или откажись: базовой достаточно.
+! «Достаточно» — enough.
++ OK, add it, please. | Add — «добавить», к счёту или заказу. > last
++ No, thanks. Basic is enough for me. | Enough — «достаточно», здесь стоит после is. > last
+- Twelve days is too long. | Twelve здесь — доллары в день.
+@last All right. The tank is full, so please bring the car back full.
+? Спроси, где ближайшая заправка или до какого часа вернуть машину.
+! «Заправка» — gas station. «Вернуть» — bring back.
+= Got it. Where's the nearest gas station? | Nearest — «ближайший», с the. | Two minutes from here, on the main road. Drive safely!
+= OK. What time do I need to bring it back? | Bring back — «привезти обратно». | By noon on the last day. Have a great trip!
+- I'm full too, thanks. I had a big breakfast. | Full о человеке — «сытый», о машине — «с полным баком».
+
+# a2_dayoff | Попросить выходной | Начальница | calendar | Попроси выходной и договорись, кто тебя заменит.
+@start Hi! You wanted to talk to me?
+? Спроси, есть ли у неё минутка, или сразу попроси выходной в пятницу.
+! «Взять выходной» — take a day off.
++ Yes. Do you have a minute? | Do you have a minute — вежливое начало просьбы. > minute
++ Yes. Could I take Friday off? | Take Friday off — «взять выходной в пятницу». Could мягче, чем can. > which
+- No, I talk to you every day. | Начальница ждёт, с чем ты к ней.
+@minute Sure, sit down. What's up?
+? Скажи, что нужен выходной в эту пятницу.
+! «Если можно» — if that's OK.
++ I'd like to take this Friday off, if that's OK. | If that's OK смягчает просьбу. > why
+- The ceiling is up. | What's up — «что случилось», а не «что наверху».
+- I turned off the light on Friday before I went home. | Turn off — «выключить», take off — «взять выходной».
+@which This Friday or next Friday?
+? Скажи, что эту, и извинись, что просишь так поздно.
+! Просьба в последний момент — short notice.
++ This Friday. Sorry for the short notice. | Short notice — «просьба в последний момент». > why
+- Every Friday, please. | Every — «каждую», а нужен один день.
+- Last Friday. It was a really nice day. | Last — «прошлая».
+@why I see. Can I ask why?
+? Объясни: прилетают родители, их нужно встретить в аэропорту.
+! Договорённость на ближайшее время — are coming.
++ My parents are coming, and I have to meet them at the airport. | Are coming — о том, что уже запланировано. > report
+- My parents came last year, and we went to the airport together. | Came last year — это уже прошло.
+- I have to fly to my parents. They live near the airport. | Здесь летишь ты, а по заданию прилетают они.
+@report That's nice! But what about the weekly report?
+? Скажи, что закончишь его к вечеру четверга.
+! Крайний срок вводит by.
++ I'll finish it by Thursday evening. | By — «к такому-то сроку». > cover
+- I'll start it on Monday. | Тогда к пятнице отчёта не будет.
+- I didn't finish school on Thursday. | Finish school — «закончить школу».
+@cover Good. And who can answer the phone while you're away?
+? Скажи, что Анна согласилась тебя подменить.
+! «Подменить» — cover for.
++ Anna has agreed to cover for me. | Cover for somebody — «подменить кого-то». > last
+- Nobody called me. | Called — «звонили», а нужен тот, кто ответит.
+- Anna is away on Friday too, I'm afraid. | Away — «её не будет», вопрос остался нерешённым.
+@last Perfect, you've thought of everything. Enjoy your time with your parents!
+? Поблагодари или предложи звонить, если будет что-то срочное.
+! «Срочный» — urgent. «Очень ценю» — I appreciate it.
+= Thank you, I really appreciate it. | Appreciate it — «очень это ценю». | You're welcome. Say hello to them from me!
+= Thanks! Call me if there's anything urgent. | После if о будущем — настоящее время. | I won't call, I promise. It's your day off!
+- I always enjoy my work, even on Fridays. | Тебе желают хорошо провести выходной, а не хвалят работу.
+
+# a2_tourist | Помоги туристу | Турист | map | Объясни дорогу и посоветуй, что посмотреть.
+@start Excuse me, do you speak English?
+? Скажи, что немного, и предложи помощь или спроси, не заблудился ли он.
+! «Заблудиться» — be lost.
++ Yes, a little. How can I help? | A little — «немного», скромный и вежливый ответ. > castle
++ Yes. Are you lost? | Be lost — «заблудиться». > lost
+- No, I'm not from England. | По-английски говорят не только те, кто из Англии.
+@castle I'm looking for the old castle. Is it far from here?
+? Скажи, что минут десять пешком.
+! «Десять минут пешком» — a ten-minute walk.
++ It's about a ten-minute walk. | В ten-minute нет -s: слово стоит перед существительным. > way
+- It's about ten years old. | Ten years old — «десять лет», это о возрасте.
+- I walk ten minutes a day. | Это о твоей привычке.
+@lost I think so. My phone is dead, and I can't find the old castle.
+? Успокой: замок совсем близко.
+! «Близко» — close.
++ Don't worry, the castle is very close. | Close здесь — «близко», на конце звук [с]. > way
+- Don't worry, the castle is closed. | Closed — «закрыт».
+- My phone is new. | Это о твоём телефоне.
+@way Great! How do I get there?
+? Объясни: прямо до моста, потом налево.
+! «Прямо» — straight. «Повернуть» — turn.
++ Go straight to the bridge and then turn left. | Дорогу объясняют глаголами без you: go, turn. > corner
+- Go straight home and have a good rest. | Straight home — «сразу домой».
+- The bridge is very old, and tourists like it a lot. | Это о мосте, а не о дороге.
+@corner To the bridge, then left. And how will I know the right street?
+? Скажи, что на углу большой книжный магазин.
+! «На углу» улицы — on the corner.
++ There's a big bookstore on the corner. | On the corner — «на углу», in the corner — «в углу комнаты». > see
+- There's a big chair in the corner. | In the corner — «в углу» комнаты.
+- Yes, you're right. | You're right — «вы правы», а right street — «нужная улица».
+@see Perfect. Is there anything else I should see around here?
+? Посоветуй рынок или вид с холма на закате.
+! Совет — you should, дальше глагол без to.
++ You should visit the market. It's open until three. | Should + глагол без to — совет. > last
++ You should see the view from the hill at sunset. | At sunset — «на закате». > last
+- You should see a doctor. You don't look very well. | See a doctor — «сходить к врачу».
+@last Thank you so much! You're very kind.
+? Ответь на благодарность или предложи проводить до моста.
+! «Проводить пешком» — walk with you.
+= My pleasure. Enjoy your trip! | My pleasure — тёплый ответ на благодарность. | I will! Have a great day!
+= No problem. I can walk with you to the bridge. | Walk with somebody to — «проводить до». | Really? That would be wonderful!
+- What kind do you want? | Kind здесь — «добрый», а не «вид, сорт».
+
+# a2_monday | Как прошли выходные | Коллега | coffee | Расскажи о выходных и расспроси коллегу.
+@start Morning! How was your weekend?
+? Скажи, что была поездка за город или что всё прошло тихо, дома.
+! О прошлом говорят was, went, stayed.
++ It was great! I went to the countryside. | Countryside — «сельская местность, за город». > trip
++ Quiet. I stayed at home and watched a series. | Series одинаково пишется в единственном и множественном числе. > home
+- It will be great, I hope. I have so many plans. | Will — о будущем, а выходные уже прошли.
+@trip Nice! Did you go by car?
+? Скажи, что нет: на поезде, с двумя друзьями.
+! «Поехать на поезде» — take the train, в прошлом took.
++ No, I took the train with two friends. | Take the train — «поехать на поезде». > weather
+- No, I missed the train and stayed at home. | Miss the train — «опоздать на поезд».
+- No, but my friend sells very good cars. | Это о работе друга.
+@home Sometimes that's the best plan. What was it about?
+? Скажи, что о врачах, и он очень смешной.
+! «О чём» — about.
++ It was about doctors, and it was really funny. | Funny — «смешной», fun — «весело провести время». > weather
+- It was about nine o'clock. | About с временем — «около».
+- A doctor told me to rest and drink more water. | Это о совете врача, а не о сериале.
+@weather Sounds good. It was really cold, wasn't it?
+? Согласись: утром даже шёл снег.
+! «Даже» — even, перед глаголом.
++ Yes, it even snowed in the morning. | Even стоит перед глаголом: even snowed. > car
+- Yes, I even have a cold and a sore throat. | Have a cold — «простуда», а речь о погоде.
+- No, it was even hotter. | По заданию нужно согласиться.
+@car I know! I couldn't start my car.
+? Посочувствуй и спроси, как коллега сегодня добралась до работы.
+! «Добраться до» — get to.
++ Oh no! How did you get to work today? | Get to — «добраться до». После did глагол в начальной форме. > ready
+- Oh no! When do you start work? | Start work — «начинать работу», а start a car — «завести машину».
+- That's great! I love cars. | Машина не завелась, радоваться нечему.
+@ready My neighbor gave me a ride. So, are you ready for the new week?
+? Скажи, что почти: сначала нужен кофе.
+! «Сначала» в конце фразы — first.
++ Almost. I just need some coffee first. | First в конце — «сначала». > last
+- Yes, I'm very weak. | Weak — «слабый», week — «неделя». Звучат одинаково.
+- No, the coffee isn't ready yet. Wait a minute. | Ready о кофе, а спросили о тебе.
+@last Me too, let's get some! Do you have any plans for next weekend?
+? Скажи, что ещё нет, или позови на каток.
+! «Кататься на коньках» — go skating.
+= Not yet. Do you have any ideas? | Not yet — «ещё нет». | There's a new museum near the station. Let's go together!
+= I want to go skating. Would you like to come? | Об активном отдыхе говорят go + -ing. | I'd love to! I haven't skated for years.
+- Yes, I had a party last weekend. | Last weekend — прошлые выходные.
+
+# a2_gift | Выбираем подарок | Консультант | gift | Опиши, кому нужен подарок, и выбери подходящий.
+@start Hello! Are you looking for something special?
+? Скажи, что ищешь подарок маме или что скоро день рождения брата.
+! «Искать» — look for.
++ Yes, I'm looking for a gift for my mother. | Look for — «искать», gift for — «подарок для». > mother
++ Yes, it's my brother's birthday soon. | Brother's — «брата», чей день рождения. > brother
+- No, I'm not special. I'm just like everybody else. | Special здесь — о товаре, а не о тебе.
+@mother How nice! What does she like?
+? Скажи, что она любит готовить и пробовать новые рецепты.
+! После like — глагол с -ing.
++ She likes cooking and trying new recipes. | После like глаголы с -ing: cooking, trying. > idea
+- She looks like me, but her hair is darker. | Look like — «быть похожим».
+- She'd like some tea. | She'd like — «она бы хотела» прямо сейчас.
+@brother I see. What is he into?
+? Скажи, что он увлекается кулинарией и всё время готовит.
+! «Увлекаться» — be into, дальше -ing.
++ He's into cooking. He cooks all the time. | Be into — «увлекаться». > idea
+- He went into the kitchen five minutes ago. | Go into — «войти в».
+- He's in the office now. | In the office — о том, где он сейчас.
+@idea Then look at this set of knives. It's our best seller.
+? Скажи, что набор красивый, но для тебя слишком дорогой.
+! «Слишком» — too, оно сильнее, чем very.
++ It's beautiful, but it's too expensive for me. | Too — «слишком», very — «очень». > budget
+- It's beautiful and very cheap. | Cheap — «дешёвый», смысл обратный.
+- I'm not a good seller, but I like my job a lot. | Best seller — «хит продаж», seller — «продавец».
+@budget I understand. How much would you like to spend?
+? Скажи, что до сорока долларов.
+! «До» о сумме — up to.
++ Up to forty dollars. | Up to — «до», верхняя граница. > options
+- At least forty dollars. | At least — «не меньше», получится дороже.
+- I spent forty minutes here. | Spend говорят и о времени, но вопрос о деньгах.
+@options Then we have this cookbook and this wooden board. Which one do you prefer?
+? Выбери книгу рецептов или доску и объясни почему.
+! Длинные прилагательные сравнивают с more.
++ The cookbook. It's more personal. | More personal — «более личный». > last
++ The board, please. It's more useful. | More useful — «полезнее». > last
+- I'm a little bored. Let's go somewhere else. | Bored — «скучно», board — «доска». Звучат одинаково.
+@last Good choice. Would you like me to wrap it?
+? Согласись и спроси об обмене или скажи, что упакуешь подарок своими руками.
+! «Своими руками» — myself. «Обменять» — exchange.
+= Yes, please. Can I exchange it if necessary? | If necessary — «если понадобится». | Of course, within thirty days. Just keep the receipt.
+= No, thanks. I'd like to do it myself. | Do it myself — «сделать своими руками». | Lovely. Then take this ribbon for free.
+- Yes, I love rap music. I listen to it every day. | Rap — музыка, wrap — «упаковать». Звучат одинаково.
+
+# a2_courier | Курьер не может найти дом | Курьер | phone | Объясни курьеру, как тебя найти.
+@start Hi, I have your delivery, but I can't find your building.
+? Спроси, что он видит вокруг или на какой он улице.
+! «Вокруг вас» — around you.
++ What can you see around you? | Around you — «вокруг вас». > around
++ What street are you on? | Предлог остаётся в конце: on what street. > street
+- I can't find my phone. | Это о твоём телефоне, а курьеру нужна помощь.
+@around There's a school on my right and a big parking lot.
+? Скажи, что нужно пройти мимо школы и повернуть направо.
+! «Мимо» — past.
++ Go past the school and turn right. | Past — «мимо». > gray
+- I passed all my tests at school. | Pass a test — «сдать экзамен», go past — «пройти мимо».
+- You can't park here. | Park — «парковаться».
+@street Green Street, I think. I'm near a bakery.
+? Скажи, что твой дом как раз напротив пекарни.
+! «Напротив» — across from.
++ My building is right across from the bakery. | Right across from — «прямо напротив». > gray
+- I buy bread at the bakery. | Это о покупках, а не о дороге.
+- The bakery is closed today, so I can't buy any bread. | Курьер ищет дом, а не хлеб.
+@gray OK, I see a tall gray building. Is that it?
+? Подтверди и скажи, что вход сзади.
+! «Сзади» — at the back.
++ Yes, that's it. The entrance is at the back. | At the back — «сзади». > door
+- Yes, I'll be back soon. Please wait for me. | Be back — «вернуться».
+- No, mine is the yellow one. | По заданию дом найден верно.
+@door Found it. The door is locked. What's the code?
+? Назови код: четыре, пять, ноль, один.
+! Код называют по одной цифре.
++ It's four, five, zero, one. | Коды и телефоны читают по одной цифре. > floor
+- It's five past four. | Five past four — «пять минут пятого».
+- It's cold outside. | Cold — «холодно», code — «код».
+@floor It worked! Which floor are you on?
+? Скажи, что на третьем, и предупреди, что лифт не работает.
+! «Не работает» на табличках — out of order.
++ The third. Sorry, the elevator is out of order. | Out of order — «не работает», о лифте или автомате. > last
+- Three floors. | Three floors — «три этажа», а нужен номер этажа.
+- The floor is wet, so please be careful. | Floor — и «этаж», и «пол».
+@last No problem, I like stairs. I'll be there in a minute.
+? Поблагодари или попроси оставить посылку у двери.
+! «Оставить» — leave.
+= Great, I'll open the door for you. | Решение в момент речи — I'll. | Thanks! See you in a second!
+= Could you leave it at the door, please? | Leave — «оставить». Could you мягче, чем can you. | Sure. I'll send you a photo. Have a nice evening!
+- I left my keys at home, so I can't come in. | Left — прошедшее от leave: «ключи остались дома».

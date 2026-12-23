@@ -201,7 +201,7 @@ class PackagedVocabularyTest(unittest.TestCase):
                 with v.library.db as db:
                     db.execute("insert into drill_errors values('reverse',?)",(first,))
                     db.execute("insert into drill_session values(1,?)",
-                               (json.dumps({"questions":[{"cid":first}]}),))
+                               (json.dumps({"questions":[{"mode":"reverse","cid":first}]}),))
             for _ in range(2):
                 with closing(Vocabulary(path)) as v:
                     lib = v.library

@@ -1,9 +1,10 @@
 import {useEffect, useRef, useState} from 'react'
-import {Apple, ArrowLeft, ArrowRight, BriefcaseBusiness, CalendarDays, ChartLine, Check, ChevronRight,
-  CircleCheck, Clock, Coffee, CreditCard, Dumbbell, FileText, HandCoins, Handshake, Heart, Hotel, House,
-  Image, KeyRound, Lightbulb, Luggage, Map as MapIcon, MessageCircle, MessagesSquare, Mic, Plane, RotateCcw,
-  Scissors, Search, Shirt, ShoppingBag, Stethoscope, TrainFront, TriangleAlert, Users, Utensils, Video,
-  Volume2, Wifi, Wrench, X} from 'lucide-react'
+import {Apple, ArrowLeft, ArrowRight, Bike, BookOpen, BriefcaseBusiness, Bus, CalendarDays, Car, ChartLine,
+  Check, ChevronRight, CircleCheck, Clapperboard, Clock, CloudSun, Coffee, CreditCard, Dog, Dumbbell, FileText,
+  Gift, HandCoins, Handshake, Heart, Hotel, House, Image, KeyRound, Lightbulb, Luggage, Map as MapIcon,
+  MessageCircle, MessagesSquare, Mic, Music, Package, Phone, Pill, Plane, RotateCcw, Scissors, Search, Shirt,
+  ShoppingBag, Stethoscope, Ticket, TrainFront, TriangleAlert, Users, Utensils, Video, Volume2, Wifi, Wrench,
+  X} from 'lucide-react'
 import {hush, learnVoices, Speak, SpeakAll} from './Speak'
 import './dialogues.css'
 import { fetchAgain } from './net'
@@ -19,12 +20,13 @@ type Session = Scenario & {
 type Request = {action:'next'} | {action:'start', key:string} |
   {action:'answer', key:string, token:string, picked:number} | {action:'restart', key:string, token:string}
 const icons:Record<string,typeof Hotel> = {
-  alert:TriangleAlert, apple:Apple, bag:ShoppingBag, briefcase:BriefcaseBusiness, calendar:CalendarDays,
-  card:CreditCard, chart:ChartLine, clock:Clock, coffee:Coffee, coins:HandCoins, dumbbell:Dumbbell, file:FileText,
+  alert:TriangleAlert, apple:Apple, bag:ShoppingBag, bike:Bike, book:BookOpen, briefcase:BriefcaseBusiness,
+  bus:Bus, calendar:CalendarDays, car:Car, card:CreditCard, chart:ChartLine, clock:Clock, cloud:CloudSun,
+  coffee:Coffee, coins:HandCoins, dog:Dog, dumbbell:Dumbbell, file:FileText, film:Clapperboard, gift:Gift,
   handshake:Handshake, heart:Heart, home:House, hotel:Hotel, image:Image, key:KeyRound, luggage:Luggage,
-  map:MapIcon, message:MessageCircle, mic:Mic, plane:Plane, scissors:Scissors, search:Search, shirt:Shirt,
-  stethoscope:Stethoscope, train:TrainFront, users:Users, utensils:Utensils, video:Video, volume:Volume2,
-  wifi:Wifi, wrench:Wrench
+  map:MapIcon, message:MessageCircle, mic:Mic, music:Music, package:Package, phone:Phone, pill:Pill, plane:Plane,
+  scissors:Scissors, search:Search, shirt:Shirt, stethoscope:Stethoscope, ticket:Ticket, train:TrainFront,
+  users:Users, utensils:Utensils, video:Video, volume:Volume2, wifi:Wifi, wrench:Wrench
 }
 const levels:Record<Level,string> = {
   A1:'Короткие простые фразы: познакомиться, купить, спросить дорогу.',

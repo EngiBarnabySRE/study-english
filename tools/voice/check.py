@@ -57,6 +57,8 @@ def distance(a, b):
 
 
 def score(text, heard, kind):
+    # The recogniser writes "six dollars" as "that$6", without a space.
+    heard = re.sub(r"(?<=\w)\$", " $", heard)
     letters = [re.sub("[^a-z]", "", t.lower()) for t in (text, heard)]
     if letters[0] == letters[1]:
         return 0.0
@@ -162,8 +164,10 @@ def fix(items, args):
     fixed = json.loads(target.read_text("utf8")) if target.exists() else {}
     for text, voice, kind, entry in list(doubtful(items[part - 1::parts], found)):
         best = [entry[0]]
+        # A character of a conversation or a story must not change from a man to a woman for one phrase.
+        voices = [v for v in VOICES if kind not in ("dialogue", "story") or v[1] == voice[1]]
         for speed in (1.0, 0.88):
-            for other in dict.fromkeys((voice, *VOICES)):
+            for other in dict.fromkeys((voice, *voices)):
                 if best[0] == 0 or speed != 1 and kind != "word":
                     break
                 if other == voice and speed == 1:
@@ -172,7 +176,11 @@ def fix(items, args):
                     sound = phonemes(text, other, headword=True)
                     audio = np.concatenate([silence(0.05), speaker.word(sound, other, speed), silence(0.12)])
                 else:
-                    audio = speaker.say(text, other, kind)
+                    try:
+                        audio = speaker.say(text, other, kind)
+                    except ValueError:
+                        # A British and an American voice don't know the same words.
+                        continue
                 # MP3 changes quiet sounds a little, so listen to what the learner will get.
                 save(audio, take)
                 audio, _ = soundfile.read(take, dtype="float32")

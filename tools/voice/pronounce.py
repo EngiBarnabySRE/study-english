@@ -23,6 +23,7 @@ LEXICON = {
     "jo": "ʤˈO", "jo's": "ʤˈOz", "kim": "kˈɪm", "lia": "lˈiə", "lina": "lˈinə", "lucia": "lˈuʃə", "lucia's": "lˈuʃəz",
     "mia": "mˈiə", "mina": "mˈinə", "nina": "nˈinə", "olga": "ˈOlɡə", "olya": "ˈOljə", "rafael": "ɹˌɑfIˈɛl",
     "rita": "ɹˈiTə",
+    "anya": "ˈɑnjə", "liz": "lˈɪz", "paul's": "pˈɔlz", "priya": "pɹˈiə", "busier": "bˈɪziəɹ", "cafés": "kæfˈAz",
     "anxious": "ˈæŋkʃəs", "athletic": "æθlˈɛTɪk", "athletics": "æθlˈɛTɪks", "basil": "bˈAzᵊl",
     "consortium": "kənsˈɔɹʃiəm", "derby": "dˈɜɹbi", "disguise": "dɪsɡˈIz", "disguised": "dɪsɡˈIzd",
     "disgusting": "dɪsɡˈʌstɪŋ", "massage": "məsˈɑʒ", "niche": "nˈiʃ", "premiere": "pɹəmˈɪɹ", "prestige": "pɹɛstˈiʒ",
@@ -49,6 +50,19 @@ HOMOGRAPHS = [(re.compile(pattern), sound) for pattern, sound in [
     (r"(?:\b(?:get|gets|getting|got|am|is|are|not|still|you)|'m) \b(used)\b to (?:\w+ing|it|the|such|all)\b", "jˈust"),
     (r"terrible \b(row)\b", "ɹˈW"),
     (r"take a \b(bow)\b", "bˈW"),
+    (r"\bI \b(read)\b (?:a lot|before bed|the news every|the small print|a new word)", "ɹˈid"),
+    (r"shows a small \b(tear)\b", "tˈɛː"),
+    (r"wear and \b(tear)\b", "tˈɛɹ"),
+    (r"\b(That'll)\b", "ðˈætᵊl"),
+    (r"shops \b(close)\b at", "klˈOz"),
+    (r"\b(bass)\b (?:line|gives|down)", "bˈAs"),
+    (r"(?:didn't|[Dd]id \w+) \b(use)\b to", "jˈus"),
+    (r"inability to \b(delegate)\b", "dˈɛləɡˌAt"),
+    (r"hard to \b(digest)\b", "dIʤˈɛst"),
+    (r"made me \b(suspect)\b", "səspˈɛkt"),
+    (r"brook \b(winds)\b", "wˈIndz"),
+    (r"witch \b(cursed)\b", "kˈɜɹst"),
+    (r"(?<!now )(?<!camp )\b(houses)\b", "hˈWzɪz"),
 ]]
 PARTICLES = {"ˌʌp": "ˈʌp", "ˌɔn": "ˈɔn", "dˌWn": "dˈWn"}
 QUESTION = re.compile(r"(?:can|could|do|does|did|is|are|what|how|would|will|which|where|why|who) ", re.I)
@@ -73,7 +87,7 @@ def spoken(text):
 
 
 def british(sound):
-    return sound.replace("O", "Q").replace("u", "uː").replace("i", "iː")
+    return sound.replace("O", "Q").replace("u", "uː").replace("i", "iː").replace("æ", "a")
 
 
 def phonemes(text, voice, headword=False):

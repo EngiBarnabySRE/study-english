@@ -9,13 +9,13 @@
 ? Назови своё имя и добавь «приятно познакомиться».
 ! При первой встрече говорят nice to meet you.
 + I'm Alex. Nice to meet you, Anna. | Nice to meet you говорят только при первой встрече. > from
-- My friend's name is Alex. | Так называют имя друга, а не своё.
+- My friend's name is Alex. He's very nice. | Так называют имя друга, а не своё.
 - I'm fine, thank you. | Это ответ на How are you?
 @name2 Oh, thanks! I'm Anna, by the way.
 ? Назови своё имя в ответ.
 ! By the way значит «кстати». В ответ достаточно I'm и имени.
 + Nice to meet you, Anna. I'm Alex. | В ответ на знакомство тоже называют имя. > from
-- See you later, Anna. | See you later говорят на прощание.
+- See you later, Anna. Have a nice day! | See you later говорят на прощание.
 - She is Alex. | She — «она». О себе говорят I'm.
 @from Nice to meet you too! Where are you from?
 ? Скажи, из какой ты страны.
@@ -72,7 +72,7 @@
 ! «Я возьму это» — I'll take it. «Картой» — by card.
 = OK, I'll take it. Can I pay by card? | I'll take it говорят, когда решение принято. | Sure. Tap here, please. Enjoy!
 = No, thanks. Just the drink, please. | Just the drink — «только напиток». | No problem. That's three dollars. Thank you!
-- OK, I'll make it. | I'll make it — «я его приготовлю».
+- OK, I'll make it at home tomorrow. | I'll make it — «я его приготовлю».
 
 # a1_family | Фото семьи | Коллега | image | Расскажи коллеге о людях на фотографии.
 @start What a nice photo! Who are these people?
@@ -110,7 +110,7 @@
 ! Whose — «чья». «Моя» без существительного — mine.
 = It's mine. His name is Rex. | Mine заменяет my dog. | He's so cute! You have a lovely family.
 = It's my sister's dog. | Чья собака, показывает 's после слова sister. | He looks very happy! Thanks for the photo.
-- It's a small dog. | Так описывают размер, а вопрос о хозяине.
+- It's a small dog, only two kilos. | Так описывают размер, а вопрос о хозяине.
 
 # a1_shirt | Покупка футболки | Продавец | shirt | Найди свой размер и цвет, примерь и купи футболку.
 @start Hello! Can I help you?
@@ -148,7 +148,7 @@
 ! «Подходит по размеру» — it fits.
 = It fits well. I'll take it. | Fit — о размере: «сидит хорошо». | Great! That's fifteen dollars, please.
 = It fits. Do you have it in black? | In black — «в чёрном цвете». | Yes, we do. Here is the black one.
-- It's near the window. | Так говорят, где вещь находится.
+- It's near the window, on the left. | Так говорят, где вещь находится.
 
 # a1_way | Дорога к метро | Прохожая | map | Спроси дорогу и пойми, куда идти.
 @start Hi! You look lost. Are you OK?
@@ -192,7 +192,7 @@
 ! «Впервые» — my first time. «Каждый год» — every year.
 = Yes, it is. I like this city! | It is — короткий ответ на Is it. | I'm glad! Have a nice walk. Bye!
 = No, I come here every year. | Every year — без предлога in. | Oh, then you know it well! Bye!
-- No, I'm the second. | First time — «первый раз», а не номер в очереди.
+- No, I'm the second. My friend is the first. | First time — «первый раз», а не номер в очереди.
 
 # a1_weekend | Планы на выходные | Том | calendar | Договорись с другом о встрече в субботу.
 @start Hi! Are you free on Saturday?
@@ -206,7 +206,7 @@
 ! О начале — what time does it start.
 + I'd love to! What time does it start? | I'd love to — «с удовольствием». > seven
 - I'd love to! Who is in it? | Так узнают, кто играет в фильме.
-- No, I don't like films. | По заданию нужно согласиться.
+- No, I don't like films. I like books. | По заданию нужно согласиться.
 @evening Evening is perfect! Let's go to the cinema.
 ? Согласись и спроси, какой это фильм.
 ! «Какой» о фильме — what film.
@@ -300,10 +300,466 @@
 ! «За углом» — around the corner.
 + Yes, there is one around the corner. | One заменяет a supermarket. > coffee
 - Yes, I'm in the supermarket. | Так говорят, где находишься ты.
-- No, there isn't a bank here. | Мия спрашивает о магазине.
+- No, there isn't a bank here, only a school. | Мия спрашивает о магазине.
 @coffee You're so kind! Would you like to come in for coffee?
 ? Согласись или вежливо перенеси на завтра.
 ! Would you like — вежливое приглашение.
 = Yes, please! Thank you. | На приглашение отвечают yes, please. | Great! Sorry, I only have two cups!
 = Thanks, but I'm busy now. Maybe tomorrow? | Maybe tomorrow? оставляет приглашение в силе. | Of course! Come any time after six.
-- Yes, I like you. | Would you like — это предложение, а не вопрос о симпатии.
+- Yes, I like you and your family. | Would you like — это предложение, а не вопрос о симпатии.
+
+# a1_bus | Автобус в центр | Водитель автобуса | bus | Узнай, туда ли едет автобус, и купи билет.
+@start Good morning! Where are you going?
+? Скажи, что едешь в центр или в музей.
+! О поездке прямо сейчас говорят I'm going to.
++ I'm going to the city center. | I'm going to — «еду в», о поездке сейчас. > center
++ To the museum, please. | Куда — предлог to. Короткого ответа с please достаточно. > museum
+- I'm from the city center. | From — «из». Так говорят, откуда ты.
+@center OK, this is the right bus. One ticket?
+? Попроси два билета: вас двое.
+! После two слово ticket получает -s.
++ Two tickets, please. I'm with a friend. | I'm with a friend — «со мной друг». > price
+- Yes, one ticket is enough. | Enough — «достаточно». Вас двое, одного билета мало.
+- I have two friends, and they live in the center. | Это о том, сколько у тебя друзей.
+@museum No problem, the museum is the last stop. One ticket?
+? Скажи, что да, один билет.
+! К просьбе добавляют please.
++ Yes, just one, please. | Just one — «только один». > price
+- Yes, this is my ticket. | Так показывают билет, который уже есть.
+- No, I don't like museums. | Водитель спрашивает о билете, а не о вкусах.
+@price A ticket is two dollars. Do you have cash?
+? Скажи, что наличных нет, есть только карта.
+! «Только» — only, оно стоит перед have.
++ No, I only have a card. | Only стоит перед глаголом: only have. > pay
+- No, I don't have a car. | Car — «машина», card — «карта». Разница в одном звуке.
+- Yes, I have a lot of cash. | A lot of — «много», а по заданию наличных нет.
+@pay That's OK. Put your card here, please.
+? Заплати и спроси, сколько остановок ехать.
+! Остановки можно посчитать, поэтому how many.
++ How many stops is it from here? | Stops считают, поэтому how many. > last
+- How much is the bus? | How much is — вопрос о цене.
+- Excuse me, where is the bus stop? | Bus stop — место, где ждут автобус. Ты уже внутри.
+@last Six stops. It takes about fifteen minutes.
+? Поблагодари или попроси сказать, когда выходить.
+! «Выходить» из автобуса — get off.
+= Great, thank you! | Короткое great показывает, что всё понятно. | You're welcome. Have a nice day!
+= Can you tell me when to get off, please? | Get off — «выйти из автобуса». | Of course. Sit here, near the door.
+- I stop work at six. | At six — «в шесть часов», а речь о шести остановках.
+
+# a1_pizza | Пицца по телефону | Сотрудница пиццерии | phone | Закажи пиццу и назови адрес.
+@start Hello, Bella Pizza! How can I help you?
+? Скажи, что хочешь заказать пиццу, или сначала спроси, открыты ли они.
+! «Хочу заказать» — I'd like to order. «Открыто» — open.
++ I'd like to order a pizza, please. | I'd like to — вежливое «хочу», дальше глагол. > order
++ Hi! Are you open now? | Open здесь прилагательное, поэтому вопрос начинается с are. > open
+- I like pizza very much. | I like — «мне нравится» вообще. Заказ начинают с I'd like.
+@order Sure! What kind of pizza?
+? Выбери большую пиццу с грибами.
+! Размер стоит перед словом pizza, начинка — после with.
++ A large pizza with mushrooms, please. | Сначала размер, потом pizza, потом with и начинка. > drink
+- A large pizza, but no mushrooms. | No mushrooms — «без грибов».
+- I have a large kitchen. | Kitchen — «кухня».
+@open Yes, we're open until eleven. Do you want to order?
+? Закажи маленькую пиццу с сыром.
+! Начинка может стоять прямо перед pizza: cheese pizza.
++ Yes. A small cheese pizza, please. | Cheese pizza: начинка стоит перед словом pizza. > drink
+- Yes. What time do you close? | Об этом уже сказали: until eleven — «до одиннадцати».
+- No, I'm eleven. | I'm eleven — «мне одиннадцать лет».
+@drink Good choice. Anything to drink?
+? Откажись: напитки есть дома.
+! «Дома» — at home, без the.
++ No, thanks. I have drinks at home. | At home — «дома», без артикля. > address
+- No, thanks. I'm not at home. | Здесь ты говоришь, что тебя нет дома.
+- Yes, two bottles of water, please. | Bottle of water — «бутылка воды», а напитки у тебя уже есть.
+@address OK. What's your address?
+? Назови адрес: Парковая улица, дом 12.
+! По-английски сначала номер дома, потом улица.
++ It's twelve Park Street. | Сначала номер, потом улица. > time
+- I live near the park. | Near the park — «рядом с парком». Курьеру нужен точный адрес.
+- It's twelve o'clock. | O'clock — так говорят о времени.
+@time Thank you. The pizza will be there in forty minutes.
+? Согласись или спроси, сколько всё стоит.
+! О цене — how much is it.
+= Perfect, thank you. | Perfect — «отлично», так часто соглашаются. | Thank you! Enjoy your pizza!
+= OK. And how much is it? | How much is it — «сколько это стоит». | It's fourteen dollars. You can pay at the door.
+- Sorry, I'm not forty. | I'm not forty — о возрасте, а здесь речь о минутах.
+
+# a1_walk | Погода и прогулка | Лиза | cloud | Поговори о погоде и позови подругу в парк.
+@start Hi! What's the weather like today?
+? Скажи, что солнечно и тепло, или что идёт дождь.
+! О погоде говорят it's: it's sunny, it's raining.
++ It's sunny and warm. | О погоде говорят it's, слово weather повторять не нужно. > sunny
++ It's raining, but it isn't cold. | It's raining — дождь идёт прямо сейчас. > rain
+- I'm warm, thank you. | I'm warm — «мне тепло», это о себе.
+@sunny Lovely! What do you want to do?
+? Предложи пойти в парк.
+! «Давай» — let's, дальше глагол без to.
++ Let's go to the park. | После let's глагол стоит без to. > when
+- I go to the park every day. | Every day — о привычке. Приглашают словом let's.
+- The park is very big. | Здесь ты описываешь парк.
+@rain Oh no. Do you want to stay at home?
+? Скажи, что нет: у тебя есть зонт, можно погулять в парке.
+! «Зонт» — umbrella, перед ним an.
++ No, I have an umbrella. Let's walk in the park. | An ставят перед гласным звуком: an umbrella. > when
+- Yes, let's stay at home and watch a film. | По заданию ты хочешь погулять.
+- No, I don't have an umbrella. | Здесь ты говоришь, что зонта нет.
+@when Good idea! When do you want to meet?
+? Предложи встретиться в три часа.
+! Перед часами стоит at.
++ Let's meet at three. | At — перед временем по часам. > bring
+- Let's meet on Friday. | On — с днём недели, а по заданию нужен час.
+- It's three o'clock now. | Это ответ на вопрос «который час».
+@bring OK. Can I bring my dog?
+? Скажи, что конечно: ты любишь собак.
+! О собаках вообще говорят во множественном числе без the.
++ Of course! I love dogs. | О собаках вообще — dogs, без the. > where
+- Of course! I love hot dogs. | Hot dog — «хот-дог», это еда.
+- No, sorry. I'm afraid of dogs. | Afraid of — «боюсь», а по заданию ты любишь собак.
+@where Great! And where do we meet?
+? Предложи встретиться у главного входа или рядом с озером.
+! «У входа» — at the entrance. «Рядом с» — near, без to.
+= At the main entrance. | At — о точке, где вас легко найти. | OK, see you at three! Bring some water.
+= Near the lake. | Near — «рядом с», сразу дальше место. | Good! I love that place. See you soon!
+- In the evening. | In the evening — «вечером». Лиза спрашивает о месте.
+
+# a1_birthday | День рождения | Ник | gift | Поздравь друга и проведи с ним вечер.
+@start Hi! Come in! You're the first guest.
+? Поздравь с днём рождения или вручи подарок.
+! «Это тебе» — this is for you.
++ Happy birthday, Nick! | Happy birthday — готовая фраза, глагол не нужен. > thanks
++ Hi, Nick! This is for you. | For you — «для тебя», так вручают подарок. > gift
+- Today is my birthday. | My birthday — «мой день рождения», а праздник у Ника.
+@thanks Thank you! I'm so happy to see you. How are you?
+? Скажи, что всё отлично, только немного холодно.
+! О себе говорят I'm cold, а не it's cold.
++ I'm great, just a little cold. | I'm cold — «мне холодно». A little — «немного». > drink
+- I'm great, but I have a cold. | I have a cold — «у меня простуда».
+- It's a cold drink. | Так говорят о холодном напитке.
+@gift Oh, thank you! What is it?
+? Предложи открыть подарок и скажи, что это книга.
+! «Открой его» — open it.
++ Open it! It's a book. | Перед одним предметом нужен a: a book. > drink
+- Open the window, please. | Window — «окно».
+- It's my book. Don't open it. | My book — «моя книга», а это подарок Нику.
+@drink Now let me get you something hot. Tea or coffee?
+? Попроси чай с лимоном.
+! «С лимоном» — with lemon.
++ Tea with lemon, please. | With — «с». О вкусе говорят без артикля: with lemon. > age
+- A lemon cake, please. | Lemon cake — «лимонный торт».
+- Do you have lemons at home? | Это вопрос, есть ли лимоны, а не выбор напитка.
+@age Here you are. So, how old am I today? Guess!
+? Угадай: скажи, что ему, наверное, тридцать.
+! «Думаю» — I think. Возраст называют с are.
++ I think you're thirty. | Возраст называют с be: you're thirty. > cake
+- I think you have thirty friends. | Have thirty friends — «у тебя тридцать друзей».
+- I think it's three thirty. | Three thirty — «половина четвёртого».
+@cake Yes, that's right! Do you want some cake?
+? Согласись или откажись: ты не ешь сладкое.
+! «Сладкое» — sweets. Привычка — I don't eat.
+= Yes, please! It looks great. | Looks great — «выглядит отлично». | My mom made it. Take a big piece!
+= No, thanks. I don't eat sweets. | I don't eat — «не ем» вообще. | OK! There is also pizza in the kitchen.
+- Yes, it's my cake, and I love it. | My cake — «мой торт», а угощает Ник.
+
+# a1_hobby | Разговор о хобби | Софи | music | Расскажи, что любишь делать в свободное время.
+@start So, what do you do in your free time?
+? Скажи, что играешь на гитаре или много читаешь.
+! Перед музыкальным инструментом стоит the.
++ I play the guitar. | С музыкальными инструментами нужен the. > guitar
++ I read a lot. | A lot — «много», стоит в конце. > read
+- I'm free tomorrow. | I'm free — «у меня есть время», а вопрос об увлечениях.
+@guitar Wow! How often do you play?
+? Скажи, что почти каждый день.
+! «Почти» — almost.
++ Almost every day. | Almost — «почти», ставят перед every. > can
+- For two hours. | For two hours отвечает на вопрос «как долго».
+- I played yesterday. | Yesterday — один раз, а вопрос о привычке.
+@read Nice! What kind of books do you like?
+? Скажи, что нравятся детективы.
+! После like — множественное число без the.
++ I like detective stories. | О любимом вообще говорят во множественном числе без the. > can
+- I know a detective. | Detective здесь — человек, а не книга.
+- This book is mine. | Mine — «моя».
+@can Cool! And can you sing?
+? Скажи, что нет, но ты умеешь танцевать.
+! «Уметь» — can, дальше глагол без to.
++ No, I can't, but I can dance. | После can и can't глагол стоит без to. > learn
+- No, I don't want to dance. | Don't want to — «не хочу», а речь об умении.
+- Yes, I like this song. | Song — «песня», sing — «петь».
+@learn Really? I want to learn to dance! Is it difficult?
+? Скажи, что нет: это легко и весело.
+! «Легко» — easy, «весело» — fun.
++ No, it's easy and fun. | Fun — «весело», funny — «смешно». > come
+- No, it's very funny. | Funny — «смешно», а «весело» — fun.
+- Yes, it's very hard. | Hard — «трудно», а по заданию легко.
+@come Can you show me one day?
+? Согласись на субботу или позови на своё занятие.
+! Занятие — class. С днями недели нужен on.
+= Sure! I'm free on Saturday. | On — с днями недели. | Great! I can't wait!
+= Come to my dance class! It's on Fridays. | On Fridays — «по пятницам», каждую неделю. | That sounds fun! See you on Friday!
+- Yes, I can see you very well. | Can see — «вижу», show — «показать».
+
+# a1_wifi | Вайфай в кафе | Официант | wifi | Узнай пароль и найди место с розеткой.
+@start Hi! Do you need any help?
+? Спроси, есть ли здесь вайфай, или сразу попроси пароль.
+! «У вас есть…?» — do you have. «Пароль» — password.
++ Do you have Wi-Fi here? | Do you have — «у вас есть». > wifi
++ Can I have the Wi-Fi password, please? | The — речь о пароле именно этого кафе. > network
+- I have Wi-Fi at home. | Это о вайфае у тебя дома.
+@wifi Yes, we do. It's free for our guests.
+? Попроси сказать пароль.
+! «Скажите мне» — tell me, без to.
++ Great! Can you tell me the password? | Tell me — «скажите мне», между словами нет to. > password
+- Great! Are you free tonight? | Free о человеке — «не занят», о вайфае — «бесплатный».
+- Great! My password is very long. | My password — «мой пароль».
+@network Sure. Look for the name Blue Cup. Can you see it?
+? Скажи, что да, видишь.
+! «Вижу» — I can see.
++ Yes, I can see it. | С see обычно говорят can: I can see it. > password
+- Yes, I can hear it. | Hear — «слышать».
+- Yes, my cup is blue. | Здесь Blue Cup — название сети, а не чашка.
+@password The password is coffee time, in one word.
+? Попроси повторить.
+! «Скажите это ещё раз» — say that again.
++ Sorry, can you say that again, please? | Say that again — «повторите это». > works
+- Sorry, I can't say it. | Can't say — «не могу сказать».
+- Thank you, but I don't drink coffee. | Coffee здесь — часть пароля.
+@works Sure: coffee time, no space. Is it OK now?
+? Скажи, что всё работает, и спроси, есть ли розетка.
+! «Работает» о технике — it works. «Розетка» — outlet.
++ Yes, it works! Is there an outlet here? | Is there — «есть ли здесь». > table
+- Yes, I work here every day until six. | I work here — «я здесь работаю».
+- No, it doesn't work. | Doesn't work — «не работает», а по заданию всё в порядке.
+@table Yes, there is one near the window, by table five.
+? Поблагодари или спроси, свободен ли тот столик.
+! «Тот» — that. «Свободен» о столике — free.
+= Thank you for your help! | Thank you for — «спасибо за». | No problem! Call me if you need anything.
+= Is that table free? | That — «тот», о предмете подальше. | Yes, it is. Please take a seat.
+- I have five tables. | Table five — «столик номер пять», five tables — «пять столов».
+
+# a1_pharmacy | В аптеке | Фармацевт | pill | Попроси лекарство и пойми, как его принимать.
+@start Good evening. Can I help you?
+? Скажи, что болит голова, или попроси что-нибудь от кашля.
+! «Болит голова» — I have a headache. «Что-нибудь от» — something for.
++ Yes, I have a headache. | О боли говорят I have: I have a headache. > head
++ Do you have something for a cough? | Something for — «что-нибудь от». > cough
+- Yes, I have a big head. | Big head — «большая голова», боли здесь нет.
+@head I see. Do you have a temperature?
+? Скажи, что нет, но чувствуешь сильную усталость.
+! «Устать» — be tired.
++ No, but I'm very tired. | Tired — прилагательное, поэтому перед ним am. > pills
+- No, it's cold today. | Это о погоде.
+- Yes, it's thirty-nine. | По заданию температуры нет.
+@cough Is it for you or for a child?
+? Скажи, что это для тебя.
+! После for стоит me, а не I.
++ It's for me. | После предлога — me. > pills
+- It's from me. | From me — «от меня», так подписывают подарок.
+- I have two children. | Children — «дети», а лекарство нужно тебе.
+@pills OK, take these pills. They're very good.
+? Спроси, как часто их принимать.
+! «Как часто» — how often.
++ How often do I take them? | Them заменяет pills. Take pills — «принимать таблетки». > food
+- How much are they? | How much — о цене.
+- How old are your children? | How old — о возрасте.
+@food One pill, two times a day.
+? Спроси, до еды или после.
+! «До» — before, «после» — after.
++ Before or after food? | Before и after ставят прямо перед словом, без to. > last
+- Is the food good? | Это вопрос о вкусе еды.
+- Before you or after you? | Так решают, кто идёт первым.
+@last After food, with a glass of water. It's eight dollars.
+? Заплати или спроси, есть ли что-то дешевле.
+! «Дешевле» — cheaper.
+= Here you are. Thank you. | Here you are — «вот, пожалуйста», когда что-то даёшь. | Thank you. Get well soon!
+= Do you have anything cheaper? | Короткие прилагательные получают -er: cheaper. | Yes, these are five dollars. They're good too.
+- I drink eight glasses of water. | Eight glasses — «восемь стаканов», а восемь здесь — цена.
+
+# a1_day | Обычный день | Кейт | clock | Расскажи новой знакомой, как проходит твой день.
+@start I get up at five every morning! What about you?
+? Скажи, что встаёшь в семь или что работаешь вечером и встаёшь в десять.
+! Привычки — в Present Simple. Перед часами стоит at.
++ I get up at seven. | О привычке говорят в Present Simple: I get up. > early
++ I work in the evening, so I get up at ten. | So — «поэтому». > late
+- I'm getting up now. | I'm getting up — «встаю прямо сейчас».
+@early That's a good time. Do you have breakfast at home?
+? Скажи, что нет: обычно завтракаешь на работе.
+! Usually стоит перед глаголом.
++ No, I usually have breakfast at work. | Usually ставят перед глаголом, breakfast идёт без a. > work
+- No, I never have breakfast. I don't like it. | Never — «никогда», а по заданию завтрак есть.
+- Yes, breakfast is ready. | Ready — «готов».
+@late Lucky you! What do you do in the morning?
+? Скажи, что ходишь в спортзал.
+! «В спортзал» — to the gym.
++ I go to the gym. | Go to the gym — «ходить в спортзал», с the. > work
+- I'm at the gym. | Это о том, где ты сейчас.
+- I don't like mornings. | Кейт спрашивает, чем ты занимаешься утром.
+@work Nice. And how do you get to work?
+? Скажи, что ездишь на метро.
+! «На метро» — by subway, без the.
++ I go by subway. | By — о транспорте, дальше слово без the. > weekend
+- I go there every day. | Every day — «как часто», а вопрос «на чём».
+- The subway is near my house. | Near my house — о том, где метро.
+@weekend Me too. And what do you do on weekends?
+? Скажи, что по субботам встречаешься с друзьями.
+! «По субботам» — on Saturdays.
++ I meet my friends on Saturdays. | On Saturdays — «по субботам», каждую неделю. > rest
+- I'm meeting a friend now. | Now — «сейчас», а вопрос о выходных вообще.
+- I met my friends last Saturday. | Last Saturday — один раз, в прошлую субботу.
+@rest You have a busy life! When do you rest?
+? Скажи, что по воскресеньям, или пошути, что никогда.
+! «Никогда» — never.
+= On Sundays. I stay at home and sleep. | Stay at home — «оставаться дома». | Good plan! Sleep is important.
+= Never! But I like my life. | Never — «никогда», одного слова достаточно. | I understand you very well!
+- I'm busy on Sunday. I have a lot of work. | Busy — «дел много», а вопрос об отдыхе.
+
+# a1_dog | Собака в парке | Хозяйка собаки | dog | Познакомься с собакой и её хозяйкой.
+@start Don't worry, he's very friendly!
+? Спроси, как его зовут, или можно ли его погладить.
+! «Погладить» — pet. Разрешение — can I.
++ What's his name? | His — «его»: хозяйка сказала he. > name
++ Can I pet him? | Can I — «можно мне». Pet как глагол — «гладить». > pet
+- What's her name? | Her — «её», а хозяйка говорит he.
+@name His name is Max. Do you like dogs?
+? Скажи, что да, но у тебя кошка.
+! «У меня есть» — I have.
++ Yes, but I have a cat. | I have — «у меня есть». > boy
+- Yes, but I am a cat. | I am — «я есть», получилось «я кошка».
+- No, I don't like cats. | Вопрос о собаках.
+@pet Yes, of course. Oh, he likes you!
+? Скажи, что он тебе тоже нравится.
+! «Тоже» — too, в конце.
++ I like him too! | Too — «тоже», стоит в конце. > boy
+- He likes my cat too. | Здесь речь уже о кошке.
+- Is he like you? | Like после is — «похож на».
+@boy He's a good boy, and he loves people.
+? Спроси, сколько ему лет.
+! О возрасте — how old.
++ How old is he? | How old — о возрасте людей, животных и вещей. > often
+- How is he? | How is he — «как у него дела».
+- How big is he? | How big — «какого он размера».
+@often He's two. He's very young, so he runs a lot.
+? Спроси, часто ли они здесь гуляют.
+! Often стоит перед глаголом walk.
++ Do you often walk here? | Often ставят перед глаголом. > last
+- Do you often work here? | Work — «работать», walk — «гулять».
+- Are you walking now? | -ing — «прямо сейчас», а вопрос о привычке.
+@last Yes, every morning at eight. And you?
+? Скажи, что тоже гуляешь по утрам или что здесь впервые.
+! «Впервые» — my first time.
+= Me too! I walk here in the morning. | In the morning — «утром» или «по утрам». | Then see you tomorrow! Max, say goodbye!
+= No, it's my first time here. | My first time — «я здесь впервые». | Welcome! It's a beautiful park. Enjoy your walk!
+- Good morning! Nice to see you. | Good morning — приветствие, а тебя спросили о прогулках.
+
+# a1_cinema | Билеты в кино | Кассир кинотеатра | ticket | Выбери фильм, время и места.
+@start Hi! Which film would you like to see?
+? Выбери новую комедию или спроси, что есть для детей.
+! «Для детей» — for children.
++ The new comedy, please. | The — речь о конкретной комедии. > comedy
++ What do you have for children? | For children — «для детей». > kids
+- I see a film every week. | Every week — о привычке, а выбрать нужно сейчас.
+@comedy We have it at five and at eight.
+? Выбери сеанс в восемь.
+! Перед часами стоит at.
++ At eight, please. | At — перед временем. > seats
+- It's eight o'clock. | It's eight o'clock — «сейчас восемь часов».
+- Eight tickets, please. | Eight tickets — «восемь билетов».
+@kids There is a film about a little bear. It starts at six.
+? Спроси, сколько идёт фильм.
+! «Сколько длится» — how long is.
++ How long is the film? | How long — «сколько длится». > seats
+- How big is the bear? | Это вопрос о размере медведя.
+- How old is the film? | How old — о возрасте фильма.
+@seats It's an hour and a half long. How many tickets do you need?
+? Попроси три билета.
+! После three слово ticket получает -s.
++ Three tickets, please. | После three — множественное число. > where
+- The third one, please. | The third — «третий» по порядку.
+- At three, please. | At three — «в три часа».
+@where Do you want to sit in the front or in the back?
+? Попроси места в середине.
+! «В середине» — in the middle.
++ In the middle, please. | In the middle — «в середине», с the. > last
+- I want to sit down. | Sit down — «сесть», а вопрос о том, какие места.
+- In the evening, please. | In the evening — «вечером».
+@last OK, row seven. Would you like some popcorn?
+? Возьми большой попкорн или откажись: есть не хочется.
+! «Есть не хочется» — I'm not hungry.
+= Yes, a large popcorn, please. | A large popcorn — «большая порция попкорна». | Here you are. Enjoy the film!
+= No, thanks. I'm not hungry. | Hungry — прилагательное, поэтому с am. | OK. Your film is on screen two, on the left.
+- No, thanks. I'm not angry. | Angry — «сердитый», hungry — «голодный».
+
+# a1_taxi | Поездка на такси | Водитель такси | car | Назови, куда ехать, и поговори в дороге.
+@start Hello! Are you Alex?
+? Подтверди и поздоровайся или спроси, едет ли машина в аэропорт.
+! На вопрос Are you отвечают I am.
++ Yes, I am. Good evening! | В коротком ответе am не сокращают: Yes, I am. > where
++ Yes. Is this the car to the airport? | To — «в, до», направление. > airport
+- Yes, I do. | На вопрос с are отвечают I am, а do подходит к вопросу с do.
+@where Good evening! Where are we going?
+? Скажи, что в аэропорт.
+! Куда — to, перед airport нужен the.
++ To the airport, please. | To the airport — «в аэропорт». > flight
+- At the airport, please. | At the airport — «в аэропорту», это о месте, а не о пути.
+- I like airports. | Водитель спрашивает, куда ехать.
+@airport Yes, it is. Is this your bag?
+? Скажи, что да, и она тяжёлая.
+! «Тяжёлый» — heavy.
++ Yes, it is, and it's heavy. | О предмете говорят it: it's heavy. > flight
+- Yes, and I'm heavy. | I'm heavy — «я много вешу».
+- No, my bag is at home. | По заданию это твоя сумка.
+@flight OK, let's go. What time is your flight?
+? Скажи, что в девять вечера.
+! «Вечера» после часов — in the evening.
++ At nine in the evening. | In the evening после часов — «вечера». > time
+- For nine hours. | For nine hours — «девять часов подряд».
+- My flight is long. | Long — о длительности, а вопрос о времени вылета.
+@time Good, we have a lot of time.
+? Спроси, сколько ехать до аэропорта.
+! «Сколько это занимает» — how long does it take.
++ How long does it take to get there? | It takes — «это занимает», о времени. > hot
+- How much does it cost? | Cost — «стоить», это о цене.
+- Excuse me, what time is it now? | Это вопрос «который час».
+@hot About thirty minutes. Is it too hot in here?
+? Попроси открыть окно или скажи, что всё хорошо.
+! Просьба начинается с can you.
+= Yes, a little. Can you open the window, please? | Can you — «можете ли вы», вежливая просьба. | Sure, no problem. Tell me if it's too cold.
+= No, I'm fine, thanks. | I'm fine — «мне хорошо, всё в порядке». | Great. Sit back and relax.
+- Yes, hot tea, please. | Hot tea — «горячий чай», а водитель спрашивает, не жарко ли.
+
+# a1_keys | Где ключи? | Бен | key | Помоги соседу по квартире найти ключи.
+@start Oh no, I can't find my keys! Are they in the kitchen?
+? Скажи, что на столе их нет, или спроси, какого они цвета.
+! Keys — множественное число: they are, they aren't.
++ No, they aren't on the table. | Keys — множественное число, поэтому they aren't. > late
++ What color are they? | О нескольких предметах спрашивают are they. > color
+- No, I'm not in the kitchen. | Это о тебе, а вопрос о ключах.
+@late This is bad. I have to go to work in ten minutes!
+? Успокой Бена и скажи, что можешь помочь.
+! «Не волнуйся» — don't worry.
++ Don't worry, I can help you. | После can глагол стоит без to. > room
+- Don't worry, I don't work today. | Это о твоей работе, Бену так не легче.
+- I'm ten minutes late. | Late — «опоздание», а сейчас спешит Бен.
+@color They're gray, and there is a red ring on them.
+? Скажи, что на кухне нет красного кольца.
+! «Здесь нет» — there isn't.
++ There isn't a red ring here. | There isn't — «здесь нет», об одном предмете. > room
+- This ring is beautiful. | Так хвалят кольцо, а ты ищешь ключи.
+- There is a red apple here. | Red apple — «красное яблоко».
+@room OK. Can you look in my room, please?
+? Согласись и спроси, где его сумка.
+! Об одном предмете — where is.
++ Sure. Where is your bag? | Where is — «где», об одном предмете. > bag
+- Sure. What is your bag? | What is — «что такое».
+- Sorry, I don't have a bag. | Это о твоей сумке.
+@bag It's on the chair, next to the bed.
+? Скажи, что в сумке ключей нет, но что-то лежит под кроватью.
+! «Под» — under. «Что-то» — something.
++ They aren't in the bag, but there is something under the bed. | Something — «что-то», с ним ставят is. > found
+- They are in the bag, on the bed. | По заданию в сумке ключей нет.
+- The bag is under the bed, and the keys are on the chair. | Так под кроватью оказывается сумка.
+@found Really? What is it?
+? Обрадуй Бена: это его ключи. Или скажи, что это носок, а ключи в нём.
+! «В нём» — in it.
+= They're your keys! Here you go. | Keys — множественное число: they're. | Thank you so much! You're the best!
+= It's a sock, and your keys are in it! | In it — «в нём», о предмете. | In my sock? How? Thank you!
+- They're my keys. Thank you, Ben! | My keys — «мои ключи», а потерял их Бен.

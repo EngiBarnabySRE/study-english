@@ -80,13 +80,26 @@ class DialogueTests(unittest.TestCase):
         self.assertEqual(self.play.daily(today())["completed"], 8)
 
     def test_every_long_conversation_is_whole(self):
-        self.assertEqual(len(SCENARIOS), 40)
+        self.assertEqual(len(SCENARIOS), 80)
         for level, steps in zip(LEVELS, (5, 6, 7, 8)):
-            scenes = [s for s in SCENARIOS.values() if s["level"] == level and s["key"] not in SHORT]
-            self.assertEqual(len(scenes), 8)
+            scenes = [s for s in SCENARIOS.values() if s["level"] == level]
+            self.assertEqual(len(scenes), 20)
             for scene in scenes:
-                with self.subTest(scenario=scene["key"]):
-                    self.check_scene(scene, steps)
+                if scene["key"] not in SHORT:
+                    with self.subTest(scenario=scene["key"]):
+                        self.check_scene(scene, steps)
+
+    def test_the_longest_reply_is_not_a_clue(self):
+        for level in LEVELS:
+            longest = []
+            for scene in SCENARIOS.values():
+                if scene["level"] != level or scene["key"] in SHORT:
+                    continue
+                for node in scene["nodes"].values():
+                    good = [c for c in node["choices"] if "next" in c or "end" in c]
+                    if len(good) == 1:
+                        longest.append(max(node["choices"], key=lambda c: len(c["say"])) is good[0])
+            self.assertLess(sum(longest) / len(longest), .5, level)
 
     def check_scene(self, scene, steps):
         nodes, visited, endings = scene["nodes"], set(), set()
@@ -151,7 +164,7 @@ class DialogueTests(unittest.TestCase):
                 self.pass_through(scene["key"])
         self.assertTrue(all(item["completed"] for item in self.play()["scenarios"]))
         self.assertEqual(self.play()["next"], next(iter(SCENARIOS)))
-        self.assertEqual(self.play.daily(today())["completed"], 40)
+        self.assertEqual(self.play.daily(today())["completed"], 80)
 
     def test_resume_after_exit_and_isolation(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -204,7 +217,7 @@ class DialogueTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.play(last)
         self.assertEqual(self.play.daily(today()), {
-            "total": 40, "completed": 1, "title": SCENARIOS["a1_class"]["title"]})
+            "total": 80, "completed": 1, "title": SCENARIOS["a1_class"]["title"]})
         state = self.play(replay(done))
         for picked in [1, 0, 1, 1]:
             state = self.play(answer(state, picked))
