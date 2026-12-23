@@ -57,6 +57,8 @@ def distance(a, b):
 
 
 def score(text, heard, kind):
+    # The recogniser writes "six dollars" as "that$6", without a space.
+    heard = re.sub(r"(?<=\w)\$", " $", heard)
     letters = [re.sub("[^a-z]", "", t.lower()) for t in (text, heard)]
     if letters[0] == letters[1]:
         return 0.0
@@ -174,7 +176,11 @@ def fix(items, args):
                     sound = phonemes(text, other, headword=True)
                     audio = np.concatenate([silence(0.05), speaker.word(sound, other, speed), silence(0.12)])
                 else:
-                    audio = speaker.say(text, other, kind)
+                    try:
+                        audio = speaker.say(text, other, kind)
+                    except ValueError:
+                        # A British and an American voice don't know the same words.
+                        continue
                 # MP3 changes quiet sounds a little, so listen to what the learner will get.
                 save(audio, take)
                 audio, _ = soundfile.read(take, dtype="float32")

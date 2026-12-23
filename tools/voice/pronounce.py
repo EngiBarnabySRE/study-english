@@ -23,6 +23,7 @@ LEXICON = {
     "jo": "ʤˈO", "jo's": "ʤˈOz", "kim": "kˈɪm", "lia": "lˈiə", "lina": "lˈinə", "lucia": "lˈuʃə", "lucia's": "lˈuʃəz",
     "mia": "mˈiə", "mina": "mˈinə", "nina": "nˈinə", "olga": "ˈOlɡə", "olya": "ˈOljə", "rafael": "ɹˌɑfIˈɛl",
     "rita": "ɹˈiTə",
+    "anya": "ˈɑnjə", "liz": "lˈɪz", "paul's": "pˈɔlz", "priya": "pɹˈiə", "busier": "bˈɪziəɹ", "cafés": "kæfˈAz",
     "anxious": "ˈæŋkʃəs", "athletic": "æθlˈɛTɪk", "athletics": "æθlˈɛTɪks", "basil": "bˈAzᵊl",
     "consortium": "kənsˈɔɹʃiəm", "derby": "dˈɜɹbi", "disguise": "dɪsɡˈIz", "disguised": "dɪsɡˈIzd",
     "disgusting": "dɪsɡˈʌstɪŋ", "massage": "məsˈɑʒ", "niche": "nˈiʃ", "premiere": "pɹəmˈɪɹ", "prestige": "pɹɛstˈiʒ",
