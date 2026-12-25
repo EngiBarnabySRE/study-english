@@ -3,6 +3,7 @@ from functools import lru_cache
 import gzip
 import json
 from pathlib import Path
+import re
 
 from anki.collection import AddNoteRequest
 
@@ -10,6 +11,8 @@ from anki.collection import AddNoteRequest
 ARCHIVE = Path(__file__).with_name("vocabulary.json.gz")
 MIN_SEED = 5000
 UNRANKED = 1_000_000
+OWN = "engitutor_core"
+HEADING = re.compile(r"<b>([^<]+)</b>")
 
 
 @lru_cache(maxsize=1)
@@ -54,6 +57,34 @@ def add_missing(col, home, cards, headings, normalize):
         requests.append(AddNoteRequest(note, home))
     col.add_notes(requests)
     return True
+
+
+def refresh_text(col, cards, edits, normalize):
+    """Bring cards added from an older pack up to its current text.
+
+    Only the app's own additions carry the tag, so a learner's cards stay as they are.
+    The text belongs to the note: intervals, answers and sets refer to cards and do not change.
+    """
+    rows = col.db.all("select id, flds from notes where tags like ?", f"% {OWN} %")
+    if not rows:
+        return False
+    current = {normalize(item["word"]): item for item in cards if OWN in item["tags"]}
+    changed = []
+    for ident, fields in rows:
+        front, back = fields.split("\x1f", 1)
+        heading = HEADING.match(back)
+        item = current.get(normalize(heading[1])) if heading else None
+        if item is None:
+            continue
+        # A few examples are replaced later, see variants.consolidate.
+        wanted = edits.get(item["word"], {}).get(item["front"], item["front"])
+        if (front, back) != (wanted, item["back"]):
+            note = col.get_note(ident)
+            note["Front"], note["Back"] = wanted, item["back"]
+            changed.append(note)
+    if changed:
+        col.update_notes(changed)
+    return bool(changed)
 
 
 def order_new(col, decks, words, dialogs, ranks):

@@ -177,6 +177,10 @@ class Library:
             words = {cid: normal(e.word) for cid, e in self.entries.items()}
             pack = frequency.for_profile(self.col, decks, words, dialogs)
             if pack:
+                if frequency.refresh_text(self.col, pack["cards"], pack.get("edits", {}), normal):
+                    self.entries.clear()
+                    self.first.clear()
+                    self._index_entries()
                 if frequency.add_missing(self.col, self.home, pack["cards"], self.first, normal):
                     self._index_entries()
                     words = {cid: normal(e.word) for cid, e in self.entries.items()}

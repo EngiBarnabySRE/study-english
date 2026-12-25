@@ -10,6 +10,7 @@ import zipfile
 from lemminflect import getAllInflections
 from wordfreq import top_n_list
 from pronunciation import pronounce
+import basic_cards
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -218,6 +219,33 @@ def annotated_cards(literal, ranks, source, labels, batch):
         yield note, card
 
 
+def rewrite_basics(cards, structured):
+    """Replace the generated text of the first words with hand-written cards. Rank, tags and sound stay."""
+    translations = json.loads((ROOT/"service"/"translations.json").read_text("utf8"))
+    texts = basic_cards.read()
+    places = {card["word"]: number for number, card in enumerate(cards)}
+    if len(texts) != 231 or texts.keys() - places.keys():
+        raise ValueError("Expected 231 rewritten cards")
+    for word, text in texts.items():
+        note, record = cards[places[word]], structured[places[word]]
+        if text["front"]:
+            form = word.capitalize() if text["front"].startswith("~") else word
+            note["front"] = html.escape(text["front"], quote=False).replace("~", "<b>"+form+"</b>")
+            record["front"], record["front_form"] = text["front"].replace("~", form), form
+        if translations.get(record["front"]) != text["translation"]:
+            raise ValueError("Check translation for "+word)
+        sound = f"Произносится <i>{html.escape(record['pronunciation'], quote=False)}</i> ({html.escape(record['sounds'], quote=False)})."
+        pos = {label: code for code, label in POS.items()}[text["heading"].split()[0]]
+        record["forms"] = record["forms"] or inflections(word, pos)
+        if record["forms"]:
+            sound += " " + html.escape(record["forms"], quote=False)
+        note["tags"] = ["pos_"+TAGS[pos] if tag.startswith("pos_") else tag for tag in note["tags"]]
+        note["back"] = basic_cards.back(text, record["ipa"], sound)
+        title, items = text["theme"]
+        record.update(gloss=text["heading"], front_translation=text["translation"], theme=dict(title=title, items=items),
+                      meanings=[dict(gloss=gloss, examples=examples) for gloss, examples in text["meanings"]])
+
+
 def build():
     variants={}
     fronts={}
@@ -260,6 +288,9 @@ def build():
         structured.append(record)
     if len(ranks)!=7278 or len({c["front"] for c in cards})!=1859:
         raise ValueError("Expected 123 replacement words")
+    rewrite_basics(cards, structured)
+    if len({c["front"] for c in cards})!=1859:
+        raise ValueError("Repeated example")
     edits=revisions(fronts, variants, cards)
     raw=json.dumps(dict(ranks=ranks,cards=cards,variants=variants,edits=edits),ensure_ascii=False,separators=(",",":")).encode()
     out=ROOT/"service"/"vocabulary.json.gz"

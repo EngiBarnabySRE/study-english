@@ -156,6 +156,44 @@ class FrequencyTest(unittest.TestCase):
             self.assertEqual(queued(v), ["pizza", "tea"])
             self.assertEqual(select(v, "all")["counts"][0], 3)
 
+    @patch.object(frequency, "MIN_SEED", 5)
+    def test_new_text_reaches_old_cards_and_keeps_answers(self):
+        def write(meaning, example):
+            cards = [dict(sample(w), tags=["engitutor_core"]) for w in ("pizza", "tea", "kumquat")]
+            cards[0].update(front=example, back=f"<b>pizza</b> — {meaning}")
+            with gzip.open(self.archive, "wt", encoding="utf8") as output:
+                json.dump(dict(cards=cards, ranks=self.ranks), output, ensure_ascii=False)
+            frequency._read.cache_clear()
+
+        write("пицца", "I like <b>pizza</b>.")
+        with closing(Vocabulary(self.path)) as v:
+            pizza = v.library.first["pizza"]
+            key = v.edit_set(v.view()["version"], "create", name="Еда", cid=pizza)["key"]
+            state = select(v, key)
+            self.assertEqual(state["card"]["id"], pizza)
+            v.grade(state["version"], 3)
+            v.add(v.view()["version"], "I had pear juice.", "pear juice", "мой перевод")
+            personal = v.detail(v.library.first["pear juice"])
+            chosen = set(v.library.groups[key][2])
+            self.assertIn(pizza, chosen)
+            rows = v.col.db.all("select * from cards order by id")
+            log = v.col.db.all("select * from revlog order by id")
+            self.assertTrue(log)
+
+        write("пицца; кусок пиццы", "We ordered a <b>pizza</b> for dinner.")
+        for _ in range(2):
+            with closing(Vocabulary(self.path)) as v:
+                self.assertEqual(v.library.first["pizza"], pizza)
+                self.assertIn("кусок пиццы", v.detail(pizza)["back"])
+                self.assertIn("ordered", v.library.entries[pizza].front)
+                self.assertEqual(v.library.groups[key][2], chosen)
+                self.assertEqual(v.detail(v.library.first["pear juice"]), personal)
+                self.assertEqual(v.col.db.all("select * from cards order by id"), rows)
+                self.assertEqual(v.col.db.all("select * from revlog order by id"), log)
+                with patch.object(v.col, "update_notes") as update:
+                    v.library.refresh()
+                    update.assert_not_called()
+
 
 class PackagedVocabularyTest(unittest.TestCase):
     def test_variant_upgrade_and_export(self):
