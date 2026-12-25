@@ -1,4 +1,4 @@
-"""Check the hand-written cards of the first words without building the vocabulary."""
+"""Check the hand-written cards without building the vocabulary."""
 import json
 from pathlib import Path
 import re
@@ -20,7 +20,7 @@ class BasicCardsTest(unittest.TestCase):
         cls.backs = {word: basic_cards.back(card, "/x/", "Произносится.") for word, card in cls.cards.items()}
 
     def test_every_example_is_translated_for_the_exercises(self):
-        self.assertEqual(len(self.cards), 231)
+        self.assertEqual(len(self.cards), 1859)
         for word, card in self.cards.items():
             with self.subTest(word=word):
                 examples = [pair for _, pairs in card["meanings"] for pair in pairs]
