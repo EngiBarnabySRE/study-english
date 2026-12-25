@@ -19,7 +19,7 @@ from urllib.parse import urlparse
 
 from aiogram.utils.web_app import safe_parse_webapp_init_data
 from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request
-from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse
+from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.gzip import GZipMiddleware
 from pydantic import BaseModel, Field
@@ -497,10 +497,6 @@ def create(settings=None):
     @app.post("/api/vocabulary/add")
     async def add(body: Add, uid: int = Depends(user)):
         return await change(uid, "add", body.version, body.sentence.strip(), body.word.strip(), body.answer.strip())
-
-    @app.get("/api/reading/license",response_class=PlainTextResponse)
-    async def reading_license():
-        return (ROOT/"service"/"SimpleStories-LICENSE.txt").read_text("utf8")
 
     @app.get("/audio/{part}/{file}")
     async def recording(part: str, file: str):

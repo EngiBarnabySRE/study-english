@@ -8,7 +8,8 @@ import tempfile
 import zlib
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from service import catalog, coursebook  # noqa: E402
+from service import catalog, coursebook, reader_pool  # noqa: E402
+from service.authored import texts  # noqa: E402
 from service.cards import Vocabulary  # noqa: E402
 from service.dialogues import SCENARIOS  # noqa: E402
 from service.voice import clean  # noqa: E402
@@ -17,6 +18,9 @@ WORD = "af_heart"
 CARDS = ("af_heart", "am_michael")
 COURSE = ("af_bella", "am_michael", "bf_emma", "bm_george")
 STORIES = ("af_bella", "bm_george", "af_heart", "am_michael", "bf_emma")
+# The narrator of a new text is named in its heading. American voices know every word of LEXICON,
+# so the voice stays the same to the end.
+NARRATORS = {"woman": ("af_bella", "af_heart"), "man": ("am_michael", "am_fenrir")}
 WOMAN, MAN, LEARNER = "af_bella", "bm_george", "am_michael"
 MEN = {"Том", "Сэм", "Крис", "Сосед", "Продавец", "Врач", "Сотрудник бюро находок", "Сотрудник банка", "Менеджер зала",
        "Руководитель смены", "Дежурный администратор", "Владелец квартиры", "Водитель автобуса", "Ник", "Официант",
@@ -74,6 +78,14 @@ def stories():
         voice = pick(STORIES, item["key"])
         for part in item["parts"]:
             yield part["en"], voice, "story"
+    for item in texts().values():
+        voice = pick(NARRATORS[item["voice"]], item["key"])
+        for part in item["parts"]:
+            yield part["en"], voice, "story"
+    for key, item in reader_pool.practice().items():
+        voice = pick(sum(NARRATORS.values(), ()), key)
+        for part in item["paragraphs"]:
+            yield part, voice, "story"
 
 
 def collect(seed=Path("data/seed.apkg")):

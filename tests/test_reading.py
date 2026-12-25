@@ -20,7 +20,7 @@ from service.cards import Vocabulary
 from service.invites import Invitations
 from service.main import Settings, create
 from service.reading import LEVELS, TOPICS, WORD, scheduled, stories
-from service.catalog import sections
+from service.catalog import get_article, sections
 
 
 def headers(uid):
@@ -48,7 +48,7 @@ class ReadingTest(unittest.TestCase):
     def assert_unanswered(self, result):
         self.assertIsNone(result["score"])
         self.assertIsNone(result["answers"])
-        self.assertEqual(len(result["questions"]), 2)
+        self.assertEqual(len(result["questions"]), 3 if result["key"].startswith("text_") else 2)
         for question in result["questions"]:
             self.assertEqual(set(question), {"q", "options"})
             self.assertEqual(len(set(question["options"])), 3)
@@ -126,7 +126,7 @@ class ReadingTest(unittest.TestCase):
         with closing(Vocabulary(self.root / "reader")) as profile:
             read = profile.reading
             db = profile.library.db
-            key = read()["key"]
+            key = read({"action": "settings", "level": "A1", "topic": "all", "kind": "short"})["key"]
             good = [stories()[key]["bonus"]["correct"], sections(stories()[key],"A1")[-1]["correct"]]
             bad = [good[0], (good[1] + 1) % 3]
             payload = {"action": "answer", "key": key, "level": "A1"}
@@ -230,7 +230,7 @@ class ReadingTest(unittest.TestCase):
             key = article["key"]
             before = client.get("/api/vocabulary").json()
             answer = {"action": "answer", "key": key, "level": "A1"}
-            word = next(iter(stories()[key]["parts"][0]["words"]))
+            word = next(iter(get_article(key)["parts"][0]["words"]))
             later = "nonexistent"
             save = {"action": "save", "key": key, "level": "A1", "word": word, "part": 0}
             for bad in [
@@ -238,9 +238,9 @@ class ReadingTest(unittest.TestCase):
                 {"action": "settings", "level": "C1", "topic": "life"},
                 {"action": "settings", "level": "B1", "topic": []},
                 {**save, "word": "unlisted"}, {**save, "part": False}, {**save, "part": 1, "word": later},
-                {**save, "level": "B2"}, {**answer, "level": "A2", "answers": [0, 0]},
-                {"action": "answer", "level": "A1", "answers": [0, 0]},
-                *[{**answer, "answers": x} for x in ([], [True, 1], [-1, 0], [0, 3], [1, 2, 1], "12")],
+                {**save, "level": "B2"}, {**answer, "level": "A2", "answers": [0, 0, 0]},
+                {"action": "answer", "level": "A1", "answers": [0, 0, 0]},
+                *[{**answer, "answers": x} for x in ([], [True, 1, 0], [-1, 0, 0], [0, 0, 3], [1, 2, 1, 0], "120")],
             ]:
                 with self.subTest(payload=bad):
                     self.assertEqual(client.post(url, json=bad).status_code, 422)

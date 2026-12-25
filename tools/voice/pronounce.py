@@ -28,6 +28,20 @@ LEXICON = {
     "consortium": "kənsˈɔɹʃiəm", "derby": "dˈɜɹbi", "disguise": "dɪsɡˈIz", "disguised": "dɪsɡˈIzd",
     "disgusting": "dɪsɡˈʌstɪŋ", "massage": "məsˈɑʒ", "niche": "nˈiʃ", "premiere": "pɹəmˈɪɹ", "prestige": "pɹɛstˈiʒ",
     "terminate": "tˈɜɹmənˌAt", "terminated": "tˈɜɹmənˌATᵻd",
+    "paul": "pˈɔl", "emily": "ˈɛməli", "ms": "mˈɪz", "caruso": "kəɹˈusO", "sara": "sˈɛɹə", "coober": "kˈubəɹ",
+    "pedy": "pˈidi", "hairdryer": "hˈɛɹdɹˌIəɹ", "boris": "bˈɔɹɪs", "cucina": "kuʧˈinə", "sono": "sˈOnO",
+    "banca": "bˈɑŋkə", "stanca": "stˈɑŋkə", "owney": "ˈOni", "martino": "mɑɹtˈinO", "paula": "pˈɔlə", "annie": "ˈæni",
+    "kopchovsky": "kɑpʧˈɔfski", "harvard": "hˈɑɹvəɹd", "ines": "ɪnˈɛs", "klein": "klˈIn", "osman": "ˈɑzmən",
+    "ellie": "ˈɛli", "felix": "fˈilɪks", "linda": "lˈɪndə", "lindaaaa": "lˈɪndəː", "ingrid": "ˈɪŋɡɹɪd", "marta": "mˈɑɹTə",
+    "eiffel": "ˈIfᵊl", "lustig": "lˈʌstɪɡ", "andré": "ˈɑndɹˌA", "poisson": "pwɑsˈɔn", "kevin": "kˈɛvən", "novak": "nˈOvæk",
+    "irene": "Iɹˈin", "stephanie": "stˈɛfəni", "shirley": "ʃˈɜɹli", "postwoman": "pˈOstwˌʊmən", "berit": "bˈɛɹɪt",
+    "aldous": "ˈɔldəs", "viktor": "vˈɪktəɹ", "emil": "əmˈil", "félix": "fˈAlɪks", "carvajal": "kˌɑɹvəhˈɑl",
+    "taunyane": "tWnjˈɑni", "lorz": "lˈɔɹz", "stefan": "stˈɛfən", "arnold": "ˈɑɹnᵊld", "belville": "bˈɛlvɪl",
+    "jessop": "ʤˈɛsəp", "ana": "ˈɑnə", "abara": "əbˈɑɹə", "whitlock": "wˈɪtlˌɑk", "susie": "sˈuzi", "gomera": "ɡOmˈɛɹə",
+    "silbo": "sˈɪlbO", "osei": "OsˈA", "heyerdahl": "hˈAəɹdˌɑl", "pemberton": "pˈɛmbəɹtən", "noor": "nˈʊɹ",
+    "lindqvist": "lˈɪndkvɪst", "millbrook": "mˈɪlbɹˌʊk", "oakley": "ˈOkli", "grandchildren": "ɡɹˈændʧˌɪldɹən",
+    "vera": "vˈɛɹə", "ari": "ˈɑɹi", "jon": "ʤˈɑn", "ed": "ˈɛd", "elsa": "ˈɛlsə", "dina": "dˈinə", "neil": "nˈil",
+    "marek": "mˈɑɹɛk", "lena": "lˈinə",
 }
 # A lone word has no sentence around it, so its card decides which pronunciation comes first.
 HEADWORDS = {
@@ -61,6 +75,12 @@ HOMOGRAPHS = [(re.compile(pattern), sound) for pattern, sound in [
     (r"hard to \b(digest)\b", "dIʤˈɛst"),
     (r"made me \b(suspect)\b", "səspˈɛkt"),
     (r"brook \b(winds)\b", "wˈIndz"),
+    (r"because I \b(read)\b the news", "ɹˈid"),
+    (r"opened the book and \b(read)\b", "ɹˈɛd"),
+    (r"job, \b(read)\b on", "ɹˈid"),
+    (r"husband \b(used)\b to find", "jˈust"),
+    (r"receipts to \b(record)\b", "ɹəkˈɔɹd"),
+    (r"paper we \b(used)\b to wrap", "jˈuzd"),
     (r"witch \b(cursed)\b", "kˈɜɹst"),
     (r"(?<!now )(?<!camp )\b(houses)\b", "hˈWzɪz"),
 ]]
@@ -70,14 +90,25 @@ WORD = re.compile(r"[^\W\d_]+(?:['-][^\W\d_]+)*")
 G2P = {british: en.G2P(trf=False, british=british, fallback=None) for british in (False, True)}
 
 
+def listed(word):
+    """The sound of a word from LEXICON. Emily's follows from Emily."""
+    word = word.lower()
+    sound = LEXICON.get(word)
+    if not sound and word.endswith("'s") and word[:-2] in LEXICON:
+        sound = LEXICON[word[:-2]]
+        sound += "ᵻz" if sound[-1] in "szʃʒʧʤ" else "s" if sound[-1] in "ptkfθ" else "z"
+    return sound
+
+
 def unusual(text):
     """British voices skip these phrases, because the lexicon above is American."""
-    return any(word.lower() in LEXICON for word in WORD.findall(text))
+    return any(map(listed, WORD.findall(text)))
 
 
 def spoken(text):
     """Spell out what a reader would say differently from how it is written."""
     text = re.sub(r"\s*\((?:см|see)\.[^)]*\)\.?", "", text).replace("`", "").replace("(an)", "an")
+    text = re.sub(r"\bSt\.? (?=[A-Z])", "Saint ", text)
     text = re.sub(r"\bCtrl\+(\w)", r"control \1", text).replace("/metrics", "slash metrics")
     text = re.sub(r"(\d)–(\d)", r"\1 to \2", re.sub(r"\b(\d+):1\b", r"\1 to 1", text))
     text = re.sub(r"\b(\d{1,2}):0(\d)\b", r"\1 oh \2", text)
@@ -99,10 +130,10 @@ def phonemes(text, voice, headword=False):
             return HEADWORDS[bare] + "."
         text += "?" if QUESTION.match(text) else "."
     marks = []
+    if not gb:
+        marks += [(m.start(), m.end(), listed(m[0])) for m in WORD.finditer(text) if listed(m[0])]
     for pattern, sound in HOMOGRAPHS:
         marks += [(m.start(1), m.end(1), british(sound) if gb else sound) for m in pattern.finditer(text)]
-    if not gb:
-        marks += [(m.start(), m.end(), LEXICON[m[0].lower()]) for m in WORD.finditer(text) if m[0].lower() in LEXICON]
     for start, end, sound in sorted(marks, reverse=True):
         text = f"{text[:start]}[{text[start:end]}](/{sound}/){text[end:]}"
     result = G2P[gb](text)[0]

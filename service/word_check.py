@@ -3,8 +3,8 @@ from difflib import SequenceMatcher
 import re
 
 from .coursebook import SAME, forms, matches, moved, spelled, words
+from .forms import forms as inflections
 from .library import normal
-from .personal import _forms
 
 RIGHT, NEAR, WRONG = "right", "near", "wrong"
 PART = re.compile(r"\b(?:сущ|гл|прил|нареч|предл|мест|числ|союз|межд|фраз|мн|ед|разг|книжн|амер|брит|част|артикль)\b\.?")
@@ -115,7 +115,7 @@ class WordCheck:
     def _find(self, answer, cids, inflected):
         for cid in cids:
             word = text(self.library.entries[cid].word)
-            if same(answer, word) or inflected and " " not in word and len(word) > 2 and answer in _forms(word):
+            if same(answer, word) or inflected and " " not in word and len(word) > 2 and answer in inflections(word):
                 return cid
         return None
 
@@ -127,7 +127,7 @@ class WordCheck:
         given = text(answer)
         if inflected:
             word = text(entry.word)
-            if given == word or " " not in word and len(word) > 2 and given in _forms(word):
+            if given == word or " " not in word and len(word) > 2 and given in inflections(word):
                 return NEAR, "Слово верное. Проверь его форму в этом предложении."
         else:
             given = ARTICLE.sub("", given, count=1)

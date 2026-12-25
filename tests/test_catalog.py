@@ -7,7 +7,9 @@ import tempfile
 import unittest
 
 from service.cards import Vocabulary
+from service.authored import texts
 from service.catalog import TOPICS, WORD, book_part, editions, features, scheduled, stories, tokens
+from service.reader_pool import practice
 
 
 class AnnualTest(unittest.TestCase):
@@ -57,7 +59,7 @@ class AnnualTest(unittest.TestCase):
     def test_feature_answer_save_return_and_isolation(self):
         with closing(Vocabulary(self.root/"mine")) as v:
             read = v.reading
-            result = read(dict(action="settings",level="B1",topic="tech",kind="auto"))
+            result = read(dict(action="settings",level="B1",topic="tech",kind="feature"))
             self.assertEqual(result["kind"],"feature")
             self.assertEqual(result["section"],"tech")
             self.assertEqual(len(result["questions"]),3)
@@ -109,7 +111,7 @@ class AnnualTest(unittest.TestCase):
             read(dict(action="settings",kind="auto",topic="all",level="B1"))
             with v.library.db as db:
                 db.executemany("insert into reading_log values(?,?,'B1','[0,0,0]',0)",
-                               [("2000-01-01",key) for key in features()])
+                               [("2000-01-01",key) for key in [*texts(),*practice(),*features()]])
             self.assertEqual(read()["kind"],"book")
             self.assertEqual(read()["difficulty"],"B1")
             day=read(dict(action="settings",kind="book",book="railway",topic="all",level="B1"))

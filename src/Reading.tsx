@@ -6,7 +6,7 @@ import { fetchAgain } from './net'
 import {Catalog, CurrentLevel, defaultBrowse, lengthLabel, Matching, numberText, Rate, ReaderPlan, Recommendations,
   wordCount, type Plan, type Rating, type Suggestion} from './ReaderPlan'
 
-type Word={focus:boolean,meaning:string,saved:boolean,seen:boolean}
+type Word={focus:boolean,meaning:string,saved:boolean,seen:boolean,base?:string,other?:{word:string,meaning:string}}
 type Part={en:string,ru:string,words:Record<string,Word>,chapter?:number}
 type Shelf='catalog'|'short'|'feature'|'book'
 type Item={topic:string,title:string,key:string,read:boolean,level?:string,words?:number}
@@ -21,6 +21,13 @@ export type TextDay={
   questions:{q:string,options:string[],correct?:number,why?:string}[],score:number|null,answers:number[]|null,
   mode:Exclude<Shelf,'catalog'>|'auto'|'personal',pinned:string,kind:Exclude<Shelf,'catalog'>|'article',difficulty?:string,book?:string,number?:number,
   totalWords:number,mark:number,marked:string[],note:string,open?:string,glossary:Record<string,string>
+}
+const plain=(s:string)=>s.toLowerCase().replaceAll('’',"'")
+// Phrases of the glossary open as a whole, the rest of the text word by word.
+function pieces(p:Part){
+  const phrases=Object.keys(p.words).filter(w=>!/^[a-z']+$/.test(w)).sort((a,b)=>b.length-a.length)
+    .map(w=>'\\b'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replaceAll("'","['’]")+"(?!['’]?[A-Za-z])")
+  return p.en.split(new RegExp('('+[...phrases,"[A-Za-z]+(?:['’][A-Za-z]+)*"].join('|')+')','gi'))
 }
 const modes={catalog:'Все тексты',short:'Рассказы',feature:'Выпуски',book:'Книги'}
 function ShelfList({a,shelf,load,busy}:{a:TextDay,shelf:Exclude<Shelf,'catalog'>,load:(d:Record<string,unknown>)=>void,busy:boolean}){
@@ -111,7 +118,7 @@ export function Reading({initData,close}:{initData:string,close:()=>void}){
       if(data?.action!=='save'&&data?.action!=='rate'){
         choose(result.answers??result.questions.map(()=>-1));view('text')
         if(data?.action!=='answer'){
-          toggle([]);write(drafts.current.get(result.key)??result.note);highlight(result.kind==='short')
+          toggle([]);write(drafts.current.get(result.key)??result.note);highlight(result.kind==='short'||result.parts.some((p:Part)=>p.ru))
           window.scrollTo(0,0)
           if(result.mark>=0)requestAnimationFrame(()=>requestAnimationFrame(()=>jump(result.mark)))
         }
@@ -124,7 +131,7 @@ export function Reading({initData,close}:{initData:string,close:()=>void}){
   useEffect(()=>{if(word)popup.current?.showModal()},[word])
   const w=word&&article?.parts[word.part]?.words[word.word]
   function lookup(part:number,token:string){
-    const key=token.toLowerCase().replaceAll('’',"'")
+    const key=plain(token)
     const info=article?.parts[part].words[key]
     if(!info||!hints)return <span>{token}</span>
     return <button className={'lookup'+(info.focus?' focus':'')+(info.seen?' familiar':'')}
@@ -203,7 +210,7 @@ export function Reading({initData,close}:{initData:string,close:()=>void}){
           <div className="r-options">
             <button className="link" onClick={()=>highlight(!hints)}>{hints?'Скрыть подсказки':'Подсветить слова'}</button>
             {article.mark>=0&&<button className="link" onClick={()=>jump(article.mark)}>К закладке</button>}
-            <small>Чтобы продолжить с нужного абзаца, нажми на закладку рядом с ним.{b?' Это оригинал книги. Уровень приблизительный.':''}</small>
+            <small>{hints?'Нажми на подчёркнутое слово или фразу, чтобы увидеть перевод. ':''}Чтобы продолжить с нужного абзаца, нажми на закладку рядом с ним.{b?' Это оригинал книги. Уровень приблизительный.':''}</small>
           </div>}
         <SpeakAll texts={article.parts.map(p=>p.en)}>Слушать текст</SpeakAll>
         {article.parts.map((p,i)=><div key={i} className={'passage'+(article.mark===i?' r-marked':'')+(sound&&sound.src===recording(p.en)?' r-heard':'')} id={'paragraph-'+i}>
@@ -211,7 +218,7 @@ export function Reading({initData,close}:{initData:string,close:()=>void}){
           {article.kind!=='short'&&<button className="r-mark" disabled={busy} aria-pressed={article.mark===i}
             onClick={()=>load({action:'mark',paragraph:article.mark===i?-1:i,key:article.key,level:article.level})}
             aria-label={'Закладка у абзаца '+(i+1)}><Bookmark size={16} fill={article.mark===i?'currentColor':'none'}/></button>}
-          <div lang="en">{hints?p.en.split(/([A-Za-z]+(?:['’][A-Za-z]+)*)/g).map((token,j)=>
+          <div lang="en">{hints?pieces(p).map((token,j)=>
             <span key={j}>{j%2?lookup(i,token):token}</span>):p.en}</div>
           <div className="r-tools">{p.ru&&<button className="link" aria-expanded={translations.includes(i)}
             onClick={()=>toggle(old=>old.includes(i)?old.filter(t=>t!==i):[...old,i])}>
@@ -229,7 +236,7 @@ export function Reading({initData,close}:{initData:string,close:()=>void}){
         {article.mark>=0&&<p role="status">Закладка сохранена · абзац {article.mark+1}</p>}
       </section>
       {!!Object.keys(article.glossary).length&&<details className="surface r-gloss">
-        <summary>Словарь выпуска · {Object.keys(article.glossary).length}</summary>
+        <summary>{article.kind==='feature'?'Словарь выпуска':'Слова из текста'} · {Object.keys(article.glossary).length}</summary>
         {Object.entries(article.glossary).map(([key,v])=>
           <button key={key} onClick={()=>select({word:key,part:article.parts.findIndex(p=>p.words[key])})}>
             <b lang="en">{key}</b><span>{v}</span></button>)}
@@ -271,7 +278,9 @@ export function Reading({initData,close}:{initData:string,close:()=>void}){
       <div className="sheet">
         <div className="line"><h2 lang="en">{word.word}</h2><button aria-label="Закрыть" onClick={()=>select(undefined)}><X/></button></div>
         {message}
+        {w.base&&<small>Форма слова <b lang="en">{w.base}</b></small>}
         <p>{w.meaning}</p>
+        {w.other&&<p className="r-other">Или форма слова <b lang="en">{w.other.word}</b>: {w.other.meaning}</p>}
         <button className="primary" disabled={busy||w.saved} onClick={()=>load({action:'save',key:article.key,level:article.level,...word})}>
           {w.saved?<Check size={18}/>:<Bookmark size={18}/>}{w.saved?'В наборе «'+article.savedName+'»':'Сохранить в «'+article.savedName+'»'}</button>
       </div>

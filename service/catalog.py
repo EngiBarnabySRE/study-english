@@ -7,6 +7,8 @@ import json
 from pathlib import Path
 import re
 
+from .authored import texts
+
 ROOT = Path(__file__).parent
 LEVELS = ("A1", "A2", "B1", "B2")
 TOPICS = {"all":"Все темы", "life":"Жизнь", "travel":"Путешествия", "work":"Работа",
@@ -148,5 +150,5 @@ def book_part(key):
 
 
 def get_article(key):
-    from .reader_pool import extra_article
-    return stories().get(key) or features().get(key) or book_part(key) or extra_article(key)
+    from .reader_pool import practice_article
+    return texts().get(key) or stories().get(key) or features().get(key) or book_part(key) or practice_article(key)

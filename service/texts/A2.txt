@@ -1,0 +1,407 @@
+# A2 | plant | How Is My Plant? | life | email | man
+Hi Nina, / I hope you are having a great time in Spain. Everything is fine at your flat. I came yesterday after work and gave your plant some water. It looks very healthy. It is much greener than mine! / Tom
+= Привет, Нина! / Надеюсь, ты отлично проводишь время в Испании. В квартире всё в порядке. Вчера я зашёл после работы и полил твоё растение. Выглядит оно очень здоровым. Оно намного зеленее моего! / Том
+Hi Nina, / Just a short message about the plant. I water it every two days, as you asked, but the water doesn't go down. It just stays in the pot. I moved the plant closer to the window because I thought it needed more sun. I hope that is OK. / Tom
+= Привет, Нина! / Коротко о растении. Я поливаю его раз в два дня, как ты просила, но вода не уходит. Она просто стоит в горшке. Я передвинул растение поближе к окну: мне показалось, что ему не хватает солнца. Надеюсь, ты не против. / Том
+Hi Nina, / I don't want to worry you, but last night I read about plants on the internet. They should grow a little every week. Yours is exactly the same size as on the first day. I know because I measured it. This morning I talked to it for ten minutes. My sister says that helps. / Tom
+= Привет, Нина! / Не хочу тебя волновать, но вчера вечером я читал в интернете про растения. Каждую неделю они должны немного подрастать. А твоё точно такого же размера, как в первый день. Я знаю, потому что измерил. Сегодня утром я десять минут с ним разговаривал. Сестра говорит, это помогает. / Том
+Hi Tom, / You are the kindest neighbour in the world. Are you talking about the big plant in the kitchen? That one is plastic. I bought it because I always forget to water things. The real plant is in the bathroom, behind the door. It is small and it has white flowers. How is it? / Nina
+= Привет, Том! / Ты самый добрый сосед на свете. Ты про большое растение на кухне? Оно пластиковое. Я купила его, потому что вечно забываю поливать цветы. Настоящее растение в ванной, за дверью. Оно маленькое, с белыми цветами. Как оно там? / Нина
+Hi Nina, / When exactly are you coming home? And what was the name of the shop where you bought the small one? / Tom
+= Привет, Нина! / А когда именно ты возвращаешься? И как назывался магазин, где ты купила то маленькое? / Том
+* healthy = здоровый; pot = горшок; closer = ближе; grow = расти; measured = измерил; kindest = самый добрый; neighbour = сосед; real = настоящий
+? Почему Том передвинул растение к окну? | Он решил, что ему не хватает солнца | Об этом его попросила Нина | Рядом с дверью было холодно | Том пишет: I thought it needed more sun. Нина просила только поливать.
+? Почему большое растение не росло? | Оно было пластиковым | Том слишком часто его поливал | На кухне было темно | That one is plastic. Поэтому и вода не уходила из горшка.
+? Что, скорее всего, случилось с маленьким растением? | Оно засохло, и Том хочет купить такое же | Оно выросло, и Том хочет купить себе второе | Том унёс его к себе домой | Прямо Том об этом не пишет. Но он не отвечает на вопрос How is it?, а сразу спрашивает, когда Нина вернётся и где она его купила.
+> Write Nina's next email to Tom.
+
+# A2 | owney | The Dog Who Travelled by Post | rail | article | woman
+In 1888 a small brown dog called Owney lived at the post office in Albany, in the United States. He loved one thing more than food. It was the smell of old mail bags. He slept on them every night.
+= В 1888 году в почтовом отделении города Олбани в США жила маленькая коричневая собака по имени Оуни. Одну вещь он любил больше еды. Это был запах старых почтовых мешков. Он спал на них каждую ночь.
+One day the bags went to the station, and Owney went with them. He got on the train and stayed there. After some time he came home. Then he left again, on a different train. Soon he knew most of the railways in the country.
+= Однажды мешки увезли на вокзал, и Оуни отправился с ними. Он сел в поезд и там остался. Через какое-то время он вернулся домой. Потом снова уехал, уже на другом поезде. Вскоре он знал большую часть железных дорог страны.
+His friends in Albany were worried. They bought him a collar with the words “Owney, Post Office, Albany, New York”. In other towns, people read the words and added something of their own. It was usually a small metal tag with the name of their town. After a few years Owney sounded like a bag of bells. The tags were so heavy that he got a special jacket for them.
+= Друзья в Олбани волновались. Они купили ему ошейник со словами «Оуни, почта, Олбани, Нью-Йорк». В других городах люди читали эти слова и добавляли что-то своё. Обычно это был маленький металлический жетон с названием города. Через несколько лет Оуни звенел, как мешок с колокольчиками. Жетоны были такими тяжёлыми, что для них ему сделали специальную жилетку.
+The men on the mail trains were always happy to see him. Railway work was dangerous at that time, but no train with Owney on it ever had an accident.
+= Работники почтовых поездов всегда радовались ему. Работать на железной дороге в те времена было опасно, но ни один поезд, в котором ехал Оуни, ни разу не попал в аварию.
+In August 1895 he went even further. He travelled around the world with the mail, by ship and by train, across Asia and Europe. He was home again two days before Christmas.
+= В августе 1895 года он отправился ещё дальше. Вместе с почтой он объехал вокруг света на кораблях и поездах, через Азию и Европу. Домой он вернулся за два дня до Рождества.
+Today you can see Owney in a museum in Washington. He is still wearing his jacket. In 2011 he finally got something that every good letter needs. It was a stamp with his picture on it.
+= Сегодня Оуни можно увидеть в музее в Вашингтоне. На нём по-прежнему его жилетка. А в 2011 году он наконец получил то, что нужно каждому хорошему письму. Это была марка с его портретом.
+* mail = почта, почтовый; railways = железные дороги; collar = ошейник; added = добавляли; tag = жетон; heavy = тяжёлые; dangerous = опасно; accident = авария; stamp = марка
+? Почему Оуни стал ездить на поездах? | Он ушёл вслед за почтовыми мешками | Его отправили искать хозяина | Он убежал из почтового отделения от голода | One day the bags went to the station, and Owney went with them. Он любил их запах.
+? Для чего собаке сделали жилетку? | Чтобы носить тяжёлые жетоны | Чтобы не мёрзнуть в поездах | Чтобы его узнавали на вокзалах | The tags were so heavy that he got a special jacket for them.
+? Почему работники поездов радовались Оуни? | Он словно приносил им удачу | Он охранял их от воров | Он привозил им письма из дома | No train with Owney on it ever had an accident, а работа была опасной.
+> Where would you like to travel by train? Who or what would you take with you?
+
+# A2 | neighbours_music | The Neighbour's Music | music | story | man
+My neighbour bought a trumpet in September. I know the exact day because I was asleep, and then I wasn't.
+= Мой сосед купил трубу в сентябре. Я знаю точный день, потому что я спал, а потом уже нет.
+He played every evening from seven to eight. He only knew one song, and he didn't know it very well. I tried headphones. I tried long walks. I had dinner in the bathroom, because it was the quietest room in the flat.
+= Он играл каждый вечер с семи до восьми. Он знал только одну песню, да и ту не очень хорошо. Я пробовал наушники. Пробовал долгие прогулки. Ужинал в ванной, потому что это самая тихая комната в квартире.
+In November I wrote him a letter. It took me three days, because I wanted to be polite. “Dear neighbour,” I wrote, “your music is very interesting. Could you please play a little less often? For example, never?” I took out the last sentence and put the letter under his door.
+= В ноябре я написал ему письмо. На это ушло три дня, потому что мне хотелось быть вежливым. «Дорогой сосед, — написал я, — ваша музыка очень интересная. Не могли бы вы играть чуть пореже? Например, никогда?» Последнее предложение я убрал и подсунул письмо ему под дверь.
+That evening it was quiet. The next evening was quiet too. I sat on the sofa and listened. I could hear my fridge. I could hear the clock. I could hear the people upstairs, who were talking about money. It was much worse than the trumpet.
+= В тот вечер было тихо. На следующий тоже. Я сидел на диване и слушал. Я слышал холодильник. Слышал часы. Слышал людей наверху, которые говорили о деньгах. Это было гораздо хуже трубы.
+After two weeks I wrote again. “Dear neighbour, I made a mistake. I miss your song. Please play again.”
+= Через две недели я написал снова. «Дорогой сосед, я ошибся. Мне не хватает вашей песни. Пожалуйста, играйте опять».
+The answer came in the morning. “Dear neighbour, you are very kind, but I can't. I sold the trumpet, because I didn't want to be a problem. Your letter made me so happy that I went to the music shop again. I have bought some drums.”
+= Ответ пришёл утром. «Дорогой сосед, вы очень добры, но я не могу. Я продал трубу, потому что не хотел никому мешать. Ваше письмо меня так обрадовало, что я снова пошёл в музыкальный магазин. Я купил барабаны».
+* trumpet = труба (инструмент); headphones = наушники; polite = вежливый; less often = реже; worse = хуже; miss = скучаю по, не хватает; kind = добры; drums = барабаны
+? Почему рассказчик ужинал в ванной? | Там было тише всего | На кухне шёл ремонт | Там не было слышно холодильника | It was the quietest room in the flat: он прятался от трубы.
+? Что рассказчик понял через две недели тишины? | Другие звуки раздражают его ещё больше | Сосед обиделся и уехал из дома | Он сам хочет научиться играть на трубе | Он слышит холодильник, часы и чужие разговоры: It was much worse than the trumpet.
+? Почему конец рассказа смешной? | Барабаны ещё громче трубы | Сосед опять купил трубу | Сосед перестал любить музыку | Рассказчик хотел вернуть одну песню, а получит барабаны.
+> Which sounds can you hear at home in the evening? Which one do you like, and which one don't you like?
+
+# A2 | thirty_days | Thirty Days of Cooking | food | diary | woman
+Day 1. I have decided to cook my own dinner every day for a month. I can cook eggs. Today I had eggs.
+= День 1. Я решила целый месяц каждый день готовить ужин сама. Я умею готовить яйца. Сегодня были яйца.
+Day 3. Eggs with cheese. This is progress.
+= День 3. Яйца с сыром. Это прогресс.
+Day 6. I made Mum's vegetable soup. The recipe is short, but there is a problem. It says, “Add as much salt as you need.” How much do I need? I called Mum. “Don't worry,” she said. “You will feel it.” I waited. I didn't feel anything. The soup tasted like a hot swimming pool.
+= День 6. Сварила мамин овощной суп. Рецепт короткий, но есть проблема. В нём написано: «Соли добавьте столько, сколько нужно». А сколько нужно? Я позвонила маме. «Не волнуйся, — сказала она. — Ты почувствуешь». Я подождала. Ничего не почувствовала. На вкус суп был как горячий бассейн.
+Day 11. I cooked rice for the first time. I used the whole packet. Did you know that rice gets bigger?
+= День 11. Впервые варила рис. Высыпала всю пачку. А вы знали, что рис увеличивается?
+Days 12, 13, 14 and 15. Rice.
+= Дни 12, 13, 14 и 15. Рис.
+Day 19. My neighbour knocked on the door because she could smell smoke. I told her that it was fish. She looked at the pan for a long time and asked what kind of fish. Then she showed me how to turn down the heat. I have lived here for two years, and I didn't know about that button.
+= День 19. В дверь постучала соседка: она почувствовала запах дыма. Я сказала, что это рыба. Она долго смотрела на сковороду и спросила, какая именно. Потом показала, как убавить огонь. Я живу здесь два года и не знала про эту кнопку.
+Day 24. Pancakes. The first one looked like a map of Africa. The tenth one looked like a pancake.
+= День 24. Блины. Первый был похож на карту Африки. Десятый был похож на блин.
+Day 30. I invited six friends and made Mum's soup again. Everybody had two bowls. Rob asked me for the recipe, so I wrote it down for him. “How much salt?” he asked. “As much as you need,” I said. “Don't worry. You will feel it.”
+= День 30. Позвала шестерых друзей и снова сварила мамин суп. Все съели по две тарелки. Роб попросил рецепт, и я ему записала. «А сколько соли?» — спросил он. «Сколько нужно, — сказала я. — Не волнуйся. Ты почувствуешь».
+* recipe = рецепт; as much as = столько, сколько; tasted like = был на вкус как; whole = целая, вся; smoke = дым; pan = сковорода; turn down the heat = убавить огонь; pancakes = блины; bowls = тарелки, миски
+? Что было не так с первым супом? | В нём было слишком много соли | Он остыл, пока автор ждала | В нём почти не было овощей | The soup tasted like a hot swimming pool. С солью автор не угадала.
+? Почему автор ела рис пять дней? | Она сварила сразу всю пачку | Она очень любит рис | Соседка принесла ей рис | I used the whole packet. Did you know that rice gets bigger?
+? Почему автор повторяет Робу слова мамы? | Теперь она и сама чувствует, сколько нужно соли | Она не хочет, чтобы Роб узнал секрет её супа | Она забыла, что было написано в рецепте | Она научилась солить на глаз. Суп удался: Everybody had two bowls.
+> What was the first dish you learned to cook? Did it go well?
+
+# A2 | lost_suitcase | The Wrong Suitcase | travel | chat | woman
+Mia: Jack, I'm at the hotel. I've got a problem. This isn't my suitcase. / Jack: But you showed me a photo from the airport. A black one with four wheels. / Mia: Yes. There were about thirty black ones with four wheels.
+= Мия: Джек, я в отеле. У меня проблема. Это не мой чемодан. / Джек: Но ты же прислала фото из аэропорта. Чёрный, на четырёх колёсиках. / Мия: Да. Там было штук тридцать чёрных на четырёх колёсиках.
+Jack: What's inside? / Mia: Twenty white scarves, a lot of playing cards and a very small chair. / Jack: How small? / Mia: Like for a mouse. Or a rabbit. / Jack: Mia, is there a rabbit in the suitcase? / Mia: No! I looked twice.
+= Джек: Что внутри? / Мия: Двадцать белых платков, куча игральных карт и очень маленький стул. / Джек: Насколько маленький? / Мия: Как для мыши. Или для кролика. / Джек: Мия, в чемодане есть кролик? / Мия: Нет! Я два раза посмотрела.
+Jack: Is there a name or a phone number? / Mia: There's a card. “The Great Martino. Magic for children.” / Jack: Call him! / Mia: I'm calling him now.
+= Джек: Есть имя или телефон? / Мия: Есть карточка. «Великий Мартино. Волшебство для детей». / Джек: Звони ему! / Мия: Уже звоню.
+Mia: OK. He has my suitcase, and he's more worried than me. He has a show for fifty children at four o'clock. At the moment he has a swimsuit, a hairdryer and a book about taxes. / Jack: Poor children. / Mia: He's coming here by taxi.
+= Мия: Так. Мой чемодан у него, и он волнуется больше меня. В четыре у него представление для пятидесяти детей. Сейчас у него есть купальник, фен и книга о налогах. / Джек: Бедные дети. / Мия: Он едет сюда на такси.
+Jack: So? Did he come? / Mia: Yes. He was very nice. He gave me two tickets for the show and checked every card in the suitcase. / Jack: And your things? / Mia: Everything was there. But then I looked at my arm, and my watch wasn't there.
+= Джек: Ну что? Он приехал? / Мия: Да. Очень приятный. Подарил мне два билета на представление и проверил в чемодане каждую карту. / Джек: А твои вещи? / Мия: Всё на месте. Но потом я посмотрела на руку, а часов нет.
+Jack: He took your watch?! Call the police! / Mia: No, no. He found it. / Jack: Where was it? / Mia: Behind my ear.
+= Джек: Он взял твои часы?! Звони в полицию! / Мия: Нет-нет. Он их нашёл. / Джек: И где они были? / Мия: У меня за ухом.
+* suitcase = чемодан; wheels = колёса; scarves = шарфы, платки; twice = дважды; worried = обеспокоен; swimsuit = купальник; taxes = налоги; tickets = билеты; checked = проверил
+? Как Мия взяла чужой чемодан? | Он выглядел так же, как её собственный | Его дали ей в отеле по ошибке | Она решила помочь незнакомому человеку | There were about thirty black ones with four wheels.
+? Почему Мартино волнуется больше Мии? | Скоро представление, а все его вещи у неё | Он боится, что Мия потеряла его кролика | Он опаздывает на самолёт | He has a show for fifty children at four o'clock, а в чемодане только купальник, фен и книга о налогах.
+? Что случилось с часами Мии? | Мартино показал ей фокус | Часы остались в аэропорту | Мартино хотел их украсть | Он «нашёл» их у неё за ухом, как делают фокусники.
+> You have opened the wrong suitcase. What is inside? Who does it belong to?
+
+# A2 | pack_fast | How to Pack for a Weekend in Ten Minutes | travel | guide | man
+Minute 1. Put your bag on the bed. It should be a small bag. If you take a big one, you will fill it. This has nothing to do with your plans. It is just how bags work.
+= Минута 1. Положите сумку на кровать. Сумка должна быть маленькой. Если возьмёте большую, вы её заполните. С вашими планами это никак не связано. Просто так устроены сумки.
+Minutes 2 to 4. Choose clothes for two days, not for five different lives. You are not going to run in the morning. You didn't run last time either. Leave the running shoes at home.
+= Минуты 2–4. Выберите одежду на два дня, а не на пять разных жизней. Бегать по утрам вы не будете. В прошлый раз вы тоже не бегали. Оставьте кроссовки для бега дома.
+Minute 5. Count your socks. Then add one more pair. You can wear the same sweater for two days, and nobody will notice. Wet socks are a different story.
+= Минута 5. Посчитайте носки. Потом добавьте ещё одну пару. Один и тот же свитер можно носить два дня, и никто не заметит. Мокрые носки — совсем другая история.
+Minute 6. Pack your toothbrush and the medicine that you really use. You don't need the whole bathroom. They have shops there too.
+= Минута 6. Положите зубную щётку и лекарства, которыми правда пользуетесь. Вся ванная вам не нужна. Там тоже есть магазины.
+Minute 7. Find your phone charger. It is in the wall next to your bed. Everybody forgets it there, and hotels have boxes full of them.
+= Минута 7. Найдите зарядку для телефона. Она в розетке рядом с кроватью. Там её забывают все, и в отелях этими зарядками забиты целые коробки.
+Minute 8. Now take one thing out of the bag. You know which one. You put it there “just in case”, and it is probably an umbrella, an iron or a third book.
+= Минута 8. А теперь выньте из сумки одну вещь. Вы знаете какую. Вы положили её «на всякий случай», и это, скорее всего, зонт, утюг или третья книга.
+Minute 9. Check your passport, your ticket and your keys. Touch them with your hand. Don't just think about them.
+= Минута 9. Проверьте паспорт, билет и ключи. Потрогайте их рукой. Не просто подумайте о них.
+Minute 10. Sit down and do nothing. In some countries families always do this before a trip. It looks strange, but it works. After about twenty seconds you will remember the thing that you have forgotten. It is the charger. You found it, but you left it on the bed.
+= Минута 10. Сядьте и ничего не делайте. В некоторых странах семьи всегда так делают перед дорогой. Выглядит странно, но работает. Секунд через двадцать вы вспомните, что забыли. Это зарядка. Вы её нашли, но оставили на кровати.
+* pack = собирать вещи; fill = заполните; either = тоже (не); add = добавьте; notice = заметит; toothbrush = зубная щётка; medicine = лекарство; charger = зарядка; just in case = на всякий случай; iron = утюг
+? Почему сумка должна быть маленькой? | Большую вы всё равно заполните | С большой не пустят в самолёт | Маленькая дешевле стоит | If you take a big one, you will fill it, какие бы планы у вас ни были.
+? Что автор думает про утренние пробежки в поездке? | Скорее всего, вы не побежите | Бегать лучше вечером | Для них нужна вторая пара кроссовок | You didn't run last time either. Поэтому кроссовки лучше оставить дома.
+? Зачем нужна последняя минута? | За это время вспоминаешь, что забыл | За это время приезжает такси | Чтобы отдохнуть от сборов | After about twenty seconds you will remember the thing that you have forgotten.
+> What do you always take on a trip? What do you always forget?
+
+# A2 | umbrella_man | The Man Who Repairs Umbrellas | work | interview | man
+How many people in this city repair umbrellas? / Two. Me and my brother. He has a shop on the other side of the river. He says that his is better, but he brings me his difficult ones.
+= Сколько человек в этом городе ремонтируют зонты? / Двое. Я и мой брат. У него мастерская на том берегу. Он говорит, что его лучше, но сложные зонты приносит мне.
+You can buy a new umbrella for five euros. Why do people come to you? / Nobody brings me a five-euro umbrella. People bring me umbrellas with a story. Last month a woman came with a man's umbrella, black and very old. On her first date with her husband it rained, and this was the umbrella. “Please repair it,” she said, “but don't make it look new.”
+= Новый зонт можно купить за пять евро. Почему люди идут к вам? / Зонт за пять евро мне никто не приносит. Приносят зонты с историей. В прошлом месяце пришла женщина с мужским зонтом, чёрным и очень старым. На её первом свидании с мужем шёл дождь, и это тот самый зонт. «Почините его, пожалуйста, — сказала она, — но чтобы он не выглядел новым».
+What breaks most often? / The thin metal parts. The wind breaks some of them. Taxi doors break the rest.
+= Что ломается чаще всего? / Тонкие металлические части. Одни ломает ветер. Остальные ломают двери такси.
+When are you busiest? On rainy days? / No, on rainy days I drink tea. Nobody can bring me an umbrella, because they need it. They all come the day after.
+= Когда у вас больше всего работы? В дождливые дни? / Нет, в дождливые дни я пью чай. Никто не может принести мне зонт, потому что он нужен. Все приходят на следующий день.
+What was the strangest job? / A man asked me to put a small window in his umbrella. He always walks fast, and he was tired of walking into people. I thought it was a joke, but I made it. Since then I have made eleven more.
+= Какой заказ был самым странным? / Один мужчина попросил сделать в зонте маленькое окошко. Он всегда ходит быстро, и ему надоело врезаться в людей. Я решил, что это шутка, но сделал. С тех пор я сделал ещё одиннадцать.
+You must have a wonderful umbrella. / I had one. I left it on the number 6 bus in April. Before that I had another one, and I left it on the same bus. My wife says that the driver of that bus never gets wet.
+= У вас, наверное, чудесный зонт. / Был. В апреле я забыл его в автобусе номер 6. До этого был другой, и его я забыл в том же автобусе. Жена говорит, что водитель этого автобуса никогда не мокнет.
+* repair = чинить; side = сторона; date = свидание; thin = тонкие; breaks = ломает; the rest = остальные; joke = шутка; since then = с тех пор; gets wet = мокнет
+? Какие зонты приносят мастеру? | Те, которые чем-то дороги хозяевам | Самые дешёвые и простые | Только новые, с заводским браком | People bring me umbrellas with a story. Зонт за пять евро проще купить новый.
+? Почему в дождь мастер пьёт чай? | Зонты в эти дни нужны хозяевам | Он не любит работать в плохую погоду | В его мастерской протекает крыша | Nobody can bring me an umbrella, because they need it.
+? Зачем одному клиенту понадобилось окошко в зонте? | Чтобы видеть, куда он идёт | Чтобы смотреть на небо | Чтобы зонт не ломался от ветра | He was tired of walking into people: он ходит быстро и ничего не видит из-под зонта.
+> What old thing do you want to keep and repair? Why is it important to you?
+
+# A2 | cheese | Who Ate the Cheese? | mystery | mystery | woman
+On Tuesday Paula opened the office fridge and shouted. Her cheese was gone. It was expensive French cheese with a very strong smell, and she wanted to eat it after lunch.
+= Во вторник Паула открыла холодильник в офисе и закричала. Её сыр исчез. Это был дорогой французский сыр с очень сильным запахом, и она собиралась съесть его после обеда.
+A week later it happened again. It was Tuesday, and there was no cheese. “We have a thief,” said Paula.
+= Через неделю всё повторилось. Был вторник, а сыра не было. «У нас вор», — сказала Паула.
+Everybody looked at Greg, because Greg is always hungry. “It wasn't me,” he said. “I can't even stand near that cheese.” Then everybody looked at the boss. The boss went into his office and closed the door.
+= Все посмотрели на Грега, потому что Грег вечно голодный. «Это не я, — сказал он. — Я рядом с этим сыром даже стоять не могу». Потом все посмотрели на начальника. Начальник ушёл к себе в кабинет и закрыл дверь.
+The next Monday Paula bought a new piece. She put it in a box and wrote on it in big red letters, “THIS IS PAULA'S CHEESE. I AM WATCHING YOU.” On Tuesday morning the box was clean and empty. It was next to the sink.
+= В следующий понедельник Паула купила новый кусок. Она положила его в коробку и написала большими красными буквами: «ЭТО СЫР ПАУЛЫ. Я ЗА ВАМИ СЛЕЖУ». Во вторник утром коробка была чистой и пустой. Она стояла возле раковины.
+“A thief who washes the dishes,” said Greg. “That is strange.” Paula thought about it. Then she closed the fridge and looked at the door. Between two old photos there was a small piece of paper from last year. “The fridge is cleaned every Monday evening,” it said. “Old food goes in the bin.”
+= «Вор, который моет посуду, — сказал Грег. — Странно». Паула задумалась. Потом она закрыла холодильник и посмотрела на дверцу. Между двумя старыми фотографиями висела маленькая прошлогодняя бумажка. «Холодильник моют каждый понедельник вечером, — было написано на ней. — Старую еду выбрасывают».
+That evening Paula waited for the cleaner. He was a kind man with grey hair. “Oh, the cheese!” he said. “I'm so sorry about your cheese. It was terrible. It was blue, and it had green spots. I put it in three bags.”
+= В тот вечер Паула дождалась уборщика. Это был добрый человек с седыми волосами. «А, сыр! — сказал он. — Мне так жаль ваш сыр. Он был ужасный. Синий, да ещё с зелёными пятнами. Я положил его в три пакета».
+Paula closed her eyes for a moment. The next day she brought him some, with bread and pears. He tried it very slowly. Now there are always two boxes in the fridge.
+= Паула на секунду закрыла глаза. На следующий день она принесла ему кусочек, с хлебом и грушами. Он пробовал очень осторожно. Теперь в холодильнике всегда две коробки.
+* was gone = исчез; thief = вор; hungry = голодный; empty = пустая; sink = раковина; cleaned = моют; bin = мусорное ведро; spots = пятна; pears = груши
+? Почему все сначала посмотрели на Грега? | Он всегда хочет есть | Он сидит ближе всех к кухне | Он очень любит этот сыр | Greg is always hungry. Но от запаха этого сыра ему самому плохо.
+? Кто забирал сыр? | Уборщик | Начальник | Грег | По понедельникам он мыл холодильник и выбрасывал старую еду.
+? Почему сыр выбрасывали? | Он выглядел испорченным | Он не помещался в холодильник | Паула не подписала коробку | It was blue, and it had green spots. Это был сыр с плесенью, но уборщик об этом не знал.
+> Something has disappeared from your kitchen. Who took it, and why? Write a short story.
+
+# A2 | annie | Around the World on Two Wheels | adventure | biography | woman
+In June 1894 a young woman left Boston on a heavy bicycle. She had a long skirt and a small bag. She also had a husband and three small children at home. A few days before this, she had never been on a bicycle in her life. Now she was going to cycle around the world.
+= В июне 1894 года молодая женщина выехала из Бостона на тяжёлом велосипеде. На ней была длинная юбка, с собой маленькая сумка. Ещё у неё были муж и трое маленьких детей, которые остались дома. За несколько дней до этого она ни разу в жизни не сидела на велосипеде. Теперь она собиралась объехать на нём вокруг света.
+Annie told the newspapers a wonderful story. Two rich men, she said, did not believe that a woman could do it. If she came home in fifteen months and earned five thousand dollars on the way, they would pay her ten thousand more. The journalists loved this. But nobody ever learned the names of the two men.
+= Энни рассказала газетам чудесную историю. Двое богачей, говорила она, не верят, что женщина на такое способна. Если она вернётся через пятнадцать месяцев и заработает в пути пять тысяч долларов, они заплатят ей ещё десять тысяч. Журналистам это понравилось. Но имён этих двоих так никто и не узнал.
+Her real name was Annie Kopchovsky. A company that sold Londonderry water gave her a hundred dollars. For this money she put their sign on her bicycle and became Annie Londonderry. Later she sold more places for advertising, on the bicycle and on her clothes.
+= По-настоящему её звали Энни Копчовски. Компания, которая продавала воду «Лондондерри», дала ей сто долларов. За эти деньги она повесила на велосипед их табличку и стала Энни Лондондерри. Потом она продала и другие места для рекламы, на велосипеде и на своей одежде.
+In Chicago she changed her bicycle for a lighter one. Then she took a ship to France. After that she visited Egypt, Singapore and Japan. She went a large part of the way by ship and by train. In every town people wanted to hear about her life, and she did not want to bore them. So in one place she was a student from Harvard, and in another place she was a rich girl without parents.
+= В Чикаго она поменяла велосипед на более лёгкий. Потом поплыла на корабле во Францию. После этого побывала в Египте, Сингапуре и Японии. Большую часть пути она проделала на кораблях и поездах. В каждом городе люди хотели услышать о её жизни, а ей не хотелось, чтобы они скучали. Поэтому в одном месте она была студенткой из Гарварда, а в другом — богатой девушкой-сиротой.
+In September 1895, fifteen months after the start, she was home again. She was thinner, she was famous, and she had a lot of good stories. The two rich men were probably one of them.
+= В сентябре 1895 года, через пятнадцать месяцев после старта, она снова была дома. Она похудела, стала знаменитой и привезла много хороших историй. Двое богачей, скорее всего, были одной из них.
+* skirt = юбка; earned = заработала; journalists = журналисты; sign = табличка, вывеска; advertising = реклама; lighter = более лёгкий; bore = наводить скуку; without parents = без родителей; probably = вероятно
+? Почему Энни сменила фамилию? | Ей заплатила за это компания | Она вышла замуж | Она скрывалась от журналистов | За сто долларов она стала Annie Londonderry, по названию воды.
+? Правда ли, что она проехала весь мир на велосипеде? | Нет, большую часть пути она плыла и ехала на поезде | Да, она не сходила с велосипеда пятнадцать месяцев | Нет, она доехала до Чикаго и вернулась домой | She went a large part of the way by ship and by train.
+? Что автор думает о двух богачах? | Энни, скорее всего, их придумала | Они не заплатили ей обещанные деньги | Они испугались журналистов | The two rich men were probably one of them, то есть одной из её историй. Их имён никто не узнал.
+> You are going to travel around the world. How will you travel, and who will pay for it?
+
+# A2 | wrong_company | The Wrong Interview | career | humor | man
+Victor put on his grey suit and arrived ten minutes early. The interview was on the fifth floor. He saw the word “Blue” on a door, so he knocked and went in.
+= Виктор надел серый костюм и пришёл на десять минут раньше. Собеседование было на пятом этаже. Он увидел на двери слово «Blue», постучал и вошёл.
+Three people were sitting at a long table. “You're tall,” said a woman in a yellow hat. “That's good.” Victor said thank you. He took out his papers, but nobody wanted to see them.
+= За длинным столом сидели трое. «Вы высокий, — сказала женщина в жёлтой шляпе. — Это хорошо». Виктор поблагодарил. Он достал документы, но их никто не захотел смотреть.
+“How do you feel about children?” asked a man with a beard. “I like them,” said Victor. “Can you stand on one leg?” asked the woman. Victor had read a lot about modern interviews. They wanted to see how he worked under pressure. He stood on one leg for two minutes. His face was very serious.
+= «Как вы относитесь к детям?» — спросил мужчина с бородой. «Хорошо», — ответил Виктор. «Можете постоять на одной ноге?» — спросила женщина. Виктор много читал о современных собеседованиях. Они хотят посмотреть, как он работает под давлением. Он простоял на одной ноге две минуты. Лицо у него было очень серьёзное.
+“Wonderful,” said the woman quietly. “Nobody has ever done it like that. Now, what is your experience?” “I have worked with numbers for nine years,” said Victor. They looked at each other. “With numbers?” “Yes. I'm an accountant.”
+= «Чудесно, — тихо сказала женщина. — Никто ещё так не делал. А какой у вас опыт?» «Я девять лет работаю с числами», — сказал Виктор. Они переглянулись. «С числами?» «Да. Я бухгалтер».
+Nobody spoke for a while. Then the man with the beard pointed at the sign on the wall. “Blue Lion,” it said. “Theatre for Children.” The Blue Line bank was behind the next door.
+= Какое-то время все молчали. Потом мужчина с бородой показал на вывеску на стене. «Синий лев, — было написано на ней. — Детский театр». Банк «Синяя линия» был за соседней дверью.
+Victor stood up. His face was red. “I'm so sorry,” he said. “Wait,” said the woman in the hat. “What does an accountant do, exactly?” She opened a cupboard. It was full of papers. Some of them fell on the floor.
+= Виктор встал. Лицо у него было красное. «Простите, пожалуйста», — сказал он. «Подождите, — сказала женщина в шляпе. — А чем именно занимается бухгалтер?» Она открыла шкаф. Он был забит бумагами. Часть упала на пол.
+That was a year ago. From Monday to Friday Victor takes care of the theatre's money. On Saturdays, at twelve and at three, he is a flamingo.
+= Это было год назад. С понедельника по пятницу Виктор следит за деньгами театра. А по субботам, в двенадцать и в три, он фламинго.
+* suit = костюм; early = рано, раньше; beard = борода; under pressure = под давлением; experience = опыт; accountant = бухгалтер; pointed at = показал на; exactly = именно; cupboard = шкаф; takes care of = заботится о, следит за
+? Почему Виктор попал не туда? | На обеих дверях было слово Blue | Он перепутал этаж | Он опоздал и очень спешил | Театр называется Blue Lion, а банк Blue Line.
+? Почему Виктор не удивился просьбе постоять на одной ноге? | Он решил, что это проверка на собеседовании | Он раньше играл в театре и привык к такому | Он подумал, что над ним просто шутят | Victor had read a lot about modern interviews. Он решил, что проверяют, как он работает под давлением.
+? Зачем театру понадобился Виктор? | И для роли, и для бумаг | Только чтобы играть фламинго | Чтобы найти деньги на новый театр | По будням он следит за деньгами, а по субботам играет фламинго.
+> Write three strange questions for a job interview. How would you answer them?
+
+# A2 | toaster | A Letter about a Toaster | money | email | man
+Dear Sir or Madam, / On 3 March I bought your toaster, the Morning Star 200. It has two buttons. When I press “Light”, my toast is black. When I press “Dark”, my toast is still bread. Please send me my money back. / Peter Hughes
+= Здравствуйте! / 3 марта я купил ваш тостер «Утренняя звезда 200». У него две кнопки. Когда я нажимаю «Светлый», мой тост чёрный. Когда я нажимаю «Тёмный», мой тост всё ещё хлеб. Пожалуйста, верните деньги. / Питер Хьюз
+Dear Mr Hughes, / Thank you for your message! We are happy that you love your Morning Star. Would you like to give us five stars? / Your Morning Star Team
+= Уважаемый господин Хьюз! / Спасибо за ваше сообщение! Мы рады, что вам так нравится «Утренняя звезда». Хотите поставить нам пять звёзд? / Ваша команда «Утренней звезды»
+Dear Team, / I don't love it. Yesterday I had to open all the windows. My neighbour called the fire service. Is there a person who reads these emails? / Peter Hughes
+= Уважаемая команда! / Мне он не нравится. Вчера мне пришлось открыть все окна. Сосед вызвал пожарных. Эти письма читает живой человек? / Питер Хьюз
+Dear Mr Hughes, / Thank you for your message! Have you tried turning your toaster off and on again? / Your Morning Star Team
+= Уважаемый господин Хьюз! / Спасибо за ваше сообщение! Вы пробовали выключить тостер и включить снова? / Ваша команда «Утренней звезды»
+Dear Mr Hughes, / I am a person. My name is Ines, and I am sorry about the other two emails. Our computer wrote them. I have the same toaster at home. The factory put the buttons in the wrong places. If you want light toast, press “Dark”. We all do it here. I can also send your money back, of course. / Ines
+= Уважаемый господин Хьюз! / Я человек. Меня зовут Инес, и я прошу прощения за два прошлых письма. Их написал наш компьютер. У меня дома такой же тостер. На заводе кнопки поставили не на свои места. Если хотите светлый тост, нажимайте «Тёмный». Мы тут все так делаем. Деньги я, конечно, тоже могу вернуть. / Инес
+Dear Ines, / I tried it this morning. The toast was perfect. I am going to keep the toaster. I have written “Light” on “Dark” with a pen, and now my wife is angry with me, because she had already learned to do it the other way. / Best wishes, / Peter
+= Дорогая Инес! / Попробовал сегодня утром. Тост получился идеальный. Тостер я оставлю. Я написал ручкой «Светлый» на кнопке «Тёмный», и теперь на меня злится жена: она уже привыкла делать наоборот. / Всего доброго, / Питер
+* press = нажимать; light = светлый; dark = тёмный; had to = пришлось; fire service = пожарная служба; off and on = выключить и включить; factory = завод; keep = оставить себе; the other way = наоборот
+? Что не так с тостером? | Кнопки перепутаны местами | Он не включается | Он всегда сжигает хлеб | При кнопке Light тост чёрный, при кнопке Dark почти сырой: The factory put the buttons in the wrong places.
+? Почему первые два ответа такие странные? | Их написал компьютер | Инес не читала письмо | Компания смеётся над клиентом | Our computer wrote them, объясняет Инес.
+? Почему жена Питера сердится? | Она привыкла к старым надписям | Она хотела вернуть деньги | Ей не нравятся светлые тосты | Она уже научилась нажимать «наоборот», а Питер исправил надпись и всё запутал.
+> You bought something, and it does not work. Write a polite email to the shop.
+
+# A2 | midnight_library | The Library That Opens at Midnight | literature | fantasy | woman
+Nora was walking home from a party when she saw a light in a small window. There was a sign on the door. “Library,” it said. “Open from 12 to 1 at night.” It was five past twelve. She went in.
+= Нора шла домой с вечеринки, когда увидела свет в маленьком окне. На двери была табличка. «Библиотека, — гласила она. — Открыто с 12 до часа ночи». Было пять минут первого. Нора вошла.
+There were books from the floor to the ceiling. An old man with a cat on his knees looked up. “Good evening,” he said. “You can read everything here, but you can't take anything home. These books are not written yet.”
+= Книги стояли от пола до потолка. Старик с кошкой на коленях поднял глаза. «Добрый вечер, — сказал он. — Здесь можно читать всё, но домой ничего брать нельзя. Эти книги ещё не написаны».
+Nora laughed, but he was serious. She took a thick book from the shelf. It was the last novel of her favourite writer. He was only forty, and he was still writing. She closed it quickly and put it back.
+= Нора засмеялась, но он был серьёзен. Она сняла с полки толстую книгу. Это был последний роман её любимого писателя. Ему было всего сорок, и он всё ещё писал. Она быстро закрыла книгу и поставила на место.
+“Can I look for a name?” she asked. “Of course,” said the old man. “They are all in order.” She walked along the shelves to the letter K. There were eleven books by people called Klein. The seventh one was thin and green. On the cover it said, “Nora Klein”.
+= «Можно поискать имя?» — спросила она. «Конечно, — сказал старик. — Они стоят по порядку». Она прошла вдоль полок до буквы К. Там было одиннадцать книг людей по фамилии Кляйн. Седьмая была тонкая и зелёная. На обложке стояло: «Нора Кляйн».
+Nora worked in a bank. She had never written anything longer than an email. “It is nearly one o'clock,” said the old man softly. “You have time for the first sentence.”
+= Нора работала в банке. Она никогда не писала ничего длиннее письма. «Уже почти час, — мягко сказал старик. — На первое предложение время есть».
+She opened the book and read it. Then she was standing in the street, and the window was dark. The next day she came back. There was only a shoe shop there, and the woman inside had never heard of a library.
+= Она открыла книгу и прочитала его. А потом она уже стояла на улице, и окно было тёмным. На следующий день она вернулась. Там был только обувной магазин, и женщина за прилавком никогда не слышала ни о какой библиотеке.
+That evening Nora turned off the television and took a clean piece of paper. She knew how the book started. She wrote, “Nora was walking home from a party when she saw a light in a small window.”
+= В тот вечер Нора выключила телевизор и взяла чистый лист бумаги. Она знала, как начинается книга. Она написала: «Нора шла домой с вечеринки, когда увидела свет в маленьком окне».
+* ceiling = потолок; knees = колени; novel = роман; shelf = полка; in order = по порядку; thin = тонкая; cover = обложка; nearly = почти; softly = мягко; had never heard of = никогда не слышала о
+? Что необычного в книгах этой библиотеки? | Их ещё никто не написал | Их нельзя открывать | Они все об одном человеке | These books are not written yet, говорит старик.
+? Почему Нора быстро закрыла роман любимого писателя? | Она не захотела знать, что будет дальше | Он показался ей скучным и слишком длинным | Старик попросил поставить его на место | Прямо не сказано, но писатель ещё жив и пишет, а у неё в руках его last novel.
+? Что мы узнаём в последней строчке? | Мы читаем ту самую книгу Норы | Нора забыла, что было в библиотеке | Нора переписала чужой рассказ | Её первое предложение совпадает с первым предложением этого рассказа.
+> Imagine there is a book with your name on it. What is the title? What is the first sentence?
+
+# A2 | fog | Lost in the Fog | outdoors | adventure | man
+My friend Max forgets everything. That Saturday, on the way to the mountains, he remembered in the car that our map was on his kitchen table. Our sandwiches were on top of it.
+= Мой друг Макс всё забывает. В ту субботу по дороге в горы он вспомнил в машине, что наша карта лежит у него на кухонном столе. Сверху на ней лежали наши бутерброды.
+“It doesn't matter,” he said. “We'll be back by three.” We left the car at the end of the road and started to climb. The sun was shining, and we could see for miles.
+= «Неважно, — сказал он. — К трём мы вернёмся». Мы оставили машину в конце дороги и пошли вверх. Светило солнце, и видно было на много миль вокруг.
+We got to the top at two o'clock. Then the fog came. It took about five minutes. First the other mountains disappeared, then the path, and then I couldn't see my own shoes very well. There was no signal on our phones.
+= До вершины мы добрались в два часа. А потом пришёл туман. Хватило минут пяти. Сначала исчезли другие горы, потом тропа, а потом я уже плохо видел собственные ботинки. Телефоны не ловили.
+We walked slowly down. At least, we thought it was down. After an hour we found a large stone that looked like a sleeping bear. After another hour we found it again.
+= Мы медленно пошли вниз. По крайней мере, нам казалось, что вниз. Через час мы наткнулись на большой камень, похожий на спящего медведя. Ещё через час мы наткнулись на него снова.
+It was getting dark, and I was cold. I was also angry. I told Max everything I thought about the map, the sandwiches and his head. He didn't answer. He was looking at something behind me. “There's a light,” he said.
+= Темнело, и я замёрз. А ещё я злился. Я высказал Максу всё, что думаю о карте, о бутербродах и о его голове. Он не отвечал. Он смотрел куда-то мне за спину. «Там свет», — сказал он.
+It was weak and yellow, but it didn't move. We walked towards it for forty minutes. We fell over stones and crossed a small river with our boots on. We talked about the people in the house. Maybe they had soup.
+= Свет был слабый и жёлтый, но он не двигался. Мы шли к нему сорок минут. Мы спотыкались о камни и прямо в ботинках перешли речку. Мы говорили о людях в этом доме. Может, у них есть суп.
+There was no house. It was our car. In the morning Max had forgotten to turn off the lights.
+= Дома не было. Это была наша машина. Утром Макс забыл выключить фары.
+The car didn't start, of course. We had to walk another five kilometres to the village. But now we were on a road, and I never said a word about the sandwiches again.
+= Машина, конечно, не завелась. До деревни пришлось идти ещё пять километров. Но теперь мы шли по дороге, и про бутерброды я больше никогда не говорил ни слова.
+* fog = туман; climb = подниматься; disappeared = исчезли; path = тропа; at least = по крайней мере; bear = медведь; weak = слабый; towards = по направлению к; crossed = перешли; turn off = выключить
+? Как друзья поняли, что ходят кругами? | Второй раз вышли к тому же камню | Увидели собственные следы | Посмотрели на карту в телефоне | After another hour we found it again: камень, похожий на спящего медведя.
+? Что светилось в тумане? | Фары их машины | Окно дома | Фонарь спасателей | Макс утром забыл их выключить.
+? Почему рассказчик больше не ругал Макса за бутерброды? | Забывчивость Макса их спасла | Они всё-таки поели в деревне | Макс попросил у него прощения | Если бы Макс не забыл выключить фары, они не нашли бы дорогу.
+> Have you ever been lost? Where was it, and how did you find the way?
+
+# A2 | sticky_notes | The Glue That Didn't Work | design | article | woman
+In 1968 an American scientist, Spencer Silver, wanted to make a very strong glue. He made a very weak one. It could hold two pieces of paper together, but you could easily pull them apart. Then you could use it again.
+= В 1968 году американский учёный Спенсер Сильвер хотел сделать очень сильный клей. Получился очень слабый. Он мог удерживать вместе два листа бумаги, но их легко было разнять. А потом использовать снова.
+Silver liked his strange glue. He was sure that it was good for something, but he didn't know what. For about five years he told everybody in his company about it. People listened politely and went back to work.
+= Сильверу его странный клей нравился. Он был уверен, что тот на что-нибудь сгодится, но не знал на что. Лет пять он рассказывал о нём всем в своей компании. Люди вежливо слушали и возвращались к работе.
+One of these people was Art Fry. In his free time, Fry sang in a church choir. He used small pieces of paper to mark the songs in his book. When he opened it, they always fell out, and he couldn't find the right page. One day in church he stopped listening and started to think about Silver's glue.
+= Одним из них был Арт Фрай. В свободное время Фрай пел в церковном хоре. Нужные песни в книге он отмечал бумажками. Когда он открывал книгу, они каждый раз выпадали, и он не мог найти страницу. Однажды в церкви он перестал слушать и начал думать о клее Сильвера.
+He put some of it on a piece of paper, and the paper stayed in the book. The next day he could take it out, and the page was fine. Soon people in the office were using his little papers for messages. Why were they yellow? There was no big idea behind it. The lab had some old yellow paper.
+= Он нанёс немного клея на бумажку, и она осталась в книге. На следующий день её можно было вынуть, и со страницей ничего не случилось. Скоро люди в офисе уже писали на его бумажках сообщения. Почему они были жёлтыми? Никакой большой идеи за этим не стояло. В лаборатории просто лежала старая жёлтая бумага.
+At first the shops could not sell them. People didn't understand why they needed small pieces of paper with bad glue. So in 1978 the company went to one city, Boise, and gave the notes away for free. After that, nine out of ten people wanted to buy more. In 1980 you could find them all over the country.
+= Поначалу в магазинах они не продавались. Люди не понимали, зачем им бумажки с плохим клеем. Тогда в 1978 году компания приехала в один город, Бойсе, и стала раздавать их бесплатно. После этого девять человек из десяти захотели купить ещё. В 1980 году они продавались уже по всей стране.
+And the very strong glue? Nobody remembers if they ever made it.
+= А что с очень сильным клеем? Никто и не помнит, сделали ли его в итоге.
+* glue = клей; weak = слабый; hold = удерживать; pull them apart = разнять их; politely = вежливо; choir = хор; mark = отмечать; fell out = выпадали; lab = лаборатория; for free = бесплатно
+? Что было не так с клеем Сильвера? | Он держал слишком слабо | Он оставлял следы на бумаге | Он очень долго сох | Он хотел a very strong glue, а получил a very weak one.
+? Какую проблему хотел решить Фрай? | Закладки выпадали из книги | В церкви было скучно | Коллеги теряли его сообщения | When he opened it, they always fell out, and he couldn't find the right page.
+? Что помогло людям полюбить эти бумажки? | Им дали попробовать их бесплатно | Их стали делать жёлтыми, а не белыми | Клей на них сделали сильнее | В Бойсе их раздали даром, и после этого девять из десяти захотели купить ещё.
+> Where do you write things that you don't want to forget? What was the last one?
+
+# A2 | lost_property | What We Lost This Year | city | report | woman
+This is the yearly report of the Lost Property Office of our city buses. This year we received 2,306 things. We gave back 1,140 of them.
+= Это годовой отчёт бюро находок городских автобусов. В этом году к нам поступило 2306 вещей. Вернули мы 1140.
+As always, umbrellas are in first place. We have 412. Gloves are second, but there are only eleven pairs. All the others are alone. In winter we put them on the wall, and it looks like a lot of people are saying hello.
+= Как всегда, на первом месте зонты. Их 412. На втором перчатки, но пар всего одиннадцать. Остальные поодиночке. Зимой мы развешиваем их на стене, и кажется, что целая толпа машет вам рукой.
+We also have 96 phones, 31 books and one wedding dress. The dress came on a Saturday in June. Nobody has asked about it. We hope that everything is fine.
+= Ещё у нас 96 телефонов, 31 книга и одно свадебное платье. Платье привезли в субботу в июне. Никто о нём не спрашивал. Надеемся, что всё в порядке.
+In May a driver brought us a birdcage. The door was open, and the cage was empty. Two days later the same driver brought us a parrot. It lived in our office for a week and learned to say, “Next, please!” The owner was very happy to see it, but he told us that it used to say different things.
+= В мае водитель привёз нам птичью клетку. Дверца была открыта, клетка пуста. Через два дня тот же водитель привёз попугая. Он неделю прожил у нас в офисе и научился говорить: «Следующий, пожалуйста!» Хозяин был очень рад его видеть, но сказал, что раньше попугай говорил другое.
+When do people lose things? Mostly on Friday evenings and in the first warm week of spring, when everybody takes off a coat and forgets it.
+= Когда люди теряют вещи? В основном по пятницам вечером и в первую тёплую неделю весны, когда все снимают пальто и забывают их.
+The visitor of the year is Mr Osman. He came to ask about a brown hat. He lost it in 2009. We still had it. He put it on, looked in the mirror and said that it was a bit too big now.
+= Посетитель года — господин Осман. Он пришёл узнать про коричневую шляпу. Потерял он её в 2009 году. Она всё ещё была у нас. Он надел её, посмотрел в зеркало и сказал, что теперь она великовата.
+There was one difficult day. On 14 October we lost the key to our own office. A kind woman found it on bus number 7 and brought it to us. We were all outside, and we thanked her very much.
+= Был один трудный день. 14 октября мы потеряли ключ от собственного офиса. Добрая женщина нашла его в автобусе номер 7 и принесла нам. Мы все стояли на улице и очень её благодарили.
+* lost property = потерянные вещи; received = получили; gloves = перчатки; pairs = пары; wedding dress = свадебное платье; cage = клетка; owner = хозяин; used to say = раньше говорил; mostly = в основном; mirror = зеркало
+? Чего в бюро находок больше всего? | Зонтов | Телефонов | Перчаток | Umbrellas are in first place: их 412.
+? Что изменилось у попугая за неделю? | Он выучил новую фразу | Он перестал говорить | Он улетел от хозяина | It learned to say, “Next, please!” Раньше он говорил другое.
+? Почему сотрудники стояли на улице 14 октября? | Они не могли попасть в свой офис | Они праздновали конец года | Они искали попугая | We lost the key to our own office. Ключ, как и все вещи, нашёлся в автобусе.
+> What is the strangest thing that you have ever lost or found? What happened to it?
+
+# A2 | first_swim | My Father Learns to Swim | sea | story | woman
+My father was a fisherman for forty years, and he couldn't swim. When people asked him about it, he always gave the same answer. “I have a boat,” he said. “A boat is for staying out of the water.”
+= Мой отец сорок лет был рыбаком и не умел плавать. Когда его об этом спрашивали, он всегда отвечал одинаково. «У меня есть лодка, — говорил он. — Лодка нужна, чтобы не быть в воде».
+When he was sixty-seven, he stopped working. That summer my daughter Ellie stayed with him for a month. She was nine, and she swam like a fish. Every day she called to him from the sea. “Grandpa! Come in!” And every day he said that his back hurt.
+= В шестьдесят семь он перестал работать. Тем летом моя дочь Элли гостила у него месяц. Ей было девять, и плавала она как рыба. Каждый день она звала его из воды. «Дедушка! Иди сюда!» И каждый день он говорил, что у него болит спина.
+In the second week she sat down next to him. “Are you afraid?” she asked. Nobody had ever asked him that. He thought for a long time. “Tomorrow at six,” he said. “In the morning. And don't tell anyone in the village.”
+= На второй неделе она села рядом с ним. «Ты боишься?» — спросила она. Об этом его никто никогда не спрашивал. Он долго думал. «Завтра в шесть, — сказал он. — Утра. И никому в деревне не говори».
+So they went every morning, when the beach was empty. On the first day the water came up to his knees. On the fifth day he put his face in it. Ellie held his hands and told him to kick. He was a strong man, but he held her fingers so hard that they went white.
+= И они ходили каждое утро, когда пляж был пуст. В первый день вода доходила ему до колен. На пятый он опустил в неё лицо. Элли держала его за руки и говорила, чтобы он работал ногами. Он был сильный, но сжимал её пальцы так, что они белели.
+In the third week she took her hands away and didn't tell him. He swam ten metres before he noticed.
+= На третьей неделе она убрала руки и ничего ему не сказала. Он проплыл десять метров, прежде чем заметил.
+When they came out of the water, five old men were sitting on the beach. My father knew them all. They had worked on the boats together since they were boys. They were wearing swimming trunks, and each of them had a towel. “We've been watching you from the café,” said one of them. He looked at the sea, and then he looked at my daughter. “Is it cold, Miss?”
+= Когда они вышли из воды, на пляже сидели пятеро стариков. Отец знал их всех. Они с детства вместе ходили в море. На них были плавки, и у каждого полотенце. «Мы следим за вами из кафе», — сказал один. Он посмотрел на море, а потом на мою дочь. «Холодная, мисс?»
+* fisherman = рыбак; hurt = болела; afraid = боишься; knees = колени; kick = работать ногами; held = держал; noticed = заметил; since = с тех пор как; towel = полотенце
+? Почему отец говорил, что у него болит спина? | Он боялся воды и не хотел в этом признаться | Он повредил спину, когда работал на лодке | Он устал от моря за сорок лет работы | На вопрос Are you afraid? он долго думает и соглашается учиться, но тайно.
+? Почему они ходили на пляж в шесть утра? | Чтобы их никто не видел | Чтобы вода была теплее | Чтобы Элли успела на завтрак | Don't tell anyone in the village: он не хотел, чтобы об этом узнали.
+? Зачем на пляж пришли пятеро стариков? | Они тоже хотели научиться плавать | Они хотели посмеяться над отцом | Они ждали лодку | Они в плавках и с полотенцами, а вопрос о воде задают девочке, как учительнице.
+> What did you learn as an adult? Who taught you?
+
+# A2 | rain_match | Seven against Seven | sport | humor | man
+Our football team is called the Lions. Last year we played eighteen matches and lost eighteen. The newspaper stopped writing about us in April.
+= Наша футбольная команда называется «Львы». В прошлом году мы сыграли восемнадцать матчей и проиграли восемнадцать. Газета перестала о нас писать в апреле.
+On the last Sunday of the year it rained so hard that we could not see the other side of the field. Only seven of us came. “Good,” said our captain. “They will win quickly, and we can go home.” But the other team had only seven players too. Their goalkeeper was somebody's uncle.
+= В последнее воскресенье года шёл такой дождь, что не было видно другого края поля. Нас пришло только семеро. «Хорошо, — сказал капитан. — Они быстро выиграют, и мы пойдём домой». Но в другой команде тоже было только семь игроков. На воротах стоял чей-то дядя.
+We started. In dry weather a ball rolls. In this weather it sat in the water and didn't move. You had to kick it three times before it went anywhere. In the first half nobody got near the goal. In the second half their best player lost his left boot in the mud, and both teams stopped to look for it.
+= Мы начали. В сухую погоду мяч катится. В такую он сидел в воде и не двигался. Надо было ударить три раза, чтобы он куда-нибудь полетел. В первом тайме к воротам никто даже не подошёл. Во втором их лучший игрок потерял в грязи левую бутсу, и обе команды остановились, чтобы её искать.
+There was only one person watching, an old lady with a green umbrella. We played better because of her. Sometimes we waved.
+= Зритель был всего один, старушка с зелёным зонтом. Из-за неё мы играли лучше. Иногда мы ей махали.
+Five minutes before the end, I got the ball right in front of their goal. The uncle was cleaning his glasses. It was the best chance of my life. I kicked as hard as I could. The ball stayed where it was, and I sat down in the water.
+= За пять минут до конца мяч попал ко мне прямо перед их воротами. Дядя протирал очки. Это был лучший шанс в моей жизни. Я ударил изо всех сил. Мяч остался на месте, а я сел в воду.
+Then it was over. Nobody spoke for a second. “Nil-nil,” said the captain slowly. “We didn't lose.” And then we were all shouting and dancing in the mud. Somebody was crying. The other team thought we were ill.
+= А потом всё закончилось. Секунду все молчали. «Ноль-ноль, — медленно сказал капитан. — Мы не проиграли». И вот мы уже все кричали и плясали в грязи. Кто-то плакал. Другая команда решила, что мы заболели.
+I ran to the old lady and shook her hand. “Thank you for coming!” I said. “You're welcome, dear,” she said. “When is the bus?”
+= Я подбежал к старушке и пожал ей руку. «Спасибо, что пришли!» — сказал я. «Пожалуйста, милый, — ответила она. — А когда автобус?»
+* field = поле; win = выиграют; goalkeeper = вратарь; rolls = катится; kick = ударить ногой; mud = грязь; waved = махали; chance = шанс; nil = ноль; shook her hand = пожал ей руку
+? Почему мяч почти не двигался? | Поле было залито водой | Мяч был старый и сдутый | Игроки боялись упасть | In this weather it sat in the water and didn't move.
+? Почему «Львы» так радовались счёту 0:0? | Впервые за год они не проиграли | Они выиграли турнир | Соперник был очень сильным | До этого они проиграли восемнадцать матчей из восемнадцати.
+? Кем на самом деле была зрительница? | Она просто ждала автобус | Она болела за другую команду | Она писала о матче для газеты | When is the bus? Она стояла там не ради футбола.
+> Write about a match or a game that you remember well. Who won?
+
+# A2 | mums_computer | Can You Help Me with My Computer? | tech | chat | woman
+Mum: Hello, dear. The computer is broken. / Dan: Hi, Mum. What happened? / Mum: Nothing happened. That's the problem. / Dan: Is it on? / Mum: Of course it's on. I can see the picture of the mountain.
+= Мама: Привет, дорогой. Компьютер сломался. / Дэн: Привет, мам. Что случилось? / Мама: Ничего не случилось. В этом и проблема. / Дэн: Он включён? / Мама: Конечно, включён. Я вижу картинку с горой.
+Dan: OK. Was there a message on the screen? / Mum: Yes, there was. / Dan: Great! What did it say? / Mum: I don't know. I closed it. / Dan: Why? / Mum: It was in my way.
+= Дэн: Хорошо. На экране было сообщение? / Мама: Да, было. / Дэн: Отлично! Что там было написано? / Мама: Не знаю. Я его закрыла. / Дэн: Зачем? / Мама: Оно мне мешало.
+Dan: Let's try something else. Can you write your name in an email? / Mum: I did. Look. “Lindaaaa.” / Dan: Hm. One of the keys is stuck. Is there something on the keyboard? / Mum: No. / Dan: Are you sure? / Mum: Only Felix.
+= Дэн: Давай по-другому. Можешь написать в письме своё имя? / Мама: Написала. Смотри. «Линдаааа». / Дэн: Хм. Одна из клавиш залипла. На клавиатуре что-нибудь лежит? / Мама: Нет. / Дэн: Точно? / Мама: Только Феликс.
+Dan: The cat is sitting on the keyboard? / Mum: He isn't sitting. He's sleeping. It's warm there. / Dan: Mum, please take the cat off the keyboard. / Mum: He looks so happy. / Dan: Mum.
+= Дэн: Кот сидит на клавиатуре? / Мама: Он не сидит. Он спит. Там тепло. / Дэн: Мам, пожалуйста, сними кота с клавиатуры. / Мама: Он выглядит таким счастливым. / Дэн: Мам.
+Mum: It works! You're so clever. I'm going to tell all my friends. / Dan: Thanks, Mum. Is everything OK now? / Mum: Yes. No. Wait a minute.
+= Мама: Работает! Ты такой умный. Расскажу всем подругам. / Дэн: Спасибо, мам. Теперь всё хорошо? / Мама: Да. Нет. Подожди минутку.
+Dan: What is it? / Mum: Felix has sent an email to my boss. / Dan: What does it say? / Mum: “G g g g j j j 7 7 7.” / Dan: Oh no. Write to her now and explain. / Mum: She has already answered. / Dan: And?
+= Дэн: Что такое? / Мама: Феликс отправил письмо моей начальнице. / Дэн: Что в нём? / Мама: «П п п п о о о 7 7 7». / Дэн: О нет. Напиши ей сейчас же и объясни. / Мама: Она уже ответила. / Дэн: И что?
+Mum: “Interesting idea, Linda. Let's talk about it on Monday.”
+= Мама: «Интересная мысль, Линда. Обсудим в понедельник».
+* broken = сломан; screen = экран; in my way = мне мешало; keys = клавиши; stuck = залипла; keyboard = клавиатура; take the cat off = сними кота; clever = умный; already = уже
+? Почему мама не знает, что было в сообщении? | Она сразу закрыла его | Оно было на незнакомом языке | Оно было слишком длинным | I closed it. It was in my way.
+? Что на самом деле мешало компьютеру? | Кот на клавиатуре | Сломанный экран | Неправильный пароль | Феликс спал на клавишах, поэтому одна буква повторялась.
+? Что смешного в ответе начальницы? | Она приняла случайные буквы за идею | Она догадалась, что писал кот | Она рассердилась на Линду | Кот прошёлся по клавишам, а начальница хочет обсудить это в понедельник.
+> Someone in your family needs help with a phone or a computer. Write a short chat.
+
+# A2 | cafe_painting | The Painting in the Café | art | story | man
+There was a painting on the wall of the café where Leo worked. It showed a grey sea, a grey sky and a small boat. There was a price on it, forty euros. It had been there for six years.
+= На стене кафе, где работал Лео, висела картина. На ней было серое море, серое небо и маленькая лодка. На картине стояла цена, сорок евро. Она провисела там шесть лет.
+Leo didn't like it. “It makes people sad,” he told the owner. “They look at it and order tea.” But the owner was a busy woman, and she never thought about the painting at all.
+= Лео она не нравилась. «От неё людям грустно, — говорил он хозяйке. — Они смотрят на неё и заказывают чай». Но хозяйка была женщина занятая и о картине вообще не думала.
+Every Thursday at ten an old man came in. He always sat at the table opposite the painting, drank one coffee and left. He never read, and he never looked at his phone.
+= Каждый четверг в десять приходил один старик. Он всегда садился за столик напротив картины, выпивал чашку кофе и уходил. Он никогда ничего не читал и никогда не смотрел в телефон.
+One Monday in July a tourist bought the painting. She didn't even ask for a lower price. Leo was so happy that he gave her a free cake.
+= Однажды в июле, в понедельник, картину купила туристка. Она даже не попросила скидку. Лео так обрадовался, что угостил её пирожным.
+On Thursday the old man came in and stopped. There was only a clean square on the wall. “Where is my window?” he asked.
+= В четверг старик вошёл и остановился. На стене был только чистый квадрат. «А где моё окно?» — спросил он.
+Leo didn't understand. “I grew up in the north,” said the man. “I could see the sea from my bed. That was exactly how it looked in the mornings. There is a car park there now.” He drank his coffee very quickly that day.
+= Лео не понял. «Я вырос на севере, — сказал старик. — Море было видно прямо из кровати. По утрам оно выглядело точно так же. Теперь там парковка». В тот день он выпил кофе очень быстро.
+Leo thought about it all week. The tourist was far away, and he didn't know her name. On Wednesday evening he went to a shop and bought some paint.
+= Лео думал об этом всю неделю. Туристка была далеко, и имени её он не знал. В среду вечером он пошёл в магазин и купил краски.
+The next morning there was a new painting on the wall. The sea was grey, and the sky was grey. The boat was much too big, and the birds looked like shoes. The old man stood in front of it for a long time.
+= На следующее утро на стене висела новая картина. Море было серым, и небо было серым. Лодка вышла слишком большой, а птицы были похожи на ботинки. Старик долго стоял перед картиной.
+“The sea is good,” he said finally. He sat down in his usual place, and Leo brought him a coffee.
+= «Море хорошее», — сказал он наконец. Он сел на своё обычное место, и Лео принёс ему кофе.
+* price = цена; owner = хозяйка; order = заказывают; opposite = напротив; square = квадрат; grew up = вырос; exactly = точно; car park = парковка; paint = краска; finally = наконец; usual = обычное
+? Почему старик садился напротив картины? | Она напоминала ему вид из окна детства | Он хотел её купить, но ждал скидки | Он сам нарисовал её много лет назад | Он называет картину my window: I could see the sea from my bed.
+? Почему Лео не мог вернуть картину? | Он ничего не знал о покупательнице | Картина стала слишком дорогой | Хозяйка запретила её возвращать | The tourist was far away, and he didn't know her name.
+? Что старик, скорее всего, понял про новую картину? | Лео нарисовал её для него | Это та же картина после ремонта | Её нарисовал знаменитый художник | Рисунок неумелый, лодка большая, птицы как ботинки. Но старик хвалит море и садится на своё место.
+> What can you see from your window? What would you like to see?
+
+# A2 | norway_winter | My First Winter in Norway | culture | diary | woman
+4 November. I have a new job and a new flat in Norway. Today I sat down next to a man on the bus and said good morning. There were ten other free seats. He looked at me as if I had sat on his knees.
+= 4 ноября. У меня новая работа и новая квартира в Норвегии. Сегодня в автобусе я села рядом с мужчиной и сказала «доброе утро». Свободных мест было ещё десять. Он посмотрел на меня так, будто я села ему на колени.
+16 November. The sun goes down before four o'clock. At work I ate some chocolate, and my colleague's little son watched me with big eyes. “Is it Saturday?” he asked. It was Wednesday. In many families here children only get sweets on Saturdays. I felt like a criminal.
+= 16 ноября. Солнце садится раньше четырёх. На работе я ела шоколад, а маленький сын моей коллеги смотрел на меня огромными глазами. «Сегодня суббота?» — спросил он. Была среда. Во многих семьях здесь детям дают сладкое только по субботам. Я почувствовала себя преступницей.
+5 December. My neighbour Ingrid knocked on my door. “The weather is wonderful!” she said. It was dark, and it was minus eleven. “We're going skiing. We have skis for you.” I said that I couldn't ski. She said that this was not a reason.
+= 5 декабря. В дверь постучала соседка Ингрид. «Погода чудесная!» — сказала она. Было темно и минус одиннадцать. «Мы идём кататься на лыжах. Лыжи для тебя есть». Я сказала, что не умею. Она ответила, что это не причина.
+6 December. I fell fourteen times. A girl who was about three years old went past me and said something kind. I didn't understand it, but it was probably “Get up”.
+= 6 декабря. Я упала четырнадцать раз. Мимо проехала девочка лет трёх и сказала что-то доброе. Я не поняла что, но, наверное, «Вставай».
+12 January. I bought thick socks, a better lamp and a second lamp. On Saturday I bought sweets. They really are better on Saturdays.
+= 12 января. Купила толстые носки, лампу получше и ещё одну лампу. В субботу купила сладости. По субботам они и правда вкуснее.
+3 February. At lunch we all took our coffee outside, because there was some sun on one wall. Nobody talked. Twelve adults stood in a line with their eyes closed. It was one of the best moments of the winter.
+= 3 февраля. В обед мы все вышли с кофе на улицу, потому что на одну стену светило солнце. Никто не разговаривал. Двенадцать взрослых людей стояли в ряд с закрытыми глазами. Это был один из лучших моментов зимы.
+2 March. This morning a tourist sat down next to me on the bus and said hello. There were ten other free seats. I looked at him, and then I heard myself think, “What is wrong with this man?”
+= 2 марта. Сегодня утром в автобусе рядом со мной сел турист и поздоровался. Свободных мест было ещё десять. Я посмотрела на него и вдруг поймала себя на мысли: «Что с этим человеком не так?»
+* seats = места; as if = как будто; knees = колени; goes down = садится (о солнце); colleague's = коллеги; sweets = сладости; criminal = преступница; skiing = катание на лыжах; reason = причина; adults = взрослые
+? Почему мужчина в автобусе удивился? | Вокруг было много свободных мест, а автор села рядом | Автор заняла место, на котором он всегда ездит | Автор слишком громко разговаривала по телефону | There were ten other free seats. Здесь не принято садиться рядом с незнакомым человеком.
+? Почему мальчик спросил, суббота ли сегодня? | Он привык, что сладкое бывает только по субботам | Он хотел, чтобы мама поскорее отвела его домой | Он недавно учил дни недели и всё перепутал | In many families here children only get sweets on Saturdays, а автор ела шоколад в среду.
+? Что показывает последняя запись? | Автор сама стала вести себя как местные | Автор соскучилась и хочет уехать домой | Туристы в Норвегии часто ведут себя невежливо | Теперь она удивляется человеку, который сделал то же, что и она в ноябре.
+> What surprises visitors in your country? Write about two or three things.

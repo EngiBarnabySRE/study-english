@@ -5,11 +5,15 @@ import json
 import re
 
 from .activity import today, record
+from .authored import spot, texts
+from .forms import IRREGULAR, bases
 from .library import normal
-from .reader_pool import SUBJECTS, GENRES, index
+from .reader_pool import SUBJECTS, GENRES, index, practice
 from .selection import Selection
 from .catalog import (TOPICS, LEVELS, WORD, stories, scheduled, story_words, sections,
                       get_article, editions, features)
+
+SENTENCE = re.compile(r"(?<=[.?!…”])\s+(?=[A-Z“\"‘0-9])|\n")
 
 
 class Reading:
@@ -48,26 +52,31 @@ class Reading:
         row = self.db.execute("select number from reader_position where book=?", (book,)).fetchone()
         return min(len(editions()[book]["pages"]),row[0] if row else 1)
 
+    def fresh(self, day, level, topic, items):
+        """Texts of this level that were not read before today. They stay in order all day long."""
+        seen = dict(self.db.execute("select story,max(day) from reading_log where level=? group by story", (level,)))
+        return [x for x in items if x["level"]==level and (topic=="all" or x["topic"]==topic)
+                and seen.get(x["key"],day)==day]
+
     def current(self, day, level, topic):
         kind, book = self.mode()
+        number = date.fromisoformat(day).toordinal()
         if kind=="personal":
             return self.selection.current(day) or scheduled(day,"all")
         if kind=="book" and book in editions():
             return get_article(f"book_{book}_{self.position(book)}")
-        if kind=="feature" or kind=="auto" and level in ("B1","B2"):
+        if kind=="feature":
             items = [x for x in features().values() if topic=="all" or x["topic"]==topic]
             if items:
-                seen = dict(self.db.execute(
-                    "select story,max(day) from reading_log where story like 'feature_%' and level=? group by story",
-                    (level,)))
-                if kind=="auto":
-                    items = [x for x in items if x["key"] not in seen or seen[x["key"]]==day]
-                if items:
-                    options = ([x for x in items if x["level"]==level] or items) if kind=="auto" else items
-                    return options[date.fromisoformat(day).toordinal() % len(options)]
+                return items[number % len(items)]
+        if kind=="auto":
+            for items in ([*texts().values(),*features().values()], practice().values()):
+                options = self.fresh(day,level,topic,items)
+                if options:
+                    return get_article(options[number % len(options)]["key"])
             # With all topics enabled the long track can continue for a year.
             # Stick to the selected subject when the learner asked for one.
-            if kind=="auto" and topic=="all":
+            if topic=="all" and level in ("B1","B2"):
                 positions = dict(self.db.execute("select book,number from reader_position"))
                 for code, title in editions().items():
                     n = positions.get(code,1)
@@ -90,32 +99,44 @@ class Reading:
             return None
         return {"title":stories()[best]["title"], "key":best, "count":count}
 
+    def explain(self, word, curated, known, seen):
+        """A translation of a word as it stands in the text. The form asked opens the card of ask."""
+        first, entries = self.lib.first, self.lib.entries
+        cid = first.get(word)
+        base = next((b for b in bases(word) if b != word and b in first), None)
+        if cid is None and base and not curated:
+            cid = first[base]
+        meaning = curated or (entries[cid].short if cid in entries else None)
+        if not meaning:
+            return None
+        info = {"meaning":meaning,"focus":bool(curated),"saved":cid in known,"seen":cid in seen}
+        if base and word not in first:
+            info["base"] = base
+        elif base and not curated and word in IRREGULAR.get(base,()):
+            # The deck has found (основывать), the text often means find.
+            info["other"] = {"word":base,"meaning":entries[first[base]].short}
+        return info
+
     def glossary(self, parts, saved):
         known = self.lib.groups[saved][2] if saved in self.lib.groups else set()
         seen = set(self.lib.col.db.list("select id from cards where reps>0"))
         out = []
         for part in parts:
             words = {}
-            for token in WORD.findall(part["en"]):
-                word = token.lower().replace("’", "'")
-                if word in words:
-                    continue
-                cid = self.lib.first.get(word)
-                entry = self.lib.entries.get(cid)
-                meaning = part["words"].get(word) or (entry.short if entry else None)
-                if meaning:
-                    words[word] = {"meaning":meaning,"focus":word in part["words"],
-                                   "saved":cid in known, "seen":cid in seen}
+            for word in [*part["words"], *(t.lower().replace("’", "'") for t in WORD.findall(part["en"]))]:
+                info = word not in words and self.explain(word, part["words"].get(word), known, seen)
+                if info:
+                    words[word] = info
             out.append({"en":part["en"],"ru":part["ru"],"words":words})
             if part.get("chapter"):
                 out[-1]["chapter"] = part["chapter"]
         return out
 
-    def save(self, info, payload, saved):
+    def save(self, parts, payload, saved):
         index, word = payload.get("part"), payload.get("word")
-        if type(index) is not int or not 0 <= index < len(info) or not isinstance(word, str):
+        if type(index) is not int or not 0 <= index < len(parts) or not isinstance(word, str):
             raise ValueError("Выбери слово в тексте.")
-        part = info[index]
+        part = parts[index]
         if word not in part["words"]:
             raise ValueError("Слово не найдено в этом тексте.")
         if saved not in self.lib.groups or not re.fullmatch(r"p[0-9]+", saved):
@@ -128,18 +149,19 @@ class Reading:
             saved = self.lib.edit("create", "", label, None, None)
             with self.db:
                 self.db.execute("update reader set saved_set=? where id=1", (saved,))
+        info = part["words"][word]
         cid = self.lib.first.get(word)
+        if cid is None and not info["focus"]:
+            cid = self.lib.first[info["base"]]
         if cid is None:
             # A curated word outside the original deck gets one contextual Basic note.
             col = self.lib.col
-            sentence = next(s for s in re.split(r"(?<=[.?!])\s+", part["en"]) if
-                            word in [w.lower().replace("’", "'") for w in WORD.findall(s)])
-            match = next(m for m in WORD.finditer(sentence) if m[0].lower().replace("’","'")==word)
+            sentence, match = next((s, spot(word, s)) for s in [*SENTENCE.split(part["en"]), part["en"]] if spot(word, s))
             model = col.models.get(col.db.scalar("select mid from notes limit 1"))
             note = col.new_note(model)
             note["Front"] = (html.escape(sentence[:match.start()]) + "<b>" + html.escape(match[0]) +
                              "</b>" + html.escape(sentence[match.end():]))
-            note["Back"] = "<b>" + html.escape(word) + "</b> — " + html.escape(part["words"][word]["meaning"])
+            note["Back"] = "<b>" + html.escape(word) + "</b> — " + html.escape(info["meaning"])
             note.tags = ["engitutor::reading"]
             col.add_note(note, self.lib.home)
             self.lib.refresh()
