@@ -89,7 +89,9 @@ LEXICON = {
     "goldgar": "ɡˈOldɡˌɑɹ", "jose": "hOzˈA", "séances": "sˈAˌɑnsᵻz", "howe": "hˈW", "priddel": "pɹɪdˈɛl",
     "carlile": "kɑɹlˈIl", "daren't": "dˈɛɹənt", "voss": "vˈɔs", "beethoven": "bˈAtˌOvən", "skilfully": "skˈɪlfəli",
     "tully": "tˈʌli", "karlsson": "kˈɑɹlsən", "coastguard": "kˈOstɡˌɑɹd", "didcot": "dˈɪdkɑt", "ssh": "ʃː",
-    "avery": "ˈAvəɹi", "biscay": "bˈɪskA", "lorenz": "lˈɔɹɛnz", "henrik": "hˈɛnɹɪk",
+    "avery": "ˈAvəɹi", "biscay": "bˈɪskA", "lorenz": "lˈɔɹɛnz", "henrik": "hˈɛnɹɪk", "dunning-kruger": "dˈʌnɪŋ kɹˈuɡəɹ",
+    "anselm": "ˈænsɛlm", "ikea": "ˌIkˈiə", "kraaa": "kɹˈɑː", "hollywoodland": "hˈɑliwˌʊdlˌænd",
+    "ollywoodland": "ˈɑliwˌʊdlˌænd",
 }
 # A lone word has no sentence around it, so its card decides which pronunciation comes first.
 HEADWORDS = {
@@ -134,6 +136,13 @@ HOMOGRAPHS = [(re.compile(pattern), sound) for pattern, sound in [
     (r"(?:a mirror|Londoners were|he's) \b(used)\b to (?:meet|fog|people)", "jˈust"),
     (r"(?:She'd|cardigan and|I'd) \b(read)\b (?:two|out|that)", "ɹˈɛd"),
     (r"to the \b(bass)\b", "bˈAs"),
+    (r"\b(OH)\b", "ˈO"),
+    (r"\b(MY)\b", "mˈI"),
+    (r"\b(STAMPS)\b", "stˈæmps"),
+    (r"DOING \b(IT)\b", "ˈɪt"),
+    (r"\b(I'M) OK\b", "ˈIm"),
+    (r"see \b(US)\b in", "ˈʌs"),
+    (r"King George \b(III)\b", "ðə θˈɜɹd"),
     (r"witch \b(cursed)\b", "kˈɜɹst"),
     (r"(?<!now )(?<!camp )\b(houses)\b", "hˈWzɪz"),
 ]]
@@ -179,6 +188,7 @@ def spoken(text):
     text = re.sub(r"\b(\d{1,2}):0(\d)\b", r"\1 oh \2", text)
     text = re.sub(r"\b(\d{1,2}):(\d\d)\b", r"\1 \2", text)
     text = CLOCK.sub(clock, text)
+    text = re.sub(r"\s*\((\d+)\)(?=[\"”]?[.:,;])", r", \1", text)
     text = re.sub(r"(?<![\d$£€,.])(1[1-9]|20)([1-9]\d)(s?)(?![\d,%])", r"\1 \2\3", text)
     return re.sub(r"\b911\b", "nine one one", text.replace("8080", "80 80").replace("443", "four four three"))
 
