@@ -67,6 +67,29 @@ LEXICON = {
     "eddie": "ˈɛdi", "bruce": "bɹˈus", "alexey": "əlˈɛksA", "pajitnov": "pˈæʤɪtnɑf", "tetris": "tˈɛtɹɪs",
     "henk": "hˈɛŋk", "piotr": "pjˈɔtəɹ", "lasagne": "ləzˈɑnjə", "yusuf": "jˈusəf", "tomas": "təmˈɑs", "bruun": "bɹˈun",
     "farr": "fˈɑɹ", "paal": "pˈɔl", "irena": "IɹˈAnə",
+    "ignaz": "ˈɪɡnɑts", "semmelweis": "zˈɛməlvˌIs", "midwives": "mˈɪdwˌIvz", "pasteur": "pæstˈɜɹ",
+    "juliane": "ʤˌuliˈɑnə", "koepcke": "kˈɛpkə", "broccoli": "bɹˈɑkəli", "parnell": "pɑɹnˈɛl",
+    "mainstone": "mˈAnstˌOn", "ig": "ˈɪɡ", "stanislav": "stˈænəslˌɑv", "petrov": "pˈɛtɹˌɔf", "margaret": "mˈɑɹɡɹət",
+    "margarete": "mˌɑɹɡəɹˈATə", "hedwig": "hˈɛdwɪɡ", "bea": "bˈi", "alma": "ˈælmə", "eleanor": "ˈɛlənˌɔɹ",
+    "abbott": "ˈæbət", "hallstead": "hˈælstˌɛd", "lukas": "lˈukəs", "mirela": "mɪɹˈɛlə", "lightest": "lˈITəst",
+    "owusu": "Owˈusu", "lindt": "lˈɪnt", "tidied": "tˈIdid", "okafor": "Okˈɑfɔɹ", "dragan": "dɹˈɑɡən",
+    "rosalind": "ɹˈɑzələnd", "halloran": "hˈæləɹən", "cowley": "kˈWli", "agatha": "ˈæɡəθə", "neele": "nˈil",
+    "conan": "kˈOnən", "doyle": "dˈYl", "harrogate": "hˈɛɹəɡət", "tressa": "tɹˈɛsə", "groce": "ɡɹˈOs",
+    "martha": "mˈɑɹθə", "chilmark": "ʧˈɪlmˌɑɹk", "katie": "kˈATi", "mcarthur": "məkˈɑɹθəɹ", "oddest": "ˈɑdəst",
+    "kruger": "kɹˈuɡəɹ", "conrad": "kˈɑnɹˌæd", "gerry": "ʤˈɛɹi", "aux": "ˈɔks", "gaz": "ɡˈæz", "nige": "nˈIʤ",
+    "tock": "tˈɑk", "tighter": "tˈITəɹ", "mortified": "mˈɔɹTəfˌId", "okoro": "OkˈɔɹO", "aurel": "ɔɹˈɛl",
+    "niagara": "nIˈæɡɹə", "abdi": "ˈæbdi", "halloway": "hˈæləwˌA", "ursula": "ˈɜɹsələ", "fräulein": "fɹˈYlIn",
+    "stolz": "stˈɔlts", "feld": "fˈɛld", "pym": "pˈɪm", "lunt": "lˈʌnt", "haldane": "hˈɔldAn", "ferris": "fˈɛɹɪs",
+    "lorne": "lˈɔɹn", "matthias": "məθˈIəs", "selkirk": "sˈɛlkɜɹk", "defoe": "dəfˈO", "robinson": "ɹˈɑbənsən",
+    "crusoe": "kɹˈusO", "hedy": "hˈɛdi", "lamarr": "ləmˈɑɹ", "antheil": "ˈæntIl", "kodak": "kˈOdˌæk",
+    "sasson": "sˈæsən", "troffea": "tɹOfˈAə", "vitus": "vˈITəs", "dev": "dˈɛv", "luke": "lˈuk", "aegid": "ˈAɡɪd",
+    "brandt": "bɹˈænt", "huber": "hjˈubəɹ", "skerra": "skˈɛɹə", "oduya": "Odˈujə", "petersen": "pˈiTəɹsən",
+    "jana": "jˈɑnə", "blackcurrant": "blˈækkˌɜɹənt", "kroll": "kɹˈOl", "dieu": "djˈʌ", "ilse": "ˈɪlsə",
+    "marlow": "mˈɑɹlO", "byron": "bˈIɹən", "polidori": "pˌɑlɪdˈɔɹi", "godwin": "ɡˈɑdwən", "semper": "sˈɛmpəɹ",
+    "goldgar": "ɡˈOldɡˌɑɹ", "jose": "hOzˈA", "séances": "sˈAˌɑnsᵻz", "howe": "hˈW", "priddel": "pɹɪdˈɛl",
+    "carlile": "kɑɹlˈIl", "daren't": "dˈɛɹənt", "voss": "vˈɔs", "beethoven": "bˈAtˌOvən", "skilfully": "skˈɪlfəli",
+    "tully": "tˈʌli", "karlsson": "kˈɑɹlsən", "coastguard": "kˈOstɡˌɑɹd", "didcot": "dˈɪdkɑt", "ssh": "ʃː",
+    "avery": "ˈAvəɹi", "biscay": "bˈɪskA", "lorenz": "lˈɔɹɛnz", "henrik": "hˈɛnɹɪk",
 }
 # A lone word has no sentence around it, so its card decides which pronunciation comes first.
 HEADWORDS = {
@@ -108,6 +131,9 @@ HOMOGRAPHS = [(re.compile(pattern), sound) for pattern, sound in [
     (r"was \b(used)\b to people", "jˈust"),
     (r"receipts to \b(record)\b", "ɹəkˈɔɹd"),
     (r"paper we \b(used)\b to wrap", "jˈuzd"),
+    (r"(?:a mirror|Londoners were|he's) \b(used)\b to (?:meet|fog|people)", "jˈust"),
+    (r"(?:She'd|cardigan and|I'd) \b(read)\b (?:two|out|that)", "ɹˈɛd"),
+    (r"to the \b(bass)\b", "bˈAs"),
     (r"witch \b(cursed)\b", "kˈɜɹst"),
     (r"(?<!now )(?<!camp )\b(houses)\b", "hˈWzɪz"),
 ]]
@@ -132,6 +158,18 @@ def unusual(text):
     return any(map(listed, WORD.findall(text)))
 
 
+CLOCK = re.compile(
+    r"(?<![\d$£€,.])([01]?\d|2[0-3])\.([0-5]\d)(?![\d%]|\.\d| (?:metres|seconds|kilo|centi|per|million))( [ap]\.m(?:\.(?! [A-Z]))?)?"
+)
+
+
+def clock(found):
+    hour, minute, half = int(found[1]), found[2], (found[3] or "").upper().replace(".", "")
+    if minute == "00":
+        return f"{hour}{half}" if half else f"{(hour - 1) % 12 + 1} o'clock"
+    return f"{hour or 12} {'oh ' + minute[1] if minute[0] == '0' else minute}{half}"
+
+
 def spoken(text):
     """Spell out what a reader would say differently from how it is written."""
     text = re.sub(r"\s*\((?:см|see)\.[^)]*\)\.?", "", text).replace("`", "").replace("(an)", "an")
@@ -140,6 +178,7 @@ def spoken(text):
     text = re.sub(r"(\d)–(\d)", r"\1 to \2", re.sub(r"\b(\d+):1\b", r"\1 to 1", text))
     text = re.sub(r"\b(\d{1,2}):0(\d)\b", r"\1 oh \2", text)
     text = re.sub(r"\b(\d{1,2}):(\d\d)\b", r"\1 \2", text)
+    text = CLOCK.sub(clock, text)
     text = re.sub(r"(?<![\d$£€,.])(1[1-9]|20)([1-9]\d)(s?)(?![\d,%])", r"\1 \2\3", text)
     return re.sub(r"\b911\b", "nine one one", text.replace("8080", "80 80").replace("443", "four four three"))
 

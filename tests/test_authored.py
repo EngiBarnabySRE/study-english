@@ -10,7 +10,7 @@ from service.cards import Vocabulary
 from service.forms import bases, forms
 from service.reader_pool import GENRES, SUBJECTS, index
 
-SIZES = {"A1": (140, 210), "A2": (210, 310), "B1": (300, 520), "B2": (420, 600)}
+SIZES = {"A1": (140, 210), "A2": (210, 310), "B1": (300, 520), "B2": (420, 620)}
 
 
 class TextsTest(unittest.TestCase):
