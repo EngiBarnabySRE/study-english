@@ -32,7 +32,7 @@ function start(src:string, slow:boolean) {
 }
 player.addEventListener('ended', () => {
   const next = queue.shift()
-  if (next) start(next, false)
+  if (next) start(next, !!sound?.slow)
   else update(undefined)
 })
 
@@ -117,13 +117,14 @@ export function Speak({src, text, label='Послушать', slow=false, childr
 }
 
 /** One button for a story or a conversation. Appears only when every part has a recording. */
-export function SpeakAll({texts, children}:{texts:string[], children:string}) {
+export function SpeakAll({texts, slow=false, children}:{texts:string[], slow?:boolean, children:string}) {
   const current = useSound()
   const files = texts.flatMap(text => recording(text) ?? [])
   if (!files.length || files.length < texts.length) return null
-  const mine = current?.whole === files.join() && current.state !== 'failed'
-  return <button type="button" className={'speak speak-wide speak-all'+(mine ? ' speak-playing' : '')} onClick={() => mine ? hush() : play(files)}>
-    {mine ? <Square size={18} fill="currentColor"/> : <Volume2 size={18}/>}{mine ? 'Остановить' : children}
+  const mine = current?.whole === files.join() && current.slow === slow && current.state !== 'failed'
+  const Icon = slow ? Snail : Volume2
+  return <button type="button" className={'speak speak-wide speak-all'+(mine ? ' speak-playing' : '')} onClick={() => mine ? hush() : play(files, slow)}>
+    {mine ? <Square size={18} fill="currentColor"/> : <Icon size={18}/>}{mine ? 'Остановить' : children}
   </button>
 }
 

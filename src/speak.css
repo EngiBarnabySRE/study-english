@@ -33,5 +33,6 @@
 .dg-user .speak-playing,.dg-user .speak-loading{background:var(--primary)}
 .r-tools{display:flex;align-items:center;justify-content:space-between;min-height:44px}
 .r-tools .speak{width:40px;min-height:40px;margin-left:auto}
+.r-tools .speak+.speak{margin-left:8px}
 .r-heard{background:var(--tint);border-radius:12px;box-shadow:0 0 0 8px var(--tint)}
 .dg-result .dg-said .speak{margin:0}

@@ -212,7 +212,8 @@ export function Reading({initData,close}:{initData:string,close:()=>void}){
             {article.mark>=0&&<button className="link" onClick={()=>jump(article.mark)}>К закладке</button>}
             <small>{hints?'Нажми на подчёркнутое слово или фразу, чтобы увидеть перевод. ':''}Чтобы продолжить с нужного абзаца, нажми на закладку рядом с ним.{b?' Это оригинал книги. Уровень приблизительный.':''}</small>
           </div>}
-        <SpeakAll texts={article.parts.map(p=>p.en)}>Слушать текст</SpeakAll>
+        <div className="speak-pair"><SpeakAll texts={article.parts.map(p=>p.en)}>Слушать текст</SpeakAll>
+          <SpeakAll texts={article.parts.map(p=>p.en)} slow>Медленно</SpeakAll></div>
         {article.parts.map((p,i)=><div key={i} className={'passage'+(article.mark===i?' r-marked':'')+(sound&&sound.src===recording(p.en)?' r-heard':'')} id={'paragraph-'+i}>
           {p.chapter&&<small className="r-chapter">Глава {p.chapter}</small>}
           {article.kind!=='short'&&<button className="r-mark" disabled={busy} aria-pressed={article.mark===i}
@@ -223,7 +224,7 @@ export function Reading({initData,close}:{initData:string,close:()=>void}){
           <div className="r-tools">{p.ru&&<button className="link" aria-expanded={translations.includes(i)}
             onClick={()=>toggle(old=>old.includes(i)?old.filter(t=>t!==i):[...old,i])}>
             <Languages size={16}/>{translations.includes(i)?'Скрыть перевод':'Перевод абзаца'}</button>}
-            <Speak text={p.en} label="Послушать абзац"/></div>
+            <Speak text={p.en} label="Послушать абзац" slow/><Speak text={p.en} label="Послушать абзац"/></div>
           {translations.includes(i)&&<p>{p.ru}</p>}
         </div>)}
         {source&&<p className="rp-source">
