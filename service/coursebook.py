@@ -7,7 +7,8 @@ from random import Random
 import re
 import unicodedata
 
-from . import remember_tasks
+from . import mistakes, remember_tasks
+from .mistakes import equivalent
 
 ROOT = Path(__file__).with_name("course")
 PILOT = 'remember_forms'
@@ -207,8 +208,10 @@ SAME = {other: word for word, others in {
     'grandmother': 'grandma', 'grandfather': 'grandpa', 'big': 'large', 'bigger': 'larger', 'biggest': 'largest',
     'learned': 'learnt', 'got': 'gotten', 'toward': 'towards', 'ok': 'okay', 'grey': 'gray', 'program': 'programme',
     'centre': 'center', 'theatre': 'theater', 'metre': 'meter', 'metres': 'meters', 'litre': 'liter', 'litres': 'liters',
-    'kilometres': 'kilometers', 'cancelled': 'canceled',
+    'kilometres': 'kilometers', 'cancelled': 'canceled', 'burned': 'burnt', 'dreamed': 'dreamt', 'spelled': 'spelt',
+    'smelled': 'smelt',
 }.items() for other in others.split()}
+THINGS = 'wedding|morning|evening|building|meeting|painting|drawing|training|parking|spelling|ring|thing|king|living'
 NUMBERS = ('one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen '
            'seventeen eighteen nineteen twenty').split()
 SAME.update({str(i): word for i, word in enumerate(NUMBERS, 1)})
@@ -230,6 +233,8 @@ def spelled(text):
         text = re.sub(suffix + r"\b", ' '+word, text)
     text = re.sub(r"\b(i|we|you|they|he|she|it|what|who|there|that)'d\b", r'\1 #d', text)
     text = re.sub(r"\b(he|she|it|what|who|there|where|how|when|that|here|why)'s\b", r'\1 #s', text)
+    # My phone's ringing, but my sister's wedding.
+    text = re.sub(r"\b(\w+)'s(?= (?:not )?(?!(?:%s)\b)\w+ing\b)" % THINGS, r'\1 #s', text)
     text = re.sub(r"\b(neighb|fav|col|lab)our", r"\1or", text)
     text = re.sub(r'\btravell(ed|ing)\b', r'travel\1', text)
     text = re.sub(r'\b(real|apolog|organ|recogn|memor)is(e|es|ed|ing)\b', r'\1iz\2', text)
@@ -277,46 +282,17 @@ def moved(sentence):
     return [rest + ' ' + when if match.re is FIRST else when + ' ' + rest]
 
 
-def equivalent(x, y):
-    return (x==y or (x=='#d' and y in ('had','would')) or (y=='#d' and x in ('had','would'))
-            or (x=='#s' and y in ('has','is')) or (y=='#s' and x in ('has','is')))
-
-
 def matches(actual, expected):
     return len(actual)==len(expected) and all(equivalent(a,b) for a,b in zip(actual,expected))
 
 
-def diagnose(actual, expected):
-    if matches([x for x in actual if x!='not'],[x for x in expected if x!='not']) and actual.count('not')!=expected.count('not'):
-        return 'Проверь отрицание. В ответе пропало «не».' if 'not' in expected else 'В ответе появилось отрицание, и смысл изменился.'
-    for pos,word in enumerate(expected):
-        if word in ('am','are','is','was','were','a','an','the','to','been','do','does','did','have','has','had','be') and matches(actual,expected[:pos]+expected[pos+1:]):
-            if word in ('a','an','the'):
-                return f'Проверь артикль перед существительным. В образце здесь стоит {word}.'
-            if word=='to':
-                return 'Проверь место, где в образце стоит to. В твоём варианте эта часть пропущена.'
-            if word in ('am','are','is','was','were','be','been'):
-                return f'Проверь, есть ли в предложении нужная форма be. Здесь подходит {word}.'
-            return f'Проверь глагольную форму. В образце есть ещё {word}.'
-        if pos>=len(actual) or not matches(actual[:pos]+actual[pos+1:],expected[:pos]+expected[pos+1:]):
-            continue
-        wrong=actual[pos]
-        if equivalent(word,wrong):
-            continue
-        if any(word in group and wrong in group for group in (
-                ('am','are','is','was','were','be','been','being'),('do','did','does'),('have','had','has'),
-                ('they','their','them'),('he','him','his'),('we','us','our'),('she','her','hers'),('a','an'))):
-            if word in ('a','an'):
-                return 'Проверь первый звук после артикля. Перед гласным звуком нужен an, перед согласным — a.'
-            return f'Сравни формы {wrong} и {word}. Проверь, кто участвует в действии и когда оно происходит.'
-        if pos and expected[pos-1] in ('did','does','do','can','could','must','should','will','would') and wrong in (word+'s',word+'es',word+'ed'):
-            return f'После {expected[pos-1]} нужна начальная форма {word}. Проверь окончание глагола.'
-    return ''
+UNCERTAIN = 'Этой формулировки нет в списке проверенных вариантов. Сверь смысл с примером. Такую попытку не считаем ошибкой.'
 
 
 def evaluate(task,text):
     actual=forms(text)
-    accepted=[v for a in task['variants'] for v in (a, *(moved(a) if task['kind']=='write' else ()))]
+    pairs=[(v,a) for a in task['variants'] for v in (a, *(moved(a) if task['kind']=='write' else ()))]
+    accepted,origins=[v for v,_ in pairs],[a for _,a in pairs]
     targets=[forms(a) for a in accepted]
     ok = (text == task['answer'] if task['kind']=='choice' else any(matches(actual,t) for t in targets))
     result=dict(correct=ok,example=task['example'],why=task['why'])
@@ -337,11 +313,19 @@ def evaluate(task,text):
         return result
     if not actual:
         raise ValueError("Напиши фразу на английском.")
-    reason=diagnose(actual,targets[0])
-    if not reason:
+    nearest,reasons=mistakes.find(actual,targets,words(spelled(text)),forms(task.get('focus','')))
+    if not reasons:
         result['uncertain']=True
-        reason='Этой формулировки нет в списке проверенных вариантов. Сверь смысл с примером. Такую попытку не считаем ошибкой.'
-    result.update(why=reason,tip=task['why'])
+    say=reasons[:2]
+    if len(reasons)>2:
+        say.append('Есть и другие отличия, сравни с примером.')
+    # The example may use other words. The learner needs a good sentence closest to the answer.
+    model=origins[nearest]
+    if model!=task['example'] and 2*len(set(actual)&set(targets[nearest]))>=len(set(targets[nearest])):
+        say.append(f'Самый близкий верный вариант «{model.rstrip(".")}».')
+    if not reasons:
+        say.append(UNCERTAIN)
+    result.update(why=' '.join(say),tip=task['why'])
     return result
 
 
@@ -365,12 +349,17 @@ def choice(key,source,a,b):
                 answer=answer,example=plain(source),variants=[answer])
 
 
+def focus(source):
+    """The words of the model answer that the exercise is about."""
+    return ' '.join(MARK.findall(source.split('~')[0]))
+
+
 def translation(source):
     """The first variant is the model answer. Its focus must be marked."""
     variants=[plain(v) for v in source.split('~')]
     if not all(variants) or not MARK.search(source.split('~')[0]):
         raise ValueError('Expected a marked translation')
-    return dict(kind='write',prompt='',options=[],answer=variants[0],example=variants[0],variants=variants)
+    return dict(kind='write',prompt='',options=[],answer=variants[0],example=variants[0],variants=variants,focus=focus(source))
 
 
 def make_task(code,i,row,panels,scene):
@@ -400,7 +389,7 @@ def make_task(code,i,row,panels,scene):
         targets=[plain(v) for v in source.split('~')]
         if len(extra)!=(2 if stage=='story' else 1) or not all(extra):
             raise ValueError('A translation needs its own explanation')
-        item=dict(kind=kind,prompt='',options=[],answer=targets[0],example=targets[0],variants=targets)
+        item=dict(kind=kind,prompt='',options=[],answer=targets[0],example=targets[0],variants=targets,focus=focus(source))
         why=extra[0]
     task=dict(item,id=key,stage=stage,context=context,why=why,
               skill='transfer' if i in (6,7,8,9) else 'meaning' if i<3 else 'time')
