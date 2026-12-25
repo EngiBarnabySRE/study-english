@@ -1,12 +1,10 @@
 """The pooled catalogue contains independent texts only, never book parts."""
 from collections import Counter
 from functools import lru_cache
-import gzip
 import hashlib
-import json
 import re
-from urllib.parse import quote
 
+from .authored import texts
 from .catalog import ROOT, TOPICS, LEVELS, WORD, features, sections, stories, tokens
 
 SUBJECTS = {**TOPICS, "career":"Карьера", "psychology":"Психология и привычки", "money":"Деньги и экономика",
@@ -42,64 +40,45 @@ PATTERNS = {k:re.compile(r"\b(?:"+p+r")\b",re.I) for k,p in {
 }.items()}
 
 
-def meta(key,title,level,topic,genre,paragraphs):
+def meta(key,title,level,topic,genre,paragraphs,full=0):
+    """What the library and the ranking know about a text. full: 2 is a new text, 1 another whole one, 0 a miniature."""
     text = " ".join(paragraphs)
-    return dict(key=key,title=title,level=level,topic=topic,genre=genre,
+    return dict(key=key,title=title,level=level,topic=topic,genre=genre,full=full,
                 words=len(WORD.findall(text)),tokens=frozenset(tokens(text)),
                 grammar=tuple(k for k,p in PATTERNS.items() if p.search(text)))
 
 
 @lru_cache(maxsize=1)
-def extra():
-    path = ROOT/"reader.json.gz"
+def practice():
     data = {}
-    if path.is_file():
-        with gzip.open(path,"rt",encoding="utf8") as src:
-            for item in json.load(src):
-                data[item["key"]] = item
-    path = ROOT/"practice.txt"
-    if path.is_file():
-        for line in path.read_text("utf-8-sig").splitlines():
-            if not line.strip():
-                continue
-            topic,genre,level,title,en,q,answer,b,c = (s.strip() for s in line.split("|"))
-            key = "original_"+hashlib.sha256(title.encode()).hexdigest()[:14]
-            data[key] = dict(key=key,topic=topic,genre=genre,level=level,title=title,
-                             paragraphs=[s.strip() for s in en.split("~") if s.strip()],
-                             quiz=(q,answer,b,c))
+    for line in (ROOT/"practice.txt").read_text("utf-8-sig").splitlines():
+        if not line.strip():
+            continue
+        topic,genre,level,title,en,q,answer,b,c = (s.strip() for s in line.split("|"))
+        key = "original_"+hashlib.sha256(title.encode()).hexdigest()[:14]
+        data[key] = dict(key=key,topic=topic,genre=genre,level=level,title=title,
+                         paragraphs=[s.strip() for s in en.split("~") if s.strip()],
+                         quiz=(q,answer,b,c))
     return data
 
 
 @lru_cache(maxsize=1)
 def core():
-    return {k:meta(k,x["title"],x["level"],x["topic"],x.get("genre","story"),x["paragraphs"])
-            for k,x in {**extra(),**features()}.items()}
+    items = {k:meta(k,x["title"],x["level"],x["topic"],x.get("genre","story"),x["paragraphs"],1)
+             for k,x in {**practice(),**features()}.items()}
+    return {k:meta(k,x["title"],x["level"],x["topic"],x["genre"],[p["en"] for p in x["parts"]],2)
+            for k,x in texts().items()} | items
 
 
 @lru_cache(maxsize=4)
 def index(level):
-    all_items = {}
+    all_items = dict(core())
     for k,x in stories().items():
         simple = sections(x,level)
         label = "A1" if x.get("mini") or level=="A1" else "A2"
         all_items[k]=meta(k,x["title"],label,x["topic"],LITERARY.get(x["topic"],"story"),
                           [p["en"] for p in simple])
-    all_items.update(core())
     return all_items
-
-
-def source(row):
-    key=row["key"]
-    if key.startswith("wiki_"):
-        return {"url":"https://simple.wikipedia.org/wiki/"+quote(row["title"].replace(" ","_"),safe=""),
-                "title":"Simple English Wikipedia",
-                "notice":"Авторы статьи · архив 01.11.2023 · текст сокращён и отформатирован для чтения.",
-                "license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"}
-    if key.startswith("ss_"):
-        return {"url":"https://huggingface.co/datasets/SimpleStories/SimpleStories",
-                "title":"SimpleStories","notice":"Finke и соавторы, 2025. История создана языковой моделью. Заголовок и задания добавлены в приложении.",
-                "license":"MIT","licenseUrl":"/api/reading/license"}
-    return None
 
 
 def choice(key,q,answer,b,c,why):
@@ -163,8 +142,8 @@ def exercises(row):
 
 
 @lru_cache(maxsize=64)
-def extra_article(key):
-    row=extra().get(key)
+def practice_article(key):
+    row=practice().get(key)
     if row is None:
         return None
     prompts={"biography":"Which event do you think shaped this person's life most? Explain your choice.",
@@ -175,6 +154,6 @@ def extra_article(key):
              "guide":"Which step would you try first? Explain your answer.",
              "report":"What is the main finding, and what would you do next?"}
     return dict(key=key,kind="article",title=row["title"],level=row["level"],topic=row["topic"],
-                genre=row["genre"],source=source(row),questions=exercises(row),
+                genre=row["genre"],questions=exercises(row),
                 parts=[dict(en=p,ru="",words={}) for p in row["paragraphs"]],
                 open=prompts.get(row["genre"],"What would you have done differently in this story? Give one reason."))

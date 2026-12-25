@@ -17,6 +17,8 @@
 !service/course/test/*.txt
 !service/talks/
 !service/talks/*.txt
+!service/texts/
+!service/texts/*.txt
 !service/topics.json
 !service/phrases.json
 !service/phrasal.json
@@ -31,11 +33,9 @@
 !service/green.txt
 !service/gold.txt
 !service/books.json.gz
-!service/reader.json.gz
 !service/vocabulary.json.gz
 !service/CMUdict-LICENSE.txt
 !service/practice.txt
-!service/SimpleStories-LICENSE.txt
 !service/dialogues.json
 !src/
 !src/*.ts*

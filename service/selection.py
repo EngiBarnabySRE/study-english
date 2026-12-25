@@ -120,8 +120,8 @@ class Selection:
                 if query not in name.casefold().replace("ё","е") and query not in item["tokens"]:
                     continue
             results.append(item)
-        # Start at the user's level, spread out nearby recommendations by title.
-        results.sort(key=lambda x:(x["level"]!=chosen,x["key"] in read,x["title"].casefold()))
+        # Start at the user's level with unread whole texts. Miniatures of 30 words come after them.
+        results.sort(key=lambda x:(x["level"]!=chosen,x["key"] in read,-x["full"],x["title"].casefold()))
         return dict(total=len(results),bounds=bounds,items=[summary(x,speed,read) for x in results[n:n+24]])
 
     def recommend(self,day):

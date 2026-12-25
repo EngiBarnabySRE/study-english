@@ -15,6 +15,7 @@
 .story>p{font-size:13px;line-height:1.4;margin:12px 0 19px}
 .passage{font-size:20px;line-height:1.8}
 .passage+.passage{margin-top:9px}
+.passage>div[lang=en],.passage>p{white-space:pre-line}
 .passage button.link{padding-inline:0;font-size:14px}
 .passage p{font-size:16px;line-height:1.52;margin-bottom:16px}
 .passage .lookup{display:inline;padding:0;min-height:0;border-radius:3px;color:inherit;text-decoration:underline dotted var(--muted);text-underline-offset:4px;font:inherit}
@@ -33,6 +34,7 @@
 .comprehension fieldset p{margin:10px 0}
 .reading .library-link{margin:12px auto}
 .reading .sheet p{font-size:17px;color:var(--text)}
+.reading .sheet .r-other{font-size:15px;color:var(--muted)}
 .reading .sheet .primary{padding:10px;line-height:1.3}
 .reading .sheet button:disabled{opacity:.85}
 .reading .sheet h2{text-transform:none}
@@ -60,7 +62,7 @@
 .r-gloss summary{cursor:pointer;font-weight:650}
 .r-gloss button{display:grid;grid-template-columns:40% 1fr;width:100%;text-align:left;margin:10px 0;gap:8px;font-size:15px;overflow-wrap:anywhere;align-items:start}
 .r-gloss b,.r-marked .r-mark,.r-gloss summary,.story a{color:var(--accent)}
-.r-options{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:12px;gap:10px}
+.r-options{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:12px 0;gap:10px}
 .r-options small,.r-writing small{line-height:1.4;display:block}
 .r-writing textarea{display:block;border:0;background:var(--bg);border-radius:12px;color:var(--text);padding:10px;font:inherit;width:100%}
 .r-writing button{margin-top:14px}

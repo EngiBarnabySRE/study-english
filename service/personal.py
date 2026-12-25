@@ -3,6 +3,7 @@ from datetime import date, datetime, time, timedelta
 from hashlib import blake2s
 import re
 
+from .forms import forms
 
 LEVELS = ("A1", "A2", "B1", "B2")
 SIZES = ("quick", "normal", "deep", "long")
@@ -43,46 +44,6 @@ _IGNORE = frozenset("""
     yes please like get got gets make made said say says went gone going come came
 """.split())
 _WORD = re.compile(r"[a-z]{3,40}")
-_DOUBLE = re.compile(r"[^aeiou]*[aeiou][bdfglmnprt]")
-_IRREGULAR = {
-    "begin": "began begun", "break": "broke broken", "bring": "brought",
-    "build": "built", "buy": "bought", "catch": "caught", "choose": "chose chosen",
-    "draw": "drew drawn", "drink": "drank drunk", "drive": "drove driven",
-    "eat": "ate eaten", "fall": "fell fallen", "feel": "felt", "find": "found",
-    "fly": "flew flown", "forget": "forgot forgotten", "give": "gave given",
-    "grow": "grew grown", "hear": "heard", "hold": "held", "keep": "kept",
-    "know": "knew known", "lose": "lost", "meet": "met", "pay": "paid",
-    "ride": "rode ridden", "ring": "rang rung", "run": "ran", "sell": "sold",
-    "send": "sent", "sing": "sang sung", "sit": "sat", "sleep": "slept",
-    "speak": "spoke spoken", "spend": "spent", "stand": "stood", "swim": "swam swum",
-    "take": "took taken", "teach": "taught", "tell": "told", "think": "thought",
-    "throw": "threw thrown", "understand": "understood", "wear": "wore worn",
-    "win": "won", "write": "wrote written", "child": "children", "foot": "feet",
-    "knife": "knives", "leaf": "leaves", "mouse": "mice", "tooth": "teeth",
-    "woman": "women", "wolf": "wolves",
-}
-
-
-def _forms(word):
-    # Expand an actual headword instead of stripping arbitrary suffixes from
-    # the text (e.g. "letter" must not become "let", "news" must not become "new").
-    if word in _IRREGULAR:
-        yield from _IRREGULAR[word].split()
-    if word in ("new", "mean", "news", "series", "species", "clothes", "business"):
-        return
-    if word.endswith("y") and word[-2] not in "aeiou":
-        yield word[:-1] + "ies"
-        yield word[:-1] + "ied"
-        yield word + "ing"
-        return
-    yield word + ("es" if word.endswith(("s", "x", "sh", "ch", "z")) else "s")
-    if word.endswith("e") and not word.endswith(("ee", "ye", "oe")):
-        yield word + "d"
-        yield (word[:-2] + "y" if word.endswith("ie") else word[:-1]) + "ing"
-    else:
-        stem = word + word[-1] if _DOUBLE.fullmatch(word) or word in ("begin", "prefer", "occur") else word
-        yield stem + "ed"
-        yield stem + "ing"
 
 
 def _reviewed(lib, day):
@@ -122,7 +83,7 @@ def _vocabulary(seen):
     lookup = {word: word for word in seen}
     ordered = sorted(seen, key=lambda w: (-seen[w][0], -seen[w][1], w))
     for word in ordered:
-        for form in _forms(word):
+        for form in forms(word):
             if form not in _IGNORE:
                 lookup.setdefault(form, word)
     return lookup, {w: pos for pos, w in enumerate(ordered)}
@@ -163,7 +124,7 @@ def rank(lib, items, prefs, day, read, ratings, grammar=None):
 
     seen = _reviewed(lib, day) if prefs.get("anki", True) and lib is not None else {}
     lookup, priority = _vocabulary(seen)
-    forms = set(lookup)
+    known = set(lookup)
     weak = {word for word, (again, _) in seen.items() if again}
     recent = {word for word, (_, reviewed) in seen.items() if reviewed}
     timed = int(length) * speed if length.isdigit() else None
@@ -173,13 +134,13 @@ def rank(lib, items, prefs, day, read, ratings, grammar=None):
         level_gap = abs(LEVELS.index(item["level"]) - target)
         distance = abs(words - timed) if timed else max(low - words, words - high, 0)
         aligned = bool(goals and not goals.isdisjoint(item.get("grammar") or ()))
-        hits = {lookup[token] for token in forms.intersection(item["tokens"])} if forms else set()
+        hits = {lookup[token] for token in known.intersection(item["tokens"])} if known else set()
         # Count a lemma once. Cap the bonuses so that very long texts cannot
         # dominate simply because they contain more distinct words.
         learning = (min(3, len(hits & weak)), min(5, len(hits & recent)), aligned, min(5, len(hits)))
         tie = blake2s((day + "|" + key).encode(), digest_size=8).digest()
         score = (-distance if not best[2] else 0, -max(0, level_gap - 1),
-                 key not in read, -level_gap, learning, ratings.get(key) == preferred, -distance, tie)
+                 key not in read, -level_gap, item.get("full", 0), learning, ratings.get(key) == preferred, -distance, tie)
         # Retain references to the catalog, not thousands of temporary hit sets.
         candidates.append((score, item, aligned, all(best) and level_gap == 0))
     candidates.sort(key=lambda row: row[0], reverse=True)
@@ -189,7 +150,7 @@ def rank(lib, items, prefs, day, read, ratings, grammar=None):
         if key in chosen:
             continue
         chosen.add(key)
-        hits = {lookup[token] for token in forms.intersection(item["tokens"])} if forms else set()
+        hits = {lookup[token] for token in known.intersection(item["tokens"])} if known else set()
         matches = sorted(hits, key=priority.__getitem__)[:5]
         out.append(dict(key=key, matches=matches, weak=[w for w in matches if w in weak],
                         minutes=max(1, (words + speed - 1) // speed), fit=fit, grammar=aligned))
