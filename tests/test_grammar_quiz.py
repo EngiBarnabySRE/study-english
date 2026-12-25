@@ -159,6 +159,21 @@ class QuizTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 self.g("quiz", key)
 
+    def test_an_ordinary_mistake_is_marked_without_the_learner(self):
+        q = self.g("quiz", UNIT)
+        while self.task(q)["kind"] == "choice":
+            q = self.g("quiz_answer", UNIT, q["token"], text=self.task(q)["answer"])
+            q = self.g("quiz_next", UNIT, q["token"])
+        words = self.task(q)["answer"].split()
+        place = next(i for i, w in enumerate(words) if w.lower() in ("am", "is", "are", "isn't", "aren't", "i'm"))
+        text = " ".join(words[:place] + ["were"] + words[place + 1:])
+        shown = self.g("quiz_answer", UNIT, q["token"], text=text)
+        self.assertFalse(shown["result"]["correct"])
+        self.assertFalse(shown["result"].get("uncertain"))
+        self.assertIn("were", shown["result"]["why"])
+        with self.assertRaises(StalePractice):
+            self.g("quiz_rate", UNIT, shown["token"], picked=1)
+
     def test_the_learner_rates_an_unknown_wording(self):
         q = self.g("quiz", "A101")
         shown = self.g("quiz_answer", "A101", q["token"], text=ODD)

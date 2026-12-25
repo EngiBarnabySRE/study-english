@@ -146,7 +146,9 @@ class Quiz(SavedPractice):
                 remember_tasks.valid(task, text)
                 result = state["result"] = dict(book.check(task, text), answer=text)
                 if result.get("uncertain"):
-                    result["why"] = UNKNOWN
+                    # The nearest good sentence stays, if there is one.
+                    why = result["why"]
+                    result["why"] = why.replace(coursebook.UNCERTAIN, UNKNOWN) if coursebook.UNCERTAIN in why else UNKNOWN
                 else:
                     self._save(state, result["correct"], day)
             elif action == "quiz_rate":
