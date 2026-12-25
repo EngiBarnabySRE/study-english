@@ -90,6 +90,8 @@ LEXICON = {
     "carlile": "kɑɹlˈIl", "daren't": "dˈɛɹənt", "voss": "vˈɔs", "beethoven": "bˈAtˌOvən", "skilfully": "skˈɪlfəli",
     "tully": "tˈʌli", "karlsson": "kˈɑɹlsən", "coastguard": "kˈOstɡˌɑɹd", "didcot": "dˈɪdkɑt", "ssh": "ʃː",
     "avery": "ˈAvəɹi", "biscay": "bˈɪskA", "lorenz": "lˈɔɹɛnz", "henrik": "hˈɛnɹɪk", "dunning-kruger": "dˈʌnɪŋ kɹˈuɡəɹ",
+    "mira": "mˈɪɹə", "olena": "OlˈAnə", "beth": "bˈɛθ", "dino": "dˈinO", "jawed": "ʤˈɑwəd", "denis": "dˈɛnɪs",
+    "parmentier": "pˌɑɹməntjˈA", "bernd": "bˈɛɹnt", "los": "lˈɔs", "angeles": "ˈænʤələs",
     "anselm": "ˈænsɛlm", "ikea": "ˌIkˈiə", "kraaa": "kɹˈɑː", "hollywoodland": "hˈɑliwˌʊdlˌænd",
     "ollywoodland": "ˈɑliwˌʊdlˌænd",
 }
@@ -136,6 +138,8 @@ HOMOGRAPHS = [(re.compile(pattern), sound) for pattern, sound in [
     (r"(?:a mirror|Londoners were|he's) \b(used)\b to (?:meet|fog|people)", "jˈust"),
     (r"(?:She'd|cardigan and|I'd) \b(read)\b (?:two|out|that)", "ɹˈɛd"),
     (r"to the \b(bass)\b", "bˈAs"),
+    (r"\b(Re)\b:", "ɹˈi"),
+    (r"Saint \b(Louis)\b", "lˈuəs"),
     (r"\b(OH)\b", "ˈO"),
     (r"\b(MY)\b", "mˈI"),
     (r"\b(STAMPS)\b", "stˈæmps"),
