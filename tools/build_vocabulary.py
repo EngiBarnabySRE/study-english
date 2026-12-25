@@ -220,12 +220,12 @@ def annotated_cards(literal, ranks, source, labels, batch):
 
 
 def rewrite_basics(cards, structured):
-    """Replace the generated text of the first words with hand-written cards. Rank, tags and sound stay."""
+    """Replace the generated text with hand-written cards. Rank, tags and sound stay."""
     translations = json.loads((ROOT/"service"/"translations.json").read_text("utf8"))
     texts = basic_cards.read()
-    places = {card["word"]: number for number, card in enumerate(cards)}
-    if len(texts) != 231 or texts.keys() - places.keys():
-        raise ValueError("Expected 231 rewritten cards")
+    places = {record["word"]: number for number, record in enumerate(structured)}
+    if texts.keys() != places.keys():
+        raise ValueError("Expected a hand-written text for every card: " + ", ".join(sorted(texts.keys() ^ places.keys())))
     for word, text in texts.items():
         note, record = cards[places[word]], structured[places[word]]
         if text["front"]:

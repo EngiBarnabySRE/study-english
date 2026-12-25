@@ -1,4 +1,4 @@
-"""Hand-written cards for the first words of a learner. The text lives in cards_a1.txt.
+"""Hand-written cards of the vocabulary extension. The text lives in cards_<level>.txt.
 
 Every card is a block of lines. The first character says what the line is:
 
@@ -13,7 +13,7 @@ import html
 from pathlib import Path
 import re
 
-SOURCE = Path(__file__).with_name("cards_a1.txt")
+SOURCES = [Path(__file__).with_name(f"cards_{level}.txt") for level in ("a1", "a2", "b1", "b2", "c1", "c2")]
 PARTS = "сущ.", "гл.", "прил.", "нареч.", "предл.", "союз", "мест.", "числ.", "межд."
 HEADING, MEANINGS, NEIGHBOURS = 130, 4, (3, 5)
 
@@ -25,9 +25,9 @@ def pair(text, line):
     return english.strip(), russian.strip()
 
 
-def read(path=SOURCE):
+def read(paths=SOURCES):
     cards, card = {}, None
-    for line in path.read_text("utf8").splitlines():
+    for line in "\n".join(path.read_text("utf8") for path in paths).splitlines():
         if not line.strip() or line.startswith("//"):
             continue
         mark, cells = line[0], line[1:].strip().split("|")

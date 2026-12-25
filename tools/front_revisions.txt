@@ -1,5 +1,4 @@
 relax|Take a deep|I listen to music to <b>relax</b> after work.
-balcony|We had|Our hotel room has a small <b>balcony</b>.
 algae|Green|Green <b>algae</b> thrive in warm water.
 bush|Sheep|Sheep grazed among the <b>bushes</b> on the hillside.
 shrub|The path|The path wound through dense <b>shrubs</b>.
