@@ -1,6 +1,4 @@
 relax|Take a deep|I listen to music to <b>relax</b> after work.
-hard|It was|The last question was surprisingly <b>hard</b>.
-picnic|We had|We packed some sandwiches for our <b>picnic</b>.
 balcony|We had|Our hotel room has a small <b>balcony</b>.
 algae|Green|Green <b>algae</b> thrive in warm water.
 bush|Sheep|Sheep grazed among the <b>bushes</b> on the hillside.
