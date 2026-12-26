@@ -7,6 +7,7 @@ triggers, cards and reviews by comparison with what the phones already have.
 import json
 import re
 import secrets
+import sqlite3
 import time
 from zlib import crc32
 
@@ -150,11 +151,14 @@ class Exchange:
         self._cards(groups.get("cards", ()), shift)
         # A set goes before its words.
         order = [name for name in TABLES if name in groups]
-        with self.db:
-            for table in order:
-                for change in groups[table]:
-                    self._row(table, change, shift, since)
-            self.db.execute("insert or replace into app_state values(?,?)", (mark, _pack({"id": batch, "ids": ids})))
+        try:
+            with self.db:
+                for table in order:
+                    for change in groups[table]:
+                        self._row(table, change, shift, since)
+                self.db.execute("insert or replace into app_state values(?,?)", (mark, _pack({"id": batch, "ids": ids})))
+        except (sqlite3.IntegrityError, sqlite3.InterfaceError, OverflowError):
+            raise SyncError("Не удалось прочитать данные с телефона.") from None
         # The profile keeps sets, choices and known words in memory.
         library = self.library
         row = self.db.execute("select value from preferences where key='study_chosen'").fetchone()

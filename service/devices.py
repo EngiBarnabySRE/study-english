@@ -89,13 +89,14 @@ class Devices:
             if not row:
                 raise Expired("Вход не подтверждён. Попробуй ещё раз.")
             if row[0] is None:
-                return None
+                return None, None
             token = secrets.token_urlsafe(32)
             db.execute("delete from logins where secret=?", (key,))
             db.execute("insert into devices values(?,?,?,?,?)", (_digest(token), row[0], row[1], now, now))
             db.execute("""delete from devices where uid=? and token not in (
                 select token from devices where uid=? order by seen desc limit ?)""", (row[0], row[0], MAX_DEVICES))
-        return token
+        # The phone tells by the second value whether it is the same learner as before.
+        return token, _digest(f"app:{row[0]}")[:16]
 
     def owner(self, token):
         """The learner and a short name of the phone for its own marks in the profile."""

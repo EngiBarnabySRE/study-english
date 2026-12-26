@@ -547,9 +547,10 @@ def create(settings=None):
     @app.post("/api/app/check")
     async def app_check(body: AppCheck):
         try:
-            return {"token": await asyncio.to_thread(app.state.devices.check, body.secret)}
+            token, account = await asyncio.to_thread(app.state.devices.check, body.secret)
         except Expired as error:
             raise HTTPException(410, str(error)) from None
+        return {"token": token, "account": account}
 
     @app.post("/api/app/logout")
     async def app_logout(request: Request):
