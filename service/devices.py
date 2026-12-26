@@ -12,7 +12,7 @@ import sqlite3
 import time
 
 WAIT = 10 * 60
-MAX_WAITING = 300
+MAX_WAITING, MAX_WAITING_HERE = 300, 20
 MAX_DEVICES = 10
 CODE = re.compile(r"[A-Za-z0-9_-]{22}")
 RNG = random.SystemRandom()
@@ -37,66 +37,66 @@ class Devices:
             db.executescript("""
                 create table if not exists logins(
                     code text primary key, secret text unique not null, number integer not null,
-                    name text not null, expires integer not null, uid integer);
+                    source text not null, expires integer not null);
                 create table if not exists devices(
-                    token text primary key, uid integer not null, name text not null,
-                    created integer not null, seen integer not null);
+                    token text primary key, uid integer not null, created integer not null, seen integer not null);
                 create index if not exists devices_owner on devices(uid);
             """)
 
     def _open(self):
         return closing(sqlite3.connect(self.file, timeout=5))
 
-    def begin(self, name):
-        name = " ".join(re.sub(r"[^\w .,()+-]", " ", str(name)).split())[:40] or "Android"
+    def begin(self, address=""):
+        """The secret stays on the phone and becomes its token once the learner has confirmed the number."""
         code, secret, number, now = secrets.token_urlsafe(16), secrets.token_urlsafe(32), RNG.randint(10, 99), int(time.time())
+        source = _digest(address)
         with self._open() as db, db:
             db.execute("delete from logins where expires<?", (now,))
-            if db.execute("select count(*) from logins").fetchone()[0] >= MAX_WAITING:
+            waiting, here = db.execute("select count(*), coalesce(sum(source=?),0) from logins", (source,)).fetchone()
+            if waiting >= MAX_WAITING or here >= MAX_WAITING_HERE:
                 raise Busy("Сейчас слишком много входов. Попробуй через несколько минут.")
-            db.execute("insert into logins values(?,?,?,?,?,null)", (_digest(code), _digest(secret), number, name, now + WAIT))
+            db.execute("insert into logins values(?,?,?,?,?)", (_digest(code), _digest(secret), number, source, now + WAIT))
         return {"code": code, "secret": secret, "number": number, "expires": WAIT}
 
-    def ask(self, code):
-        """The name of the phone and three numbers for the buttons in the bot."""
-        with self._open() as db:
-            row = db.execute("select name,number from logins where code=? and expires>=? and uid is null",
-                             (_digest(code), int(time.time()))).fetchone()
+    @staticmethod
+    def _waiting(db, code):
+        row = db.execute("select number,secret from logins where code=? and expires>=?", (_digest(code), int(time.time()))).fetchone()
         if not row:
             raise Expired("Эта ссылка для входа устарела. Нажми «Войти» в приложении ещё раз.")
-        numbers = RNG.sample([n for n in range(10, 100) if n != row[1]], 2) + [row[1]]
+        return row
+
+    def ask(self, code):
+        """Six numbers for the buttons in the bot. One of them is on the screen of the phone."""
+        with self._open() as db:
+            number, _ = self._waiting(db, code)
+        numbers = RNG.sample([n for n in range(10, 100) if n != number], 5) + [number]
         RNG.shuffle(numbers)
-        return row[0], numbers
+        return numbers
 
     def confirm(self, code, uid, number):
         """One attempt. A wrong number cancels the sign-in."""
+        now = int(time.time())
         with self._open() as db, db:
-            row = db.execute("select name,number from logins where code=? and expires>=? and uid is null",
-                             (_digest(code), int(time.time()))).fetchone()
-            if not row:
-                raise Expired("Эта ссылка для входа устарела. Нажми «Войти» в приложении ещё раз.")
-            if number != row[1]:
-                db.execute("delete from logins where code=?", (_digest(code),))
-                return None
-            db.execute("update logins set uid=? where code=?", (uid, _digest(code)))
-            return row[0]
+            right, token = self._waiting(db, code)
+            db.execute("delete from logins where code=?", (_digest(code),))
+            if number != right:
+                return False
+            db.execute("insert into devices values(?,?,?,?)", (token, uid, now, now))
+            db.execute("""delete from devices where uid=? and token not in (
+                select token from devices where uid=? order by seen desc, created desc limit ?)""", (uid, uid, MAX_DEVICES))
+        return True
 
     def check(self, secret):
-        """The app asks if the learner has confirmed. The token is given once and stored only as a digest."""
-        now, key = int(time.time()), _digest(str(secret))
-        with self._open() as db, db:
-            row = db.execute("select uid,name from logins where secret=? and expires>=?", (key, now)).fetchone()
-            if not row:
-                raise Expired("Вход не подтверждён. Попробуй ещё раз.")
-            if row[0] is None:
+        """The app asks if the learner has confirmed. It may ask again if the answer got lost."""
+        key = _digest(secret)
+        with self._open() as db:
+            row = db.execute("select uid from devices where token=?", (key,)).fetchone()
+            if row:
+                # The phone tells by the second value whether it is the same learner as before.
+                return secret, _digest(f"app:{row[0]}")[:16]
+            if db.execute("select 1 from logins where secret=? and expires>=?", (key, int(time.time()))).fetchone():
                 return None, None
-            token = secrets.token_urlsafe(32)
-            db.execute("delete from logins where secret=?", (key,))
-            db.execute("insert into devices values(?,?,?,?,?)", (_digest(token), row[0], row[1], now, now))
-            db.execute("""delete from devices where uid=? and token not in (
-                select token from devices where uid=? order by seen desc limit ?)""", (row[0], row[0], MAX_DEVICES))
-        # The phone tells by the second value whether it is the same learner as before.
-        return token, _digest(f"app:{row[0]}")[:16]
+        raise Expired("Вход не подтверждён. Попробуй ещё раз.")
 
     def owner(self, token):
         """The learner and a short name of the phone for its own marks in the profile."""
@@ -107,9 +107,9 @@ class Devices:
                 db.execute("update devices set seen=? where token=?", (now, key))
         return (row[0], key[:12]) if row else None
 
-    def names(self, uid):
+    def count(self, uid):
         with self._open() as db:
-            return [name for name, in db.execute("select name from devices where uid=? order by seen desc", (uid,))]
+            return db.execute("select count(*) from devices where uid=?", (uid,)).fetchone()[0]
 
     def forget(self, uid, token=None):
         with self._open() as db, db:

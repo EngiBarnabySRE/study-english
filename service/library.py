@@ -102,6 +102,7 @@ class Library:
                                               cid integer not null, primary key(list_id,cid));
             create table if not exists archived_variants(
                 cid integer primary key, keep integer not null, prior_did integer, prior_queue integer);
+            create table if not exists chosen(name text primary key, at integer not null);
         """)
         starting.init(self.db)
         with self.db:
@@ -120,6 +121,7 @@ class Library:
         col.set_config("applyAllParentLimits", True)
         self.entries = {}
         self.first = {}
+        self.revision = 0
         self._install_phrases()
         self.refresh()
 
@@ -157,7 +159,17 @@ class Library:
                 self.db.execute("update preferences set value=1 where key='study_chosen'")
             self.needs_choice = False
 
+    def chose(self, name, at=None):
+        """Remember when the learner made a choice. The Android app may bring an older one later."""
+        with self.db:
+            self.db.execute("insert or replace into chosen values(?,?)", (name, at or time.time_ns() // 1_000_000))
+
+    def chosen(self, name):
+        row = self.db.execute("select at from chosen where name=?", (name,)).fetchone()
+        return row[0] if row else 0
+
     def refresh(self):
+        self.revision += 1
         self.entries.clear()
         self.first.clear()
         self.archived = dict(self.db.execute("select cid, keep from archived_variants"))
@@ -307,6 +319,7 @@ class Library:
             with self.db:
                 self.db.execute("update selection set active=? where id=1", (key,))
             self.active = key
+            self.chose("selection")
 
     def groups_view(self):
         seen = set(self.col.db.list("select id from cards where reps>0"))

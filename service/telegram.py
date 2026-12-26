@@ -268,26 +268,27 @@ def friends_button(link, text, *, code=None):
 def app_question(devices, code):
     """The learner opened the bot from the app. The number on the phone proves that it is their own phone."""
     try:
-        name, numbers = devices.ask(code)
+        numbers = devices.ask(code)
     except Expired as error:
         return {"text": str(error), "parse_mode": None}
-    return {"text": f"Вход в приложение на телефоне «{name}».\n\nКакое число сейчас на экране телефона?\n\n"
-                    "Если ты не открываешь приложение, нажми «Это не я».", "parse_mode": None,
+    buttons = [InlineKeyboardButton(text=str(n), callback_data=f"app:{code}:{n}") for n in numbers]
+    return {"text": "Вход в приложение EngiTutor для Android.\n\nКакое число сейчас на экране твоего телефона?\n\n"
+                    "Если эту ссылку или число прислал кто-то другой, нажми «Это не я»: "
+                    "иначе он получит доступ к твоим занятиям.", "parse_mode": None,
             "reply_markup": InlineKeyboardMarkup(inline_keyboard=[
-                [InlineKeyboardButton(text=str(n), callback_data=f"app:{code}:{n}") for n in numbers],
-                [InlineKeyboardButton(text="Это не я", callback_data=f"app:{code}:0")]])}
+                buttons[:3], buttons[3:], [InlineKeyboardButton(text="Это не я", callback_data=f"app:{code}:0")]])}
 
 
 def app_answer(devices, uid, data):
     _, code, number = data.split(":", 2)
     try:
-        name = devices.confirm(code, uid, int(number))
+        confirmed = devices.confirm(code, uid, int(number))
     except Expired as error:
         return str(error)
-    if name is None:
+    if not confirmed:
         return ("Вход отменён. Доступа к твоим занятиям никто не получил." if number == "0" else
                 "Число не совпало, вход отменён. Нажми «Войти» в приложении ещё раз.")
-    return (f"Готово, телефон «{name}» подключён. Вернись в приложение.\n\n"
+    return ("Готово, телефон подключён. Вернись в приложение.\n\n"
             "Прогресс общий: занимайся здесь или в приложении. Отключить телефоны можно командой /devices.")
 
 
@@ -516,8 +517,8 @@ async def serve_bot(cfg, store, *, local_username=None, pairing=None, ready=None
                 await asyncio.to_thread(devices.forget, uid)
                 await message.answer("Все телефоны отключены. Чтобы войти снова, открой приложение.")
                 return
-            names = await asyncio.to_thread(devices.names, uid)
-            await message.answer(("Подключены телефоны: " + ", ".join(names) + ".\nОтключить все — /devices off." if names else
+            count = await asyncio.to_thread(devices.count, uid)
+            await message.answer((f"Подключено телефонов: {count}.\nОтключить все: /devices off" if count else
                                   "Телефоны не подключены. Войти можно из приложения для Android."), parse_mode=None)
             return
         if link and cmd == "/friends":
@@ -700,6 +701,8 @@ async def serve_bot(cfg, store, *, local_username=None, pairing=None, ready=None
             friend_task = asyncio.create_task(friend_notifications(bot, store, link, allowed))
         if link and cfg.public and store is not None:
             main_app_task = asyncio.create_task(watch_main_app(bot, store))
+        elif devices is not None and store is not None:
+            store.bot_name = (await bot.get_me()).username
         if ready is not None:
             ready.set()
         await dp.start_polling(bot, handle_signals=False, close_bot_session=False,

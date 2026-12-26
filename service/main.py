@@ -189,7 +189,7 @@ class Profiles:
                 for expired in sorted(folder.glob("????-??-??.sqlite"))[:-7]:
                     expired.unlink()
             self.saved[uid] = today
-        if action in ("view", "dashboard"):
+        if action in ("view", "dashboard", "app_sync"):
             self.personalizer.check(home / "vocabulary", profile)
         return getattr(profile, action)(*args)
 
@@ -261,10 +261,6 @@ class Practice(BaseModel):
 
 class DayGoal(BaseModel):
     goal: int = Field(strict=True, ge=1, le=5)
-
-
-class AppLogin(BaseModel):
-    name: str = Field(default="Android", max_length=80)
 
 
 class AppCheck(BaseModel):
@@ -532,17 +528,18 @@ def create(settings=None):
     # The Android app --------------------------------------------------------------
 
     @app.post("/api/app/login")
-    async def app_login(request: Request, body: AppLogin):
-        cfg, devices = app.state.settings, app.state.devices
+    async def app_login(request: Request):
+        devices, bot, host = app.state.devices, app.state.profiles.bot_name, request.client.host
+        local = app.state.settings.demo and host in {"127.0.0.1", "::1", "testclient"}
+        if not (bot or local):
+            raise HTTPException(503, "Бот сейчас недоступен. Попробуй чуть позже.")
         try:
-            result = await asyncio.to_thread(devices.begin, body.name)
+            result = await asyncio.to_thread(devices.begin, host)
         except Busy as error:
             raise HTTPException(503, str(error)) from None
-        if cfg.demo and request.client.host in {"127.0.0.1", "::1", "testclient"}:
+        if local:
             await asyncio.to_thread(devices.confirm, result["code"], 1, result["number"])
-        elif not app.state.profiles.bot_name:
-            raise HTTPException(503, "Бот сейчас недоступен. Попробуй чуть позже.")
-        return {**result, "bot": app.state.profiles.bot_name}
+        return {**result, "bot": bot}
 
     @app.post("/api/app/check")
     async def app_check(body: AppCheck):

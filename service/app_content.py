@@ -15,7 +15,7 @@ import zlib
 from . import authored, catalog, coursebook, dialogues, drill_tasks, reader_pool, starting, voice
 
 FORMAT = 1
-MAX_REQUEST = 4_000_000
+MAX_REQUEST = 1_000_000
 DOWNLOADS = Path(os.environ.get("APP_DIR", "").strip() or Path(__file__).resolve().parent.parent / "app")
 
 
@@ -51,9 +51,6 @@ def _lesson(key):
 def _articles():
     found = {**catalog.stories(), **catalog.features(), **authored.texts()}
     found |= {key: reader_pool.practice_article(key) for key in reader_pool.practice()}
-    for code, book in catalog.editions().items():
-        for number in range(1, len(book["pages"]) + 1):
-            found[f"book_{code}_{number}"] = catalog.book_part(f"book_{code}_{number}")
     return found
 
 
@@ -72,8 +69,6 @@ def _reading():
         "stories": list(catalog.stories()), "groups": groups,
         "core": {key: _meta(item) for key, item in core.items()},
         "byLevel": {level: {key: _meta(items[key]) for key in catalog.stories()} for level, items in levels.items()},
-        "books": {code: {**{k: book[k] for k in ("key", "level", "topic", "title", "author", "url")}, "total": len(book["pages"])}
-                  for code, book in catalog.editions().items()},
     }
 
 
