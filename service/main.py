@@ -1,4 +1,5 @@
 import asyncio
+import json
 import logging
 import os
 import re
@@ -19,17 +20,19 @@ from urllib.parse import urlparse
 
 from aiogram.utils.web_app import safe_parse_webapp_init_data
 from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.gzip import GZipMiddleware
 from pydantic import BaseModel, Field
 
-from . import voice
+from . import app_content, voice
+from .app_sync import SyncError
 from .cards import Conflict, StorageFull, Vocabulary
 from .grammar import StalePractice
 from .dashboard import stored_report
 from .progress import stored_progress
 from .pace import Personalizer
+from .devices import Busy, Devices, Expired
 from .feedback import Feedback, TooSoon
 from .friends import Friends
 from .invites import Invitations
@@ -125,6 +128,7 @@ class Profiles:
         self.open = OrderedDict()
         self.saved = {}
         self.main_app_enabled = False
+        self.bot_name = None
         self.friend_requests = asyncio.Queue(maxsize=256)
 
         def enqueue(owner, ref):
@@ -259,6 +263,18 @@ class DayGoal(BaseModel):
     goal: int = Field(strict=True, ge=1, le=5)
 
 
+class AppLogin(BaseModel):
+    name: str = Field(default="Android", max_length=80)
+
+
+class AppCheck(BaseModel):
+    secret: str = Field(min_length=20, max_length=80)
+
+
+class Recordings(BaseModel):
+    names: list[str] = Field(min_length=1, max_length=400)
+
+
 class SetEdit(Version):
     action: Literal["create", "rename", "membership", "delete", "study"]
     key: str = Field(default="all", max_length=32)
@@ -279,13 +295,14 @@ def create(settings=None):
         app.state.profiles = store
         app.state.pairing = Invitations(cfg.root) if cfg.invitations or cfg.public else None
         app.state.feedback = Feedback(cfg.root) if cfg.public else None
+        app.state.devices = Devices(cfg.root)
         app.state.ready = asyncio.Event()
 
         async def run_bot():
             while True:
                 try:
                     await serve_bot(cfg, store, pairing=app.state.pairing, ready=app.state.ready,
-                                    feedback=app.state.feedback)
+                                    feedback=app.state.feedback, devices=app.state.devices)
                 except Exception as exc:
                     logging.warning("Telegram unavailable (%s), retrying", type(exc).__name__)
                 finally:
@@ -308,8 +325,22 @@ def create(settings=None):
 
     app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
 
+    def phone(request: Request):
+        """The learner and the phone behind a token of the Android app."""
+        cfg = request.app.state.settings
+        kind, _, token = request.headers.get("authorization", "").partition(" ")
+        found = request.app.state.devices.owner(token) if kind == "Bearer" and 20 <= len(token) <= 80 else None
+        if not found:
+            raise HTTPException(401, "Войди в приложение ещё раз.")
+        pairing = request.app.state.pairing
+        if not (cfg.demo or found[0] in cfg.users or pairing is not None and pairing.allowed(found[0])):
+            raise HTTPException(403, "Открой бота и нажми «Запустить».")
+        return found
+
     def authenticate(request: Request, x_telegram_init_data: str, *, launch=False):
         cfg = request.app.state.settings
+        if request.headers.get("authorization"):
+            return phone(request)[0]
         if cfg.demo:
             if request.client.host not in {"127.0.0.1", "::1", "testclient"}:
                 raise HTTPException(403, "Локальный режим.")
@@ -497,6 +528,72 @@ def create(settings=None):
     @app.post("/api/vocabulary/add")
     async def add(body: Add, uid: int = Depends(user)):
         return await change(uid, "add", body.version, body.sentence.strip(), body.word.strip(), body.answer.strip())
+
+    # The Android app --------------------------------------------------------------
+
+    @app.post("/api/app/login")
+    async def app_login(request: Request, body: AppLogin):
+        cfg, devices = app.state.settings, app.state.devices
+        try:
+            result = await asyncio.to_thread(devices.begin, body.name)
+        except Busy as error:
+            raise HTTPException(503, str(error)) from None
+        if cfg.demo and request.client.host in {"127.0.0.1", "::1", "testclient"}:
+            await asyncio.to_thread(devices.confirm, result["code"], 1, result["number"])
+        elif not app.state.profiles.bot_name:
+            raise HTTPException(503, "Бот сейчас недоступен. Попробуй чуть позже.")
+        return {**result, "bot": app.state.profiles.bot_name}
+
+    @app.post("/api/app/check")
+    async def app_check(body: AppCheck):
+        try:
+            return {"token": await asyncio.to_thread(app.state.devices.check, body.secret)}
+        except Expired as error:
+            raise HTTPException(410, str(error)) from None
+
+    @app.post("/api/app/logout")
+    async def app_logout(request: Request):
+        uid, _ = phone(request)
+        await asyncio.to_thread(app.state.devices.forget, uid, request.headers["authorization"].partition(" ")[2])
+        return {"ok": True}
+
+    @app.post("/api/app/sync")
+    async def app_sync(request: Request):
+        uid, device = phone(request)
+        raw = await request.body()
+        try:
+            if request.headers.get("content-encoding") == "gzip":
+                raw = app_content.unpack(raw)
+            body = json.loads(raw)
+        except (ValueError, OSError, EOFError):
+            raise HTTPException(422, "Не удалось прочитать данные с телефона.") from None
+        try:
+            result = await app.state.profiles.call(uid, "app_sync", body, device)
+        except StorageFull:
+            raise HTTPException(503, "Сейчас не удалось создать профиль. Попробуй чуть позже.") from None
+        except SyncError as error:
+            raise HTTPException(422, str(error)) from None
+        result.update(content=await asyncio.to_thread(app_content.mark), release=app_content.release())
+        return Response(await asyncio.to_thread(app_content.pack, result), media_type="application/json",
+                        headers={"Content-Encoding": "gzip"})
+
+    @app.get("/api/app/content")
+    async def app_pack(request: Request):
+        phone(request)
+        return Response(await asyncio.to_thread(app_content.packed), media_type="application/json",
+                        headers={"Content-Encoding": "gzip"})
+
+    @app.post("/api/app/audio")
+    async def app_audio(request: Request, body: Recordings):
+        phone(request)
+        return Response(await asyncio.to_thread(voice.bundle, body.names), media_type="application/octet-stream")
+
+    @app.get("/app/{file}")
+    async def app_file(file: str):
+        path = app_content.download(file)
+        if path is None:
+            raise HTTPException(404, "Файла нет.")
+        return FileResponse(path, media_type="application/vnd.android.package-archive", filename=file)
 
     @app.get("/audio/{part}/{file}")
     async def recording(part: str, file: str):

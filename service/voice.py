@@ -43,6 +43,17 @@ def find(text):
     return f"/audio/{key}" + (f"?v={mark}" if mark else "")
 
 
+def bundle(names):
+    """Many recordings in one answer for the Android app: name, size and data one after another."""
+    parts = []
+    for item in dict.fromkeys(names):
+        # Only the listed names exist, so a path can't lead anywhere else.
+        if item in index and (folder / item).is_file():
+            data = (folder / item).read_bytes()
+            parts += [item.encode("ascii"), len(data).to_bytes(4, "big"), data]
+    return b"".join(parts)
+
+
 def heard(payload):
     """Recordings for the English phrases of an answer. Options of a task stay silent."""
     found = {}

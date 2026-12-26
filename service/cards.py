@@ -154,6 +154,11 @@ class Vocabulary:
         from .reading import Reading
         return Reading(self)
 
+    @cached_property
+    def app_sync(self):
+        from .app_sync import Exchange
+        return Exchange(self)
+
     def __init__(self, folder: Path, seed: Path | None = None, limit=5):
         folder = folder.resolve()
         if not folder.exists():
@@ -409,8 +414,8 @@ class Vocabulary:
         self._change()
         return self.view()
 
-    def add(self, version, sentence, word, answer):
-        self._check(version)
+    def create(self, sentence, word, answer):
+        """A learner's own card. Returns its number."""
         if not word or word not in sentence or not answer:
             raise ValueError("Укажи слово точно как в предложении и добавь перевод.")
         if any(ord(c)<32 and c != "\n" for c in sentence+word+answer):
@@ -427,8 +432,12 @@ class Vocabulary:
         note["Back"] = "<b>" + html.escape(word) + "</b> — " + html.escape(answer).replace("\n", "<br>")
         self.col.add_note(note, self.library.home)
         self.library.refresh()
+        return self.col.db.scalar("select id from cards where nid=?", note.id)
+
+    def add(self, version, sentence, word, answer):
+        self._check(version)
+        cid = self.create(sentence, word, answer)
         if self.library.active.startswith("p") and self.library.active[1:].isdigit():
-            cid = self.col.db.scalar("select id from cards where nid=?", note.id)
             self.library.edit("membership", self.library.active, "", cid, True)
         self._change()
         return self.view()
