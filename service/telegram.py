@@ -20,6 +20,7 @@ from aiogram.types import (
 )
 from .cards import Conflict, StorageFull
 from .chat import Pairing, click, known_list, render
+from .devices import CODE, Expired
 from .introduction import DECK, METHOD, WELCOME
 from .friends import ALPHABET
 from .grammar_chat import sheet_screen
@@ -264,6 +265,33 @@ def friends_button(link, text, *, code=None):
     return InlineKeyboardMarkup(inline_keyboard=[[InlineKeyboardButton(text=text, web_app=target)]])
 
 
+def app_question(devices, code):
+    """The learner opened the bot from the app. The number on the phone proves that it is their own phone."""
+    try:
+        numbers = devices.ask(code)
+    except Expired as error:
+        return {"text": str(error), "parse_mode": None}
+    buttons = [InlineKeyboardButton(text=str(n), callback_data=f"app:{code}:{n}") for n in numbers]
+    return {"text": "Вход в приложение EngiTutor для Android.\n\nКакое число сейчас на экране твоего телефона?\n\n"
+                    "Если эту ссылку или число прислал кто-то другой, нажми «Это не я»: "
+                    "иначе он получит доступ к твоим занятиям.", "parse_mode": None,
+            "reply_markup": InlineKeyboardMarkup(inline_keyboard=[
+                buttons[:3], buttons[3:], [InlineKeyboardButton(text="Это не я", callback_data=f"app:{code}:0")]])}
+
+
+def app_answer(devices, uid, data):
+    _, code, number = data.split(":", 2)
+    try:
+        confirmed = devices.confirm(code, uid, int(number))
+    except Expired as error:
+        return str(error)
+    if not confirmed:
+        return ("Вход отменён. Доступа к твоим занятиям никто не получил." if number == "0" else
+                "Число не совпало, вход отменён. Нажми «Войти» в приложении ещё раз.")
+    return ("Готово, телефон подключён. Вернись в приложение.\n\n"
+            "Прогресс общий: занимайся здесь или в приложении. Отключить телефоны можно командой /devices.")
+
+
 async def friend_notifications(bot, store, link, allowed):
     """Best effort only. Opening the inbox never acts on a request."""
     queue = store.friend_requests
@@ -294,12 +322,14 @@ async def watch_main_app(bot, store):
     """Check the live BotFather setting rather than aiogram's cached bot.me()."""
     try:
         store.main_app_enabled = False
+        store.bot_name = None
     except (AttributeError, TypeError):
         return
     try:
         while True:
             try:
                 info = await bot.get_me()
+                store.bot_name = info.username
                 store.main_app_enabled = (info.is_bot is True and info.id == bot.id
                                           and getattr(info, "has_main_web_app", None) is True)
             except Exception:
@@ -310,7 +340,7 @@ async def watch_main_app(bot, store):
         store.main_app_enabled = False
 
 
-async def serve_bot(cfg, store, *, local_username=None, pairing=None, ready=None, feedback=None):
+async def serve_bot(cfg, store, *, local_username=None, pairing=None, ready=None, feedback=None, devices=None):
     bot = Bot(cfg.token)
     dp = Dispatcher()
     db = sqlite3.connect(cfg.root / "reminders.sqlite", isolation_level=None)
@@ -398,6 +428,17 @@ async def serve_bot(cfg, store, *, local_username=None, pairing=None, ready=None
             if "message is not modified" not in str(error):
                 await query.message.answer("Открой заново через /study.")
 
+    @dp.callback_query(F.data.startswith("app:"))
+    async def on_app(query):
+        uid = query.from_user.id
+        if (devices is None or not allowed(uid) or not query.message or query.message.chat.type != "private"
+                or query.message.chat.id != uid):
+            await query.answer("Нет доступа.")
+            return
+        await query.answer()
+        # The question goes away together with its buttons.
+        await query.message.edit_text(await asyncio.to_thread(app_answer, devices, uid, query.data), parse_mode=None)
+
     @dp.message(F.chat.type == "private", F.text)
     async def command(message):
         try:
@@ -467,6 +508,18 @@ async def serve_bot(cfg, store, *, local_username=None, pairing=None, ready=None
                 "Все периоды доступны, только если вы оба выберете этот вариант.",
                 reply_markup=friends_button(link, "Открыть приглашение", code=value[7:]),
             )
+            return
+        if devices is not None and cmd == "/start" and value.startswith("app_") and CODE.fullmatch(value[4:]):
+            await message.answer(**await asyncio.to_thread(app_question, devices, value[4:]))
+            return
+        if devices is not None and cmd == "/devices":
+            if value.strip().lower() == "off":
+                await asyncio.to_thread(devices.forget, uid)
+                await message.answer("Все телефоны отключены. Чтобы войти снова, открой приложение.")
+                return
+            count = await asyncio.to_thread(devices.count, uid)
+            await message.answer((f"Подключено телефонов: {count}.\nОтключить все: /devices off" if count else
+                                  "Телефоны не подключены. Войти можно из приложения для Android."), parse_mode=None)
             return
         if link and cmd == "/friends":
             await message.answer(
@@ -638,6 +691,8 @@ async def serve_bot(cfg, store, *, local_username=None, pairing=None, ready=None
         if feedback:
             commands.extend([("about", "Как устроены занятия"), ("feedback", "Написать автору")])
             delivery = asyncio.create_task(forward())
+        if devices is not None:
+            commands.append(("devices", "Телефоны с приложением"))
         commands.extend([("export", "Скачать свою колоду"), ("help", "Все команды")])
         await bot.set_my_commands(commands=[BotCommand(command=cmd, description=title) for cmd, title in commands])
         timer = asyncio.create_task(reminders())
@@ -646,6 +701,8 @@ async def serve_bot(cfg, store, *, local_username=None, pairing=None, ready=None
             friend_task = asyncio.create_task(friend_notifications(bot, store, link, allowed))
         if link and cfg.public and store is not None:
             main_app_task = asyncio.create_task(watch_main_app(bot, store))
+        elif devices is not None and store is not None:
+            store.bot_name = (await bot.get_me()).username
         if ready is not None:
             ready.set()
         await dp.start_polling(bot, handle_signals=False, close_bot_session=False,

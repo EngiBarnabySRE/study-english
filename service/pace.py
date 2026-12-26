@@ -124,6 +124,7 @@ class Pace:
             self.busy = False
         self.mode, self.auto = mode, auto
         self.save()
+        self.profile.library.chose("pace")
 
     @property
     def today(self):

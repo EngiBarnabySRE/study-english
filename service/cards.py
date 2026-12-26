@@ -1,5 +1,6 @@
 """One isolated Anki collection per learner. The caller serializes all Anki operations."""
 import html
+import re
 import secrets
 import tempfile
 from functools import cached_property
@@ -153,6 +154,11 @@ class Vocabulary:
     def reading(self):
         from .reading import Reading
         return Reading(self)
+
+    @cached_property
+    def app_sync(self):
+        from .app_sync import Exchange
+        return Exchange(self)
 
     def __init__(self, folder: Path, seed: Path | None = None, limit=5):
         folder = folder.resolve()
@@ -409,13 +415,16 @@ class Vocabulary:
         self._change()
         return self.view()
 
-    def add(self, version, sentence, word, answer):
-        self._check(version)
+    def write(self, sentence, word, answer):
+        """A learner's own card. Returns its number. The library learns about the card at the next refresh."""
         if not word or word not in sentence or not answer:
             raise ValueError("Укажи слово точно как в предложении и добавь перевод.")
         if any(ord(c)<32 and c != "\n" for c in sentence+word+answer):
             raise ValueError("Недопустимый символ.")
-        before, _, after = sentence.partition(word)
+        # «art» in «a part of art» is the last word, not a piece of the second one.
+        whole = re.search(r"(?<!\w)" + re.escape(word) + r"(?!\w)", sentence)
+        at = whole.start() if whole else sentence.index(word)
+        before, after = sentence[:at], sentence[at + len(word):]
         front = html.escape(before) + "<b>" + html.escape(word) + "</b>" + html.escape(after)
         if self.col.db.scalar("select 1 from notes where sfld=? limit 1", sentence):
             raise ValueError("Это предложение уже есть в колоде.")
@@ -426,9 +435,13 @@ class Vocabulary:
         note["Front"] = front
         note["Back"] = "<b>" + html.escape(word) + "</b> — " + html.escape(answer).replace("\n", "<br>")
         self.col.add_note(note, self.library.home)
+        return self.col.db.scalar("select id from cards where nid=?", note.id)
+
+    def add(self, version, sentence, word, answer):
+        self._check(version)
+        cid = self.write(sentence, word, answer)
         self.library.refresh()
         if self.library.active.startswith("p") and self.library.active[1:].isdigit():
-            cid = self.col.db.scalar("select id from cards where nid=?", note.id)
             self.library.edit("membership", self.library.active, "", cid, True)
         self._change()
         return self.view()

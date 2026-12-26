@@ -267,7 +267,8 @@ class DetailedLesson(SavedPractice):
         with self.db:
             current = self._store(current, state)
             if attempt is not None:
-                self.db.execute("insert into grammar_lesson_attempts values(?,?,?,?,?,?,?,?,?,?,?,?)", attempt)
+                # The phone could have sent its own answer to the same task of this lesson.
+                self.db.execute("insert or replace into grammar_lesson_attempts values(?,?,?,?,?,?,?,?,?,?,?,?)", attempt)
                 if not state["result"].get("uncertain"):
                     record(self.db, "grammar", self.key, state["result"]["correct"])
             return self._response(state, current, day)

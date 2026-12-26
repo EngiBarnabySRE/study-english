@@ -270,6 +270,9 @@ class Drills:
         if "correct" in q or q.get("revealed"):
             data.update(target=q["target"], example=q["example"], word=entry.word, meaning=meaning(entry),
                         card=self._card(q["cid"]), **{k: q[k] for k in ("compare", "missed", "key", "pairs") if k in q})
+            if mode == "pairs":
+                # «Не помню» leaves the pairs unanswered.
+                data.setdefault("pairs", [False] * len(q["key"]))
             if q["example"] in TRANSLATIONS:
                 data["exampleRu"] = TRANSLATIONS[q["example"]]
         return data
