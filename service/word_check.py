@@ -8,7 +8,7 @@ from .library import normal
 
 RIGHT, NEAR, WRONG = "right", "near", "wrong"
 PART = re.compile(r"\b(?:сущ|гл|прил|нареч|предл|мест|числ|союз|межд|фраз|мн|ед|разг|книжн|амер|брит|част|артикль)\b\.?")
-ARTICLE = re.compile(r"(?:to|a|an|the) (?=\w)")
+ARTICLE = re.compile(r"^(?:to|a|an|the) (?=\w)")
 SOUND = re.compile(r"/([^/\s<>][^/<>]*)/")
 
 
