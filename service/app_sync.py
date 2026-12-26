@@ -49,6 +49,10 @@ class SyncError(ValueError):
     """The phone sent something that this server can't read."""
 
 
+class Outdated(SyncError):
+    """The app is newer than this server."""
+
+
 def _pack(value):
     return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
 
@@ -138,7 +142,7 @@ class Exchange:
                 raise SyncError("Не удалось прочитать данные с телефона.")
             groups.setdefault(change.get("t"), []).append(change)
         if groups.keys() - TABLES.keys() - {"cards", "reviews", "deck", "pace", "selection", "added"}:
-            raise SyncError("Обнови приложение, чтобы продолжить обмен.")
+            raise Outdated("Сервер ещё не обновился под эту версию приложения.")
         ids = {}
         for change in groups.get("added", ()):
             ids[str(change["k"][0])] = self._add(change["v"])

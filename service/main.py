@@ -26,7 +26,7 @@ from starlette.middleware.gzip import GZipMiddleware
 from pydantic import BaseModel, Field
 
 from . import app_content, voice
-from .app_sync import SyncError
+from .app_sync import Outdated, SyncError
 from .cards import Conflict, StorageFull, Vocabulary
 from .grammar import StalePractice
 from .dashboard import stored_report
@@ -571,6 +571,8 @@ def create(settings=None):
             result = await app.state.profiles.call(uid, "app_sync", body, device)
         except StorageFull:
             raise HTTPException(503, "Сейчас не удалось создать профиль. Попробуй чуть позже.") from None
+        except Outdated as error:
+            raise HTTPException(503, str(error)) from None
         except SyncError as error:
             raise HTTPException(422, str(error)) from None
         result.update(content=await asyncio.to_thread(app_content.mark), release=app_content.release())
