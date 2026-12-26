@@ -1,5 +1,6 @@
 """One isolated Anki collection per learner. The caller serializes all Anki operations."""
 import html
+import re
 import secrets
 import tempfile
 from functools import cached_property
@@ -420,7 +421,10 @@ class Vocabulary:
             raise ValueError("Укажи слово точно как в предложении и добавь перевод.")
         if any(ord(c)<32 and c != "\n" for c in sentence+word+answer):
             raise ValueError("Недопустимый символ.")
-        before, _, after = sentence.partition(word)
+        # «art» in «a part of art» is the last word, not a piece of the second one.
+        whole = re.search(r"(?<!\w)" + re.escape(word) + r"(?!\w)", sentence)
+        at = whole.start() if whole else sentence.index(word)
+        before, after = sentence[:at], sentence[at + len(word):]
         front = html.escape(before) + "<b>" + html.escape(word) + "</b>" + html.escape(after)
         if self.col.db.scalar("select 1 from notes where sfld=? limit 1", sentence):
             raise ValueError("Это предложение уже есть в колоде.")

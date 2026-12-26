@@ -344,7 +344,8 @@ class Exchange:
             4: [library.active],
             5: [[key, name, icon, SECTIONS.get(key, "mine"), sorted(ids)]
                 for key, (name, icon, ids) in library.groups.items() if key not in own],
-            6: dict(former=sorted(self.profile.grammar.former()), headings=len(library.first), unique=library.unique),
+            6: dict(former=sorted(self.profile.grammar.former()), headings=len(library.first), unique=library.unique,
+                    variants=sorted(library.archived.items())),
         }
 
     def _text(self, cid, dialogs, firsts):
